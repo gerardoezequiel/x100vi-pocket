@@ -523,6 +523,7 @@
     groups.forEach(emit);
     const order = [], byId = {};
     out.forEach((c) => c.lessons.forEach((l) => { if (!byId[l.id]) { l.chapterTitle = c.title; byId[l.id] = l; order.push(l); } }));
+    legacy.forEach((c) => c.lessons.forEach((l) => { if (!byId[l.id]) { l.chapterTitle = c.title; byId[l.id] = l; } })); // hidden from the hub, still reachable by link
     COURSE = { chapters: out.filter((c) => c.lessons.length), order, byId };
   }
   const isDone = (id) => !!ticks().ls[id];

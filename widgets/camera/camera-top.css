@@ -1,17 +1,21 @@
-/* X100VI Pocket widget: cameraTop. A goal line above the shared camera model. */
-.w-cameraTop-root { display: flex; flex-direction: column; gap: 12px; color: var(--ink, #F1ECE2); font: 17px/1.45 var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif); }
+/* X100VI Pocket widget: cameraTop. A goal plate with a segment counter above the shared camera model (DESIGN.md v3). */
+.w-cameraTop-root {
+  --w-eng: "IBM Plex Sans Condensed", var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif);
+  --w-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: flex; flex-direction: column; gap: 12px; color: var(--ink, #F3EFE6);
+  font: 17px/1.45 var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif);
+}
 .w-cameraTop-root p { margin: 0; }
-.w-cameraTop-goal { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--line, #4A453F); border-left: 4px solid var(--mute, #ABA498); border-radius: 12px; background: var(--s1, #1B1A18); }
-.w-cameraTop-goal.w-cameraTop-good { border-left-color: #34D399; }
-.w-cameraTop-good b { color: #6EE7B7; }
-.w-cameraTop-say { font-weight: 700; }
-.w-cameraTop-say span { color: var(--mute, #ABA498); font-weight: 400; font-size: 16px; }
-.w-cameraTop-fb { color: #6EE7B7; font-size: 16px; }
-.w-cameraTop-dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.w-cameraTop-dots li { width: 22px; height: 4px; border-radius: 2px; background: var(--line, #4A453F); transition: background-color .2s ease; }
-.w-cameraTop-dots li.w-cameraTop-now { background: var(--ink, #F1ECE2); }
-.w-cameraTop-dots li.w-cameraTop-ok { background: #34D399; }
-.w-cameraTop-wait { color: var(--mute, #ABA498); padding: 24px 0; }
+.w-cameraTop-goal { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-radius: 8px; background: var(--s1, #1A1917); }
+.w-cameraTop-good b { color: var(--ok, #7FC79A); }
+.w-cameraTop-say { font: 600 19px/1.25 var(--w-eng); }
+.w-cameraTop-say span { color: var(--mute, #B5AEA2); font: 700 16px/1 var(--w-mono); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.w-cameraTop-fb { color: var(--ok, #7FC79A); font-size: 16px; }
+.w-cameraTop-dots { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.w-cameraTop-dots li { flex: 1; height: 6px; border-radius: 1px; background: var(--s3, #2F2C28); transition: background-color var(--t-snap, 160ms) ease; }
+.w-cameraTop-dots li.w-cameraTop-now { background: var(--ink, #F3EFE6); }
+.w-cameraTop-dots li.w-cameraTop-ok { background: var(--ok, #7FC79A); }
+.w-cameraTop-wait { color: var(--mute, #B5AEA2); padding: 24px 0; }
 @media (prefers-reduced-motion: reduce) {
   .w-cameraTop-root * { transition: none !important; animation: none !important; }
 }

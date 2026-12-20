@@ -148,20 +148,24 @@
 
     function renderCard() {
       var t = T[cur], ns = notes();
-      card.innerHTML = '<p class="' + P + 'grp">' + GROUPS[Math.floor((cur - 1) / 4)] + ', tile ' + t.n + '</p>' +
-        '<h3>' + esc(t.name) + '</h3>' +
+      card.innerHTML = '<h3>' + esc(t.name) + '</h3>' +
+        '<p class="' + P + 'grp">Tile <span class="' + P + 'num">' + t.n + '</span> \u00b7 ' + GROUPS[Math.floor((cur - 1) / 4)] + '</p>' +
         '<dl><dt>Normally</dt><dd>' + esc(t.normal) + (t.look ? ' (' + esc(LOOKS[look][0]) + ': ' + esc(LOOKS[look][t.look]) + ')' : '') + '</dd>' +
         '<dt>Touch it when</dt><dd>' + esc(t.when) + '</dd></dl>' +
-        (ns.length ? '<ul class="' + P + 'notes">' + ns.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
+        (ns.length ? '<div class="' + P + 'notes"><p class="' + P + 'lbl">Watch out</p><ul>' + ns.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '');
       fn1.textContent = 'Fn1: pick ' + LOOKS[look][0] + ' again (undo)';
     }
 
+    function segs(n, of) {
+      var s = ''; for (var i = 0; i < of; i++) s += '<i class="' + (i < n ? P + 'ok' : (i === n ? P + 'now' : '')) + '"></i>';
+      return '<div class="' + P + 'segs" aria-label="Task ' + (n + 1) + ' of ' + of + '"><span>' + s + '</span><b>' + (n + 1 < 10 ? '0' : '') + (n + 1) + '/' + (of < 10 ? '0' : '') + of + '</b></div>';
+    }
     function showTask(msg, good) {
       if (!taskEl) return;
       if (done) { taskEl.className = P + 'task ' + P + 'good'; taskEl.innerHTML = '<p><b>Done.</b> ' + esc(msg || 'Now try it on your camera once the tiles are set.') + '</p>'; return; }
       var k = tasks[ti];
       taskEl.className = P + 'task' + (good ? ' ' + P + 'good' : '');
-      taskEl.innerHTML = (tasks.length > 1 ? '<p class="' + P + 'n">' + (ti + 1) + ' of ' + tasks.length + '</p>' : '') +
+      taskEl.innerHTML = (tasks.length > 1 ? segs(ti, tasks.length) : '') +
         '<p class="' + P + 'say">' + esc(k.say) + '</p>' + (msg ? '<p class="' + P + 'fb">' + esc(msg) + '</p>' : '');
     }
     function check(action) {

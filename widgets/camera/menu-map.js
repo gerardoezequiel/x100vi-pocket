@@ -80,6 +80,7 @@
         '<div class="' + P + 'crumb"></div>' +
         '<div class="' + P + 'list"></div>' +
       '</div>' +
+      '<p class="' + P + 'legend"><span><i class="' + P + 'dot ' + P + 's-mac"></i>set and checked</span><span><i class="' + P + 'dot ' + P + 's-hand"></i>check it once</span><span><i class="' + P + 'dot ' + P + 's-leave"></i>leave it</span></p>' +
       '<label class="' + P + 'switch"><input type="checkbox"' + (hide ? '' : ' checked') + '> Show the rows to leave alone</label>' +
       '<p class="' + P + 'how">On the camera: MENU/OK opens. Stick left for the tabs, up or down to pick, right to go in. DISP/BACK steps back. Half-press the shutter button to leave.</p>';
     var taskEl = root.querySelector('.' + P + 'task');
@@ -124,12 +125,12 @@
       var where = r.where === 'every look' ? 'Stored in every look, C1 to C7.' : (r.where === 'camera-wide' ? 'Kept in the camera, the same for every look.' : '');
       var opts2 = r.opts || [];
       return '<div class="' + P + 'item">' +
-        '<p class="' + P + 'set"><span class="' + P + 'k">Yours</span> ' + esc(r.set || 'Leave as it is') + '</p>' +
+        '<p class="' + P + 'lbl">Yours</p><p class="' + P + 'set">' + esc(r.set || 'Leave as it is') + '</p>' +
         (r.why ? '<p class="' + P + 'why">' + esc(r.why) + '</p>' : '') +
         '<p class="' + P + 'meta"><span class="' + P + 'dot ' + s[1] + '" aria-hidden="true"></span>' + esc(s[0]) + (where ? '. ' + esc(where) : '') + '</p>' +
         (opts2.length ? '<div class="' + P + 'opts" role="listbox" aria-label="Values">' + opts2.map(function (o, i) {
           var pick = isPicked(o, r.set);
-          return '<button type="button" role="option" class="' + P + 'opt' + (pick ? ' ' + P + 'pick' : '') + '" data-o="' + i + '" aria-selected="' + pick + '">' + esc(o) + (pick ? '<b>yours</b>' : '') + '</button>';
+          return '<button type="button" role="option" class="' + P + 'opt' + (pick ? ' ' + P + 'pick' : '') + '" data-o="' + i + '" aria-selected="' + pick + '">' + esc(o) + (pick ? '<b>YOURS</b>' : '') + '</button>';
         }).join('') + '</div>' : '') +
         '</div>';
     }
@@ -139,7 +140,8 @@
       var t = tasks[ti];
       if (done) { taskEl.className = P + 'task ' + P + 'good'; taskEl.innerHTML = '<p><b>All set.</b> ' + esc(msg || 'Now do the same on your camera.') + '</p>'; return; }
       taskEl.className = P + 'task' + (good ? ' ' + P + 'good' : '');
-      taskEl.innerHTML = (tasks.length > 1 ? '<p class="' + P + 'n">Task ' + (ti + 1) + ' of ' + tasks.length + '</p>' : '') +
+      var sg = ''; for (var i = 0; i < tasks.length; i++) sg += '<i class="' + (i < ti ? P + 'ok' : (i === ti ? P + 'now' : '')) + '"></i>';
+      taskEl.innerHTML = (tasks.length > 1 ? '<div class="' + P + 'segs" aria-label="Task ' + (ti + 1) + ' of ' + tasks.length + '"><span>' + sg + '</span><b>0' + (ti + 1) + '/0' + tasks.length + '</b></div>' : '') +
         '<p class="' + P + 'say">' + esc(t.say) + '</p>' +
         (msg ? '<p class="' + P + 'fb">' + esc(msg) + '</p>' : '') +
         '<button type="button" class="' + P + 'hint" data-act="hint">Show me the path</button>';

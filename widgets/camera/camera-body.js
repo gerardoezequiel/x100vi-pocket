@@ -29,7 +29,7 @@
 
   var P = 'w-cameraBody-';
   var VIEW_NAME = { back: 'Back', front: 'Front', side: 'Side' };
-  var CHECK = 'Recommended setup, not yet confirmed on your camera: test it once (lesson "Six presses").';
+  var CHECK = '<b class="w-cameraBody-lbl">Not confirmed yet</b> This is the recommended setup. Test it once on your camera (lesson "Six presses").';
 
   // Every text below comes from FACTS 2, 3, 7, 8 and pages 02, 07, 09.
   var C = {

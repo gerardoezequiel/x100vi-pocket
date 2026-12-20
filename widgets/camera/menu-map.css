@@ -1,53 +1,71 @@
-/* X100VI Pocket widget: menuMap. Looks like the camera's menu: dark panel, white highlight on the current row. */
-.w-menuMap-root { display: flex; flex-direction: column; gap: 12px; color: var(--ink, #F1ECE2); font: 17px/1.45 var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif); -webkit-tap-highlight-color: transparent; }
+/* X100VI Pocket widget: menuMap. The camera's menu: ruled rows, the chosen value inverted (DESIGN.md v3).
+   Motion: transform and opacity only, 240 ms; off under reduced motion. */
+.w-menuMap-root {
+  --w-eng: "IBM Plex Sans Condensed", var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif);
+  --w-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: flex; flex-direction: column; gap: 12px; color: var(--ink, #F3EFE6);
+  font: 17px/1.45 var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif); -webkit-tap-highlight-color: transparent;
+}
 .w-menuMap-root p { margin: 0; }
 .w-menuMap-root button { font-family: inherit; touch-action: manipulation; cursor: pointer; color: inherit; }
+.w-menuMap-lbl { font: 600 16px/1.1 var(--w-eng); letter-spacing: .06em; text-transform: uppercase; color: var(--mute, #B5AEA2); }
 
-.w-menuMap-task { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--line, #4A453F); border-left: 4px solid var(--mute, #ABA498); border-radius: 12px; background: var(--s1, #1B1A18); }
-.w-menuMap-task.w-menuMap-good { border-left-color: #34D399; }
-.w-menuMap-n { color: var(--mute, #ABA498); font-size: 16px; }
-.w-menuMap-say { font-weight: 700; }
-.w-menuMap-fb { font-size: 16px; }
-.w-menuMap-good .w-menuMap-fb, .w-menuMap-good b { color: #6EE7B7; }
-.w-menuMap-hint { align-self: flex-start; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line, #4A453F); border-radius: 22px; background: transparent; font-size: 16px; }
+/* task plate: tone step only, no coloured border */
+.w-menuMap-task { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-radius: 8px; background: var(--s1, #1A1917); }
+.w-menuMap-segs { display: flex; align-items: center; gap: 12px; }
+.w-menuMap-segs span { display: flex; flex: 1; gap: 3px; }
+.w-menuMap-segs i { flex: 1; height: 6px; border-radius: 1px; background: var(--s3, #2F2C28); }
+.w-menuMap-segs i.w-menuMap-now { background: var(--ink, #F3EFE6); }
+.w-menuMap-segs i.w-menuMap-ok { background: var(--ok, #7FC79A); }
+.w-menuMap-segs b { font: 700 16px/1 var(--w-mono); font-variant-numeric: tabular-nums; color: var(--mute, #B5AEA2); }
+.w-menuMap-say { font: 600 19px/1.25 var(--w-eng); }
+.w-menuMap-fb { font-size: 16px; color: var(--mute, #B5AEA2); }
+.w-menuMap-good .w-menuMap-fb, .w-menuMap-good b { color: var(--ok, #7FC79A); }
+.w-menuMap-hint { align-self: flex-start; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line, #4A453F); border-radius: 8px; background: transparent; font: 600 16px/1 var(--w-eng); }
+.w-menuMap-hint:active { transform: scale(.98); }
 
 /* the camera screen */
-.w-menuMap-cam { display: flex; flex-direction: column; overflow: hidden; border: 6px solid #050505; border-radius: 14px; background: #1C1B19; }
+.w-menuMap-cam { display: flex; flex-direction: column; overflow: hidden; border: 6px solid #050505; border-radius: 8px; background: #1C1B19; }
 .w-menuMap-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 4px; background: #0E0D0C; }
-.w-menuMap-tabs button { min-height: 44px; border: 0; border-radius: 6px; background: transparent; color: #A9A397; font-size: 16px; font-weight: 800; letter-spacing: .02em; }
-.w-menuMap-tabs button[aria-selected="true"] { background: #F5F2EC; color: #121110; }
-.w-menuMap-crumb { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 10px; border-bottom: 1px solid #34312D; font-size: 16px; font-weight: 700; }
+.w-menuMap-tabs button { min-height: 44px; border: 0; border-radius: 4px; background: transparent; color: #B5AEA2; font: 700 16px/1 var(--w-eng); letter-spacing: .04em; }
+.w-menuMap-tabs button[aria-selected="true"] { background: #F3EFE6; color: #100F0E; }
+.w-menuMap-crumb { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 12px; border-bottom: 1px solid rgba(243, 239, 230, .12); font: 600 16px/1.25 var(--w-eng); letter-spacing: .02em; }
 .w-menuMap-crumb span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .w-menuMap-crumb b { color: #8A8478; font-weight: 400; }
-.w-menuMap-back { flex: none; min-height: 40px; min-width: 64px; padding: 4px 10px; border: 1px solid #4A453F; border-radius: 8px; background: #2A2825; font-size: 16px; font-weight: 800; }
-.w-menuMap-list { display: flex; flex-direction: column; padding: 6px; gap: 3px; min-height: 120px; }
-.w-menuMap-list.w-menuMap-in { animation: w-menuMap-in .2s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes w-menuMap-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
-.w-menuMap-intro { padding: 6px 6px 8px; color: #A9A397; font-size: 16px; }
-.w-menuMap-row { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 0; border-radius: 6px; background: #2A2825; text-align: left; font-size: 16px; }
-.w-menuMap-row:active { background: #F5F2EC; color: #121110; }
-.w-menuMap-row.w-menuMap-dim { opacity: .62; }
-.w-menuMap-name { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
-.w-menuMap-val { flex: none; max-width: 42%; color: #D9D3C7; text-align: right; overflow-wrap: anywhere; }
-.w-menuMap-go { color: #8A8478; font-weight: 800; }
-.w-menuMap-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
-.w-menuMap-s-mac { background: #34D399; }
-.w-menuMap-s-hand { background: #F59E0B; }
-.w-menuMap-s-leave { background: #6B655C; }
+.w-menuMap-back { flex: none; min-height: 44px; min-width: 64px; padding: 4px 10px; border: 1px solid #4A453F; border-radius: 8px; background: transparent; font: 700 16px/1 var(--w-eng); }
+.w-menuMap-list { display: flex; flex-direction: column; padding: 0 0 6px; min-height: 120px; }
+.w-menuMap-list.w-menuMap-in { animation: w-menuMap-in var(--t-base, 240ms) cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes w-menuMap-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.w-menuMap-intro { padding: 10px 12px; color: #B5AEA2; font-size: 16px; }
+/* ruled rows: hairline between, pressed row inverted like the camera's highlight */
+.w-menuMap-row { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border: 0; border-bottom: 1px solid rgba(243, 239, 230, .12); border-radius: 0; background: transparent; text-align: left; font-size: 16px; }
+.w-menuMap-row:last-child { border-bottom: 0; }
+.w-menuMap-row:active { background: #F3EFE6; color: #100F0E; }
+.w-menuMap-row.w-menuMap-dim { color: #B5AEA2; }
+.w-menuMap-name { flex: 1; min-width: 0; font: 600 17px/1.2 var(--w-eng); letter-spacing: .01em; overflow-wrap: anywhere; }
+.w-menuMap-val { flex: none; max-width: 42%; color: #D9D3C7; text-align: right; font: 500 16px/1.2 var(--w-mono); overflow-wrap: anywhere; }
+.w-menuMap-go { color: #8A8478; font: 700 18px/1 var(--w-eng); }
+/* status by shape: filled green = set and checked, ring = check it once, dash = leave it */
+.w-menuMap-dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.w-menuMap-s-mac { background: var(--ok, #7FC79A); }
+.w-menuMap-s-hand { border: 2px solid var(--ink, #F3EFE6); }
+.w-menuMap-s-leave { width: 12px; height: 2px; border-radius: 1px; background: #8A8478; }
 
-.w-menuMap-item { display: flex; flex-direction: column; gap: 10px; padding: 6px; }
-.w-menuMap-set { font-size: 18px; font-weight: 800; }
-.w-menuMap-k { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 10px; background: #F5F2EC; color: #121110; font-size: 16px; font-weight: 800; }
+.w-menuMap-item { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.w-menuMap-set { font: 700 21px/1.2 var(--w-mono); overflow-wrap: anywhere; }
 .w-menuMap-why { font-size: 17px; }
-.w-menuMap-meta { display: flex; gap: 8px; align-items: baseline; color: #A9A397; font-size: 16px; }
-.w-menuMap-opts { display: flex; flex-direction: column; gap: 3px; }
-.w-menuMap-opt { display: flex; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 6px; background: #2A2825; text-align: left; font-size: 16px; overflow-wrap: anywhere; }
-.w-menuMap-opt b { flex: none; color: #121110; background: #34D399; border-radius: 8px; padding: 0 6px; font-size: 16px; }
-.w-menuMap-opt.w-menuMap-pick { box-shadow: inset 0 0 0 2px #34D399; }
+.w-menuMap-meta { display: flex; gap: 8px; align-items: baseline; color: #B5AEA2; font-size: 16px; }
+.w-menuMap-opts { display: flex; flex-direction: column; margin-top: 4px; border-top: 1px solid rgba(243, 239, 230, .12); }
+.w-menuMap-opt { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 0; border-bottom: 1px solid rgba(243, 239, 230, .12); border-radius: 0; background: transparent; text-align: left; font: 500 16px/1.25 var(--w-mono); overflow-wrap: anywhere; }
+.w-menuMap-opt:active { background: #2F2C28; }
+.w-menuMap-opt.w-menuMap-pick { background: #F3EFE6; color: #100F0E; border-radius: 4px; }
+.w-menuMap-opt b { flex: none; font: 600 16px/1 var(--w-eng); letter-spacing: .06em; }
 
-.w-menuMap-switch { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--mute, #ABA498); font-size: 16px; }
-.w-menuMap-switch input { width: 22px; height: 22px; accent-color: #F1ECE2; }
-.w-menuMap-how { color: var(--mute, #ABA498); font-size: 16px; }
+.w-menuMap-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--mute, #B5AEA2); font-size: 16px; }
+.w-menuMap-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.w-menuMap-switch { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--mute, #B5AEA2); font-size: 16px; }
+.w-menuMap-switch input { width: 24px; height: 24px; accent-color: #F3EFE6; }
+.w-menuMap-how { color: var(--mute, #B5AEA2); font-size: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
   .w-menuMap-root *, .w-menuMap-root *::before, .w-menuMap-root *::after { animation: none !important; transition: none !important; }

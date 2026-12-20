@@ -1,1 +1,4 @@
-{"files": [], "recipes": null}
+{"files": [
+  {"path": "data/lessons-light-focus.json", "replaces": ["Light", "Focus", "ISO modes"]},
+  {"path": "data/lessons-street.json", "replaces": ["Street photography"]}
+], "recipes": "data/recipes.json"}
