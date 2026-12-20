@@ -111,8 +111,8 @@
   function missionCard(c, headingId) {
     const t = ticks();
     const done = !!t.ch[c.n], sdone = !!t.st[c.n];
-    return `<p class="eyebrow">Mission ${c.n} of 12. ${esc(c.place_name)}</p>
-      <h2 id="${headingId}">${esc(c.title)}</h2>
+    return `<h2 id="${headingId}">${esc(c.title)}</h2>
+      <p class="eyebrow">Mission ${c.n} of 12. ${esc(c.place_name)}</p>
       ${strip(c.life, 'Settings for this mission')}
       <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p>
       <p><span class="lbl">Rules:</span> ${esc(c.rules)}</p>
@@ -144,7 +144,7 @@
       <figure>${photo(D.photos.city_photo[city], 'wide')}</figure>
       <section class="card" aria-labelledby="m-title">${missionCard(c, 'm-title')}</section>
       ${look ? `<section class="card">
-        <p class="eyebrow">The look to use</p>
+        <h2>The look to use</h2>
         <ul class="looklist"><li><a href="#/looks/${look.slot.toLowerCase()}">
           <img src="${esc(look.img)}" alt="" width="76" height="96"><span><b>${esc(look.slot)} ${esc(look.name)}</b><br><span class="mute">${esc(look.best_for)}</span></span>
         </a></li></ul>
@@ -164,8 +164,8 @@
     if (!t) return '';
     const read = t.read ? `<ul class="plain">${t.read.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="key${t.opinion ? ' opinion' : ''}">${esc(t.key)}</p>`;
     return `<section class="card">
-      <p class="eyebrow">Tip</p>
       <h2>${esc(t.title)}</h2>
+      <p class="eyebrow">Tip</p>
       ${t.photo ? `<figure>${photo(t.photo)}${tipCaption(t) ? `<figcaption>${esc(tipCaption(t))}</figcaption>` : ''}</figure>` : ''}
       ${read}
       ${t.why ? `<p>${esc(t.why)}</p>` : ''}
@@ -228,8 +228,8 @@
     const also = r.also ? startRow(r.also) : null;
     const li = (L, val, body) => `<li>${badge(L)}<div><span class="mute">${esc(thing(L).thing)}</span><br><span class="val">${esc(val)}</span><br>${body}</div></li>`;
     return `<section class="card" id="result" tabindex="-1">
-      <p class="eyebrow">Your starting point</p>
       <h2>${esc(r.main)}</h2>
+      <p class="eyebrow">Your starting point</p>
       ${strip(life, r.main)}
       <ul class="alist">
         ${li('A', life.A, `<span class="note">${nt.A ? esc(/^f\//.test(nt.A) ? nt.A : cap(nt.A)) + '. ' : ''}${esc(thing('A').control)}.</span>`)}
@@ -286,7 +286,7 @@
       <figure><img class="lookimg" src="${esc(l.img)}" alt="A grey stone church under a cloudy sky, developed in the camera with look ${esc(l.slot)}." width="667" height="1000">
         <figcaption>Sample: one plain cloudy scene, developed in your camera with this look. It shows tint and contrast, not dynamic range.${c6}</figcaption></figure>
       <section class="card">
-        <p class="eyebrow">When to use it</p>
+        <h2>When to use it</h2>
         <p class="key">${esc(l.best_for)}</p>
         <p><span class="lbl">Exposure dial:</span> start with the value in your starting row (Pick).</p>
         <p class="note">Recipe author's start, not your starting point: ${esc(l.dial_start)}.</p>
@@ -294,7 +294,7 @@
         ${ms.length ? `<p class="lbl">Missions that use it</p><ul class="plain">${ms.map((c) => `<li>${c.n} ${esc(c.title)} (${esc(c.city)})</li>`).join('')}</ul>` : ''}
       </section>
       <section class="card">
-        <p class="eyebrow">Stored in ${esc(l.slot)}</p>
+        <h2>Stored in ${esc(l.slot)}</h2>
         <table><tbody>${l.values.map(([k, v]) => `<tr><td class="k">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table>
         <p class="note mt">${esc(D.looks.same)}</p>
         <p class="note">${esc(D.looks.shadow_sign.join(' ').replace(/^.*?(Positive shadow)/, '$1'))}</p>
@@ -511,8 +511,8 @@
     const act = l.do || (l.steps.length ? '' : l.try);
     const ask = l.ask ? l.ask.split(' Answers: ') : null;
     view.innerHTML = `<a class="back" href="#/learn/lessons">Lessons</a>
-      <p class="eyebrow">${esc(l.chapter)}. Level ${l.level}. Manual page ${esc(l.page)}</p>
       <h1>${esc(l.title)}</h1>
+      <p class="eyebrow">${esc(l.chapter)}. Level ${l.level}. Manual page ${esc(l.page)}</p>
       ${l.photos.length ? `<div class="${l.photos.length > 1 ? 'grid3' : ''}">${l.photos.map((p) => `<figure>${photo(p)}${l.photos.length > 1 && l.captions[p] ? `<figcaption>${esc(l.captions[p])}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
       ${l.quick ? `<section class="card"><p>${esc(l.quick)}</p></section>` : ''}
       ${l.key ? `<p class="key">${esc(l.key)}</p>` : ''}
@@ -520,8 +520,8 @@
       ${l.body.map((b) => `<p>${esc(b)}</p>`).join('')}
       ${l.life ? strip(l.life, 'Settings') : ''}
       ${l.table.length ? `<div class="scroll"><table class="plain-t">${l.table.map((r, ri) => `<tr>${r.map((c) => ri === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
-      ${l.steps.length ? `<section class="card action"><p class="eyebrow">Do this</p><ol class="steps">${l.steps.map((s) => `<li>${s.b ? badge(s.b, true) + ' ' : ''}${esc(s.text)}</li>`).join('')}</ol>${l.try ? `<p class="note">${esc(l.try)}</p>` : ''}</section>` : ''}
-      ${act ? `<section class="card action"><p class="eyebrow">Do this</p><p>${esc(act)}</p></section>` : ''}
+      ${l.steps.length ? `<section class="card action"><h3>Do this</h3><ol class="steps">${l.steps.map((s) => `<li>${s.b ? badge(s.b, true) + ' ' : ''}${esc(s.text)}</li>`).join('')}</ol>${l.try ? `<p class="note">${esc(l.try)}</p>` : ''}</section>` : ''}
+      ${act ? `<section class="card action"><h3>Do this</h3><p>${esc(act)}</p></section>` : ''}
       ${l.watch ? `<p><span class="lbl">Watch:</span> ${esc(l.watch)}</p>` : ''}
       ${ask ? `<details class="card"><summary class="lbl">Check yourself</summary><p>${esc(ask[0])}</p>${ask[1] ? `<p class="note">Answers: ${esc(ask[1])}</p>` : ''}</details>` : ''}
       <p class="note">More in the PDF manual, page ${esc(l.page)}: "${esc(l.title)}".</p>

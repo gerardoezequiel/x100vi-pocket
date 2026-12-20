@@ -295,7 +295,10 @@
       else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? '' : v);
     });
-    (kids || []).forEach(function (c) { if (c != null) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    (kids || []).forEach(function (c) {
+      if (c == null || c === false) return;
+      el.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+    });
     return el;
   }
   var ICONS = {
@@ -401,7 +404,7 @@
   function normMissions(list) {
     var spotIds = {};
     spots.forEach(function (s) { spotIds[s.id] = s; });
-    missions = (Array.isArray(list) ? list : []).map(function (m, i) {
+    missions = (Array.isArray(list) ? list : []).filter(function (m) { return m && typeof m === 'object'; }).map(function (m, i) {
       var digits = String(m.id != null ? m.id : '').match(/\d+/);
       var n = num(m.n != null ? m.n : m.number) || (digits ? +digits[0] : i + 1);
       var placeId = findPlaceId(m.city || m.place_id || m.placeId || m.area || m.place || m.where);
@@ -445,21 +448,30 @@
         if (!window.indexedDB) { reject(new Error('IndexedDB is not available')); return; }
         var req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = function () { req.result.createObjectStore(STORE, { keyPath: 'id' }); };
-        req.onsuccess = function () { resolve(req.result); };
+        req.onsuccess = function () {
+          var d = req.result;
+          d.onclose = d.onversionchange = function () { try { d.close(); } catch (e) { /* closed */ } dbPromise = null; };
+          resolve(d);
+        };
         req.onerror = function () { reject(req.error); };
       }).catch(function (e) { dbPromise = null; throw e; });
     }
     return dbPromise;
   }
-  function store(mode, fn) {
+  function store(mode, fn, retried) {
     return db().then(function (d) {
       return new Promise(function (resolve, reject) {
-        var t = d.transaction(STORE, mode);
+        var t;
+        try { t = d.transaction(STORE, mode); } catch (e) { reject(e); return; }
         var out = fn(t.objectStore(STORE));
         t.oncomplete = function () { resolve(out && 'result' in out ? out.result : undefined); };
         t.onerror = function () { reject(t.error); };
         t.onabort = function () { reject(t.error || new Error('Storage aborted (is the phone full?)')); };
       });
+    }).catch(function (e) {
+      // iOS closes IndexedDB connections in the background: reopen once.
+      if (!retried && e && e.name === 'InvalidStateError') { dbPromise = null; return store(mode, fn, true); }
+      throw e;
     });
   }
   function allPhotos() { return store('readonly', function (s) { return s.getAll(); }).then(function (r) { return r || []; }); }
@@ -477,7 +489,9 @@
     var cv = document.createElement('canvas');
     cv.width = w; cv.height = hgt;
     cv.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, w, hgt);
-    return new Promise(function (resolve) { cv.toBlob(function (b) { resolve({ blob: b, w: w, h: hgt }); }, 'image/jpeg', 0.82); });
+    return new Promise(function (resolve, reject) {
+      cv.toBlob(function (b) { if (b) resolve({ blob: b, w: w, h: hgt }); else reject(new Error('Could not encode the thumbnail')); }, 'image/jpeg', 0.82);
+    });
   }
 
   function decode(file) {
@@ -502,14 +516,15 @@
       if (lat === 0 && lon === 0) { lat = lon = null; }
       var when = meta.DateTimeOriginal || meta.CreateDate || null;
       var takenAt = when instanceof Date && !isNaN(when) ? when.toISOString() : (file.lastModified ? new Date(file.lastModified).toISOString() : null);
+      var done = function () { if (bmp.close) bmp.close(); };
       return Promise.all([drawToBlob(bmp, 96, 96, true), drawToBlob(bmp, 720, 720, false)]).then(function (b) {
-        if (bmp.close) bmp.close();
+        done();
         return {
           id: [file.name, file.size, file.lastModified].join(':'),
           name: file.name, takenAt: takenAt, lat: lat, lon: lon, located: lat != null && lon != null ? 'photo' : null,
           thumb: b[0].blob, preview: b[1].blob, w: b[1].w, h: b[1].h, addedAt: Date.now()
         };
-      });
+      }, function (e) { done(); throw e; });
     });
   }
 
@@ -547,14 +562,16 @@
           var id = [f.name, f.size, f.lastModified].join(':');
           if (have[id]) { res.skipped++; return next(); }
           return readPhoto(f).then(function (rec) {
-            have[id] = true;
-            res.added++;
-            if (rec.located) res.located++; else res.unlocated++;
-            return putPhoto(rec);
+            return putPhoto(rec).then(function () {
+              have[id] = true;
+              res.added++;
+              if (rec.located) res.located++; else res.unlocated++;
+            });
           }).catch(function () { res.failed++; }).then(next);
         }
         return next();
       }).then(refreshPhotos).then(function () {
+        if (res.added && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
         if (active) active.renderPhotos(true);
         var msg = [];
         if (res.located) msg.push(res.located + ' on the map');
@@ -602,6 +619,7 @@
       return next();
     }).then(function () {
       lsSet('pocket-map-saved', { version: VERSION, bytes: bytes });
+      cleanOldCaches();
       return { saved: true, bytes: bytes };
     }).then(function (r) { saving = null; return r; }, function (e) { saving = null; throw e; });
     return saving;
@@ -611,6 +629,7 @@
 
   var ui = { toast: function () {} };
   var active = null;
+  var mountSeq = 0;           // a newer mount() or unmount() makes older pending mounts stale
 
   function MapView(el, opts) {
     this.el = el;
@@ -663,7 +682,8 @@
       this.fileInput
     ]);
     el.appendChild(this.root);
-    ui.toast = this.toast.bind(this);
+    this.boundToast = this.toast.bind(this);
+    ui.toast = this.boundToast;
     this.fit();
     window.addEventListener('resize', this.onResize);
     if (window.ResizeObserver) { this.ro = new ResizeObserver(function () { if (self.map) self.map.resize(); }); this.ro.observe(this.mapEl); }
@@ -774,7 +794,7 @@
       paint: { 'line-color': '#FBBF24', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3.5, 17, 5], 'line-dasharray': [2, 1.2] } });
     map.addLayer({ id: 'pm-trail-hit', type: 'line', source: 'pm-trail', paint: { 'line-width': 24, 'line-opacity': 0 } });
     map.on('click', 'pm-trail-hit', function () {
-      if (self.placing || self.spotClicked) return;
+      if (self.placing || self.justPlaced || self.spotClicked) return;
       self.openSheet([
         h('p', { class: 'pm-kicker', text: 'Toubkal' }),
         h('h3', { class: 'pm-title', text: 'Imlil to the summit' }),
@@ -807,7 +827,7 @@
       paint: { 'text-color': '#F3F4F6', 'text-halo-color': '#0B1220', 'text-halo-width': 2 } });
     map.addLayer({ id: 'pm-spots-hit', type: 'circle', source: 'pm-spots', minzoom: FAR_ZOOM, paint: { 'circle-radius': 22, 'circle-opacity': 0 } });
     map.on('click', 'pm-spots-hit', function (e) {
-      if (self.placing || !e.features || !e.features.length) return;
+      if (self.placing || self.justPlaced || !e.features || !e.features.length) return;
       var id = e.features[0].properties.id;
       var s = spots.filter(function (x) { return x.id === id; })[0];
       if (s) { self.openSpot(s); self.spotClicked = true; setTimeout(function () { self.spotClicked = false; }, 0); }
@@ -839,6 +859,7 @@
 
   MapView.prototype.addMissionPins = function () {
     var self = this;
+    if (this.dead || !this.map) return;
     this.markers.missions.forEach(function (mk) { mk.remove(); });
     this.markers.missions = [];
     var seen = {};
@@ -1068,6 +1089,8 @@
   MapView.prototype.placeAt = function (ll) {
     var self = this, p = this.placing;
     this.stopPlacing();
+    this.justPlaced = true;
+    setTimeout(function () { self.justPlaced = false; }, 0);
     p.lat = +ll.lat.toFixed(6); p.lon = +ll.lng.toFixed(6); p.located = 'hand';
     putPhoto(p).then(refreshPhotos).then(function () { self.renderPhotos(true); self.toast('Photo placed.'); });
   };
@@ -1148,7 +1171,7 @@
     if (this.ro) this.ro.disconnect();
     if (this.map) { try { this.map.remove(); } catch (e) { /* already gone */ } }
     this.map = null;
-    if (ui.toast === this.toast) ui.toast = function () {};
+    if (ui.toast === this.boundToast) ui.toast = function () {};
   };
 
   // ------------------------------------------------------------------- API
@@ -1164,8 +1187,8 @@
   function mount(el, opts) {
     if (!el) return Promise.reject(new Error('PocketMap.mount needs an element'));
     opts = opts || {};
+    var my = ++mountSeq;
     if (active) { active.destroy(); active = null; }
-    cleanOldCaches();
     el.textContent = '';
     el.appendChild(h('p', { class: 'pm-loading', text: 'Loading the map...' }));
     loadCss('pocket-map.css').catch(function () {});
@@ -1178,18 +1201,21 @@
     ]).then(function () {
       return opts.missions ? opts.missions : loadFallbackMissions();
     }).then(function (missionList) {
+      if (my !== mountSeq) { var stale = new Error('Superseded by a newer mount'); stale.stale = true; throw stale; }
       if (!el.isConnected) throw new Error('Map element was removed before it loaded');
       maplibregl.setWorkerUrl(abs('vendor/maplibre-gl-csp-worker.js'));
       registerProtocols();
       setupArchives(data);
       mergePlaces(opts.places);
       normMissions(missionList);
+      if (active) { active.destroy(); active = null; }
       var view = new MapView(el, opts);
       active = view;
       view.build();
       view.start();
       return handle(view);
     }).catch(function (err) {
+      if (err && err.stale) return null;
       if (el.isConnected) fail(el, err);
       throw err;
     });
@@ -1198,9 +1224,14 @@
   function handle(view) {
     return {
       map: view.map,
-      show: function (id) { view.show(findPlaceId(id) || id); },
-      focusMission: function (id) { return view.focusMission(id); },
-      refresh: function (o) { if (o && o.missions) normMissions(o.missions); if (o && o.isDone) view.opts.isDone = o.isDone; view.addMissionPins(); view.applyLayers(); },
+      show: function (id) { if (!view.dead) view.show(findPlaceId(id) || id); },
+      focusMission: function (id) { return view.dead ? false : view.focusMission(id); },
+      refresh: function (o) {
+        if (view.dead) return;
+        if (o && o.missions) normMissions(o.missions);
+        if (o && o.isDone) view.opts.isDone = o.isDone;
+        view.addMissionPins(); view.addPlaceMarkers(); view.applyLayers(); view.updateFar();
+      },
       destroy: function () { view.destroy(); if (active === view) active = null; }
     };
   }
@@ -1213,7 +1244,7 @@
     show: function (id) { if (active) active.show(findPlaceId(id) || id); },
     focusMission: function (id) { return active ? active.focusMission(id) : false; },
     refresh: function (o) { if (active) handle(active).refresh(o); },
-    unmount: function () { if (active) { active.destroy(); active = null; } },
+    unmount: function () { mountSeq++; if (active) { active.destroy(); active = null; } },
     saveOffline: function () { return saveOffline(); },
     offlineStatus: offlineStatus,
     photos: function () { return refreshPhotos().then(function (l) { return l.map(function (p) { return { id: p.id, takenAt: p.takenAt, lat: p.lat, lon: p.lon, located: p.located }; }); }); },
