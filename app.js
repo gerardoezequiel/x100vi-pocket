@@ -47,6 +47,8 @@
     store.set('ticks', t);
     if (on) activity();
   }
+  // success pulse on the element that was just ticked (CSS handles reduced motion)
+  function pop(sel) { const e = $(sel); if (e && e.getAttribute('aria-pressed') === 'true') { e.classList.add('pop'); e.addEventListener('animationend', () => e.classList.remove('pop'), { once: true }); } }
   const notes = () => store.get('notes', {});
   function activity() { const d = store.get('days', {}); d[dayKey()] = true; store.set('days', d); }
   function streak() {
@@ -123,6 +125,7 @@
     $$('[data-tick]').forEach((b) => b.addEventListener('click', () => {
       setTick(b.dataset.tick, b.dataset.id, b.getAttribute('aria-pressed') !== 'true');
       rerender();
+      pop(`[data-tick="${b.dataset.tick}"][data-id="${b.dataset.id}"]`);
     }));
   }
   function renderToday() {
@@ -338,7 +341,7 @@
       <hr><button type="button" class="full" id="trip-reset">Clear all ticks, points and notes</button>
       <p class="note">Ticks, points and notes stay on this phone only.</p>`;
     $$('[data-trip]').forEach((b) => b.addEventListener('click', () => { store.set('tripTab', b.dataset.trip); renderTrip(); }));
-    $$('.tick').forEach((b) => b.addEventListener('click', () => { setTick(b.dataset.kind, b.dataset.id, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); }));
+    $$('.tick').forEach((b) => b.addEventListener('click', () => { setTick(b.dataset.kind, b.dataset.id, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); pop(`.tick[data-kind="${b.dataset.kind}"][data-id="${b.dataset.id}"]`); }));
     bindTicks(renderTrip);
     $$('.open').forEach((b) => b.addEventListener('click', () => {
       const o = store.get('open', {}); const k = b.dataset.key; o[k] = !o[k]; store.set('open', o);
@@ -348,7 +351,7 @@
       const save = () => { const n = notes(); if (ta.value.trim()) n[ta.dataset.note] = ta.value; else delete n[ta.dataset.note]; store.set('notes', n); };
       let tmr; ta.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(save, 300); }); ta.addEventListener('blur', save);
     });
-    $$('[data-bingo]').forEach((b) => b.addEventListener('click', () => { setTick('bingo', b.dataset.bingo, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); }));
+    $$('[data-bingo]').forEach((b) => b.addEventListener('click', () => { setTick('bingo', b.dataset.bingo, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); pop(`[data-bingo="${b.dataset.bingo}"]`); }));
     $('#trip-reset').addEventListener('click', () => {
       if (window.confirm('Clear every tick, bingo square, point and note?')) { store.set('ticks', {}); store.set('notes', {}); store.set('days', {}); renderTrip(); }
     });
@@ -396,7 +399,7 @@
     } else {
       const c = D.drills.flashcards.find((x) => x.id === cardRound.queue[0]);
       const b = box[c.id] || 0;
-      card = `<section class="card flash">
+      card = `<section class="card flash${cardRound.shown ? ' rev' : ''}">
         <p class="eyebrow">${esc(c.sheet_title)}</p>
         <p class="q">${c.letter ? badge(c.letter) + ' ' : ''}${esc(c.q)}</p>
         ${cardRound.shown ? `<p class="a">${esc(c.a)}</p>${c.hook ? `<p class="h">${esc(c.hook)}</p>` : ''}` : ''}
@@ -442,7 +445,7 @@
     }
     const f = D.drills.find_it.find((x) => x.id === findRound.queue[0]);
     learnShell('find', `<p class="mute"><span id="clock">${secs()} s</span>. ${findRound.queue.length} to go.</p>
-      <section class="card flash"><p class="eyebrow">Find and touch</p><p class="q">${f.letter ? badge(f.letter) + ' ' : ''}${esc(f.find)}</p>
+      <section class="card flash${findRound.shown ? ' rev' : ''}"><p class="eyebrow">Find and touch</p><p class="q">${f.letter ? badge(f.letter) + ' ' : ''}${esc(f.find)}</p>
       ${findRound.shown ? `<p class="a">${esc(f.where)}</p><p>${esc(f.check)}</p>` : ''}</section>
       <div class="drillbar">${findRound.shown
         ? '<button type="button" class="again" id="f-no">Not sure</button><button type="button" class="know" id="f-yes">Got it</button>'
@@ -479,7 +482,7 @@
     }
     const q = D.drills.quiz.find((x) => x.id === quizRound.queue[0]);
     learnShell('quiz', `<p class="mute"><span id="clock">${mmss(left())}</span> left. ${quizRound.right} right so far.</p>
-      <section class="card flash"><p class="q">${esc(q.q)}</p>${quizRound.shown ? `<p class="a">${esc(q.a)}</p>` : ''}</section>
+      <section class="card flash${quizRound.shown ? ' rev' : ''}"><p class="q">${esc(q.q)}</p>${quizRound.shown ? `<p class="a">${esc(q.a)}</p>` : ''}</section>
       <div class="drillbar">${quizRound.shown
         ? '<button type="button" class="again" id="q-no">Wrong</button><button type="button" class="know" id="q-yes">Right</button>'
         : '<button type="button" class="primary span2" id="q-show">Show answer</button>'}</div>`);
@@ -671,7 +674,7 @@
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons }[p] || renderCards)(),
   };
   const TAB_OF = { fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn' };
-  function route() {
+  function doRoute() {
     stopTimer();
     if (location.hash !== '#/learn/find') findRound = null;
     if (location.hash !== '#/learn/quiz') quizRound = null;
@@ -685,6 +688,16 @@
     const h = $('h1', view);
     document.title = (h ? h.textContent + ' | ' : '') + 'X100VI Pocket';
     window.scrollTo(0, 0);
+  }
+  // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
+  const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let routed = false;
+  function route() {
+    const first = !routed; routed = true;
+    if (first || calm.matches) { doRoute(); return; }
+    if (document.startViewTransition) { try { const vt = document.startViewTransition(doRoute); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((x) => x.catch(() => {})); return; } catch (e) { /* fall through */ } }
+    doRoute();
+    view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   }
 
   let wantReload = false;
