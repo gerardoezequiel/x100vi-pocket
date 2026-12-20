@@ -687,10 +687,26 @@
     window.scrollTo(0, 0);
   }
 
+  let wantReload = false;
+  function offerUpdate(w) {
+    if (!w || !navigator.serviceWorker.controller || $('#update')) return;
+    const bar = document.createElement('div');
+    bar.id = 'update'; bar.className = 'update'; bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>A newer version is ready.</span><button type="button" class="primary">Update</button>';
+    bar.querySelector('button').addEventListener('click', () => { wantReload = true; w.postMessage({ type: 'skip' }); });
+    document.body.appendChild(bar);
+  }
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      if (reg.waiting) offerUpdate(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const w = reg.installing;
+        if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') offerUpdate(w); });
+      });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
     navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'cached') checkOffline(); });
-    navigator.serviceWorker.addEventListener('controllerchange', checkOffline);
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (wantReload) { wantReload = false; location.reload(); } else checkOffline(); });
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 

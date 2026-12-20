@@ -225,3 +225,6 @@ details summary { min-height: 44px; display: flex; align-items: center; cursor: 
 .startlist .strip { margin-bottom: 6px; }
 button[data-tick][aria-pressed="true"] { background: #064E3B; border-color: var(--ok); color: #ECFDF5; }
 .bingo button.free:disabled { opacity: 1; cursor: default; }
+.update { position: fixed; left: 12px; right: 12px; bottom: calc(var(--tabh) + env(safe-area-inset-bottom) + 10px); z-index: 6;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px;
+  background: var(--s1); border: 1px solid var(--ok); border-radius: 14px; }
