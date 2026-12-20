@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 716" id="con-comp-02" role="img" aria-labelledby="con-comp-02-title con-comp-02-desc" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title id="con-comp-02-title">Light and shadow: let a person walk into the bright patch</title>
+<desc id="con-comp-02-desc">A street picture. Most of the wall is in dark shadow. One slanting patch of sun lights the wall and the ground, and a single walking person has just stepped into it.</desc>
+<defs><clipPath id="con-comp-02-clip1"><rect x="0" y="0" width="860" height="573" rx="10"/></clipPath></defs>
+<g transform="translate(0 0)" >
+<g clip-path="url(#con-comp-02-clip1)">
+<rect x="0" y="0" width="860" height="573" rx="0" fill="#3B4252" stroke="none" stroke-width="3"/>
+<rect x="0" y="440" width="860" height="133" rx="0" fill="#2B3140" stroke="none" stroke-width="3"/>
+<path d="M85 440V317.4C77.2 304.4 77.2 270.6 77.2 262.8C77.2 216 124 203 150 190C176 203 222.8 216 222.8 262.8C222.8 270.6 222.8 304.4 215 317.4V440z" fill="#2B3140" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M685 440V337.6C677.8 325.6 677.8 294.4 677.8 287.2C677.8 244 721 232 745 220C769 232 812.2 244 812.2 287.2C812.2 294.4 812.2 325.6 805 337.6V440z" fill="#2B3140" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M330 0L560 0L640 440L410 440z" fill="#F4D9A6" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M410 440L640 440L770 573L500 573z" fill="#E9C583" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M538 524L552 530L690 573L610 573z" fill="#B98F4E" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(530 405.9) scale(268 268)"><path d="M 0.0496 -0.315 L 0.1058 -0.1706 A 0.04 0.04 0 0 1 0.0316 -0.1406 L -0.0283 -0.2836 A 0.042 0.042 0 1 1 0.0496 -0.315 z" fill="#6B86A8"/><path d="M 0.0971 -0.1841 L 0.2021 -0.0771 A 0.036 0.036 0 0 1 0.1521 -0.0254 L 0.0415 -0.1266 A 0.04 0.04 0 1 1 0.0971 -0.1841 z" fill="#6B86A8"/><path d="M 0.1883 -0.0668 L 0.2046 -0.0537 A 0.021 0.021 0 1 1 0.1756 -0.0237 L 0.162 -0.0396 A 0.019 0.019 0 0 1 0.1883 -0.0668 z" fill="#A87F63"/><path d="M -0.0461 0.2444 L -0.1937 0.414 A 0.022 0.022 0 0 1 -0.2279 0.3864 L -0.0927 0.2067 A 0.03 0.03 0 1 1 -0.0461 0.2444 z" fill="#A87F63"/><path d="M -0.2047 0.3866 L -0.1511 0.4213 A 0.017 0.017 0 0 1 -0.1657 0.4517 L -0.2263 0.4313 A 0.025 0.025 0 1 1 -0.2047 0.3866 z" fill="#334155"/><path d="M 0.128 0.2042 L 0.1936 0.4193 A 0.022 0.022 0 0 1 0.152 0.4336 L 0.0713 0.2238 A 0.03 0.03 0 1 1 0.128 0.2042 z" fill="#A87F63"/><path d="M 0.1688 0.4091 L 0.2375 0.421 A 0.017 0.017 0 0 1 0.2355 0.4547 L 0.166 0.4587 A 0.025 0.025 0 1 1 0.1688 0.4091 z" fill="#334155"/><path d="M -0.0475 -0.2998 C -0.075 -0.1 -0.2503 0.1557 -0.2503 0.3557 Q -0.0214 0.3807 0.2076 0.3557 C 0.2076 0.1557 0.07 -0.1 0.0665 -0.2998 z" fill="#6B86A8"/><path d="M 0.0724 -0.293 L 0.0599 -0.0173 A 0.06 0.06 0 0 1 -0.06 -0.0218 L -0.0515 -0.2977 A 0.062 0.062 0 1 1 0.0724 -0.293 z" fill="#6B86A8"/><path d="M -0.0153 -0.3326 L -0.0063 -0.418 A 0.03 0.03 0 1 1 0.0531 -0.4096 L 0.0381 -0.3251 A 0.027 0.027 0 0 1 -0.0153 -0.3326 z" fill="#A87F63"/><path d="M 0.0809 -0.3914 L 0.0738 -0.3739 A 0.05 0.05 0 0 1 -0.0092 -0.3589 L -0.022 -0.3727 A 0.062 0.062 0 1 1 0.0809 -0.3914 z" fill="#A87F63"/><path d="M 0.0815 -0.4488 C 0.0685 -0.5048 -0.0265 -0.5048 -0.0425 -0.4348 C -0.0485 -0.4048 -0.0405 -0.3798 -0.0225 -0.3628 C -0.0065 -0.3848 0.0035 -0.4048 0.0115 -0.4308 Q 0.0435 -0.4448 0.0815 -0.4488 z" fill="#1F2937"/><path d="M 0.0405 -0.3298 L -0.0395 -0.3498 Q -0.0895 -0.2798 -0.0495 -0.1998 L 0.0505 -0.2798 z" fill="#6B86A8"/><path d="M 0.0522 -0.2686 L -0.0081 -0.1377 A 0.049 0.049 0 1 1 -0.0962 -0.1806 L -0.0305 -0.3088 A 0.046 0.046 0 0 1 0.0522 -0.2686 z" fill="#F4D9A6"/><path d="M 0.0486 -0.2822 L -0.0162 -0.1415 A 0.04 0.04 0 0 1 -0.0893 -0.174 L -0.0281 -0.3164 A 0.042 0.042 0 1 1 0.0486 -0.2822 z" fill="#6B86A8"/><path d="M -0.0129 -0.153 L -0.0326 -0.0043 A 0.036 0.036 0 0 1 -0.1041 -0.0118 L -0.0925 -0.1613 A 0.04 0.04 0 1 1 -0.0129 -0.153 z" fill="#6B86A8"/><path d="M -0.0493 -0.0089 L -0.0494 0.012 A 0.021 0.021 0 1 1 -0.091 0.0077 L -0.0869 -0.0128 A 0.019 0.019 0 0 1 -0.0493 -0.0089 z" fill="#A87F63"/></g>
+</g>
+<rect x="0" y="0" width="860" height="573" rx="10" fill="none" stroke="#1F2937" stroke-width="4"/>
+</g>
+<circle cx="462" cy="60" r="33" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<circle cx="462" cy="60" r="30" fill="#374151" stroke="none" stroke-width="3"/>
+<text x="462" y="74.6" font-size="40.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="640" cy="300" r="33" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<circle cx="640" cy="300" r="30" fill="#374151" stroke="none" stroke-width="3"/>
+<text x="640" y="314.6" font-size="40.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<line x1="612" y1="300" x2="562" y2="318" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<circle cx="562" cy="318" r="7" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="30" cy="628" r="29" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<circle cx="30" cy="628" r="26" fill="#374151" stroke="none" stroke-width="3"/>
+<text x="30" y="640.6" font-size="35.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="72" y="640" font-size="34" font-weight="500" fill="#111827" text-anchor="start">Find the bright patch. Set your frame and wait.</text>
+<circle cx="30" cy="686" r="29" fill="#FFFFFF" stroke="none" stroke-width="3"/>
+<circle cx="30" cy="686" r="26" fill="#374151" stroke="none" stroke-width="3"/>
+<text x="30" y="698.6" font-size="35.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="72" y="698" font-size="34" font-weight="500" fill="#111827" text-anchor="start">Shoot when one person steps into the light.</text>
+</svg>

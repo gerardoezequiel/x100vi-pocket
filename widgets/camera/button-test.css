@@ -1,0 +1,30 @@
+/* X100VI Pocket widget: buttonTest. One press per card; a bar of six shows progress. */
+.w-buttonTest-root { display: flex; flex-direction: column; gap: 12px; color: var(--ink, #F1ECE2); font: 17px/1.45 var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif); }
+.w-buttonTest-root p { margin: 0; }
+.w-buttonTest-root button { font-family: inherit; touch-action: manipulation; cursor: pointer; }
+.w-buttonTest-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.w-buttonTest-bar li { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: 8px; background: var(--s1, #1B1A18); border: 1px solid var(--line, #4A453F); color: var(--mute, #ABA498); font-size: 16px; font-weight: 700; transition: background-color .2s ease, color .2s ease; }
+.w-buttonTest-bar li.w-buttonTest-now { border-color: var(--ink, #F1ECE2); color: var(--ink, #F1ECE2); }
+.w-buttonTest-bar li.w-buttonTest-ok { background: #065F46; border-color: #065F46; color: #ECFDF5; }
+.w-buttonTest-bar li.w-buttonTest-no { background: #7F1D1D; border-color: #7F1D1D; color: #FEF2F2; }
+.w-buttonTest-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line, #4A453F); border-radius: 14px; background: var(--s1, #1B1A18); }
+.w-buttonTest-card.w-buttonTest-in { animation: w-buttonTest-in .24s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes w-buttonTest-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.w-buttonTest-card h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 21px; line-height: 1.25; }
+.w-buttonTest-n, .w-buttonTest-where, .w-buttonTest-last { color: var(--mute, #ABA498); font-size: 16px; }
+.w-buttonTest-tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 10px; background: #065F46; color: #ECFDF5; font-size: 16px; }
+.w-buttonTest-tag-test { background: #78350F; color: #FFFBEB; }
+.w-buttonTest-see b { font-weight: 800; }
+.w-buttonTest-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.w-buttonTest-ans button, .w-buttonTest-again { min-height: 48px; border-radius: 12px; font-size: 17px; font-weight: 700; }
+.w-buttonTest-yes { border: 0; background: var(--ink, #F1ECE2); color: var(--bg, #121110); }
+.w-buttonTest-nope, .w-buttonTest-again { border: 1px solid var(--line, #4A453F); background: transparent; color: var(--ink, #F1ECE2); }
+.w-buttonTest-ans button:active, .w-buttonTest-again:active { transform: scale(.97); }
+.w-buttonTest-path { padding: 8px 10px; border-radius: 8px; background: var(--s2, #262421); font-weight: 700; overflow-wrap: anywhere; }
+.w-buttonTest-fix { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.w-buttonTest-fix span { color: var(--mute, #ABA498); }
+.w-buttonTest-b { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 16px; font-weight: 800; }
+.w-buttonTest-b-L { background: var(--L, #7E22CE); } .w-buttonTest-b-I { background: var(--I, #1D4ED8); } .w-buttonTest-b-F { background: var(--F, #047857); }
+@media (prefers-reduced-motion: reduce) {
+  .w-buttonTest-root *, .w-buttonTest-root *::before, .w-buttonTest-root *::after { animation: none !important; transition: none !important; }
+}

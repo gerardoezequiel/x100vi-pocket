@@ -269,6 +269,7 @@
         <img src="${esc(l.img)}" alt="" width="76" height="96" loading="lazy">
         <span><b>${esc(l.slot)} ${esc(l.name)}</b><br><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span><br><span class="mute">${esc(l.best_for)}</span></span>
       </a></li>`).join('')}</ul>
+      ${D.learn && D.learn.recipes ? '<a class="btn full mt" id="to-recipes" href="#/recipes">Recipes for the seven slots</a>' : ''}
       <p class="note">${esc(D.looks.sample_credit)}</p>`;
   }
   function renderLook(slot) {
@@ -376,10 +377,10 @@
 
   // ------------------------------------------------------------ Learn: cards (Leitner), find it, quiz, lessons
   let cardRound = null, findRound = null, quizRound = null;
-  const LEARN_TABS = [['cards', 'Cards'], ['find', 'Find it'], ['quiz', 'Quiz'], ['lessons', 'Lessons']];
+  const LEARN_TABS = [['hub', 'Course'], ['cards', 'Cards'], ['find', 'Find it'], ['quiz', 'Quiz']];
   function learnShell(tab, inner) {
     view.innerHTML = `<h1>Learn</h1><div class="seg" role="group" aria-label="Learn">
-      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="#/learn/${k}" aria-current="${tab === k ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
+      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k === 'hub' ? '#/learn' : '#/learn/' + k}" aria-current="${tab === k ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
   }
   const deckCards = (deck) => D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck);
   function newCardRound(deck) {
@@ -401,10 +402,10 @@
       const c = D.drills.flashcards.find((x) => x.id === cardRound.queue[0]);
       const b = box[c.id] || 0;
       card = `<section class="card flash${cardRound.shown ? ' rev' : ''}">
-        <p class="eyebrow">${esc(c.sheet_title)}</p>
         <p class="q">${c.letter ? badge(c.letter) + ' ' : ''}${esc(c.q)}</p>
         ${cardRound.shown ? `<p class="a">${esc(c.a)}</p>${c.hook ? `<p class="h">${esc(c.hook)}</p>` : ''}` : ''}
         <p class="boxes" aria-label="Box ${b} of 5">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= b ? 'on' : ''}"></span>`).join('')}</p>
+        <p class="mute src">${esc(c.sheet_title)}</p>
       </section>
       <p class="mute">${cardRound.queue.length} left in this round. Learnt: ${learnt} of ${all.length}.</p>
       <div class="drillbar">${cardRound.shown
@@ -446,7 +447,7 @@
     }
     const f = D.drills.find_it.find((x) => x.id === findRound.queue[0]);
     learnShell('find', `<p class="mute"><span id="clock">${secs()} s</span>. ${findRound.queue.length} to go.</p>
-      <section class="card flash${findRound.shown ? ' rev' : ''}"><p class="eyebrow">Find and touch</p><p class="q">${f.letter ? badge(f.letter) + ' ' : ''}${esc(f.find)}</p>
+      <section class="card flash${findRound.shown ? ' rev' : ''}"><p class="sr">Find and touch</p><p class="q">${f.letter ? badge(f.letter) + ' ' : ''}${esc(f.find)}</p>
       ${findRound.shown ? `<p class="a">${esc(f.where)}</p><p>${esc(f.check)}</p>` : ''}</section>
       <div class="drillbar">${findRound.shown
         ? '<button type="button" class="again" id="f-no">Not sure</button><button type="button" class="know" id="f-yes">Got it</button>'
@@ -494,25 +495,89 @@
     on('q-yes', () => { quizRound.queue.shift(); quizRound.right++; quizRound.shown = false; renderQuiz(); });
     on('q-no', () => { quizRound.wrong.push(quizRound.queue.shift()); quizRound.shown = false; renderQuiz(); });
   }
+  // ------------------------------------------------------------ Learn: course model, hub, player
+  const LEVELS = { 1: 'Start', 2: 'Confident', 3: 'Expert' };
+  const levelName = (n) => `Level ${n}, ${LEVELS[n] || ''}`.replace(/, $/, '');
+  let COURSE = { chapters: [], order: [], byId: {} };
+  function buildCourse(idx, files) {
+    const hidden = new Set();
+    (idx.files || []).forEach((f) => (f.replaces || []).forEach((n) => hidden.add(n)));
+    const legacy = [];
+    D.lessons.lessons.forEach((l) => {
+      let c = legacy.find((x) => x.title === l.chapter);
+      if (!c) { c = { id: 'lg-' + legacy.length, title: l.chapter, intro: '', lo: 9, hi: 0, lessons: [] }; legacy.push(c); }
+      c.lo = Math.min(c.lo, l.level); c.hi = Math.max(c.hi, l.level);
+      c.lessons.push({ id: l.id, title: l.title, level: l.level, legacy: true, raw: l });
+    });
+    const groups = files.map((f, i) => ({ replaces: (idx.files[i] || {}).replaces || [], chapters: (f.chapters || []).map((ch) => {
+      const ls = (ch.lessons || []).map((l) => ({ id: l.id, title: l.title, level: l.level, minutes: l.minutes, raw: l, chapter: ch.title }));
+      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls };
+    }), done: false }));
+    const out = [];
+    const emit = (g) => { if (!g.done) { g.done = true; g.chapters.forEach((c) => out.push(c)); } };
+    legacy.forEach((c) => {
+      if (!hidden.has(c.title)) { out.push(c); return; }
+      const g = groups.find((x) => !x.done && x.replaces.indexOf(c.title) >= 0);
+      if (g) emit(g);
+    });
+    groups.forEach(emit);
+    const order = [], byId = {};
+    out.forEach((c) => c.lessons.forEach((l) => { if (!byId[l.id]) { l.chapterTitle = c.title; byId[l.id] = l; order.push(l); } }));
+    COURSE = { chapters: out.filter((c) => c.lessons.length), order, byId };
+  }
+  const isDone = (id) => !!ticks().ls[id];
+  const nextLesson = () => COURSE.order.find((l) => !isDone(l.id));
+  const lessonIdea = (l) => (l.legacy ? (l.raw.key || l.raw.quick || '') : (l.raw.idea || ''));
+  function chapterBlock(c, open) {
+    const n = c.lessons.filter((l) => isDone(l.id)).length;
+    const lv = c.lo === c.hi ? levelName(c.lo) : `${levelName(c.lo)} to ${c.hi}`;
+    return `<details class="chap"${open ? ' open' : ''}><summary><span class="ct"><b>${esc(c.title)}</b><span class="mute">${esc(lv)}. ${n} of ${c.lessons.length} done</span></span><progress max="${c.lessons.length}" value="${n}" aria-label="${n} of ${c.lessons.length} lessons done"></progress></summary>
+      ${c.intro ? `<p class="mute">${esc(c.intro)}</p>` : ''}
+      <ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul></details>`;
+  }
+  function renderHub() {
+    const total = COURSE.order.length, done = COURSE.order.filter((l) => isDone(l.id)).length;
+    const nx = nextLesson();
+    const lvl = nx ? nx.level : 3;
+    const nextCard = nx
+      ? `<section class="next"><h2>Next lesson</h2><h3>${esc(nx.title)}</h3>
+          ${lessonIdea(nx) ? `<p class="idea-sm">${esc(lessonIdea(nx))}</p>` : ''}
+          <p class="mute">${esc(nx.chapterTitle)}. ${esc(levelName(nx.level))}${nx.minutes ? `. ${esc(nx.minutes)} min` : ''}</p>
+          <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start the first lesson'}</a></section>`
+      : '<section class="next"><h2>All lessons done</h2><p>Open any chapter below to go again. Cards keep the facts fresh.</p></section>';
+    learnShell('hub', `<p class="scores">${scoreLine()}</p>
+      <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.</p>
+      ${nextCard}
+      <h2>Practise</h2>
+      <ul class="links">
+        <li><a href="#/learn/cards"><span>Cards<br><small class="mute">Questions that come back until you know them</small></span></a></li>
+        <li><a href="#/learn/find"><span>Find it<br><small class="mute">Touch the control on your camera, against the clock</small></span></a></li>
+        <li><a href="#/learn/quiz"><span>Quiz<br><small class="mute">Three minutes before you land</small></span></a></li>
+      </ul>
+      <h2>Chapters</h2>
+      ${COURSE.chapters.map((c) => chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
+      <p class="mt"><a class="btn full" href="#/learn/lessons">All lessons as one list</a></p>`);
+  }
   function renderLessons() {
-    const t = ticks();
-    const chapters = [];
-    D.lessons.lessons.forEach((l) => { let c = chapters.find((x) => x.name === l.chapter); if (!c) { c = { name: l.chapter, items: [] }; chapters.push(c); } c.items.push(l); });
-    const n = Object.keys(t.ls).length;
-    learnShell('lessons', `<p class="mute">One idea and one action each. ${n} of ${D.lessons.lessons.length} done. The PDF page has the drawings and the detail.</p>
-      ${chapters.map((c) => `<h2>${esc(c.name)}</h2><ul class="links">${c.items.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${t.ls[l.id] ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
+    const n = COURSE.order.filter((l) => isDone(l.id)).length;
+    learnShell('lessons', `<p class="mute">One idea and one action each. ${n} of ${COURSE.order.length} done. The PDF page has the drawings and the detail.</p>
+      ${COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
+  }
+  function lessonNav(l) {
+    const i = COURSE.order.indexOf(l), next = i >= 0 ? COURSE.order[i + 1] : null;
+    return next ? `<a class="btn primary full mt" id="l-next" href="#/lesson/${esc(next.id)}">Next: ${esc(next.title)}</a>` : '<a class="btn primary full mt" id="l-next" href="#/learn">Back to the course</a>';
   }
   function renderLesson(id) {
-    const all = D.lessons.lessons;
-    const l = all.find((x) => x.id === id);
-    if (!l) { location.hash = '#/learn/lessons'; return; }
-    const i = all.indexOf(l), next = all[i + 1];
-    const done = !!ticks().ls[l.id];
+    const item = COURSE.byId[id];
+    if (!item) { location.hash = '#/learn'; return; }
+    if (!item.legacy) { renderNewLesson(item); return; }
+    const l = item.raw;
+    const done = isDone(l.id);
     const act = l.do || (l.steps.length ? '' : l.try);
     const ask = l.ask ? l.ask.split(' Answers: ') : null;
-    view.innerHTML = `<a class="back" href="#/learn/lessons">Lessons</a>
+    view.innerHTML = `<a class="back" href="#/learn">Learn</a>
       <h1>${esc(l.title)}</h1>
-      <p class="eyebrow">${esc(l.chapter)}. Level ${l.level}. Manual page ${esc(l.page)}</p>
+      <p class="meta">${esc(l.chapter)}. ${esc(levelName(l.level))}. Manual page ${esc(l.page)}</p>
       ${l.photos.length ? `<div class="${l.photos.length > 1 ? 'grid3' : ''}">${l.photos.map((p) => `<figure>${photo(p)}${l.photos.length > 1 && l.captions[p] ? `<figcaption>${esc(l.captions[p])}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
       ${l.quick ? `<section class="card"><p>${esc(l.quick)}</p></section>` : ''}
       ${l.key ? `<p class="key">${esc(l.key)}</p>` : ''}
@@ -526,8 +591,144 @@
       ${ask ? `<details class="card"><summary class="lbl">Check yourself</summary><p>${esc(ask[0])}</p>${ask[1] ? `<p class="note">Answers: ${esc(ask[1])}</p>` : ''}</details>` : ''}
       <p class="note">More in the PDF manual, page ${esc(l.page)}: "${esc(l.title)}".</p>
       <button type="button" class="full" data-tick="ls" data-id="${esc(l.id)}" aria-pressed="${done}">${done ? 'Done. Tap to undo' : `Mark as done, ${POINTS.lesson} points`}</button>
-      ${next ? `<a class="btn primary full mt" href="#/lesson/${esc(next.id)}">Next: ${esc(next.title)}</a>` : ''}`;
+      ${lessonNav(item)}`;
     bindTicks(() => renderLesson(id));
+  }
+
+  // new-format lessons (LESSON-FORMAT.md)
+  const assets = {};
+  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
+  function loadOnce(kind, url) {
+    if (assets[url]) return assets[url];
+    assets[url] = new Promise((res, rej) => {
+      if (!safePath(url)) { rej(new Error('path')); return; }
+      let el;
+      if (kind === 'css') { el = document.createElement('link'); el.rel = 'stylesheet'; el.href = url; }
+      else { el = document.createElement('script'); el.src = url; }
+      el.onload = () => res();
+      el.onerror = () => { delete assets[url]; rej(new Error(url)); };
+      document.head.appendChild(el);
+    });
+    return assets[url];
+  }
+  let widget = null;
+  function unmountDo() { if (widget) { try { if (widget.destroy) widget.destroy(); } catch (e) { /* gone */ } widget = null; } }
+  const CALM = 'This practice could not start. The idea and the steps above still work: try it on your camera, then tap Done.';
+  function renderNewLesson(item) {
+    const l = item.raw, d = l.do || {};
+    const doneNow = isDone(l.id);
+    const meta = [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
+    const ph = l.photo && D.photos.photos[l.photo];
+    const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
+    view.innerHTML = `<a class="back" href="#/learn">Learn</a>
+      <h1>${esc(l.title)}</h1>
+      <p class="meta">${esc(meta.join('. '))}</p>
+      <p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
+      ${(l.body || []).map((b) => `<p>${esc(b)}</p>`).join('')}
+      ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
+      ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
+      <section class="card action" id="l-do"><h2>${esc(heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
+      <p class="pass"><span class="lbl">You should see:</span> ${esc(l.success)}</p>
+      <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
+      ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
+      ${l.manual_page ? `<p class="note">Manual page ${esc(l.manual_page)}</p>` : ''}
+      <button type="button" class="full mt" id="l-done" aria-pressed="${doneNow}"></button>
+      ${lessonNav(item)}`;
+    const fig = $('#l-fig img');
+    if (fig) fig.addEventListener('error', () => { const f = $('#l-fig'); if (f) f.remove(); });
+    const btn = $('#l-done');
+    const paint = () => { const on = isDone(l.id); btn.setAttribute('aria-pressed', on); btn.textContent = on ? `Done, ${POINTS.lesson} points. Tap to undo` : `Mark as done, ${POINTS.lesson} points`; };
+    const markDone = () => { if (!isDone(l.id)) { setTick('ls', l.id, true); paint(); pop('#l-done'); } };
+    btn.addEventListener('click', () => { if (isDone(l.id)) setTick('ls', l.id, false); else { setTick('ls', l.id, true); pop('#l-done'); } paint(); });
+    paint();
+    const host = $('#l-do-body');
+    const calm = () => { if (host.isConnected) { host.innerHTML = `<p class="mute">${CALM}</p>`; } };
+    if (d.type === 'quiz') doQuiz(host, d, markDone);
+    else if (d.type === 'reveal') doReveal(host, d, markDone);
+    else if (d.type === 'steps') doSteps(host, d, markDone);
+    else if (d.type === 'camera') doCamera(host, d, markDone, calm);
+    else if (d.type === 'widget') doWidget(host, d, markDone, calm);
+    else calm();
+  }
+  function doQuiz(host, d, markDone) {
+    const ch = d.choices || [];
+    host.innerHTML = `<p class="lead" id="qq">${esc(d.q)}</p><div class="opts" role="group" aria-labelledby="qq">${ch.map((c, i) => `<button type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div><div id="q-fb" role="status" aria-live="polite"></div>`;
+    const fb = $('#q-fb', host);
+    $$('.opts button', host).forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.i), right = i === d.answer;
+      b.classList.add(right ? 'right' : 'wrong');
+      b.setAttribute('aria-disabled', 'true');
+      fb.innerHTML = `<p class="${right ? 'fbok' : 'fbno'}"><b>${right ? 'Right.' : 'Not this one. Try another.'}</b>${d.why ? ` ${esc(d.why)}` : ''}</p>`;
+      if (right) { $$('.opts button', host).forEach((x) => { x.disabled = true; }); markDone(); }
+    }));
+  }
+  function doReveal(host, d, markDone) {
+    host.innerHTML = `<p class="lead">${esc(d.prompt || '')}</p><button type="button" class="primary full" id="rv-show" aria-expanded="false">Show the answer</button><div id="rv-a" hidden><p class="key">${esc(d.answer)}</p></div>`;
+    $('#rv-show', host).addEventListener('click', (e) => { $('#rv-a', host).hidden = false; e.currentTarget.hidden = true; markDone(); });
+  }
+  function doSteps(host, d, markDone) {
+    const st = d.steps || [];
+    host.innerHTML = `<ol class="stepl">${st.map((s, i) => `<li><button type="button" class="stepbtn" data-s="${i}" aria-pressed="false"><span class="box" aria-hidden="true"></span>${s.b ? badge(s.b, true) : ''}<span>${esc(s.text)}</span></button></li>`).join('')}</ol>`;
+    $$('.stepbtn', host).forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      if ($$('.stepbtn', host).every((x) => x.getAttribute('aria-pressed') === 'true')) markDone();
+    }));
+  }
+  function doCamera(host, d, markDone, calm) {
+    if (!D.meta.camera) { calm(); return; }
+    host.innerHTML = `${d.prompt ? `<p class="lead">${esc(d.prompt)}</p>` : ''}<div id="cam-host" class="camhost"><p class="mute">Loading the camera…</p></div>`;
+    const ch = $('#cam-host', host);
+    loadCamera().then(() => {
+      if (!ch.isConnected) return;
+      ch.innerHTML = '';
+      cam = window.PocketCamera.mount(ch, { mode: d.mode || 'explore', switcher: false, onAnswer: (a) => { if (a && a.correct) markDone(); } });
+    }).catch(() => { if (ch.isConnected) ch.innerHTML = `<p class="mute">${CALM}</p>`; });
+  }
+  function doWidget(host, d, markDone, calm) {
+    host.innerHTML = '<div id="w-host" class="whost"><p class="mute">Loading…</p></div>';
+    const wh = $('#w-host', host);
+    Promise.all([d.css ? loadOnce('css', d.css).catch(() => null) : null, loadOnce('js', d.script)]).then(() => {
+      if (!wh.isConnected) return;
+      const w = window.PocketWidgets && window.PocketWidgets[d.widget];
+      if (!w || !w.mount) throw new Error('widget');
+      wh.innerHTML = '';
+      widget = w.mount(wh, Object.assign({}, d.options || {}, { onDone: (r) => { if (!r || r.correct !== false) markDone(); } })) || null;
+    }).catch(() => { unmountDo(); if (wh.isConnected) wh.innerHTML = `<p class="mute">${CALM}</p>`; });
+  }
+
+  // recipes (only when learn-index names a file)
+  function recipeSets(R) {
+    const byId = {};
+    (Array.isArray(R.recipes) ? R.recipes : []).forEach((r) => { byId[r.id] = r; });
+    return (R.sets || []).map((s) => ({
+      name: s.title || s.name || '', note: s.theme || s.note || '', on: !!s.on_camera, badge: s.badge || (s.on_camera ? 'On your camera' : ''),
+      items: (s.recipes || (s.slots || []).map((x) => Object.assign({ slot: x.slot, role: x.role }, byId[x.recipe] || {}))).filter((r) => r && (r.name || r.title)),
+    }));
+  }
+  function recipeCard(r, on) {
+    const vals = (r.values || []).map((v) => `<tr><td class="k">${esc(v[0])}</td><td><b>${esc(v[1])}</b>${v[2] === true ? ' <span class="mute">(tweaked)</span>' : ''}</td></tr>`).join('');
+    const when = r.when || r.role || r.why || '';
+    const dial = r.dial_start || r.dial || '';
+    const src = r.source_url || r.source || '';
+    return `<details class="rc"><summary><span class="ct"><b>${r.slot ? esc(r.slot) + ' ' : ''}${esc(r.name || r.title)}</b>${when ? `<span class="mute">${esc(when)}</span>` : ''}</span></summary>
+      ${r.sample && on ? `<img class="ph rcimg" src="${esc(r.sample)}" alt="" loading="lazy" width="400" height="600">` : ''}
+      ${r.why && r.why !== when ? `<p>${esc(r.why)}</p>` : ''}
+      ${vals ? `<table><tbody>${vals}</tbody></table>` : ''}
+      ${dial ? `<p class="note mt">Exposure dial start: ${esc(dial)}</p>` : ''}
+      ${r.author ? `<p class="note">By ${esc(r.author)}</p>` : ''}
+      ${/^https:\/\//.test(src) ? `<p class="note">Source: <a href="${esc(src)}" rel="noreferrer noopener" target="_blank">${esc(src.replace(/^https:\/\/(www\.)?/, '').split('/')[0])}</a></p>` : ''}
+    </details>`;
+  }
+  function renderRecipes() {
+    const R = D.learn && D.learn.recipes;
+    if (!R) { location.hash = '#/looks'; return; }
+    const sets = recipeSets(R);
+    view.innerHTML = `<a class="back" href="#/looks">Looks</a><h1>Recipes</h1>
+      ${R.about ? `<p class="mute">${esc(R.about)}</p>` : R.note ? `<p class="mute">${esc(R.note)}</p>` : ''}
+      ${sets.map((s) => `<h2>${esc(s.name)}</h2>
+        <p class="${s.on ? 'tag main' : 'tag'}">${s.on ? esc(s.badge || 'On your camera') : 'Not on your camera'}</p>
+        ${s.note ? `<p class="mute">${esc(s.note)}</p>` : ''}
+        ${s.items.map((r) => recipeCard(r, s.on)).join('')}`).join('')}`;
   }
 
   // ------------------------------------------------------------ More: map, fix, pocket, travel, about
@@ -596,7 +797,7 @@
     return mapLoading;
   }
   function renderMap(arg) {
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Map</h1><p class="mute">Missions, spots and your own photos. Works offline once saved.</p><div id="map-host" class="maphost"><p class="mute">Loading the map...</p></div>`;
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Map</h1><p class="mute">Missions, spots and your own photos. Works offline once saved.</p><div id="map-host" class="maphost"><p class="mute">Loading the map…</p></div>`;
     const host = $('#map-host');
     loadMap().then(() => {
       if (!document.body.contains(host)) return;
@@ -629,7 +830,7 @@
     if (!CAM_MODES.some(([k]) => k === mode)) mode = 'explore';
     view.innerHTML = `<a class="back" href="#/more">More</a><h1>Your camera</h1>
       <div class="seg" role="group" aria-label="Camera mode">${CAM_MODES.map(([k, l]) => `<a class="btn" href="#/camera/${k}" aria-current="${k === mode ? 'true' : 'false'}">${l}</a>`).join('')}</div>
-      <div id="cam-host" class="camhost"><p class="mute">Loading the camera...</p></div>`;
+      <div id="cam-host" class="camhost"><p class="mute">Loading the camera…</p></div>`;
     const host = $('#cam-host');
     loadCamera().then(() => {
       if (!document.body.contains(host)) return;
@@ -706,10 +907,12 @@
   const ROUTES = {
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
-    learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons }[p] || renderCards)(),
+    learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
+    recipes: renderRecipes,
   };
-  const TAB_OF = { camera: 'more', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn' };
+  const TAB_OF = { camera: 'more', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn', recipes: 'looks' };
   function doRoute() {
+    unmountDo();
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
     if (window.PocketMap && window.PocketMap.unmount && !/^#\/map/.test(location.hash)) { try { window.PocketMap.unmount(); } catch (e) { /* already gone */ } }
     stopTimer();
@@ -718,6 +921,7 @@
     const parts = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
     let name = parts[0];
     if (name === 'lesson') { renderLesson(parts[1]); }
+    else if (name === 'recipes' && !(D.learn && D.learn.recipes)) { location.hash = '#/looks'; return; }
     else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
     else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera)) name = 'today'; ROUTES[name](parts[1]); }
     const tab = TAB_OF[name] || name;
@@ -761,10 +965,24 @@
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
   const getJSON = (f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  const getPath = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
+  // learn-index.json lists the lesson files and the recipes file; only listed files are fetched
+  function loadLearn() {
+    return getJSON('learn-index').catch(() => ({ files: [], recipes: null })).then((idx) => {
+      idx = idx && typeof idx === 'object' ? idx : {};
+      const list = (Array.isArray(idx.files) ? idx.files : []).filter((f) => f && /^data\/[\w.-]+\.json$/.test(f.path || ''));
+      return Promise.all(list.map((f) => getPath(f.path).catch(() => null))).then((files) => {
+        const ok = list.map((f, i) => ({ f, d: files[i] })).filter((x) => x.d && Array.isArray(x.d.chapters));
+        buildCourse({ files: ok.map((x) => x.f) }, ok.map((x) => x.d));
+        const rp = typeof idx.recipes === 'string' && /^data\/[\w.-]+\.json$/.test(idx.recipes) ? idx.recipes : null;
+        return rp ? getPath(rp).catch(() => null) : null;
+      }).then((recipes) => { D.learn = { recipes: recipes && Array.isArray(recipes.sets) ? recipes : null }; });
+    });
+  }
   Promise.all(FILES.map(getJSON)).then((arr) => {
     D = {};
     FILES.forEach((f, i) => { D[f === 'starting-points' ? 'starts' : f] = arr[i]; });
-    D.places = null; return null;
+    D.places = null; return loadLearn();
   }).then(() => {
     window.addEventListener('hashchange', route);
     route();

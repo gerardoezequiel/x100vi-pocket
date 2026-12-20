@@ -1,0 +1,604 @@
+{
+ "area": "light-focus",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "lf-light",
+   "title": "Light: aperture, shutter and ISO",
+   "level": 1,
+   "intro": "Three things share the job of getting the right amount of light. You choose the aperture. Your ISO mode steers the rest.",
+   "lessons": [
+    {
+     "id": "lf-aperture",
+     "title": "Aperture: a small number is a big hole",
+     "level": 1,
+     "minutes": 2,
+     "letter": "A",
+     "idea": "f/2 lets in 16 times more light than f/8. f/8 keeps more of the street sharp.",
+     "body": [
+      "Aperture is the size of the hole in the lens. You set it with the ring on the lens. A small number is a big hole.",
+      "f/2 lets in 16 times more light than f/8: four stops. One stop is double the light, or half.",
+      "The small hole has a gift: much more of the street is sharp, near and far. The big hole blurs the background and misses focus more easily. By day use f/8. In the dark use f/2, or f/2.8 where there is a little more light."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "lightAperture",
+      "script": "widgets/light/aperture.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "aperture": "f/8"
+      }
+     },
+     "success": "At f/2 the hole is big and, focused at 3 m, the sharp zone is only 2.5 to 3.8 m. At f/8 the hole is small and the zone is 1.6 to 20.7 m.",
+     "mistake": "Leaving the ring on A. On A the camera picks the aperture and your plan no longer holds. Turn the ring to a number: f/8, f/4 or f/2.",
+     "check": [
+      {
+       "q": "Which lets in more light, f/2 or f/8?",
+       "a": "f/2: 16 times more, four stops."
+      }
+     ],
+     "source": [
+      "FACTS 2",
+      "FACTS 10",
+      "pages/03-light.html"
+     ],
+     "manual_page": 23
+    },
+    {
+     "id": "lf-shutter",
+     "title": "Shutter speed: how far people move while you shoot",
+     "level": 1,
+     "minutes": 2,
+     "letter": "I",
+     "idea": "Standing 1/125. Walking 1/250. Fast 1/500.",
+     "body": [
+      "Shutter speed is how long light comes in. 1/250 is a 250th of a second. While the shutter is open, a walker keeps walking.",
+      "Pick a speed in the drawing. It shows how far a walker (1.4 m a second) and a scooter (8 m a second, about 29 km/h) move during one photo, with you 3 m away.",
+      "You leave the shutter speed dial on A. Your ISO mode sets the slowest speed. The stabiliser steadies your hands, not walkers."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "lightBlur",
+      "script": "widgets/light/blur.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "shutter": "1/30"
+      }
+     },
+     "success": "At 1/30 the scooter smears across 26.7 cm and the walker across 46.7 mm. At 1/500 they move 1.6 cm and 2.8 mm, and both look sharp.",
+     "mistake": "Trusting the stabiliser to stop a walker blurring. It steadies your hands only. The shutter has to be fast enough.",
+     "check": [
+      {
+       "q": "People are walking past. What is the slowest shutter to aim for?",
+       "a": "1/250."
+      }
+     ],
+     "source": [
+      "FACTS 11",
+      "FACTS 4",
+      "pages/03-light.html"
+     ],
+     "manual_page": 24
+    },
+    {
+     "id": "lf-iso-fall",
+     "title": "What the camera does as the light falls",
+     "level": 1,
+     "minutes": 2,
+     "letter": "I",
+     "idea": "First the shutter slows down. Then ISO climbs. Only then does the shutter go slower.",
+     "body": [
+      "You choose one of three ISO modes: AUTO1, AUTO2 or AUTO3. They differ only in the slowest shutter speed they aim for: 1/250, 1/125 and 1/500.",
+      "In bright light the camera keeps the lowest ISO and uses a fast shutter. As the light falls the shutter slows to that minimum, then ISO rises to 12800, and only then does the shutter go slower than the minimum.",
+      "A sharp photo with grain beats a smooth photo that is blurred."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "lightIso",
+      "script": "widgets/light/iso.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "mode": "AUTO1"
+      }
+     },
+     "success": "As you slide the light down, the shutter bar grows first, then the ISO bar fills and the grain appears. At the darkest step the blur picture moves.",
+     "mistake": "Choosing AUTO3 in the dark. It aims for 1/500, so ISO climbs sooner and the grain comes sooner.",
+     "check": [
+      {
+       "q": "As the light falls, what changes first?",
+       "a": "The shutter slows to the slowest speed the mode aims for. Then ISO climbs."
+      }
+     ],
+     "source": [
+      "FACTS 4",
+      "pages/05-iso.html"
+     ],
+     "manual_page": 38
+    },
+    {
+     "id": "lf-iso-pick",
+     "title": "Which ISO mode? Ask who is moving",
+     "level": 1,
+     "minutes": 2,
+     "letter": "I",
+     "idea": "AUTO1 for most things. AUTO2 in the dark if people stand still. AUTO3 for fast action by day.",
+     "body": [
+      "Press the rear dial, turn to pick, press again. The mode shows on the screen. Only Fn1 and Fn2 are confirmed on your camera, so check the rear dial press with the button test first.",
+      "Ask one question: who is moving? Walkers need 1/250 (AUTO1). A still person lets the shutter go slower, so there is less grain (AUTO2). Fast action in daylight needs 1/500 (AUTO3)."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "lightQuiz",
+      "script": "widgets/light/quiz.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "set": "iso"
+      }
+     },
+     "success": "You answer all four right: night market AUTO1, singer AUTO2, beach football AUTO3, and the shutter slows first.",
+     "mistake": "Choosing AUTO2 when people are walking. 1/125 lets walkers blur.",
+     "check": [
+      {
+       "q": "A singer sits on a chair at night. Which mode?",
+       "a": "AUTO2."
+      }
+     ],
+     "source": [
+      "FACTS 4",
+      "FACTS 9",
+      "FACTS 3",
+      "pages/05-iso.html"
+     ],
+     "manual_page": 37
+    }
+   ]
+  },
+  {
+   "id": "lf-exposure",
+   "title": "Exposure: the dial and the warnings",
+   "level": 1,
+   "intro": "The camera guesses the brightness. You correct the guess with one dial, and the screen tells you when you went too far.",
+   "lessons": [
+    {
+     "id": "lf-dial",
+     "title": "Exposure dial: correct the camera's guess",
+     "level": 1,
+     "minutes": 2,
+     "letter": "E",
+     "idea": "Mostly white scene: plus. Mostly black scene: minus. One click is a third of a stop.",
+     "body": [
+      "The camera makes every scene medium bright, so snow turns grey. The exposure dial, in the right corner of the top, tells it to go brighter or darker.",
+      "Turn towards plus to brighten and towards minus to darken. Start at 0. For snow use +2/3. On the coast, +2/3 to +1. The picture on the screen gets lighter as you turn towards plus.",
+      "The drawing is an illustration of the idea, not the camera's exact maths."
+     ],
+     "photo": "ph-toubkal-snow",
+     "do": {
+      "type": "widget",
+      "widget": "lightDial",
+      "script": "widgets/light/dial.js",
+      "css": "widgets/light/light.css",
+      "options": {}
+     },
+     "success": "Snow at +2/3 looks white and still shows its texture. Turn too far and the texture is lost.",
+     "mistake": "Leaving +2/3 on after the snow. Everything then comes out too bright. Go back to 0, and never leave the dial on C.",
+     "check": [
+      {
+       "q": "Snow looks grey: plus or minus?",
+       "a": "Plus: +2/3."
+      }
+     ],
+     "source": [
+      "FACTS 2",
+      "FACTS 9",
+      "pages/03-light.html"
+     ],
+     "manual_page": 25,
+     "places": [
+      "Toubkal",
+      "Essaouira"
+     ]
+    },
+    {
+     "id": "lf-histogram",
+     "title": "Two warnings: the hill and the blinking",
+     "level": 2,
+     "minutes": 3,
+     "letter": "E",
+     "idea": "Something important blinks? One click to minus.",
+     "body": [
+      "The histogram is a hill. Black is on the left, white on the right. A hill pressed against the right edge means bright parts are lost.",
+      "The highlight alert is quicker: lost areas blink. It needs LIVE VIEW HIGHLIGHT ALERT ticked in SET UP > SCREEN SETTING > DISP. CUSTOM SETTING.",
+      "A blinking lamp or the sun itself is fine. A blinking wall or face: turn the dial to -1/3, then -2/3."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "lightHistogram",
+      "script": "widgets/light/histogram.js",
+      "css": "widgets/light/light.css",
+      "options": {}
+     },
+     "success": "On the lit face the blinking stops at -2/3. On the sun it keeps blinking and you leave it.",
+     "mistake": "Fixing a blink on a lamp or the sun. That darkens the whole picture for nothing. Only fix a blinking wall or face.",
+     "check": [
+      {
+       "q": "A lit face blinks. How far do you turn the dial?",
+       "a": "-1/3, then -2/3."
+      }
+     ],
+     "source": [
+      "pages/03-light.html",
+      "FACTS 7"
+     ],
+     "manual_page": 27
+    }
+   ]
+  },
+  {
+   "id": "lf-focus",
+   "title": "Focus: set it once, then shoot",
+   "level": 1,
+   "intro": "Most street photos are won before the shutter. Pick the switch, set the distance once, and let the sharp zone do the work.",
+   "lessons": [
+    {
+     "id": "lf-scm",
+     "title": "S, C or M: who focuses, and when",
+     "level": 1,
+     "minutes": 2,
+     "letter": "F",
+     "idea": "M by day. S in the dark. C for one moving person.",
+     "body": [
+      "The focus switch is on the side of the body. On S the half-press focuses. On C the camera keeps following. On M you focus with your thumb: press AEL/AFL once.",
+      "M is not harder. It is the fastest, because the camera has nothing left to do. The shutter never waits for focus.",
+      "AEL/AFL set to AF-ON is the recommended setup and is not yet confirmed on your camera. If nothing moves, run the button test."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "b": "F",
+        "text": "Slide the focus switch, on the side of the body, to M."
+       },
+       {
+        "text": "Half-press the shutter button. Nothing moves."
+       },
+       {
+        "b": "F",
+        "text": "Press AEL/AFL with your thumb. The white line on the screen moves."
+       }
+      ]
+     },
+     "success": "The white line moves only when you press AEL/AFL.",
+     "mistake": "Half-pressing on M and waiting for focus. On M the shutter button no longer refocuses.",
+     "check": [
+      {
+       "q": "On M, which button focuses?",
+       "a": "AEL/AFL."
+      }
+     ],
+     "source": [
+      "FACTS 2",
+      "FACTS 3",
+      "pages/04-focus.html"
+     ],
+     "manual_page": 29
+    },
+    {
+     "id": "lf-zone",
+     "title": "Zone focus: set it once, then just shoot",
+     "level": 1,
+     "minutes": 3,
+     "letter": "F",
+     "idea": "f/8 at 3 m: sharp from about 1.6 m to 18 m or more.",
+     "body": [
+      "A zone in front of and behind the focus looks sharp too. At f/8 it is very deep. Put the focus where people walk.",
+      "Set f/8 and the switch to M. Point at something 3 m away and press AEL/AFL once. Then just shoot. This is the 3 m habit.",
+      "On the camera screen the white line is the focus distance and the blue bar is the sharp zone: short at f/2, long at f/8."
+     ],
+     "photo": "ph-layers",
+     "do": {
+      "type": "widget",
+      "widget": "lightZone",
+      "script": "widgets/light/zone.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "aperture": "f/8",
+       "distance": 3
+      }
+     },
+     "success": "The widget shows the blue bar from 1.6 m to 20.7 m. On the camera the white line sits on 3 and the blue bar is long.",
+     "mistake": "The camera slept or was switched off. Press AEL/AFL again and check the ISO mode.",
+     "check": [
+      {
+       "q": "f/2 at 3 m: sharp from where to where?",
+       "a": "2.5 m to 3.8 m only."
+      }
+     ],
+     "source": [
+      "FACTS 10",
+      "FACTS 9",
+      "pages/04-focus.html"
+     ],
+     "manual_page": 30,
+     "places": [
+      "Marrakesh"
+     ]
+    },
+    {
+     "id": "lf-see-3m",
+     "title": "Learn to see 3 metres, and how wide the photo is",
+     "level": 1,
+     "minutes": 3,
+     "letter": "F",
+     "idea": "At 3 m a standing adult just fits in a horizontal photo, head to toe.",
+     "body": [
+      "Four normal steps are about 3 m. Check against your own stride.",
+      "The picture is about as wide as you are far. At 3 m it covers about 3.1 m by 2.0 m (width = 1.02 x distance, height = 0.68 x distance). A doorway 2 m wide fills the frame from 2 m.",
+      "Feet cut off? You are closer than 3 m. Lots of space above and below? You are further away, and still in your zone. (opinion) The zoom is your feet."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Guess five distances in a room, from 1 m to 5 m."
+       },
+       {
+        "b": "F",
+        "text": "Point at each one and press AEL/AFL. Read the white line on the screen."
+       },
+       {
+        "text": "Count how many guesses were within half a metre of the line."
+       },
+       {
+        "text": "Make a frame with your fingers. A doorway 2 m wide should fill it from 2 m."
+       }
+      ]
+     },
+     "success": "Four of five guesses are within half a metre of the white line.",
+     "mistake": "Cutting off the feet. You are closer than 3 m: step back.",
+     "check": [
+      {
+       "q": "You stand 3 m from someone. About how wide is the photo?",
+       "a": "About 3.1 m wide and 2.0 m high."
+      }
+     ],
+     "source": [
+      "FACTS 10",
+      "pages/04-focus.html"
+     ],
+     "manual_page": 32
+    },
+    {
+     "id": "lf-crowd",
+     "title": "In a tight crowd, bring the zone closer",
+     "level": 2,
+     "minutes": 2,
+     "letter": "F",
+     "idea": "f/8 at 1.5 m: sharp from about 1.1 m to 2.6 m.",
+     "body": [
+      "Markets put people one to two metres away. Focus at 1.5 m and they are sharp again.",
+      "The price: the background turns soft. When the crowd opens, set 3 m again.",
+      "Press AEL/AFL on a shop front or wall about 1.5 m away. Or, with the camera at your eye, point at your feet. Check the white line."
+     ],
+     "photo": "ph-layers",
+     "do": {
+      "type": "widget",
+      "widget": "lightZone",
+      "script": "widgets/light/zone.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "aperture": "f/8",
+       "distance": 1.5
+      }
+     },
+     "success": "The blue bar runs from 1.1 m to 2.6 m. The person at 1.5 m is sharp and the one at 3 m turns soft.",
+     "mistake": "Keeping the focus at 3 m in a tight crowd. At f/8 that zone starts at 1.6 m, so people closer than that are soft.",
+     "check": [
+      {
+       "q": "Where does the f/8 zone start when you focus at 3 m?",
+       "a": "About 1.6 m."
+      }
+     ],
+     "source": [
+      "FACTS 10",
+      "pages/04-focus.html"
+     ],
+     "manual_page": 34,
+     "places": [
+      "Marrakesh"
+     ]
+    },
+    {
+     "id": "lf-dark",
+     "title": "In the dark: f/2, and focus every time",
+     "level": 2,
+     "minutes": 2,
+     "letter": "F",
+     "idea": "At f/2 the sharp zone is thin, so focus every time.",
+     "body": [
+      "At f/2 and 3 m the zone is only 2.5 to 3.8 m. That is too thin to guess, so do not use M in the dark.",
+      "Put the focus switch on S and the ring on f/2. Make the focus frame small: tilt the focus stick, then turn the rear dial. Half-press on a lit edge. A green frame means focus is found. Then press fully.",
+      "Red frame? Aim at a lit collar or lamp rim at the same distance."
+     ],
+     "photo": "ph-jemaa-night",
+     "do": {
+      "type": "widget",
+      "widget": "lightZone",
+      "script": "widgets/light/zone.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "aperture": "f/2",
+       "distance": 3
+      }
+     },
+     "success": "At f/2 the widget shows only 2.5 m to 3.8 m. Only the person at 3 m is sharp.",
+     "mistake": "Using M at f/2 in the dark. The sharp zone is too thin to guess.",
+     "check": [
+      {
+       "q": "Why not M at f/2 in the dark?",
+       "a": "The sharp zone is too thin to guess."
+      }
+     ],
+     "source": [
+      "FACTS 10",
+      "FACTS 9",
+      "pages/04-focus.html"
+     ],
+     "manual_page": 35,
+     "places": [
+      "Marrakesh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lf-expert",
+   "title": "Expert: hyperfocal, sun, spot and panning",
+   "level": 3,
+   "intro": "Four tools for when the plain setup is not enough. Learn them at home, use them when the light asks.",
+   "lessons": [
+    {
+     "id": "lf-hyperfocal",
+     "title": "Hyperfocal: how far can the zone reach?",
+     "level": 3,
+     "minutes": 2,
+     "letter": "F",
+     "idea": "f/8 focused at 3.5 m: sharp from about 1.8 m to the horizon.",
+     "body": [
+      "The hyperfocal distance is the nearest focus that still reaches the horizon. At f/8 it is 3.5 m. At f/5.6 it is 5 m, and the zone starts at 2.5 m.",
+      "For people, stay at 3 m: you gain room on the near side. If you crop a photo heavily, f/8 at 3 m covers only about 2.4 m to 4.1 m. Both are true: the first is for normal viewing, the second for a heavy crop.",
+      "Why not f/11? Very small holes make the whole photo a little softer."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "lightZone",
+      "script": "widgets/light/zone.js",
+      "css": "widgets/light/light.css",
+      "options": {
+       "aperture": "f/8",
+       "distance": 3.5
+      }
+     },
+     "success": "Pressing Hyperfocal at f/8 gives 3.5 m and a zone from 1.8 m to the horizon. At f/5.6 it gives 5 m and 2.5 m.",
+     "mistake": "Using 3.5 m for people. Stay at 3 m for people: you gain room on the near side.",
+     "check": [
+      {
+       "q": "What is the hyperfocal distance at f/8?",
+       "a": "3.5 m: sharp from about 1.8 m to the horizon."
+      }
+     ],
+     "source": [
+      "FACTS 10",
+      "pages/12-expert.html"
+     ]
+    },
+    {
+     "id": "lf-sun-nd",
+     "title": "f/2 in the sun: the ND filter and the two shutters",
+     "level": 3,
+     "minutes": 3,
+     "letter": "A",
+     "idea": "Sun and f/2? Turn the ND filter on: about 1/16000 becomes about 1/1000.",
+     "body": [
+      "Want a soft background in the sun? Use f/2 with the ND filter on. It works like sunglasses for the lens and takes away 4 stops.",
+      "The metal shutter reaches 1/2000 at f/2 and 1/4000 from f/4.5. Faster than that, the camera switches to the electronic shutter. It is silent, but fast things can lean, some lamps make stripes and the flash does not fire.",
+      "Turn the viewfinder selector and hold it until the ND sign appears. Indoors, switch it off the same way. Check this on your camera: the turn and hold is not confirmed yet."
+     ],
+     "photo": "ph-essaouira",
+     "do": {
+      "type": "widget",
+      "widget": "lightSun",
+      "script": "widgets/light/sun.js",
+      "css": "widgets/light/light.css",
+      "options": {}
+     },
+     "success": "At f/2 with ND on, the marker sits at about 1/1000 and the metal shutter works again.",
+     "mistake": "Leaving the ND filter on after you step indoors or into shade. Switch it off the same way.",
+     "check": [
+      {
+       "q": "f/2 at noon: what do you switch on?",
+       "a": "The ND filter."
+      }
+     ],
+     "source": [
+      "FACTS 12",
+      "FACTS 3",
+      "pages/12-expert.html"
+     ],
+     "places": [
+      "Essaouira"
+     ]
+    },
+    {
+     "id": "lf-spot",
+     "title": "Spot metering: one lit face in a dark lane",
+     "level": 3,
+     "minutes": 3,
+     "letter": "E",
+     "idea": "SPOT: what you focus on gets the right brightness. Go back to MULTI after.",
+     "body": [
+      "MULTI looks at the whole scene. It makes the dark lane visible and burns the lit face. SPOT measures only about 2% of the frame.",
+      "Choose SPOT in SHOOTING SETTING > PHOTOMETRY (Quick Menu tile 12 is only a plan and is not on the camera yet). Switch on S, put the small frame on the lit cheek, half-press and hold. Focus and brightness are locked. Reframe, then shoot. Go back to MULTI.",
+      "The spot follows your focus frame, because INTERLOCK SPOT AE & FOCUS AREA is ON. Face and subject detection must be off, or SPOT has no effect. The lazy way: stay in MULTI and turn the dial to -1."
+     ],
+     "photo": "ph-souk",
+     "do": {
+      "type": "widget",
+      "widget": "lightSpot",
+      "script": "widgets/light/spot.js",
+      "css": "widgets/light/light.css",
+      "options": {}
+     },
+     "success": "On SPOT with the frame on the cheek the face is right and the lane goes black. After the half-press lock, moving the frame does not change the brightness.",
+     "mistake": "Forgetting to go back to MULTI. Your next photos then jump between too dark and too bright.",
+     "check": [
+      {
+       "q": "What must be off for SPOT to work?",
+       "a": "Face detection and subject detection."
+      }
+     ],
+     "source": [
+      "pages/12-expert.html",
+      "FACTS 6",
+      "FACTS 8",
+      "taking_photo__photometry.txt"
+     ],
+     "places": [
+      "Marrakesh"
+     ]
+    },
+    {
+     "id": "lf-pan",
+     "title": "Panning: the rider sharp, the street flying",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Shutter dial on 30. Turn your hips, not your hands.",
+     "body": [
+      "Find shade and a plain wall. On M, focus where the rider will pass. Move with the scooter and only the wall blurs. One good photo in ten is normal.",
+      "Pan on a wide road, never in a medina lane. Hear \"balak\"? Step aside. Too bright? Switch the ND filter on. Afterwards: ND off, shutter dial on A."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "lightPan",
+      "script": "widgets/light/pan.js",
+      "css": "widgets/light/light.css",
+      "options": {}
+     },
+     "success": "When your turn matches the rider, the rider is sharp and the wall is streaks. Too slow or too fast, the rider smears.",
+     "mistake": "Panning in a narrow lane, or leaving the shutter dial on 30 afterwards. Put it back on A and the ND filter off.",
+     "check": [
+      {
+       "q": "Where do you pan?",
+       "a": "On a wide road, never in a medina lane."
+      }
+     ],
+     "source": [
+      "pages/12-expert.html"
+     ],
+     "places": [
+      "Marrakesh"
+     ]
+    }
+   ]
+  }
+ ]
+}

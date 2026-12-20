@@ -1,0 +1,4814 @@
+{
+ "version": 1,
+ "note": "How to read a recipe card: type the values top to bottom into FUJISTYLE, in this order. CLARITY is 0 in every recipe so the camera never pauses; values marked tweak differ from the author's page, with the reason. Dial is where to start the exposure dial. The why and when lines are opinion unless they quote the author.",
+ "send_with_fujistyle": {
+  "warning": "Only after the one-slot test passes.",
+  "steps": [
+   "Save tonight's seven: Camera: MENU/OK > NETWORK/USB SETTING > CONNECTION MODE > USB RAW CONV./BACKUP RESTORE (cable unplugged). Open FUJISTYLE first, then plug in the cable. Allow access if asked. Open Camera Recipes and save the slots as a set called 1 TONIGHT (App Store notes: you can save the slots already on your camera as a new set).",
+   "Add the other recipes: Home screen > Create Recipe. Type the card's values top to bottom and its name. Save to My Recipes. 18 recipes are new after Set 1. Type each one once.",
+   "Make a set: Home screen > Sets. New set, named as here. Put each recipe in its slot, C1 to C7. Leave no slot empty.",
+   "Send it: By cable: same CONNECTION MODE, open FUJISTYLE, plug in, open the set and send it. About five seconds per slot. By Bluetooth: swipe XApp closed; camera MENU/OK > NETWORK/USB SETTING > Bluetooth/SMARTPHONE SETTING > PAIRING REGISTRATION; in FUJISTYLE choose Wireless, tap the camera, confirm on both within 30 seconds; keep the app on screen.",
+   "Check one slot: MENU/OK > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1 > EDIT/CHECK: CLARITY 0, IMAGE QUALITY FINE+RAW, D RANGE PRIORITY OFF. If a line is wrong, change it, highlight it and press Q to save (AUTO UPDATE CUSTOM SETTING is DISABLE). Press Fn1 and pick the look.",
+   "Back to normal: Send 1 TONIGHT again. To copy photos by cable, set CONNECTION MODE back to USB CARD READER."
+  ],
+  "source": "https://www.fujistyleapp.com/faq/ ; https://www.fujistyleapp.com/recipe-collection/ ; https://www.fujistyleapp.com/guides/fujifilm-usb-recipe-import-guide/ ; camera manual"
+ },
+ "updated": "2026-12-20",
+ "about": "25 recipes in 5 sets of seven for C1 to C7, for the FUJISTYLE app. Values from each recipe author's page. CLARITY is 0 everywhere so the camera never pauses after a shot; any difference from the page is marked as a tweak. The one-line why and when is opinion unless it quotes the author.",
+ "editor_order": "FUJISTYLE does not publish the order of its Create Recipe screen. Values are listed in the order of the camera's IMAGE QUALITY SETTING menu (FILM SIMULATION to CLARITY), so find each field in the app by its name.",
+ "same_in_all": "D RANGE PRIORITY OFF, SMOOTH SKIN EFFECT OFF.",
+ "roles": {
+  "C1": "Everyday",
+  "C2": "Strong sun and snow",
+  "C3": "Warm",
+  "C4": "Black and white",
+  "C5": "Coast",
+  "C6": "Night colour",
+  "C7": "Night black and white"
+ },
+ "sets": [
+  {
+   "name": "Set 1: Tonight's seven",
+   "note": "What goes onto the camera tonight, exactly as in the manual. Your base set: save it first and send it again to come back.",
+   "recipes": [
+    {
+     "id": "rc-easy-reala-ace",
+     "slot": "C1",
+     "name": "EASY REALA ACE",
+     "title": "Easy Reala Ace",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/06/20/easy-reala-ace-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2024/06/20/easy-reala-ace-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "REALA ACE"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, R0 B0"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "0"
+      ],
+      [
+       "COLOR",
+       "0"
+      ],
+      [
+       "SHARPNESS",
+       "0"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Everyday, any light, day or night.",
+     "dial_start": "+1/3 (author: +1/3 to +1)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [],
+     "on_camera": true,
+     "sample": "img/look-c1.jpg"
+    },
+    {
+     "id": "rc-kodachrome-64",
+     "slot": "C2",
+     "name": "KODACHROME 64",
+     "title": "Kodachrome 64",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+2 B-5"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "0"
+      ],
+      [
+       "SHADOW",
+       "+0.5"
+      ],
+      [
+       "COLOR",
+       "+2"
+      ],
+      [
+       "SHARPNESS",
+       "+1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Strong sun; first choice on snow.",
+     "dial_start": "0, +2/3 on snow (manual; author: 0 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published +3, so the camera never pauses after a shot."
+     ],
+     "on_camera": true,
+     "sample": "img/look-c2.jpg"
+    },
+    {
+     "id": "rc-appalachian-negative",
+     "slot": "C3",
+     "name": "APPALACHIAN NEG",
+     "title": "Appalachian Negative",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/06/18/appalachian-negative-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2024/06/18/appalachian-negative-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "NOSTALGIC Neg."
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "5200K, R+2 B-2"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1.5"
+      ],
+      [
+       "SHADOW",
+       "0"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "+2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Warm and mixed light, souks.",
+     "dial_start": "+2/3 (author: +2/3 to +1 1/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [],
+     "on_camera": true,
+     "sample": "img/look-c3.jpg"
+    },
+    {
+     "id": "rc-tri-x-400",
+     "slot": "C4",
+     "name": "TRI-X 400",
+     "title": "Kodak Tri-X 400",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+     "source": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS+R FILTER"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+9 B-9"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "+1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "HIGHLIGHT",
+      "SHADOW",
+      "CLARITY"
+     ],
+     "when": "Black and white in any light.",
+     "dial_start": "+1/3 (author: +1/3 to +1)",
+     "iso": "author: 1600 to 12800 (looks best at 1600 or higher)",
+     "tweaks": [
+      "CLARITY 0 instead of the published +4, so the camera never pauses after a shot.",
+      "Highlight +1 and Shadow +4 (published 0 and +3): the page's own high-contrast version, which it says Clarity +4 looks like; stands in for the lost Clarity.",
+      "ACROS+R FILTER and MONOCHROMATIC COLOR 0/0 are our choice; the page says Acros (+Y, +R or +G) and states no toning."
+     ],
+     "on_camera": true,
+     "sample": "img/look-c4.jpg"
+    },
+    {
+     "id": "rc-pacific-blues",
+     "slot": "C5",
+     "name": "PACIFIC BLUES",
+     "title": "Pacific Blues",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg."
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "5800K, R+1 B-3"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-2"
+      ],
+      [
+       "SHADOW",
+       "+3"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Coast, in sun or cloud.",
+     "dial_start": "+2/3 to +1",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -3, so the camera never pauses after a shot."
+     ],
+     "on_camera": true,
+     "sample": "img/look-c5.jpg"
+    },
+    {
+     "id": "rc-fluorescent-night",
+     "slot": "C6",
+     "name": "FLUOR NIGHT",
+     "title": "Fluorescent Night",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/12/04/fluorescent-night-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2023/12/04/fluorescent-night-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "NOSTALGIC Neg."
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "FLUORESCENT LIGHT-2, R-8 B-1"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "-1.5"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Lamps at night, as a special effect.",
+     "dial_start": "-1/3 to -2/3 at night (author's night advice; typical range -2/3 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -3, so the camera never pauses after a shot."
+     ],
+     "on_camera": true,
+     "sample": "img/look-c6.jpg"
+    },
+    {
+     "id": "rc-tmax-p3200",
+     "slot": "C7",
+     "name": "TMAX P3200",
+     "title": "Kodak T-Max P3200",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "source": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) -1, MG (magenta-green) -1"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "5500K, R+4 B+7"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+3"
+      ],
+      [
+       "SHARPNESS",
+       "+2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Night and dark places in black and white.",
+     "dial_start": "0 (author: 0 to +2/3)",
+     "iso": "author: up to 12800",
+     "tweaks": [
+      "CLARITY 0 instead of the published +1, so the camera never pauses after a shot.",
+      "Plain ACROS is our choice; the page allows ACROS, +Ye, +R or +G."
+     ],
+     "on_camera": true,
+     "sample": "img/look-c7.jpg"
+    }
+   ],
+   "id": "set-1",
+   "title": "Set 1: Tonight's seven",
+   "theme": "What goes onto the camera tonight, exactly as in the manual. Your base set: save it first and send it again to come back.",
+   "on_camera": true,
+   "badge": "On your camera",
+   "slots": [
+    {
+     "slot": "C1",
+     "recipe": "easy-reala-ace",
+     "role": "Everyday, any light, day or night."
+    },
+    {
+     "slot": "C2",
+     "recipe": "kodachrome-64",
+     "role": "Strong sun; first choice on snow."
+    },
+    {
+     "slot": "C3",
+     "recipe": "appalachian-negative",
+     "role": "Warm and mixed light, souks."
+    },
+    {
+     "slot": "C4",
+     "recipe": "tri-x-400",
+     "role": "Black and white in any light."
+    },
+    {
+     "slot": "C5",
+     "recipe": "pacific-blues",
+     "role": "Coast, in sun or cloud."
+    },
+    {
+     "slot": "C6",
+     "recipe": "fluorescent-night",
+     "role": "Lamps at night, as a special effect."
+    },
+    {
+     "slot": "C7",
+     "recipe": "tmax-p3200",
+     "role": "Night and dark places in black and white."
+    }
+   ]
+  },
+  {
+   "name": "Set 2: Warm and golden",
+   "note": "Marrakesh by day: souks, terracotta walls, golden hour and skin. Built on the most popular Fuji X Weekly recipes. These recipes are not on your camera yet.",
+   "recipes": [
+    {
+     "id": "rc-reggies-portra",
+     "slot": "C1",
+     "name": "REGGIES PORTRA",
+     "title": "Reggie's Portra",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/06/11/fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra/",
+     "source": "https://fujixweekly.com/2022/06/11/fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, R+2 B-4"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "AUTO"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "-1"
+      ],
+      [
+       "COLOR",
+       "+2"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Everyday warm colour for people; the most popular recipe of 2025 and 2026.",
+     "dial_start": "+1/3 (author's former suggestion: +1/3 to +1; the creator now suggests none)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "FX Blue Weak as published; for X-Trans V the author says Weak or Off both work, the difference is subtle."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-kodak-gold-200",
+     "slot": "C2",
+     "name": "KODAK GOLD 200",
+     "title": "Kodak Gold 200",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Weak"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+4 B-5"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1.5"
+      ],
+      [
+       "SHADOW",
+       "+0.5"
+      ],
+      [
+       "COLOR",
+       "+3"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Strong sun in the medina, golden colour.",
+     "dial_start": "+2/3 (author: +2/3 to +1)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-portra-400-v2",
+     "slot": "C3",
+     "name": "PORTRA 400 V2",
+     "title": "Kodak Portra 400 v2",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/12/16/kodak-portra-400-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/12/16/kodak-portra-400-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "5200K, R+1 B-6"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "0"
+      ],
+      [
+       "SHADOW",
+       "-2"
+      ],
+      [
+       "COLOR",
+       "+2"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Golden hour and skin; not under warm indoor bulbs.",
+     "dial_start": "+1/3 (author: +1/3 to +1)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-hp5-plus-400",
+     "slot": "C4",
+     "name": "HP5 PLUS 400",
+     "title": "Ilford HP5 Plus 400",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/03/23/fujifilm-x-trans-iv-film-simulation-recipe-ilford-hp5-plus-400/",
+     "source": "https://fujixweekly.com/2022/03/23/fujifilm-x-trans-iv-film-simulation-recipe-ilford-hp5-plus-400/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+1 B-8"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "+1"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Black and white, any weather, gritty.",
+     "dial_start": "0 (author: -2/3 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "MONOCHROMATIC COLOR 0/0 is our choice; the page states no toning."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-texas-sun",
+     "slot": "C5",
+     "name": "TEXAS SUN",
+     "title": "Texas Sun",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/12/04/texas-sun-fujifilm-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2024/12/04/texas-sun-fujifilm-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "6500K, R+2 B-6"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "-2"
+      ],
+      [
+       "SHADOW",
+       "-0.5"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Backlit and late sun; kind to white walls.",
+     "dial_start": "+2/3 (author: +2/3 to +1)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-kinacolor-26",
+     "slot": "C6",
+     "name": "KINACOLOR 26",
+     "title": "KinaColor 26",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2026/10/22/kinacolor-26-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2026/10/22/kinacolor-26-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg."
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, R+3 B-5"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "-1"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "After dark under warm bulbs, or any time.",
+     "dial_start": "0 (author: -1/3 to +1/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tmax-p3200",
+     "slot": "C7",
+     "name": "TMAX P3200",
+     "title": "Kodak T-Max P3200",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "source": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) -1, MG (magenta-green) -1"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "5500K, R+4 B+7"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+3"
+      ],
+      [
+       "SHARPNESS",
+       "+2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Night black and white.",
+     "dial_start": "0 (author: 0 to +2/3)",
+     "iso": "author: up to 12800",
+     "tweaks": [
+      "CLARITY 0 instead of the published +1, so the camera never pauses after a shot.",
+      "Plain ACROS is our choice; the page allows ACROS, +Ye, +R or +G."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    }
+   ],
+   "id": "set-2",
+   "title": "Set 2: Warm and golden",
+   "theme": "Marrakesh by day: souks, terracotta walls, golden hour and skin. Built on the most popular Fuji X Weekly recipes.",
+   "on_camera": false,
+   "badge": "",
+   "slots": [
+    {
+     "slot": "C1",
+     "recipe": "reggies-portra",
+     "role": "Everyday warm colour for people; the most popular recipe of 2025 and 2026."
+    },
+    {
+     "slot": "C2",
+     "recipe": "kodak-gold-200",
+     "role": "Strong sun in the medina, golden colour."
+    },
+    {
+     "slot": "C3",
+     "recipe": "portra-400-v2",
+     "role": "Golden hour and skin; not under warm indoor bulbs."
+    },
+    {
+     "slot": "C4",
+     "recipe": "hp5-plus-400",
+     "role": "Black and white, any weather, gritty."
+    },
+    {
+     "slot": "C5",
+     "recipe": "texas-sun",
+     "role": "Backlit and late sun; kind to white walls."
+    },
+    {
+     "slot": "C6",
+     "recipe": "kinacolor-26",
+     "role": "After dark under warm bulbs, or any time."
+    },
+    {
+     "slot": "C7",
+     "recipe": "tmax-p3200",
+     "role": "Night black and white."
+    }
+   ]
+  },
+  {
+   "name": "Set 3: Coast and snow",
+   "note": "Essaouira and Toubkal: Atlantic haze, blue boats, white walls, snow and glare. These recipes are not on your camera yet.",
+   "recipes": [
+    {
+     "id": "rc-pro-negative-160c",
+     "slot": "C1",
+     "name": "PRO NEG 160C",
+     "title": "PRO Negative 160C",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/03/27/pro-negative-160c-fujifilm-x100vi-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2024/03/27/pro-negative-160c-fujifilm-x100vi-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "REALA ACE"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, R+1 B-2"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "-1"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Everyday soft colour for grey coast days and people.",
+     "dial_start": "+1/3 (author: 0 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-atlantic-sunrise",
+     "slot": "C2",
+     "name": "ATLANTIC SUN",
+     "title": "Atlantic Sunrise",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2026/11/06/atlantic-sunrise-a-fujifilm-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2026/11/06/atlantic-sunrise-a-fujifilm-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "PROVIA/STANDARD"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+4 B-2"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "-1"
+      ],
+      [
+       "COLOR",
+       "+2"
+      ],
+      [
+       "SHARPNESS",
+       "+1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Hard sun and snow, neutral; add exposure on snow [opinion].",
+     "dial_start": "0 (author: -2 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-portra-800-v3",
+     "slot": "C3",
+     "name": "PORTRA 800 V3",
+     "title": "Kodak Portra 800 v3",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/02/14/kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2024/02/14/kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "6600K, R-1 B-3"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-2"
+      ],
+      [
+       "SHADOW",
+       "-0.5"
+      ],
+      [
+       "COLOR",
+       "+3"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Warm light in sun or shade on the ramparts.",
+     "dial_start": "+2/3 (author: +1/3 to +1 1/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -3, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-fp4-plus-125",
+     "slot": "C4",
+     "name": "FP4 PLUS 125",
+     "title": "Ilford FP4 Plus 125",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/12/28/ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/12/28/ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+6 B-8"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "-0.5"
+      ],
+      [
+       "SHADOW",
+       "-1.5"
+      ],
+      [
+       "SHARPNESS",
+       "0"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Black and white for hard sun, white walls and snow.",
+     "dial_start": "-1/3 (author: -1 to -1/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published +2, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-pacific-blues",
+     "slot": "C5",
+     "name": "PACIFIC BLUES",
+     "title": "Pacific Blues",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg."
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "5800K, R+1 B-3"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-2"
+      ],
+      [
+       "SHADOW",
+       "+3"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "The coast look: sea, boats and haze.",
+     "dial_start": "+2/3 to +1",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -3, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-super-hg-v2",
+     "slot": "C6",
+     "name": "SUPER HG V2",
+     "title": "Fujicolor Super HG v2",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/07/20/fujicolor-super-hg-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2023/07/20/fujicolor-super-hg-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg."
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Weak"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "WHITE PRIORITY, R-3 B-1"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "+1"
+      ],
+      [
+       "COLOR",
+       "+2"
+      ],
+      [
+       "SHARPNESS",
+       "0"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Evening colour without orange bulbs.",
+     "dial_start": "+2/3 (author: +2/3 to +1)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published +2, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tmax-p3200",
+     "slot": "C7",
+     "name": "TMAX P3200",
+     "title": "Kodak T-Max P3200",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "source": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) -1, MG (magenta-green) -1"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "5500K, R+4 B+7"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+3"
+      ],
+      [
+       "SHARPNESS",
+       "+2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Night black and white.",
+     "dial_start": "0 (author: 0 to +2/3)",
+     "iso": "author: up to 12800",
+     "tweaks": [
+      "CLARITY 0 instead of the published +1, so the camera never pauses after a shot.",
+      "Plain ACROS is our choice; the page allows ACROS, +Ye, +R or +G."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    }
+   ],
+   "id": "set-3",
+   "title": "Set 3: Coast and snow",
+   "theme": "Essaouira and Toubkal: Atlantic haze, blue boats, white walls, snow and glare.",
+   "on_camera": false,
+   "badge": "",
+   "slots": [
+    {
+     "slot": "C1",
+     "recipe": "pro-negative-160c",
+     "role": "Everyday soft colour for grey coast days and people."
+    },
+    {
+     "slot": "C2",
+     "recipe": "atlantic-sunrise",
+     "role": "Hard sun and snow, neutral; add exposure on snow [opinion]."
+    },
+    {
+     "slot": "C3",
+     "recipe": "portra-800-v3",
+     "role": "Warm light in sun or shade on the ramparts."
+    },
+    {
+     "slot": "C4",
+     "recipe": "fp4-plus-125",
+     "role": "Black and white for hard sun, white walls and snow."
+    },
+    {
+     "slot": "C5",
+     "recipe": "pacific-blues",
+     "role": "The coast look: sea, boats and haze."
+    },
+    {
+     "slot": "C6",
+     "recipe": "super-hg-v2",
+     "role": "Evening colour without orange bulbs."
+    },
+    {
+     "slot": "C7",
+     "recipe": "tmax-p3200",
+     "role": "Night black and white."
+    }
+   ]
+  },
+  {
+   "name": "Set 4: Night and lamps",
+   "note": "Jemaa el-Fnaa and the souks after dark: bulbs, smoke, neon and blue hour. C2 stays a day look for the afternoon before. These recipes are not on your camera yet.",
+   "recipes": [
+    {
+     "id": "rc-universal-pulled-negative",
+     "slot": "C1",
+     "name": "PULLED NEGATIVE",
+     "title": "Pulled Negative (Universal Negative)",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
+     "source": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "PRO Neg. Std"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Strong"
+      ],
+      [
+       "WHITE BALANCE",
+       "4000K, R0 B-5"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "0"
+      ],
+      [
+       "SHADOW",
+       "-2"
+      ],
+      [
+       "COLOR",
+       "-2"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Everyday after dark: muted colour, open shadows.",
+     "dial_start": "0 (author: -1/3 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-kodachrome-64",
+     "slot": "C2",
+     "name": "KODACHROME 64",
+     "title": "Kodachrome 64",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+2 B-5"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "0"
+      ],
+      [
+       "SHADOW",
+       "+0.5"
+      ],
+      [
+       "COLOR",
+       "+2"
+      ],
+      [
+       "SHARPNESS",
+       "+1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "The afternoon before, in sun.",
+     "dial_start": "0, +2/3 on snow (manual; author: 0 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published +3, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-superia-xtra-400",
+     "slot": "C3",
+     "name": "SUPERIA 400",
+     "title": "Superia Xtra 400",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/12/09/superia-xtra-400-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/12/09/superia-xtra-400-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg."
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, R+3 B-5"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "0"
+      ],
+      [
+       "SHADOW",
+       "-1"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Warm colour for lanterns and stalls.",
+     "dial_start": "+1/3 (author: 0 to +1)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tri-x-400",
+     "slot": "C4",
+     "name": "TRI-X 400",
+     "title": "Kodak Tri-X 400",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+     "source": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS+R FILTER"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+9 B-9"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "+1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "HIGHLIGHT",
+      "SHADOW",
+      "CLARITY"
+     ],
+     "when": "Black and white; the author says it looks best at ISO 1600 or higher.",
+     "dial_start": "+1/3 (author: +1/3 to +1)",
+     "iso": "author: 1600 to 12800 (looks best at 1600 or higher)",
+     "tweaks": [
+      "CLARITY 0 instead of the published +4, so the camera never pauses after a shot.",
+      "Highlight +1 and Shadow +4 (published 0 and +3): the page's own high-contrast version, which it says Clarity +4 looks like; stands in for the lost Clarity.",
+      "ACROS+R FILTER and MONOCHROMATIC COLOR 0/0 are our choice; the page says Acros (+Y, +R or +G) and states no toning."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-universal-retro-negative",
+     "slot": "C5",
+     "name": "RETRO NEGATIVE",
+     "title": "Retro Negative (Universal Negative)",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
+     "source": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "REALA ACE"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Small"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Strong"
+      ],
+      [
+       "WHITE BALANCE",
+       "4000K, R0 B-5"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "0"
+      ],
+      [
+       "SHADOW",
+       "-2"
+      ],
+      [
+       "COLOR",
+       "-2"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Golden and blue hour over the square.",
+     "dial_start": "0 (author: -1/3 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-cinestill-800t",
+     "slot": "C6",
+     "name": "CINESTILL 800T",
+     "title": "CineStill 800T",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/04/16/cinestill-800t-fujifilm-x-trans-v-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2024/04/16/cinestill-800t-fujifilm-x-trans-v-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ETERNA/CINEMA"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Weak"
+      ],
+      [
+       "WHITE BALANCE",
+       "FLUORESCENT LIGHT-3, R-6 B-4"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "0"
+      ],
+      [
+       "SHADOW",
+       "+2"
+      ],
+      [
+       "COLOR",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "-3"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Night colour, cool cinematic lamps.",
+     "dial_start": "0 (author: -1/3 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -5, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tmax-p3200",
+     "slot": "C7",
+     "name": "TMAX P3200",
+     "title": "Kodak T-Max P3200",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "source": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) -1, MG (magenta-green) -1"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "5500K, R+4 B+7"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+3"
+      ],
+      [
+       "SHARPNESS",
+       "+2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Night black and white.",
+     "dial_start": "0 (author: 0 to +2/3)",
+     "iso": "author: up to 12800",
+     "tweaks": [
+      "CLARITY 0 instead of the published +1, so the camera never pauses after a shot.",
+      "Plain ACROS is our choice; the page allows ACROS, +Ye, +R or +G."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    }
+   ],
+   "id": "set-4",
+   "title": "Set 4: Night and lamps",
+   "theme": "Jemaa el-Fnaa and the souks after dark: bulbs, smoke, neon and blue hour. C2 stays a day look for the afternoon before.",
+   "on_camera": false,
+   "badge": "",
+   "slots": [
+    {
+     "slot": "C1",
+     "recipe": "universal-pulled-negative",
+     "role": "Everyday after dark: muted colour, open shadows."
+    },
+    {
+     "slot": "C2",
+     "recipe": "kodachrome-64",
+     "role": "The afternoon before, in sun."
+    },
+    {
+     "slot": "C3",
+     "recipe": "superia-xtra-400",
+     "role": "Warm colour for lanterns and stalls."
+    },
+    {
+     "slot": "C4",
+     "recipe": "tri-x-400",
+     "role": "Black and white; the author says it looks best at ISO 1600 or higher."
+    },
+    {
+     "slot": "C5",
+     "recipe": "universal-retro-negative",
+     "role": "Golden and blue hour over the square."
+    },
+    {
+     "slot": "C6",
+     "recipe": "cinestill-800t",
+     "role": "Night colour, cool cinematic lamps."
+    },
+    {
+     "slot": "C7",
+     "recipe": "tmax-p3200",
+     "role": "Night black and white."
+    }
+   ]
+  },
+  {
+   "name": "Set 5: Black and white",
+   "note": "A black and white day, with each slot keeping its role: everyday, sun and snow, soft, classic, coast, hard night, high-ISO night. These recipes are not on your camera yet.",
+   "recipes": [
+    {
+     "id": "rc-hp5-plus-400",
+     "slot": "C1",
+     "name": "HP5 PLUS 400",
+     "title": "Ilford HP5 Plus 400",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/03/23/fujifilm-x-trans-iv-film-simulation-recipe-ilford-hp5-plus-400/",
+     "source": "https://fujixweekly.com/2022/03/23/fujifilm-x-trans-iv-film-simulation-recipe-ilford-hp5-plus-400/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+1 B-8"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "-1"
+      ],
+      [
+       "SHADOW",
+       "+1"
+      ],
+      [
+       "SHARPNESS",
+       "-2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [],
+     "when": "Everyday black and white, any weather.",
+     "dial_start": "0 (author: -2/3 to +2/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "MONOCHROMATIC COLOR 0/0 is our choice; the page states no toning."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-fp4-plus-125",
+     "slot": "C2",
+     "name": "FP4 PLUS 125",
+     "title": "Ilford FP4 Plus 125",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2022/12/28/ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2022/12/28/ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+6 B-8"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "-0.5"
+      ],
+      [
+       "SHADOW",
+       "-1.5"
+      ],
+      [
+       "SHARPNESS",
+       "0"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Hard sun and snow; slight underexposure.",
+     "dial_start": "-1/3 (author: -1 to -1/3)",
+     "iso": "author: AUTO up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published +2, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tmax-100-soft",
+     "slot": "C3",
+     "name": "TMAX 100 SOFT",
+     "title": "Kodak T-Max 100 Soft Tone",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/10/07/kodak-t-max-100-soft-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-2/",
+     "source": "https://fujixweekly.com/2024/10/07/kodak-t-max-100-soft-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-2/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME+G FILTER"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R-6 B-3"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "-0.5"
+      ],
+      [
+       "SHADOW",
+       "+1.5"
+      ],
+      [
+       "SHARPNESS",
+       "-1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Soft tones for faces and gentle light.",
+     "dial_start": "0 (author: -2/3 to +2/3)",
+     "iso": "author: up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -1, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tri-x-400",
+     "slot": "C4",
+     "name": "TRI-X 400",
+     "title": "Kodak Tri-X 400",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+     "source": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS+R FILTER"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Strong"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R+9 B-9"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "+1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "HIGHLIGHT",
+      "SHADOW",
+      "CLARITY"
+     ],
+     "when": "The classic grainy street look.",
+     "dial_start": "+1/3 (author: +1/3 to +1)",
+     "iso": "author: 1600 to 12800 (looks best at 1600 or higher)",
+     "tweaks": [
+      "CLARITY 0 instead of the published +4, so the camera never pauses after a shot.",
+      "Highlight +1 and Shadow +4 (published 0 and +3): the page's own high-contrast version, which it says Clarity +4 looks like; stands in for the lost Clarity.",
+      "ACROS+R FILTER and MONOCHROMATIC COLOR 0/0 are our choice; the page says Acros (+Y, +R or +G) and states no toning."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tmax-100-hard",
+     "slot": "C5",
+     "name": "TMAX 100 HARD",
+     "title": "Kodak T-Max 100 Hard Tone",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2024/10/04/kodak-t-max-100-hard-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-1/",
+     "source": "https://fujixweekly.com/2024/10/04/kodak-t-max-100-hard-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-1/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME+G FILTER"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Weak, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, R-6 B-3"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "+0.5"
+      ],
+      [
+       "SHADOW",
+       "+2.5"
+      ],
+      [
+       "SHARPNESS",
+       "-1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Crisp contrast through coastal haze.",
+     "dial_start": "0 (author: -2/3 to +2/3)",
+     "iso": "author: up to 6400",
+     "tweaks": [
+      "CLARITY 0 instead of the published -1, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-classic-bw",
+     "slot": "C6",
+     "name": "CLASSIC B&W",
+     "title": "Classic B&W",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2025/08/03/classic-bw-film-simulation-recipe/",
+     "source": "https://fujixweekly.com/2025/08/03/classic-bw-film-simulation-recipe/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS+G FILTER"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) 0, MG (magenta-green) 0"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "INCANDESCENT, R-9 B+9"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200"
+      ],
+      [
+       "HIGHLIGHT",
+       "+3"
+      ],
+      [
+       "SHADOW",
+       "+4"
+      ],
+      [
+       "SHARPNESS",
+       "+1"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Hard contrast for lamps, smoke and silhouettes.",
+     "dial_start": "0 (author: 0 to +2/3)",
+     "iso": "author: AUTO up to 12800",
+     "tweaks": [
+      "CLARITY 0 instead of the published +3, so the camera never pauses after a shot."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    },
+    {
+     "id": "rc-tmax-p3200",
+     "slot": "C7",
+     "name": "TMAX P3200",
+     "title": "Kodak T-Max P3200",
+     "author": "Fuji X Weekly (the recipe author's page)",
+     "source_url": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "source": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+     "values": [
+      [
+       "FILM SIMULATION",
+       "ACROS"
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC (warm-cool) -1, MG (magenta-green) -1"
+      ],
+      [
+       "GRAIN EFFECT",
+       "Strong, Large"
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "Off"
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "Off"
+      ],
+      [
+       "WHITE BALANCE",
+       "5500K, R+4 B+7"
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400"
+      ],
+      [
+       "HIGHLIGHT",
+       "+1"
+      ],
+      [
+       "SHADOW",
+       "+3"
+      ],
+      [
+       "SHARPNESS",
+       "+2"
+      ],
+      [
+       "HIGH ISO NR",
+       "-4"
+      ],
+      [
+       "CLARITY",
+       "0"
+      ]
+     ],
+     "tweak_labels": [
+      "CLARITY"
+     ],
+     "when": "Night black and white at high ISO.",
+     "dial_start": "0 (author: 0 to +2/3)",
+     "iso": "author: up to 12800",
+     "tweaks": [
+      "CLARITY 0 instead of the published +1, so the camera never pauses after a shot.",
+      "Plain ACROS is our choice; the page allows ACROS, +Ye, +R or +G."
+     ],
+     "on_camera": false,
+     "not_on_camera": "Not on your camera: send this set with FUJISTYLE first."
+    }
+   ],
+   "id": "set-5",
+   "title": "Set 5: Black and white",
+   "theme": "A black and white day, with each slot keeping its role: everyday, sun and snow, soft, classic, coast, hard night, high-ISO night.",
+   "on_camera": false,
+   "badge": "",
+   "slots": [
+    {
+     "slot": "C1",
+     "recipe": "hp5-plus-400",
+     "role": "Everyday black and white, any weather."
+    },
+    {
+     "slot": "C2",
+     "recipe": "fp4-plus-125",
+     "role": "Hard sun and snow; slight underexposure."
+    },
+    {
+     "slot": "C3",
+     "recipe": "tmax-100-soft",
+     "role": "Soft tones for faces and gentle light."
+    },
+    {
+     "slot": "C4",
+     "recipe": "tri-x-400",
+     "role": "The classic grainy street look."
+    },
+    {
+     "slot": "C5",
+     "recipe": "tmax-100-hard",
+     "role": "Crisp contrast through coastal haze."
+    },
+    {
+     "slot": "C6",
+     "recipe": "classic-bw",
+     "role": "Hard contrast for lamps, smoke and silhouettes."
+    },
+    {
+     "slot": "C7",
+     "recipe": "tmax-p3200",
+     "role": "Night black and white at high ISO."
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "id": "easy-reala-ace",
+   "title": "Easy Reala Ace",
+   "name": "EASY REALA ACE",
+   "kind": "colour",
+   "why": "Native REALA ACE: true colour, gentle, honest skin.",
+   "when": "Everyday, any light, day or night.",
+   "dial": "+1/3 (author: +1/3 to +1)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X100VI and X-T50 (X-Trans V)",
+   "published": "2024-06-20",
+   "popularity": "Fuji X Weekly top 25 of 2025 (#20) and of 2026 so far (#20).",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "REALA ACE",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "AUTO, R0 B0",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1",
+     false
+    ],
+    [
+     "SHADOW",
+     "0",
+     false
+    ],
+    [
+     "COLOR",
+     "0",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "0",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/06/20/easy-reala-ace-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/easy-reala-ace.json"
+  },
+  {
+   "id": "kodachrome-64",
+   "title": "Kodachrome 64",
+   "name": "KODACHROME 64",
+   "kind": "colour",
+   "why": "Saturated, warm slide-film colour.",
+   "when": "Strong sun; first choice on snow.",
+   "dial": "0, +2/3 on snow (manual; author: 0 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V)",
+   "published": "2022-11-28",
+   "popularity": "In every Fuji X Weekly yearly top 25 from 2023 to 2026 (X100V or X-T5 version); the author's C1 for the X100VI.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC CHROME",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R+2 B-5",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "0",
+     false
+    ],
+    [
+     "SHADOW",
+     "+0.5",
+     false
+    ],
+    [
+     "COLOR",
+     "+2",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "+1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published +3, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/kodachrome-64.json"
+  },
+  {
+   "id": "appalachian-negative",
+   "title": "Appalachian Negative",
+   "name": "APPALACHIAN NEG",
+   "kind": "colour",
+   "why": "Amber NOSTALGIC Neg. colour; DR400 keeps dark lanes open.",
+   "when": "Warm and mixed light, souks.",
+   "dial": "+2/3 (author: +2/3 to +1 1/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X100VI (X-Trans V)",
+   "published": "2024-06-18",
+   "popularity": "Not on the popularity lists; chosen tonight for Clarity 0 and open shadows.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "NOSTALGIC Neg.",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "5200K, R+2 B-2",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1.5",
+     false
+    ],
+    [
+     "SHADOW",
+     "0",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "+2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/06/18/appalachian-negative-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/appalachian-negative.json"
+  },
+  {
+   "id": "tri-x-400",
+   "title": "Kodak Tri-X 400",
+   "name": "TRI-X 400",
+   "kind": "bw",
+   "why": "The classic grainy street black and white.",
+   "when": "Black and white in any light.",
+   "dial": "+1/3 (author: +1/3 to +1)",
+   "iso": "author: 1600 to 12800 (looks best at 1600 or higher)",
+   "made_for": "Made for the X100V (X-Trans IV); ACROS exists on the X100VI",
+   "published": "2020-06-18",
+   "popularity": "In every Fuji X Weekly yearly top 25 from 2023 to 2026; most popular black and white recipe of 2024; the author's C7 for the X100VI.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "ACROS+R FILTER",
+     false
+    ],
+    [
+     "MONOCHROMATIC COLOR",
+     "WC (warm-cool) 0, MG (magenta-green) 0",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R+9 B-9",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "+1",
+     true
+    ],
+    [
+     "SHADOW",
+     "+4",
+     true
+    ],
+    [
+     "SHARPNESS",
+     "+1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published +4, so the camera never pauses after a shot.",
+    "Highlight +1 and Shadow +4 (published 0 and +3): the page's own high-contrast version, which it says Clarity +4 looks like; stands in for the lost Clarity.",
+    "ACROS+R FILTER and MONOCHROMATIC COLOR 0/0 are our choice; the page says Acros (+Y, +R or +G) and states no toning."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
+   "json": "recipes/tri-x-400.json"
+  },
+  {
+   "id": "pacific-blues",
+   "title": "Pacific Blues",
+   "name": "PACIFIC BLUES",
+   "kind": "colour",
+   "why": "Clean blues and a soft, hazy palette.",
+   "when": "Coast, in sun or cloud.",
+   "dial": "+2/3 to +1",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V)",
+   "published": "2022-12-06",
+   "popularity": "In every Fuji X Weekly yearly top 25 from 2023 to 2026; the author's C4 for the X100VI.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC Neg.",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "5800K, R+1 B-3",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-2",
+     false
+    ],
+    [
+     "SHADOW",
+     "+3",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -3, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/pacific-blues.json"
+  },
+  {
+   "id": "fluorescent-night",
+   "title": "Fluorescent Night",
+   "name": "FLUOR NIGHT",
+   "kind": "colour",
+   "why": "Tungsten-film colour under lamps; the author says results vary, warm or cool.",
+   "when": "Lamps at night, as a special effect.",
+   "dial": "-1/3 to -2/3 at night (author's night advice; typical range -2/3 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V)",
+   "published": "2023-12-04",
+   "popularity": "The author's C6 (night) for the X100VI.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "NOSTALGIC Neg.",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "FLUORESCENT LIGHT-2, R-8 B-1",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1",
+     false
+    ],
+    [
+     "SHADOW",
+     "-1.5",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -3, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2023/12/04/fluorescent-night-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/fluorescent-night.json"
+  },
+  {
+   "id": "tmax-p3200",
+   "title": "Kodak T-Max P3200",
+   "name": "TMAX P3200",
+   "kind": "bw",
+   "why": "High-ISO black and white with soft grain and a slight tone.",
+   "when": "Night and dark places in black and white.",
+   "dial": "0 (author: 0 to +2/3)",
+   "iso": "author: up to 12800",
+   "made_for": "Made for X-Trans IV and V",
+   "published": "2023-05-18",
+   "popularity": "Second most popular black and white recipe on Fuji X Weekly in 2024.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "ACROS",
+     false
+    ],
+    [
+     "MONOCHROMATIC COLOR",
+     "WC (warm-cool) -1, MG (magenta-green) -1",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "5500K, R+4 B+7",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "+1",
+     false
+    ],
+    [
+     "SHADOW",
+     "+3",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "+2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published +1, so the camera never pauses after a shot.",
+    "Plain ACROS is our choice; the page allows ACROS, +Ye, +R or +G."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
+   "json": "recipes/tmax-p3200.json"
+  },
+  {
+   "id": "kinacolor-26",
+   "title": "KinaColor 26",
+   "name": "KINACOLOR 26",
+   "kind": "colour",
+   "why": "Warm CLASSIC Neg. cast; the author calls it a do-it-all recipe.",
+   "when": "Day or night, indoors or out; warm bulbs.",
+   "dial": "0 (author: -1/3 to +1/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for all fifth-generation cameras, X100VI named",
+   "published": "2026-10-22",
+   "popularity": "New (Oct 2026), not yet on a popularity list; Clarity 0 as published.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC Neg.",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "AUTO, R+3 B-5",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "+1",
+     false
+    ],
+    [
+     "SHADOW",
+     "-1",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2026/10/22/kinacolor-26-film-simulation-recipe/",
+   "json": "recipes/kinacolor-26.json"
+  },
+  {
+   "id": "texas-sun",
+   "title": "Texas Sun",
+   "name": "TEXAS SUN",
+   "kind": "colour",
+   "why": "Portra-like warmth with more punch; Highlight -2 is kind to white walls.",
+   "when": "Backlit and midday sun.",
+   "dial": "+2/3 (author: +2/3 to +1)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for X-Trans V; photographed on an X100VI",
+   "published": "2024-12-04",
+   "popularity": "Not on the popularity lists; Clarity 0 as published.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC CHROME",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "6500K, R+2 B-6",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-2",
+     false
+    ],
+    [
+     "SHADOW",
+     "-0.5",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/12/04/texas-sun-fujifilm-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/texas-sun.json"
+  },
+  {
+   "id": "pro-negative-160c",
+   "title": "PRO Negative 160C",
+   "name": "PRO NEG 160C",
+   "kind": "colour",
+   "why": "REALA ACE with richer colour; the author says use it any time of day or night.",
+   "when": "Overcast coast days, shade, people.",
+   "dial": "+1/3 (author: 0 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X100VI (X-Trans V)",
+   "published": "2024-03-27",
+   "popularity": "Fuji X Weekly top 25 of 2024 (#21), 2025 (#24) and 2026 so far (#22).",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "REALA ACE",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "AUTO, R+1 B-2",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1",
+     false
+    ],
+    [
+     "SHADOW",
+     "-1",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/03/27/pro-negative-160c-fujifilm-x100vi-film-simulation-recipe/",
+   "json": "recipes/pro-negative-160c.json"
+  },
+  {
+   "id": "atlantic-sunrise",
+   "title": "Atlantic Sunrise",
+   "name": "ATLANTIC SUN",
+   "kind": "colour",
+   "why": "Realistic PROVIA colour with DR400; the most neutral snow and sky here [opinion].",
+   "when": "Any time the sun is out (author); snow and glare.",
+   "dial": "0 (author: -2 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for X-Trans IV and V, X100VI named",
+   "published": "2026-11-06",
+   "popularity": "New (Nov 2026), not yet on a popularity list; Clarity 0 as published.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "PROVIA/STANDARD",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R+4 B-2",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1",
+     false
+    ],
+    [
+     "SHADOW",
+     "-1",
+     false
+    ],
+    [
+     "COLOR",
+     "+2",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "+1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2026/11/06/atlantic-sunrise-a-fujifilm-film-simulation-recipe/",
+   "json": "recipes/atlantic-sunrise.json"
+  },
+  {
+   "id": "universal-pulled-negative",
+   "title": "Pulled Negative (Universal Negative)",
+   "name": "PULLED NEGATIVE",
+   "kind": "colour",
+   "why": "Muted, open shadows; the author rates it one of the best of its group for artificial light.",
+   "when": "Night streets and indoors.",
+   "dial": "0 (author: -1/3 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made on an X100VI (X-Trans V); one shared set of values, PRO Neg. Std",
+   "published": "2025-03-28",
+   "popularity": "The Universal Negative set is in the Fuji X Weekly top 25 of 2025 (#12) and 2026 so far (#8).",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "PRO Neg. Std",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Strong",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "4000K, R0 B-5",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "0",
+     false
+    ],
+    [
+     "SHADOW",
+     "-2",
+     false
+    ],
+    [
+     "COLOR",
+     "-2",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
+   "json": "recipes/universal-pulled-negative.json"
+  },
+  {
+   "id": "universal-retro-negative",
+   "title": "Retro Negative (Universal Negative)",
+   "name": "RETRO NEGATIVE",
+   "kind": "colour",
+   "why": "Muted REALA ACE with a fixed 4000K cast; the author calls it excellent for golden and blue hour.",
+   "when": "Sunset over the walls, blue hour.",
+   "dial": "0 (author: -1/3 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made on an X100VI (X-Trans V); one shared set of values, REALA ACE",
+   "published": "2025-03-28",
+   "popularity": "In the author's top 10 favourites of 2025 (an unranked list); its set is in the 2025 and 2026 top 25.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "REALA ACE",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Strong",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "4000K, R0 B-5",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "0",
+     false
+    ],
+    [
+     "SHADOW",
+     "-2",
+     false
+    ],
+    [
+     "COLOR",
+     "-2",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
+   "json": "recipes/universal-retro-negative.json"
+  },
+  {
+   "id": "cinestill-800t",
+   "title": "CineStill 800T",
+   "name": "CINESTILL 800T",
+   "kind": "colour",
+   "why": "Cool, cinematic tungsten-film look for lamps and neon; loses most of its soft glow at Clarity 0 [opinion].",
+   "when": "Night, under lamps.",
+   "dial": "0 (author: -1/3 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for X-Trans V (X-T5; X100VI named)",
+   "published": "2024-04-16",
+   "popularity": "Fuji X Weekly top 25 of 2024 (#24), 2025 (#10) and 2026 so far (#9); the author's main night pick for X-Trans V (2024).",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "ETERNA/CINEMA",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "FLUORESCENT LIGHT-3, R-6 B-4",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "0",
+     false
+    ],
+    [
+     "SHADOW",
+     "+2",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-3",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -5, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/04/16/cinestill-800t-fujifilm-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/cinestill-800t.json"
+  },
+  {
+   "id": "tmax-100-hard",
+   "title": "Kodak T-Max 100 Hard Tone",
+   "name": "TMAX 100 HARD",
+   "kind": "bw",
+   "why": "Fine grain, firm contrast; cuts through haze [opinion].",
+   "when": "Daylight, hazy coast.",
+   "dial": "0 (author: -2/3 to +2/3)",
+   "iso": "author: up to 6400",
+   "made_for": "Made for X-Trans IV and V",
+   "published": "2024-10-04",
+   "popularity": "Not on the popularity lists.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "MONOCHROME+G FILTER",
+     false
+    ],
+    [
+     "MONOCHROMATIC COLOR",
+     "WC (warm-cool) 0, MG (magenta-green) 0",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R-6 B-3",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "+0.5",
+     false
+    ],
+    [
+     "SHADOW",
+     "+2.5",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -1, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/10/04/kodak-t-max-100-hard-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-1/",
+   "json": "recipes/tmax-100-hard.json"
+  },
+  {
+   "id": "classic-bw",
+   "title": "Classic B&W",
+   "name": "CLASSIC B&W",
+   "kind": "bw",
+   "why": "Very hard ACROS+G contrast; much of its bite came from Clarity +3 [opinion].",
+   "when": "Lamps, smoke and silhouettes at night.",
+   "dial": "0 (author: 0 to +2/3)",
+   "iso": "author: AUTO up to 12800",
+   "made_for": "Made for X-Trans IV and V; the author used it on an X100VI",
+   "published": "2025-08-03",
+   "popularity": "In the author's top 10 favourites of 2025 (an unranked list).",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "ACROS+G FILTER",
+     false
+    ],
+    [
+     "MONOCHROMATIC COLOR",
+     "WC (warm-cool) 0, MG (magenta-green) 0",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "INCANDESCENT, R-9 B+9",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "+3",
+     false
+    ],
+    [
+     "SHADOW",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "+1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published +3, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2025/08/03/classic-bw-film-simulation-recipe/",
+   "json": "recipes/classic-bw.json"
+  },
+  {
+   "id": "reggies-portra",
+   "title": "Reggie's Portra",
+   "name": "REGGIES PORTRA",
+   "kind": "colour",
+   "why": "Soft Portra-style colour with auto white balance; the author calls it more versatile than most.",
+   "when": "Everyday, people and skin.",
+   "dial": "+1/3 (author's former suggestion: +1/3 to +1; the creator now suggests none)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for X-Trans IV; the author's 2025 note covers X-Trans V",
+   "published": "2022-06-11",
+   "popularity": "Most popular Fuji X Weekly recipe of 2025 and of 2026 so far (#1); #3 in 2024.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC CHROME",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "AUTO, R+2 B-4",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "AUTO",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1",
+     false
+    ],
+    [
+     "SHADOW",
+     "-1",
+     false
+    ],
+    [
+     "COLOR",
+     "+2",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [
+    "FX Blue Weak as published; for X-Trans V the author says Weak or Off both work, the difference is subtle."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2022/06/11/fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra/",
+   "json": "recipes/reggies-portra.json"
+  },
+  {
+   "id": "kodak-gold-200",
+   "title": "Kodak Gold 200",
+   "name": "KODAK GOLD 200",
+   "kind": "colour",
+   "why": "Golden consumer-film colour; the author says it works best in sunny daylight.",
+   "when": "Sunny days in the medina.",
+   "dial": "+2/3 (author: +2/3 to +1)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V)",
+   "published": "2023-10-24",
+   "popularity": "Fuji X Weekly top 25 of 2024 (#15), 2025 (#4) and 2026 so far (#3).",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC CHROME",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Weak",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R+4 B-5",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1.5",
+     false
+    ],
+    [
+     "SHADOW",
+     "+0.5",
+     false
+    ],
+    [
+     "COLOR",
+     "+3",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/kodak-gold-200.json"
+  },
+  {
+   "id": "portra-400-v2",
+   "title": "Kodak Portra 400 v2",
+   "name": "PORTRA 400 V2",
+   "kind": "colour",
+   "why": "Warm Portra colour; one of the author's favourites for daylight and golden hour.",
+   "when": "Golden hour, skin; not for warm indoor bulbs (author).",
+   "dial": "+1/3 (author: +1/3 to +1)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V)",
+   "published": "2022-12-16",
+   "popularity": "Fuji X Weekly top 25 of 2024 (#7), 2025 (#5) and 2026 so far (#6); the author's C2 for the X100VI.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC CHROME",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "5200K, R+1 B-6",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "0",
+     false
+    ],
+    [
+     "SHADOW",
+     "-2",
+     false
+    ],
+    [
+     "COLOR",
+     "+2",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2022/12/16/kodak-portra-400-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/portra-400-v2.json"
+  },
+  {
+   "id": "hp5-plus-400",
+   "title": "Ilford HP5 Plus 400",
+   "name": "HP5 PLUS 400",
+   "kind": "bw",
+   "why": "Gritty, mid-contrast black and white; the page says great for all-day shooting in just about any weather.",
+   "when": "All day, any weather.",
+   "dial": "0 (author: -2/3 to +2/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for X-Trans IV; the author says it is fully compatible with X-Trans V",
+   "published": "2022-03-23",
+   "popularity": "Third most popular black and white recipe on Fuji X Weekly in 2024; in the author's 2026 travel list.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "MONOCHROME",
+     false
+    ],
+    [
+     "MONOCHROMATIC COLOR",
+     "WC (warm-cool) 0, MG (magenta-green) 0",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R+1 B-8",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1",
+     false
+    ],
+    [
+     "SHADOW",
+     "+1",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     false
+    ]
+   ],
+   "tweaks": [
+    "MONOCHROMATIC COLOR 0/0 is our choice; the page states no toning."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2022/03/23/fujifilm-x-trans-iv-film-simulation-recipe-ilford-hp5-plus-400/",
+   "json": "recipes/hp5-plus-400.json"
+  },
+  {
+   "id": "portra-800-v3",
+   "title": "Kodak Portra 800 v3",
+   "name": "PORTRA 800 V3",
+   "kind": "colour",
+   "why": "Warm, low-contrast Portra; the author says great at golden hour and midday, and good in shade.",
+   "when": "Sun and shade on the ramparts; avoid warm bulbs (author).",
+   "dial": "+2/3 (author: +1/3 to +1 1/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V) and X-E4 (X-Trans IV); FX Blue Off is the X-Trans V value",
+   "published": "2024-02-14",
+   "popularity": "Fuji X Weekly top 25 of 2024 (#9), 2025 (#8) and 2026 so far (#12); the author's C3 for the X100VI.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC CHROME",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Strong",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "6600K, R-1 B-3",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-2",
+     false
+    ],
+    [
+     "SHADOW",
+     "-0.5",
+     false
+    ],
+    [
+     "COLOR",
+     "+3",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-2",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -3, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/02/14/kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe/",
+   "json": "recipes/portra-800-v3.json"
+  },
+  {
+   "id": "fp4-plus-125",
+   "title": "Ilford FP4 Plus 125",
+   "name": "FP4 PLUS 125",
+   "kind": "bw",
+   "why": "Fine grain; the page says slight underexposure protects highlights; suited to mid-to-high contrast.",
+   "when": "Hard sun, white walls, snow.",
+   "dial": "-1/3 (author: -1 to -1/3)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for X-Trans V and X-Trans IV",
+   "published": "2022-12-28",
+   "popularity": "Fourth most popular black and white recipe on Fuji X Weekly in 2024.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "MONOCHROME",
+     false
+    ],
+    [
+     "MONOCHROMATIC COLOR",
+     "WC (warm-cool) 0, MG (magenta-green) 0",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R+6 B-8",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-0.5",
+     false
+    ],
+    [
+     "SHADOW",
+     "-1.5",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "0",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published +2, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2022/12/28/ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe/",
+   "json": "recipes/fp4-plus-125.json"
+  },
+  {
+   "id": "super-hg-v2",
+   "title": "Fujicolor Super HG v2",
+   "name": "SUPER HG V2",
+   "kind": "colour",
+   "why": "WHITE PRIORITY auto white balance keeps bulbs from going orange; the author says use it any time of day or night.",
+   "when": "Evening streets, cafes.",
+   "dial": "+2/3 (author: +2/3 to +1)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V)",
+   "published": "2023-07-20",
+   "popularity": "Fuji X Weekly top 25 of 2024 (#19), 2025 (#25) and 2026 so far (#25); the author names it as an alternative to Fluorescent Night for the X100VI.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC Neg.",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Weak",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "WHITE PRIORITY, R-3 B-1",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-1",
+     false
+    ],
+    [
+     "SHADOW",
+     "+1",
+     false
+    ],
+    [
+     "COLOR",
+     "+2",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "0",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published +2, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2023/07/20/fujicolor-super-hg-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/super-hg-v2.json"
+  },
+  {
+   "id": "superia-xtra-400",
+   "title": "Superia Xtra 400",
+   "name": "SUPERIA 400",
+   "kind": "colour",
+   "why": "Rich, warm consumer-film colour with auto white balance.",
+   "when": "Lanterns and stalls after dark, overcast days.",
+   "dial": "+1/3 (author: 0 to +1)",
+   "iso": "author: AUTO up to 6400",
+   "made_for": "Made for the X-T5 (X-Trans V)",
+   "published": "2022-12-09",
+   "popularity": "The author names it as an alternative to Fluorescent Night for the X100VI, and for overcast days (2024).",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "CLASSIC Neg.",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Strong, Small",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Weak",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "AUTO, R+3 B-5",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR400",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "0",
+     false
+    ],
+    [
+     "SHADOW",
+     "-1",
+     false
+    ],
+    [
+     "COLOR",
+     "+4",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -2, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2022/12/09/superia-xtra-400-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+   "json": "recipes/superia-xtra-400.json"
+  },
+  {
+   "id": "tmax-100-soft",
+   "title": "Kodak T-Max 100 Soft Tone",
+   "name": "TMAX 100 SOFT",
+   "kind": "bw",
+   "why": "Gentle tones and fine grain; the +G filter flatters skin (camera manual).",
+   "when": "Portraits with permission, soft light.",
+   "dial": "0 (author: -2/3 to +2/3)",
+   "iso": "author: up to 6400",
+   "made_for": "Made for X-Trans IV and V, X100VI named",
+   "published": "2024-10-07",
+   "popularity": "Not on the popularity lists; companion of the Hard Tone recipe.",
+   "values": [
+    [
+     "FILM SIMULATION",
+     "MONOCHROME+G FILTER",
+     false
+    ],
+    [
+     "MONOCHROMATIC COLOR",
+     "WC (warm-cool) 0, MG (magenta-green) 0",
+     false
+    ],
+    [
+     "GRAIN EFFECT",
+     "Weak, Large",
+     false
+    ],
+    [
+     "COLOR CHROME EFFECT",
+     "Off",
+     false
+    ],
+    [
+     "COLOR CHROME FX BLUE",
+     "Off",
+     false
+    ],
+    [
+     "WHITE BALANCE",
+     "DAYLIGHT, R-6 B-3",
+     false
+    ],
+    [
+     "DYNAMIC RANGE",
+     "DR200",
+     false
+    ],
+    [
+     "HIGHLIGHT",
+     "-0.5",
+     false
+    ],
+    [
+     "SHADOW",
+     "+1.5",
+     false
+    ],
+    [
+     "SHARPNESS",
+     "-1",
+     false
+    ],
+    [
+     "HIGH ISO NR",
+     "-4",
+     false
+    ],
+    [
+     "CLARITY",
+     "0",
+     true
+    ]
+   ],
+   "tweaks": [
+    "CLARITY 0 instead of the published -1, so the camera never pauses after a shot."
+   ],
+   "adapted": [],
+   "source": "https://fujixweekly.com/2024/10/07/kodak-t-max-100-soft-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-2/",
+   "json": "recipes/tmax-100-soft.json"
+  }
+ ],
+ "send": {
+  "gate": "Only after the one-slot test passes. No app says whether a write keeps the slot's ISO AUTO, focus and FINE+RAW.",
+  "needs": [
+   "FUJISTYLE Pro to write to the camera (FAQ: importing over Bluetooth or USB is part of Pro). UK: GBP 2.99 a month, 8.49 a quarter, 9.99 a year, 24.99 lifetime. Browsing is free.",
+   "FUJISTYLE 1.6.8 or later (it fixes the camera resetting the White Balance Shift after a USB write).",
+   "A USB-C to USB-C data cable (Lightning iPhone: Apple's Lightning to USB Camera Adapter plus a USB-A data cable), or Bluetooth.",
+   "Camera battery 30% or more."
+  ],
+  "facts": [
+   "A set holds up to 7 recipes mapped to C1 to C7 and is sent in one tap, over Bluetooth or USB.",
+   "Filled slots overwrite the camera's slots; empty slots keep what is there. There is no undo.",
+   "FUJISTYLE writes the look (film simulation, white balance and shift, dynamic range, highlight, shadow, color, sharpness, high ISO NR, clarity, grain, color chrome, FX blue) and the name. It does not list MONOCHROMATIC COLOR or D RANGE PRIORITY.",
+   "T-Max P3200, the only recipe here with toning, sits in C7 in every set, so the toning stored in C7 stays right."
+  ],
+  "steps": [
+   {
+    "title": "Save tonight's seven",
+    "do": [
+     "Camera: MENU/OK > NETWORK/USB SETTING > CONNECTION MODE > USB RAW CONV./BACKUP RESTORE (cable unplugged).",
+     "Open FUJISTYLE first, then plug in the cable. Allow access if asked.",
+     "Open Camera Recipes and save the slots as a set called 1 TONIGHT (App Store notes: you can save the slots already on your camera as a new set)."
+    ]
+   },
+   {
+    "title": "Add the other recipes",
+    "do": [
+     "Home screen > Create Recipe. Type the card's values top to bottom and its name. Save to My Recipes.",
+     "18 recipes are new after Set 1. Type each one once."
+    ]
+   },
+   {
+    "title": "Make a set",
+    "do": [
+     "Home screen > Sets. New set, named as here. Put each recipe in its slot, C1 to C7. Leave no slot empty."
+    ]
+   },
+   {
+    "title": "Send it",
+    "do": [
+     "By cable: same CONNECTION MODE, open FUJISTYLE, plug in, open the set and send it. About five seconds per slot.",
+     "By Bluetooth: swipe XApp closed; camera MENU/OK > NETWORK/USB SETTING > Bluetooth/SMARTPHONE SETTING > PAIRING REGISTRATION; in FUJISTYLE choose Wireless, tap the camera, confirm on both within 30 seconds; keep the app on screen."
+    ]
+   },
+   {
+    "title": "Check one slot",
+    "do": [
+     "MENU/OK > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1 > EDIT/CHECK: CLARITY 0, IMAGE QUALITY FINE+RAW, D RANGE PRIORITY OFF.",
+     "If a line is wrong, change it, highlight it and press Q to save (AUTO UPDATE CUSTOM SETTING is DISABLE).",
+     "Press Fn1 and pick the look."
+    ]
+   },
+   {
+    "title": "Back to normal",
+    "do": [
+     "Send 1 TONIGHT again. To copy photos by cable, set CONNECTION MODE back to USB CARD READER."
+    ]
+   }
+  ],
+  "which_app": "Opinion: FUJISTYLE Pro, if the one-slot test passes. It is the only app that sends a set of seven in one go, over Bluetooth or a cable, has been out since 2024 and shows no tracking. Buy the monthly plan for the test first. Runner-up: Fuji-X Recipes (backs up before every write, one slot at a time)."
+ },
+ "not_included": [
+  {
+   "title": "Cannot be stored on the X100VI (X-T6 only)",
+   "why": "Fortia Chrome, Everyday Forte, Kodak Vision3 500T Warm and Fortia Nights (2 Dec 2026), and the X-T6 versions of Vibrant Arizona and Kodak Portra 160 v2. They need the FORTE CHROME film simulation or Area Optimal D Range, which only the X-T6 has. The older X-Trans V versions of the last two exist."
+  },
+  {
+   "title": "Vibrant Arizona and Kodak Portra 160 v2 (X-Trans V versions)",
+   "why": "Popular (Vibrant Arizona is in every yearly top 5 from 2023 to 2026), but both use D RANGE PRIORITY, which is not among the fields FUJISTYLE says it writes. Vibrant Arizona also relies on Clarity -3 and the author calls it very, very warm."
+  },
+  {
+   "title": "Reala Ace (X-T5, CLASSIC Neg.)",
+   "why": "Popular, but made before the film simulation reached X-Trans V. The X100VI has the real REALA ACE, so Easy Reala Ace (Set 1, C1) replaces it."
+  },
+  {
+   "title": "Kodachrome 64, Portra 400 v2 and Pacific Blues, X-Trans IV versions",
+   "why": "These rank high on the yearly lists; the X-Trans V versions used here are the author's own updates of the same recipes."
+  },
+  {
+   "title": "Vintage Kodachrome",
+   "why": "An X-Trans III (X100F) recipe. The author points X100VI owners to Kodachrome 1 with FX Blue Off; it overlaps Kodachrome 64, so it is left out."
+  },
+  {
+   "title": "Kodak Ultramax 400, Vivid Velvia, Kodak Ektar 100",
+   "why": "Their look depends on Clarity +3; the author says there is no substitute for plus Clarity, so at Clarity 0 they are different recipes."
+  },
+  {
+   "title": "Kodak Gold 200 v3 and Ektachrome E100",
+   "why": "Their values are only in the Fuji X Weekly app for paying supporters, not on a public page."
+  },
+  {
+   "title": "Fujifilm Negative, California Summer, Classic Color, 1970's Summer",
+   "why": "Fujifilm Negative and California Summer are in the top 25 of 2025 and 2026 so far, Classic Color in 2024 and 2025, and 1970's Summer is on the author's 2026 travel list; their pages were not checked tonight, so they are not included."
+  }
+ ]
+}

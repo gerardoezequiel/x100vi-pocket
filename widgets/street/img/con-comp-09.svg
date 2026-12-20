@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 770" id="con-comp-09" role="img" aria-labelledby="con-comp-09-title con-comp-09-desc" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title id="con-comp-09-title">Clean background: take one step to the side</title>
+<desc id="con-comp-09-desc">Two pictures of the same person. Left: a pole seems to grow out of the head and clutter fills the wall, marked with a cross. Right: after one step to the side the wall is plain, marked with a tick. Below, a view from above shows the photographer stepping sideways so the line of sight to the pole is gone.</desc>
+<defs><clipPath id="con-comp-09-clip1"><rect x="0" y="0" width="420" height="280" rx="10"/></clipPath><clipPath id="con-comp-09-clip2"><rect x="0" y="0" width="420" height="280" rx="10"/></clipPath></defs>
+<g transform="translate(0 0)" >
+<g clip-path="url(#con-comp-09-clip1)">
+<rect x="0" y="0" width="420" height="280" rx="0" fill="#E3D6BC" stroke="none" stroke-width="3"/>
+<rect x="0" y="236" width="420" height="44" rx="0" fill="#CDBB98" stroke="none" stroke-width="3"/>
+<rect x="199" y="0" width="22" height="236" rx="0" fill="#4B5563" stroke="none" stroke-width="3"/>
+<rect x="46" y="70" width="96" height="62" rx="0" fill="#D9A441" stroke="none" stroke-width="3"/>
+<rect x="90" y="132" width="8" height="104" rx="0" fill="#4B5563" stroke="none" stroke-width="3"/>
+<rect x="296" y="150" width="66" height="86" rx="0" fill="#6B7280" stroke="none" stroke-width="3"/>
+<rect x="290" y="142" width="78" height="14" rx="0" fill="#4B5563" stroke="none" stroke-width="3"/>
+<g transform="translate(210 250) scale(200)"><path d="M -0.0477 -0.0046 L -0.0614 -0.0015 A 0.021 0.021 0 0 1 -0.0786 -0.0388 L -0.0674 -0.0472 A 0.024 0.024 0 1 1 -0.0477 -0.0046 z" fill="#334155"/><path d="M 0.0674 -0.0472 L 0.0786 -0.0388 A 0.021 0.021 0 0 1 0.0614 -0.0015 L 0.0477 -0.0046 A 0.024 0.024 0 1 1 0.0674 -0.0472 z" fill="#334155"/><path d="M -0.0581 -0.7687 L -0.1112 -0.6319 A 0.0363 0.0363 0 0 1 -0.1801 -0.654 L -0.1436 -0.7962 A 0.045 0.045 0 1 1 -0.0581 -0.7687 z" fill="#6B86A8"/><path d="M -0.1091 -0.6403 L -0.1277 -0.4965 A 0.0275 0.0275 0 0 1 -0.1825 -0.5002 L -0.1812 -0.6453 A 0.0363 0.0363 0 1 1 -0.1091 -0.6403 z" fill="#6B86A8"/><path d="M -0.1361 -0.5015 L -0.1345 -0.4814 A 0.022 0.022 0 1 1 -0.1779 -0.4844 L -0.1736 -0.5041 A 0.019 0.019 0 0 1 -0.1361 -0.5015 z" fill="#A87F63"/><path d="M 0.1436 -0.7962 L 0.1801 -0.654 A 0.0363 0.0363 0 0 1 0.1112 -0.6319 L 0.0581 -0.7687 A 0.045 0.045 0 1 1 0.1436 -0.7962 z" fill="#6B86A8"/><path d="M 0.1812 -0.6453 L 0.1825 -0.5002 A 0.0275 0.0275 0 0 1 0.1277 -0.4965 L 0.1091 -0.6403 A 0.0363 0.0363 0 1 1 0.1812 -0.6453 z" fill="#6B86A8"/><path d="M 0.1736 -0.5041 L 0.1779 -0.4844 A 0.022 0.022 0 1 1 0.1345 -0.4814 L 0.1361 -0.5015 A 0.019 0.019 0 0 1 0.1736 -0.5041 z" fill="#A87F63"/><path d="M -.135 -0.8 C -.10 -0.6 -.13 -0.3 -.14 -0.06 Q 0 -0.03 .14 -0.06 C .13 -0.3 .10 -0.6 .135 -0.8 z" fill="#6B86A8"/><path d="M -.10 -0.825 C -.14 -0.82 -.14 -0.78 -.132 -0.74 L -.096 -0.52 Q -.094 -0.47 -.05 -0.47 L .05 -0.47 Q .094 -0.47 .096 -0.52 L .132 -0.74 C .14 -0.78 .14 -0.82 .10 -0.825 z" fill="#6B86A8"/><path d="M -0.032 -0.8 L -0.032 -0.88 A 0.032 0.032 0 0 1 0.032 -0.88 L 0.032 -0.8 A 0.032 0.032 0 1 1 -0.032 -0.8 z" fill="#A87F63"/><path d="M 0.0537 -0.9053 L 0.043 -0.8837 A 0.048 0.048 0 0 1 -0.043 -0.8837 L -0.0537 -0.9053 A 0.06 0.06 0 1 1 0.0537 -0.9053 z" fill="#A87F63"/><path d="M -.064 -0.915 C -.085 -1.01 -.03 -1.01 0 -1.01 C .03 -1.01 .085 -1.01 .064 -0.915 C .058 -0.955 .03 -0.962 -.01 -0.966 C -.035 -0.962 -.058 -0.95 -.064 -0.915 z" fill="#1F2937"/></g>
+</g>
+<rect x="0" y="0" width="420" height="280" rx="10" fill="none" stroke="#1F2937" stroke-width="4"/>
+</g>
+<g transform="translate(440 0)" >
+<g clip-path="url(#con-comp-09-clip2)">
+<rect x="0" y="0" width="420" height="280" rx="0" fill="#E3D6BC" stroke="none" stroke-width="3"/>
+<rect x="0" y="236" width="420" height="44" rx="0" fill="#CDBB98" stroke="none" stroke-width="3"/>
+<g transform="translate(210 250) scale(200)"><path d="M -0.0477 -0.0046 L -0.0614 -0.0015 A 0.021 0.021 0 0 1 -0.0786 -0.0388 L -0.0674 -0.0472 A 0.024 0.024 0 1 1 -0.0477 -0.0046 z" fill="#334155"/><path d="M 0.0674 -0.0472 L 0.0786 -0.0388 A 0.021 0.021 0 0 1 0.0614 -0.0015 L 0.0477 -0.0046 A 0.024 0.024 0 1 1 0.0674 -0.0472 z" fill="#334155"/><path d="M -0.0581 -0.7687 L -0.1112 -0.6319 A 0.0363 0.0363 0 0 1 -0.1801 -0.654 L -0.1436 -0.7962 A 0.045 0.045 0 1 1 -0.0581 -0.7687 z" fill="#6B86A8"/><path d="M -0.1091 -0.6403 L -0.1277 -0.4965 A 0.0275 0.0275 0 0 1 -0.1825 -0.5002 L -0.1812 -0.6453 A 0.0363 0.0363 0 1 1 -0.1091 -0.6403 z" fill="#6B86A8"/><path d="M -0.1361 -0.5015 L -0.1345 -0.4814 A 0.022 0.022 0 1 1 -0.1779 -0.4844 L -0.1736 -0.5041 A 0.019 0.019 0 0 1 -0.1361 -0.5015 z" fill="#A87F63"/><path d="M 0.1436 -0.7962 L 0.1801 -0.654 A 0.0363 0.0363 0 0 1 0.1112 -0.6319 L 0.0581 -0.7687 A 0.045 0.045 0 1 1 0.1436 -0.7962 z" fill="#6B86A8"/><path d="M 0.1812 -0.6453 L 0.1825 -0.5002 A 0.0275 0.0275 0 0 1 0.1277 -0.4965 L 0.1091 -0.6403 A 0.0363 0.0363 0 1 1 0.1812 -0.6453 z" fill="#6B86A8"/><path d="M 0.1736 -0.5041 L 0.1779 -0.4844 A 0.022 0.022 0 1 1 0.1345 -0.4814 L 0.1361 -0.5015 A 0.019 0.019 0 0 1 0.1736 -0.5041 z" fill="#A87F63"/><path d="M -.135 -0.8 C -.10 -0.6 -.13 -0.3 -.14 -0.06 Q 0 -0.03 .14 -0.06 C .13 -0.3 .10 -0.6 .135 -0.8 z" fill="#6B86A8"/><path d="M -.10 -0.825 C -.14 -0.82 -.14 -0.78 -.132 -0.74 L -.096 -0.52 Q -.094 -0.47 -.05 -0.47 L .05 -0.47 Q .094 -0.47 .096 -0.52 L .132 -0.74 C .14 -0.78 .14 -0.82 .10 -0.825 z" fill="#6B86A8"/><path d="M -0.032 -0.8 L -0.032 -0.88 A 0.032 0.032 0 0 1 0.032 -0.88 L 0.032 -0.8 A 0.032 0.032 0 1 1 -0.032 -0.8 z" fill="#A87F63"/><path d="M 0.0537 -0.9053 L 0.043 -0.8837 A 0.048 0.048 0 0 1 -0.043 -0.8837 L -0.0537 -0.9053 A 0.06 0.06 0 1 1 0.0537 -0.9053 z" fill="#A87F63"/><path d="M -.064 -0.915 C -.085 -1.01 -.03 -1.01 0 -1.01 C .03 -1.01 .085 -1.01 .064 -0.915 C .058 -0.955 .03 -0.962 -.01 -0.966 C -.035 -0.962 -.058 -0.95 -.064 -0.915 z" fill="#1F2937"/></g>
+</g>
+<rect x="0" y="0" width="420" height="280" rx="10" fill="none" stroke="#1F2937" stroke-width="4"/>
+</g>
+<circle cx="40" cy="316" r="22" fill="#6B7280" stroke="none" stroke-width="3"/>
+<line x1="32.1" y1="308.1" x2="47.9" y2="323.9" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="32.1" y1="323.9" x2="47.9" y2="308.1" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
+<text x="80" y="328" font-size="34" font-weight="700" fill="#111827" text-anchor="start">Pole and clutter</text>
+<circle cx="480" cy="316" r="22" fill="#047857" stroke="none" stroke-width="3"/>
+<path d="M470.1 316.4L477.8 324.4L490.6 308.5" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="520" y="328" font-size="34" font-weight="700" fill="#111827" text-anchor="start">Plain wall</text>
+<rect x="20" y="404" width="820" height="12" rx="0" fill="#D1D5DB" stroke="none" stroke-width="3"/>
+<text x="840" y="392" font-size="34" font-weight="500" fill="#6B7280" text-anchor="end">wall</text>
+<circle cx="330" cy="410" r="15" fill="#4B5563" stroke="none" stroke-width="3"/>
+<line x1="330" y1="650" x2="330" y2="428" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 10"/>
+<line x1="520" y1="650" x2="180.9" y2="418" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 10"/>
+<g transform="translate(330 520) rotate(180)"><ellipse cx="0" cy="0" rx="35" ry="16.8" fill="#6B86A8"/><circle cx="0" cy="0" r="14" fill="#A87F63" stroke="#FFFFFF" stroke-width="2"/></g>
+<g transform="translate(330 650) rotate(0)"><ellipse cx="0" cy="0" rx="38" ry="18.2" fill="#374151"/><path d="M-24.6842 3.757L-3.1544 -28.9979A5.32 5.32 0 0 0 -11.806 -35.1776L-35.8077 -4.1884A6.84 6.84 0 1 0 -24.6842 3.757zM35.8077 -4.1884L11.806 -35.1776A5.32 5.32 0 0 0 3.1544 -28.9979L24.6842 3.757A6.84 6.84 0 1 0 35.8077 -4.1884z" fill="#374151"/><rect x="-15.2" y="-42.6" width="30.4" height="12.2" rx="3" fill="#111827"/><rect x="-6.1" y="-50.2" width="12.2" height="9.1" fill="#111827"/><circle cx="0" cy="0" r="15.2" fill="#9CA3AF" stroke="#FFFFFF" stroke-width="2"/></g>
+<g transform="translate(520 650) rotate(0)"><ellipse cx="0" cy="0" rx="38" ry="18.2" fill="#374151"/><path d="M-24.6842 3.757L-3.1544 -28.9979A5.32 5.32 0 0 0 -11.806 -35.1776L-35.8077 -4.1884A6.84 6.84 0 1 0 -24.6842 3.757zM35.8077 -4.1884L11.806 -35.1776A5.32 5.32 0 0 0 3.1544 -28.9979L24.6842 3.757A6.84 6.84 0 1 0 35.8077 -4.1884z" fill="#374151"/><rect x="-15.2" y="-42.6" width="30.4" height="12.2" rx="3" fill="#111827"/><rect x="-6.1" y="-50.2" width="12.2" height="9.1" fill="#111827"/><circle cx="0" cy="0" r="15.2" fill="#9CA3AF" stroke="#FFFFFF" stroke-width="2"/></g>
+<circle cx="250" cy="650" r="22" fill="#6B7280" stroke="none" stroke-width="3"/>
+<line x1="242.1" y1="642.1" x2="257.9" y2="657.9" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="242.1" y1="657.9" x2="257.9" y2="642.1" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
+<circle cx="600" cy="650" r="22" fill="#047857" stroke="none" stroke-width="3"/>
+<path d="M590.1 650.4L597.8 658.4L610.6 642.5" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="390" y1="660" x2="447.4" y2="660" stroke="#1F2937" stroke-width="4" stroke-linecap="butt"/>
+<path d="M460 660L442 669L442 651z" fill="#1F2937" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="425" y="696" font-size="34" font-weight="700" fill="#111827" text-anchor="middle">one step</text>
+<text x="430" y="756" font-size="36" font-weight="500" fill="#111827" text-anchor="middle">Take one step to the side.</text>
+</svg>

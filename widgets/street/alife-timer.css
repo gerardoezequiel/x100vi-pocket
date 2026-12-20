@@ -1,0 +1,21 @@
+.alifetimer{margin:0 0 12px}
+.alifetimer-sit{margin:0 0 10px;padding:14px;border-radius:var(--r,12px);background:var(--s2,#262421);color:var(--ink,#F1ECE2);font-size:18px;line-height:1.35;min-height:72px}
+.alifetimer-meta{display:flex;justify-content:space-between;color:var(--mute,#ABA498);font-size:16px;margin:0 0 6px}
+.alifetimer-bar{height:8px;border-radius:4px;background:var(--s3,#302D29);overflow:hidden;margin:0 0 12px}
+.alifetimer-fill{height:100%;width:100%;background:var(--ink,#F1ECE2);transform-origin:left center;transform:scaleX(1)}
+.alifetimer-fill.is-low{background:var(--E,#BE123C)}
+.alifetimer-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.alifetimer-lab{flex:0 0 100%;font-size:16px;color:var(--mute,#ABA498)}
+.alifetimer-opts{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.alifetimer-opt{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line,#4A453F);background:var(--s1,#1B1A18);color:var(--ink,#F1ECE2);font:600 16px var(--font,sans-serif);cursor:pointer}
+.alifetimer-opt[aria-pressed=true]{background:var(--ink,#F1ECE2);color:var(--bg,#121110)}
+.alifetimer-opt.is-right{border-color:var(--ok,#7FC79A);color:var(--ok,#7FC79A)}
+.alifetimer-opt.is-wrong{border-color:var(--E,#BE123C)}
+.alifetimer-btns{display:flex;gap:8px;margin:12px 0 0}
+.alifetimer-btns button{flex:1;min-height:48px;border-radius:10px;border:1px solid var(--line,#4A453F);background:var(--s2,#262421);color:var(--ink,#F1ECE2);font:600 16px var(--font,sans-serif);cursor:pointer}
+.alifetimer-btns button.primary{background:var(--ink,#F1ECE2);color:var(--bg,#121110)}
+.alifetimer-ans{margin:10px 0 0;padding:12px;border-radius:var(--r,12px);background:var(--okbg,#1F2B23);color:var(--ink,#F1ECE2);font-size:16px;line-height:1.5}
+.alifetimer-result{padding:16px;border-radius:var(--r,12px);background:var(--s2,#262421);color:var(--ink,#F1ECE2);text-align:center}
+.alifetimer-result b{display:block;font-size:28px;margin:4px 0}
+.alifetimer-result.is-pass{background:var(--okbg,#1F2B23)}
+.alifetimer-best{color:var(--mute,#ABA498);font-size:16px}
