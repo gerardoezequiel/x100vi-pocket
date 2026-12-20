@@ -1,0 +1,1025 @@
+{
+ "intro": {
+  "title": "One card a day, one theme, ten minutes at night",
+  "steps": [
+   "Morning. Pick the card for where you are: Essaouira 1 to 3, Marrakesh 4 to 9, Toubkal 10 to 12. Set its A, L, I, F, E row.",
+   "Walk. Follow the one rule; ignore other photos.",
+   "Evening. Ten minutes: tick the tracker, keep three photos, pick one for your series."
+  ],
+  "key": "One rule, one walk, three keepers.",
+  "line": "One theme for the whole trip: add a photo whenever a card allows, up to nine or twelve. Bingo runs all trip: tick a square when you spot it.",
+  "try": "One drill before each card (a to e first). Short trip: cards 1, 4, 7, 10 only."
+ },
+ "missions": [
+  {
+   "n": 1,
+   "title": "Blue and white",
+   "city": "Essaouira",
+   "chapter": "Essaouira: challenges 1 to 3",
+   "place": "essaouira-port",
+   "place_name": "Essaouira port",
+   "life": {
+    "A": "f/8",
+    "L": "C5",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "+2/3 to +1"
+   },
+   "goal": "ten frames of the town's blue and white.",
+   "rules": "both colours each frame: boats, doors, walls. C2 is stronger: same dial, one click back if a wall blinks.",
+   "pass": "ten frames, one with a person.",
+   "stretch": "Series theme 3 Blue and ochre: frame 1 (Opener: a blue wall), frame 2 (Wide: street, one colour), frame 3 (Middle: person in blue).",
+   "stretch_ref": {
+    "theme": 3,
+    "slots": [
+     1,
+     2,
+     3
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 2,
+   "title": "The peak in the wind",
+   "city": "Essaouira",
+   "chapter": "Essaouira: challenges 1 to 3",
+   "place": "essaouira-beach",
+   "place_name": "Essaouira beach",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO3",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "the high point of a movement: gull, kite, wave.",
+   "rules": "something moves in every frame. Press a little early.",
+   "pass": "three frames at the peak.",
+   "stretch": "Series theme 6 Wind: frame 4 (Detail: scarf or flag), frame 9 (Closer: gull in the air).",
+   "stretch_ref": {
+    "theme": 6,
+    "slots": [
+     4,
+     9
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 3,
+   "title": "Silhouettes at sunset",
+   "city": "Essaouira",
+   "chapter": "Essaouira: challenges 1 to 3",
+   "place": "essaouira-ramparts",
+   "place_name": "Essaouira ramparts",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "-1 or lower"
+   },
+   "goal": "dark figures on bright sky.",
+   "rules": "ramparts or beach, dial -1 or lower (the Strong sun row says 0; this is the exception). Legs apart.",
+   "pass": "two clean outlines.",
+   "stretch": "One outline with a gesture at its peak: bingo 5 (A silhouette) and 21 (A gesture at its peak) in one frame.",
+   "stretch_ref": {
+    "bingo": [
+     5,
+     21
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 4,
+   "title": "One step closer",
+   "city": "Marrakesh",
+   "chapter": "Marrakesh by day: challenges 4 to 6",
+   "place": "marrakesh-souks",
+   "place_name": "Marrakesh souks",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 1.5 m",
+    "E": "0"
+   },
+   "goal": "nobody further than 2.5 m.",
+   "rules": "point at your feet, press AEL/AFL (1.5 m). Faces close up: smile, then ask or lower the camera. Never block the way.",
+   "pass": "ten photos, a person fills half the frame height.",
+   "stretch": "Bingo 20 (From knee height), still with nobody further than 2.5 m.",
+   "stretch_ref": {
+    "bingo": [
+     20
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 5,
+   "title": "Frames of the medina",
+   "city": "Marrakesh",
+   "chapter": "Marrakesh by day: challenges 4 to 6",
+   "place": "marrakesh-medina",
+   "place_name": "Marrakesh medina",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "arches and doors, each with a person inside.",
+   "rules": "frame first, then wait. Never near guarded buildings.",
+   "pass": "ten frames, ten people.",
+   "stretch": "Series theme 1 Thresholds and doors: frame 3 (Middle: person in a door), frame 5 (Person: a yes, in a door).",
+   "stretch_ref": {
+    "theme": 1,
+    "slots": [
+     3,
+     5
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 6,
+   "title": "Shadows only",
+   "city": "Marrakesh",
+   "chapter": "Marrakesh by day: challenges 4 to 6",
+   "place": "marrakesh-medina",
+   "place_name": "Marrakesh medina",
+   "life": {
+    "A": "f/8",
+    "L": "C4",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "the shadow is the subject.",
+   "rules": "C4. One click below your usual C4 start deepens shadows (opinion). Walk in shade; watch where the sun hits the wall.",
+   "pass": "shadow seen before person.",
+   "stretch": "Series theme 4 Light and shade: frame 4 (Detail: shadow on a wall), frame 6 (Abstract: stripes of light).",
+   "stretch_ref": {
+    "theme": 4,
+    "slots": [
+     4,
+     6
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 7,
+   "title": "Hands at work",
+   "city": "Marrakesh",
+   "chapter": "Souks and night: challenges 7 to 9",
+   "place": "marrakesh-souks",
+   "place_name": "Marrakesh souks",
+   "life": {
+    "A": "f/2",
+    "L": "C3",
+    "I": "AUTO2",
+    "F": "S",
+    "E": "0"
+   },
+   "goal": "hands only: bread, leather, tea.",
+   "rules": "ask first; workplaces need a yes. C1 if very dark.",
+   "pass": "six crafts, six yeses.",
+   "stretch": "Series theme 2 Hands at work: frame 3 (Middle: hands, a tool), frame 4 (Detail: tea poured high), frame 5 (Person: the maker, a yes).",
+   "stretch_ref": {
+    "theme": 2,
+    "slots": [
+     3,
+     4,
+     5
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 8,
+   "title": "One lamp, one face",
+   "city": "Marrakesh",
+   "chapter": "Souks and night: challenges 7 to 9",
+   "place": "jemaa-el-fnaa",
+   "place_name": "Jemaa el-Fnaa",
+   "life": {
+    "A": "f/2",
+    "L": "C1",
+    "I": "AUTO2",
+    "F": "S",
+    "E": "0"
+   },
+   "goal": "one lit face, dark all round.",
+   "rules": "agree with performers first; they expect money. Skip animal acts; strap on wrist, bag in front.",
+   "pass": "sharp eyes, dark behind.",
+   "stretch": "Series theme 8 Night lamps: frame 3 (Middle: stall, one lamp), frame 5 (Person: a yes, one lamp).",
+   "stretch_ref": {
+    "theme": 8,
+    "slots": [
+     3,
+     5
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 9,
+   "title": "One roll",
+   "city": "Marrakesh",
+   "chapter": "Souks and night: challenges 7 to 9",
+   "place": "marrakesh-medina",
+   "place_name": "Marrakesh medina",
+   "life": {
+    "A": "f/8",
+    "L": "C4",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "a day like film.",
+   "rules": "36 frames, one look (C4, black and white; exposure per row), no reviewing until evening; delete at once only if someone minds. 36 is the limit.",
+   "pass": "36 frames, five keepers.",
+   "stretch": "That evening, pick the photo of the day from the roll and write one sentence on why.",
+   "stretch_ref": {
+    "lesson": "editing"
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 10,
+   "title": "Small person, big place",
+   "city": "Toubkal",
+   "chapter": "Toubkal and Imlil: challenges 10 to 12",
+   "place": "toubkal-trail",
+   "place_name": "Imlil to Toubkal",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3.5 m",
+    "E": "+2/3"
+   },
+   "goal": "a tiny figure in a huge scene.",
+   "rules": "snow or slope behind. At f/8, 3.5 m is sharp from about 1.8 m to the horizon.",
+   "pass": "figure under a tenth of the frame.",
+   "stretch": "Series theme 7 Above the snowline: frame 2 (Wide: valley, one figure), frame 3 (Middle: group on a ridge).",
+   "stretch_ref": {
+    "theme": 7,
+    "slots": [
+     2,
+     3
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 11,
+   "title": "Tracks and lines",
+   "city": "Toubkal",
+   "chapter": "Toubkal and Imlil: challenges 10 to 12",
+   "place": "toubkal-trail",
+   "place_name": "Imlil to Toubkal",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3.5 m",
+    "E": "+2/3"
+   },
+   "goal": "footprints, ridges, paths that end at a person.",
+   "rules": "stop, then shoot; stay with the guide and group. C4 for harder black and white, also +2/3.",
+   "pass": "one line ending at a figure.",
+   "stretch": "Series theme 7 Above the snowline: frame 6 (Abstract: tracks in snow).",
+   "stretch_ref": {
+    "theme": 7,
+    "slots": [
+     6
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 12,
+   "title": "Three yeses",
+   "city": "Toubkal",
+   "chapter": "Toubkal and Imlil: challenges 10 to 12",
+   "place": "imlil",
+   "place_name": "Imlil",
+   "life": {
+    "A": "f/4",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "C, Fn2",
+    "E": "0"
+   },
+   "goal": "three adult portraits.",
+   "rules": "ask, shoot, show it. Fn2 turns face detection on (screen or electronic finder). Adults only; ask your guide for \"may I?\"",
+   "pass": "three yeses.",
+   "stretch": "Bingo 12 (A laugh after a yes): one of the three yeses ends in a laugh.",
+   "stretch_ref": {
+    "bingo": [
+     12
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  }
+ ],
+ "eye_drills": [
+  {
+   "id": "a",
+   "title": "Five before one",
+   "text": "See five possible photos before you lift the camera once. Say each aloud: what and why.",
+   "time": "Two minutes.",
+   "done": "one of five chosen.",
+   "camera": false
+  },
+  {
+   "id": "b",
+   "title": "Finger frame",
+   "text": "Hands in an L, opposite corners, at arm length. The picture is as wide as you are far: move your feet to fit more.",
+   "time": "One minute.",
+   "done": "three scenes framed by walking, one checked by photo.",
+   "camera": false
+  },
+  {
+   "id": "c",
+   "title": "Clean edges",
+   "text": "Frame a scene in your L hands; nothing cuts through a head or hand.",
+   "time": "Three minutes.",
+   "done": "five scenes.",
+   "camera": false
+  },
+  {
+   "id": "d",
+   "title": "Where is the light",
+   "text": "Sun in front, beside or behind you? Find where the shade ends. Behind is flat, beside gives shape, in front outline.",
+   "time": "Two minutes.",
+   "done": "five places named.",
+   "camera": false
+  },
+  {
+   "id": "e",
+   "title": "Colour count",
+   "text": "Pick a colour, such as blue, and count what has it in one view.",
+   "time": "Two minutes.",
+   "done": "ten of one colour.",
+   "camera": false
+  },
+  {
+   "id": "f",
+   "title": "One scene ten ways",
+   "text": "Stay put: high, low, near, far, left, right, through something, vertical, with a person, without.",
+   "time": "Ten minutes.",
+   "done": "ten frames.",
+   "camera": true
+  },
+  {
+   "id": "g",
+   "title": "Stage and actor",
+   "text": "Choose a frame with good light. Shoot when someone steps in. Keep people small; if anyone minds, smile, lower the camera, leave.",
+   "time": "Ten minutes.",
+   "done": "three people, one stage.",
+   "camera": true,
+   "series": "Series theme 5 Waiting: frames 2 and 5."
+  },
+  {
+   "id": "h",
+   "title": "Light hunt",
+   "text": "Twenty frames of light only: a patch, a beam, a shadow edge. Dial minus if it is bright.",
+   "time": "Fifteen minutes.",
+   "done": "twenty frames.",
+   "camera": true
+  },
+  {
+   "id": "i",
+   "title": "Colour hunt",
+   "text": "The same colour twice in one frame: a blue door and a blue shirt.",
+   "time": "Fifteen minutes.",
+   "done": "three pairs.",
+   "camera": true
+  },
+  {
+   "id": "j",
+   "title": "Ten-second focus",
+   "text": "Guess the distance to a wall, press AEL/AFL, read the white line; pace to check.",
+   "time": "Ten seconds a go.",
+   "done": "three guesses within half a metre.",
+   "camera": true
+  }
+ ],
+ "bingo": [
+  {
+   "n": 1,
+   "text": "A cat in a doorway"
+  },
+  {
+   "n": 2,
+   "text": "A blue door"
+  },
+  {
+   "n": 3,
+   "text": "Hands pouring tea"
+  },
+  {
+   "n": 4,
+   "text": "A reflection"
+  },
+  {
+   "n": 5,
+   "text": "A silhouette"
+  },
+  {
+   "n": 6,
+   "text": "A shadow on a wall"
+  },
+  {
+   "n": 7,
+   "text": "Someone in an arch"
+  },
+  {
+   "n": 8,
+   "text": "A mule or donkey cart"
+  },
+  {
+   "n": 9,
+   "text": "Layers: near, middle, far"
+  },
+  {
+   "n": 10,
+   "text": "A gull"
+  },
+  {
+   "n": 11,
+   "text": "Smoke under a lamp"
+  },
+  {
+   "n": 12,
+   "text": "A laugh after a yes"
+  },
+  {
+   "n": 0,
+   "text": "Free: your favourite photo of the day",
+   "free": true
+  },
+  {
+   "n": 13,
+   "text": "A pile of spices"
+  },
+  {
+   "n": 14,
+   "text": "Writing on a wall"
+  },
+  {
+   "n": 15,
+   "text": "One person in a huge space"
+  },
+  {
+   "n": 16,
+   "text": "Tracks in snow"
+  },
+  {
+   "n": 17,
+   "text": "A door knocker"
+  },
+  {
+   "n": 18,
+   "text": "Two things that do not belong"
+  },
+  {
+   "n": 19,
+   "text": "Same colour twice"
+  },
+  {
+   "n": 20,
+   "text": "From knee height"
+  },
+  {
+   "n": 21,
+   "text": "A gesture at its peak"
+  },
+  {
+   "n": 22,
+   "text": "Old and new"
+  },
+  {
+   "n": 23,
+   "text": "Steam or dust in light"
+  },
+  {
+   "n": 24,
+   "text": "A hand on a wall"
+  }
+ ],
+ "bingo_rules": [
+  "One photo per square. Five in a line wins a mint tea (opinion).",
+  "Lines count in any direction. People squares need a yes first, and none is about children. Mosques, police, military sites and palaces are never a square. Swap any square your trip cannot give."
+ ],
+ "series": {
+  "rules": [
+   "One look. Pick one look (C1 to C7) for the whole set, so colours match.",
+   "One aperture. Keep f/8 all through. Mixing places? Use C1 and f/8. Night lamps and Hands are f/2 sets; keep them apart from day frames.",
+   "One framing habit. Same height, level horizon, all landscape or all portrait."
+  ],
+  "themes": [
+   {
+    "n": 1,
+    "name": "Thresholds and doors",
+    "row": "Day row",
+    "intro": "Every door is a stage: Essaouira blue, Marrakesh carved, Imlil from the path. Skip mosques and guarded gates.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "one door, flat"
+     },
+     {
+      "role": "Wide",
+      "text": "lane of doors"
+     },
+     {
+      "role": "Middle",
+      "text": "person in a door"
+     },
+     {
+      "role": "Detail",
+      "text": "a knocker"
+     },
+     {
+      "role": "Person",
+      "text": "a yes, in a door"
+     },
+     {
+      "role": "Abstract",
+      "text": "peeling paint"
+     },
+     {
+      "role": "Middle",
+      "text": "door and cat"
+     },
+     {
+      "role": "Detail",
+      "text": "two odd doors"
+     },
+     {
+      "role": "Closer",
+      "text": "open, light behind"
+     }
+    ],
+    "rules": "Cards: 5 feeds slots 3 and 5. Same distance for every door.",
+    "feeds": {
+     "5": [
+      3,
+      5
+     ]
+    }
+   },
+   {
+    "n": 2,
+    "name": "Hands at work",
+    "row": "Souk row",
+    "intro": "A trade shows in the hands, no face needed. Essaouira nets, Marrakesh tea, leather, spices. Ask first. Buying something, then shooting, is polite (opinion).",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "stall in the lane"
+     },
+     {
+      "role": "Wide",
+      "text": "whole workshop"
+     },
+     {
+      "role": "Middle",
+      "text": "hands, a tool"
+     },
+     {
+      "role": "Detail",
+      "text": "tea poured high"
+     },
+     {
+      "role": "Person",
+      "text": "the maker, a yes"
+     },
+     {
+      "role": "Abstract",
+      "text": "pile of one thing"
+     },
+     {
+      "role": "Middle",
+      "text": "tools resting"
+     },
+     {
+      "role": "Detail",
+      "text": "two pairs of hands"
+     },
+     {
+      "role": "Closer",
+      "text": "finished piece"
+     }
+    ],
+    "rules": "Cards: 7 feeds slots 3 to 5. Daylight: use the Day row. Hands, not faces.",
+    "feeds": {
+     "7": [
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   {
+    "n": 3,
+    "name": "Blue and ochre",
+    "row": "Coast row",
+    "intro": "Sea blue and warm ochre; both in one frame. Essaouira boats and shutters; Marrakesh ochre walls (Strong sun row there).",
+    "life": {
+     "A": "f/8",
+     "L": "C5",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3 to +1"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "a blue wall"
+     },
+     {
+      "role": "Wide",
+      "text": "street, one colour"
+     },
+     {
+      "role": "Middle",
+      "text": "person in blue"
+     },
+     {
+      "role": "Detail",
+      "text": "paint, a tile"
+     },
+     {
+      "role": "Person",
+      "text": "a yes, in blue"
+     },
+     {
+      "role": "Abstract",
+      "text": "blue and ochre"
+     },
+     {
+      "role": "Middle",
+      "text": "sky as a stripe"
+     },
+     {
+      "role": "Detail",
+      "text": "same colour twice"
+     },
+     {
+      "role": "Closer",
+      "text": "faded patch"
+     }
+    ],
+    "rules": "Cards: 1 feeds slots 1 to 3. C2 for stronger colour; one colour mood.",
+    "feeds": {
+     "1": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "n": 4,
+    "name": "Light and shade",
+    "row": "Strong sun row",
+    "intro": "Wait for the light patch, then the person. Essaouira ramparts at low sun, Marrakesh lanes, shadows on snow.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "sun patch on a wall"
+     },
+     {
+      "role": "Wide",
+      "text": "street, half shade"
+     },
+     {
+      "role": "Middle",
+      "text": "person enters light"
+     },
+     {
+      "role": "Detail",
+      "text": "shadow on a wall"
+     },
+     {
+      "role": "Person",
+      "text": "lit face, a yes"
+     },
+     {
+      "role": "Abstract",
+      "text": "stripes of light"
+     },
+     {
+      "role": "Middle",
+      "text": "bright doorway"
+     },
+     {
+      "role": "Detail",
+      "text": "shadow walking"
+     },
+     {
+      "role": "Closer",
+      "text": "a silhouette"
+     }
+    ],
+    "rules": "Cards: 6 feeds slots 4 and 6. C4 when shadow is the subject; silhouette: dial -1 or lower.",
+    "feeds": {
+     "6": [
+      4,
+      6
+     ]
+    }
+   },
+   {
+    "n": 5,
+    "name": "Waiting",
+    "row": "Day row",
+    "intro": "Everyone waits, so pictures are calm: harbour wall, shop steps, tea stops, the group resting.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "an empty bench"
+     },
+     {
+      "role": "Wide",
+      "text": "square, one person"
+     },
+     {
+      "role": "Middle",
+      "text": "someone seated"
+     },
+     {
+      "role": "Detail",
+      "text": "hands, a glass"
+     },
+     {
+      "role": "Person",
+      "text": "a yes, waiting"
+     },
+     {
+      "role": "Abstract",
+      "text": "a moving shadow"
+     },
+     {
+      "role": "Middle",
+      "text": "boots and feet"
+     },
+     {
+      "role": "Detail",
+      "text": "same pose, two"
+     },
+     {
+      "role": "Closer",
+      "text": "empty chair"
+     }
+    ],
+    "rules": "Cards: drill g feeds slots 2 and 5. C4 also fits; shoot level.",
+    "feeds": {
+     "drill g": [
+      2,
+      5
+     ]
+    }
+   },
+   {
+    "n": 6,
+    "name": "Wind",
+    "row": "Fast row",
+    "intro": "Show wind in what moves: washing, sand, scarves, gulls. Essaouira beach and ramparts. Sand and spray: in the manual, Keep the camera alive.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO3",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "sand blown flat"
+     },
+     {
+      "role": "Wide",
+      "text": "the wide beach"
+     },
+     {
+      "role": "Middle",
+      "text": "person leaning in"
+     },
+     {
+      "role": "Detail",
+      "text": "scarf or flag"
+     },
+     {
+      "role": "Person",
+      "text": "a yes, hair moving"
+     },
+     {
+      "role": "Abstract",
+      "text": "lines in sand"
+     },
+     {
+      "role": "Middle",
+      "text": "spray on rocks"
+     },
+     {
+      "role": "Detail",
+      "text": "calm, after wind"
+     },
+     {
+      "role": "Closer",
+      "text": "gull in the air"
+     }
+    ],
+    "rules": "Cards: 2 feeds slots 4 and 9. Press a little early, so something moves.",
+    "feeds": {
+     "2": [
+      4,
+      9
+     ]
+    }
+   },
+   {
+    "n": 7,
+    "name": "Above the snowline",
+    "row": "Snow row",
+    "intro": "Small people, huge slopes, one white world. Toubkal and Imlil. Stop first, then shoot; stay with the group and guide.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3.5 m",
+     "E": "+2/3"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "boots, trail start"
+     },
+     {
+      "role": "Wide",
+      "text": "valley, one figure"
+     },
+     {
+      "role": "Middle",
+      "text": "group on a ridge"
+     },
+     {
+      "role": "Detail",
+      "text": "glove on a pole"
+     },
+     {
+      "role": "Person",
+      "text": "a yes, in scarf"
+     },
+     {
+      "role": "Abstract",
+      "text": "tracks in snow"
+     },
+     {
+      "role": "Middle",
+      "text": "ice and shadow"
+     },
+     {
+      "role": "Detail",
+      "text": "last light, peak"
+     },
+     {
+      "role": "Closer",
+      "text": "mule on the track"
+     }
+    ],
+    "rules": "Cards: 10 and 11 feed slots 2, 3, 6. C4 for harder black and white, also +2/3; grey snow more plus.",
+    "feeds": {
+     "10": [
+      2,
+      3,
+      6
+     ],
+     "11": [
+      2,
+      3,
+      6
+     ]
+    }
+   },
+   {
+    "n": 8,
+    "name": "Night lamps",
+    "row": "Night row",
+    "intro": "One lamp, one face. Marrakesh: Jemaa el-Fnaa, lantern stalls. Agree with performers first; they expect money. Skip animal acts; bag in front.",
+    "life": {
+     "A": "f/2",
+     "L": "C1",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "shots": [
+     {
+      "role": "Opener",
+      "text": "first lamp lit"
+     },
+     {
+      "role": "Wide",
+      "text": "square of lamps"
+     },
+     {
+      "role": "Middle",
+      "text": "stall, one lamp"
+     },
+     {
+      "role": "Detail",
+      "text": "smoke in light"
+     },
+     {
+      "role": "Person",
+      "text": "a yes, one lamp"
+     },
+     {
+      "role": "Abstract",
+      "text": "light in a glass"
+     },
+     {
+      "role": "Middle",
+      "text": "lamp, close"
+     },
+     {
+      "role": "Detail",
+      "text": "lit door, dark lane"
+     },
+     {
+      "role": "Closer",
+      "text": "last lamp left"
+     }
+    ],
+    "rules": "Cards: 8 feeds slots 3 and 5. C6 gives green; dial -1/3 to -2/3.",
+    "feeds": {
+     "8": [
+      3,
+      5
+     ]
+    }
+   }
+  ]
+ },
+ "places": {
+  "essaouira-port": "Essaouira port",
+  "essaouira-ramparts": "Essaouira ramparts",
+  "essaouira-beach": "Essaouira beach",
+  "essaouira-medina": "Essaouira medina",
+  "marrakesh-medina": "Marrakesh medina",
+  "marrakesh-souks": "Marrakesh souks",
+  "jemaa-el-fnaa": "Jemaa el-Fnaa",
+  "imlil": "Imlil",
+  "toubkal-trail": "Imlil to Toubkal"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "rows": [
+  {
+   "situation": "Daytime street",
+   "A": "f/8",
+   "L": "C1",
+   "I": "AUTO1",
+   "F": "M",
+   "E": "0"
+  },
+  {
+   "situation": "Strong sun",
+   "A": "f/8",
+   "L": "C2",
+   "I": "AUTO1",
+   "F": "M",
+   "E": "0"
+  },
+  {
+   "situation": "Snow",
+   "A": "f/8",
+   "L": "C2 (C4 for harder contrast in black and white); dial at +2/3 on snow with either",
+   "I": "AUTO1",
+   "F": "M",
+   "E": "+2/3"
+  },
+  {
+   "situation": "Coast",
+   "A": "f/8",
+   "L": "C5 (C2 for stronger colour)",
+   "I": "AUTO1",
+   "F": "M",
+   "E": "+2/3 to +1"
+  },
+  {
+   "situation": "Souk, people still",
+   "A": "f/2",
+   "L": "C3 (C1 where very dark)",
+   "I": "AUTO2",
+   "F": "S",
+   "E": "0"
+  },
+  {
+   "situation": "Night, people still",
+   "A": "f/2",
+   "L": "C1 (C6 for the green night look)",
+   "I": "AUTO2",
+   "F": "S",
+   "E": "0 (C6: -1/3 to -2/3)"
+  },
+  {
+   "situation": "Dark, people moving",
+   "A": "f/2",
+   "L": "C1",
+   "I": "AUTO1",
+   "F": "S",
+   "E": "0"
+  },
+  {
+   "situation": "Fast, daylight",
+   "A": "f/8",
+   "L": "C1",
+   "I": "AUTO3",
+   "F": "M",
+   "E": "0"
+  },
+  {
+   "situation": "One person",
+   "A": "f/4 by day, f/2 in the dark",
+   "L": "C1",
+   "I": "AUTO1",
+   "F": "C, with Fn2",
+   "E": "0"
+  }
+ ],
+ "bw": "For black and white use C4 in any row. Snow was f/11 in the older guide; f/8 is the new advice because f/11 loses sharpness. Expert note only: f/11 keeps the mechanical shutter working in extreme light.",
+ "four_ways": "Four ways to shoot: 1 Instant (M, f/8, focus at 3 m once, then just shoot). 2 People (C, f/4 or f/2, Fn2, 3x3 or 5x5 zone, electronic finder or screen, keep half-pressing). 3 Semi-manual (shutter dial 250, or 500 for fast movement, ISO stays on A, exposure dial still works; not in full sun, photos come out too bright). 4 Full manual in steady sun with C2: 1/1000, f/8, ISO 250.",
+ "pocket_notes": [
+  "M: thumb on AEL/AFL once at 3 m, sharp from about 1.6 m to 18 m or more. Close crowd: 1.5 m. S: finger, half-press. C: hold the half-press. L: Fn1. I: press the rear dial (test it first). Black and white: C4 in any row.",
+  "Too dark: dial to plus. Blinking: dial to minus. Woke up: AEL/AFL again.",
+  "Lost? Both dials on A. f/8, C1, AUTO1, switch on M, dial 0, thumb at 3 m.",
+  "Before you leave: battery full, f/8, C1, AUTO1, switch on M, dial 0."
+ ]
+}

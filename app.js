@@ -1,0 +1,707 @@
+'use strict';
+/* X100VI Pocket: one page, hash routing, all content from data/*.json. */
+(function () {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('xp:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('xp:' + k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
+  };
+  const view = $('#view');
+  const LETTERS = ['A', 'L', 'I', 'F', 'E'];
+  const CITIES = ['Essaouira', 'Marrakesh', 'Toubkal'];
+  const DECKS = [['all', 'All'], ['2', 'Codes'], ['3', 'Buttons'], ['4', 'ISO modes'], ['5', 'Zone focus'], ['6', 'Exposure'], ['7', 'Pictures'], ['8', 'Light'], ['9', 'People'], ['10', 'Fixes']];
+  const POINTS = { bingo: 2, line: 10, drill: 5, lesson: 2 };
+  const FILES = ['settings', 'starting-points', 'looks', 'missions', 'drills', 'tips', 'lessons', 'fixes', 'photos', 'meta', 'derive'];
+  let D = null;
+  let timer = null; // one running interval at most (quiz, find it)
+  const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+  // ------------------------------------------------------------ helpers
+  const slotOf = (t) => { const m = String(t || '').match(/C\d/); return m ? m[0] : ''; };
+  const lookBySlot = (slot) => D.looks.looks.find((l) => l.slot === slot);
+  const startRow = (name) => D.starts.rows.find((r) => r.situation === name);
+  const thing = (letter) => D.settings.alife.rows.find((x) => x.letter === letter) || { thing: letter, control: '', values: '' };
+  function splitParen(t) {
+    const m = String(t).match(/^([^(]*?)\s*\(([^)]*)\)(.*)$/);
+    return m ? { main: m[1].trim(), note: (m[2] + m[3]).trim() } : { main: String(t), note: '' };
+  }
+  const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+  const badge = (letter, sm) => `<span class="b ${esc(letter)}${sm ? ' sm' : ''}" aria-hidden="true">${esc(letter)}</span>`;
+  function strip(life, label) {
+    const cells = LETTERS.map((L) => `<div>${badge(L)}<span class="v">${esc(life[L])}</span></div>`).join('');
+    const aria = LETTERS.map((L) => `${thing(L).thing} ${life[L]}`).join(', ');
+    return `<div class="strip" role="img" aria-label="${esc((label ? label + ': ' : '') + aria)}">${cells}</div>`;
+  }
+  function photo(id, cls) {
+    const p = D.photos.photos[id];
+    return p ? `<img class="ph ${cls || ''}" src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy" decoding="async">` : '';
+  }
+  const dayKey = (d) => { d = d || new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const ticks = () => Object.assign({ ch: {}, st: {}, dr: {}, bingo: {}, ls: {}, dv: {} }, store.get('ticks', {}));
+  function setTick(kind, id, on) {
+    const t = ticks(); t[kind] = t[kind] || {};
+    if (on) t[kind][id] = true; else delete t[kind][id];
+    store.set('ticks', t);
+    if (on) activity();
+  }
+  const notes = () => store.get('notes', {});
+  function activity() { const d = store.get('days', {}); d[dayKey()] = true; store.set('days', d); }
+  function streak() {
+    const d = store.get('days', {});
+    const day = new Date();
+    if (!d[dayKey(day)]) day.setDate(day.getDate() - 1);
+    let n = 0;
+    while (d[dayKey(day)]) { n++; day.setDate(day.getDate() - 1); }
+    return n;
+  }
+  function bingoLines(on) {
+    const has = (r, c) => !!on[r * 5 + c] || !!(D.missions.bingo[r * 5 + c] || {}).free;
+    let n = 0;
+    for (let i = 0; i < 5; i++) {
+      let row = true, col = true;
+      for (let j = 0; j < 5; j++) { row = row && has(i, j); col = col && has(j, i); }
+      n += (row ? 1 : 0) + (col ? 1 : 0);
+    }
+    let d1 = true, d2 = true;
+    for (let i = 0; i < 5; i++) { d1 = d1 && has(i, i); d2 = d2 && has(i, 4 - i); }
+    return n + (d1 ? 1 : 0) + (d2 ? 1 : 0);
+  }
+  function points() {
+    const t = ticks();
+    let p = 0;
+    D.missions.missions.forEach((m) => { if (t.ch[m.n]) p += m.points; if (t.st[m.n]) p += m.stretch_points; });
+    p += Object.keys(t.dr).length * POINTS.drill;
+    p += Object.keys(t.bingo).filter((k) => D.missions.bingo[k] && !D.missions.bingo[k].free).length * POINTS.bingo;
+    p += bingoLines(t.bingo) * POINTS.line;
+    p += Object.keys(t.ls).length * POINTS.lesson;
+    p += Object.keys(t.dv).length * (D.derive ? D.derive.points : 0);
+    return p;
+  }
+  const scoreLine = () => { const s = streak(); return `<span class="pill">${points()} points</span> <span class="pill">${s} day${s === 1 ? '' : 's'} streak</span>`; };
+
+  // ------------------------------------------------------------ Today
+  const cityMissions = (city) => D.missions.missions.filter((c) => c.city === city);
+  const cityTips = (city) => D.tips.tips.filter((t) => !t.cities.length || t.cities.indexOf(city) >= 0);
+  function todayState(city) {
+    const all = store.get('today', {});
+    let st = all[city];
+    const chs = cityMissions(city), tips = cityTips(city);
+    if (!st || st.day !== dayKey() || st.ch >= chs.length || st.tip >= tips.length) {
+      const t = ticks().ch;
+      let ch = chs.findIndex((c) => !t[c.n]);
+      if (ch < 0) ch = Math.floor(Math.random() * chs.length);
+      st = { day: dayKey(), ch, tip: Math.floor(Math.random() * tips.length) };
+      all[city] = st; store.set('today', all);
+    }
+    return st;
+  }
+  function another(city) {
+    const all = store.get('today', {});
+    const st = todayState(city);
+    const n = cityMissions(city).length, m = cityTips(city).length;
+    st.ch = (st.ch + 1) % n;
+    st.tip = m > 1 ? (st.tip + 1 + Math.floor(Math.random() * (m - 1))) % m : 0;
+    all[city] = st; store.set('today', all);
+  }
+  function missionCard(c, headingId) {
+    const t = ticks();
+    const done = !!t.ch[c.n], sdone = !!t.st[c.n];
+    return `<p class="eyebrow">Mission ${c.n} of 12. ${esc(c.place_name)}</p>
+      <h2 id="${headingId}">${esc(c.title)}</h2>
+      ${strip(c.life, 'Settings for this mission')}
+      <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p>
+      <p><span class="lbl">Rules:</span> ${esc(c.rules)}</p>
+      <p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
+      <button type="button" class="full mt" data-tick="ch" data-id="${c.n}" aria-pressed="${done}">${done ? `Done, ${c.points} points. Tap to undo` : `Mark as done, ${c.points} points`}</button>
+      <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>
+      <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${sdone}">${sdone ? `Stretch done, ${c.stretch_points} points. Tap to undo` : `Stretch done, ${c.stretch_points} points`}</button>`;
+  }
+  function bindTicks(rerender) {
+    $$('[data-tick]').forEach((b) => b.addEventListener('click', () => {
+      setTick(b.dataset.tick, b.dataset.id, b.getAttribute('aria-pressed') !== 'true');
+      rerender();
+    }));
+  }
+  function renderToday() {
+    const city = store.get('city', 'Marrakesh');
+    const st = todayState(city);
+    const c = cityMissions(city)[st.ch];
+    const tip = cityTips(city)[st.tip];
+    const look = lookBySlot(slotOf(c.life.L));
+    view.innerHTML = `
+      <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
+      <p class="scores">${scoreLine()}</p>
+      <div class="seg" role="group" aria-label="Where are you today?">
+        ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
+      </div>
+      <figure>${photo(D.photos.city_photo[city], 'wide')}</figure>
+      <section class="card" aria-labelledby="m-title">${missionCard(c, 'm-title')}</section>
+      ${look ? `<section class="card">
+        <p class="eyebrow">The look to use</p>
+        <ul class="looklist"><li><a href="#/looks/${look.slot.toLowerCase()}">
+          <img src="${esc(look.img)}" alt="" width="76" height="96"><span><b>${esc(look.slot)} ${esc(look.name)}</b><br><span class="mute">${esc(look.best_for)}</span></span>
+        </a></li></ul>
+        <p class="note mt">Press Fn1, pick ${esc(look.slot)}, press MENU/OK.</p>
+      </section>` : ''}
+      ${renderTip(tip)}
+      <button type="button" class="primary full" id="another">Another one</button>
+      <a class="btn full mt" href="#/derive">Or go on a derive: a random walk</a>
+      <p class="note mt">${esc(D.starts.pocket_notes[2] || '')}</p>`;
+    $$('[data-city]').forEach((b) => b.addEventListener('click', () => { store.set('city', b.dataset.city); renderToday(); }));
+    $('#another').addEventListener('click', () => { another(city); renderToday(); window.scrollTo(0, 0); });
+    bindTicks(renderToday);
+    checkOffline();
+  }
+  function tipCaption(t) { const l = D.lessons.lessons.find((x) => x.id === t.id); return l && l.captions ? l.captions[t.photo] || '' : ''; }
+  function renderTip(t) {
+    if (!t) return '';
+    const read = t.read ? `<ul class="plain">${t.read.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="key${t.opinion ? ' opinion' : ''}">${esc(t.key)}</p>`;
+    return `<section class="card">
+      <p class="eyebrow">Tip</p>
+      <h2>${esc(t.title)}</h2>
+      ${t.photo ? `<figure>${photo(t.photo)}${tipCaption(t) ? `<figcaption>${esc(tipCaption(t))}</figcaption>` : ''}</figure>` : ''}
+      ${read}
+      ${t.why ? `<p>${esc(t.why)}</p>` : ''}
+      ${t.life ? strip(t.life, 'Settings for this tip') : ''}
+      ${t.watch ? `<p><span class="lbl">Watch:</span> ${esc(t.watch)}</p>` : ''}
+      ${t.do ? `<p class="note">${t.do_title ? esc(t.do_title) + '. ' : ''}${esc(t.do)}</p>` : ''}
+      <a class="btn full" href="#/lesson/${esc(t.id)}">Open the lesson</a>
+    </section>`;
+  }
+
+  // ------------------------------------------------------------ Pick
+  const LIGHT = [['day', 'Normal day'], ['sun', 'Strong sun'], ['snow', 'Snow'], ['coast', 'Coast'], ['souk', 'Souk, dim'], ['night', 'Night or dark']];
+  const MOVE = [['still', 'Still'], ['walk', 'Walking'], ['fast', 'Fast']];
+  const PEOPLE = [['street', 'Street, crowd'], ['one', 'One person']];
+  const LIGHT_ROW = { day: 'Daytime street', sun: 'Strong sun', snow: 'Snow', coast: 'Coast' };
+  function pickRows(p) {
+    const dark = p.light === 'souk' || p.light === 'night';
+    if (p.people === 'one') return { main: 'One person', also: null, dark };
+    if (dark) {
+      if (p.move === 'still') return { main: p.light === 'souk' ? 'Souk, people still' : 'Night, people still', also: null, dark };
+      return { main: 'Dark, people moving', also: null, dark };
+    }
+    if (p.move === 'fast') return { main: 'Fast, daylight', also: p.light === 'day' ? null : LIGHT_ROW[p.light], dark };
+    return { main: LIGHT_ROW[p.light], also: null, dark };
+  }
+  function focusText(mode) {
+    const s = thing('F').values.split('. ').find((x) => x.trim().charAt(0) === mode);
+    return s ? s.trim().replace(/\.$/, '') + '.' : '';
+  }
+  function renderPick() {
+    const p = store.get('pick', {});
+    const q = (key, title, opts) => `<h2>${title}</h2><div class="choices" role="group" aria-label="${esc(title)}">${opts.map(([v, l]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${p[key] === v}">${esc(l)}</button>`).join('')}</div>`;
+    let html = '<h1>Pick the settings</h1><p class="mute">Three taps: light, movement, people.</p>';
+    html += q('light', '1. What is the light?', LIGHT);
+    if (p.light) html += q('move', '2. How do people move?', MOVE);
+    if (p.light && p.move) html += q('people', '3. Who is in the photo?', PEOPLE);
+    if (p.light && p.move && p.people) html += pickResult(p);
+    html += `<hr><h2>All nine starting points</h2>${startsTable()}<p class="note">${esc(D.starts.bw.split('. ')[0])}.</p>`;
+    view.innerHTML = html;
+    $$('[data-k]').forEach((b) => b.addEventListener('click', () => {
+      const n = Object.assign({}, p); n[b.dataset.k] = b.dataset.v;
+      if (b.dataset.k === 'light') { delete n.move; delete n.people; }
+      if (b.dataset.k === 'move') delete n.people;
+      store.set('pick', n); renderPick();
+      const r = $('#result') || $$('.choices').pop();
+      if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }));
+    const again = $('#pick-again');
+    if (again) again.addEventListener('click', () => { store.set('pick', {}); renderPick(); window.scrollTo(0, 0); });
+  }
+  function pickResult(p) {
+    const r = pickRows(p);
+    const row = startRow(r.main);
+    if (!row) return '<p>Starting point not found.</p>';
+    const life = {}, nt = {};
+    LETTERS.forEach((L) => { const s = splitParen(row[L]); life[L] = s.main; nt[L] = s.note; });
+    if (r.main === 'One person') { life.A = r.dark ? 'f/2' : 'f/4'; nt.A = row.A; }
+    const look = lookBySlot(slotOf(life.L));
+    const iso = D.settings.iso.find((x) => x.mode === life.I);
+    const also = r.also ? startRow(r.also) : null;
+    const li = (L, val, body) => `<li>${badge(L)}<div><span class="mute">${esc(thing(L).thing)}</span><br><span class="val">${esc(val)}</span><br>${body}</div></li>`;
+    return `<section class="card" id="result" tabindex="-1">
+      <p class="eyebrow">Your starting point</p>
+      <h2>${esc(r.main)}</h2>
+      ${strip(life, r.main)}
+      <ul class="alist">
+        ${li('A', life.A, `<span class="note">${nt.A ? esc(/^f\//.test(nt.A) ? nt.A : cap(nt.A)) + '. ' : ''}${esc(thing('A').control)}.</span>`)}
+        ${li('L', life.L + (look ? ' ' + look.name : ''), `<span class="note">${look ? esc(look.best_for) + '. ' : ''}${nt.L ? 'Or: ' + esc(nt.L) + '. ' : ''}Fn1.</span>`)}
+        ${li('I', life.I, `<span class="note">${iso ? `Slowest shutter it aims for: ${esc(iso.slowest)}. Use: ${esc(iso.use)}. ` : ''}${esc(thing('I').control)}.</span>`)}
+        ${li('F', life.F, `<span class="note">${esc(focusText(life.F.trim().charAt(0)))} ${esc(thing('F').control)}.</span>`)}
+        ${li('E', life.E, `<span class="note">${nt.E ? esc(nt.E) + '. ' : ''}${esc(thing('E').control)}.</span>`)}
+      </ul>
+      ${look ? `<a class="btn full" href="#/looks/${look.slot.toLowerCase()}">Open look ${esc(look.slot)} ${esc(look.name)}</a>` : ''}
+      ${also ? `<p class="lbl mt">Also read the ${esc(also.situation)} row: look ${esc(splitParen(also.L).main)}, exposure dial ${esc(splitParen(also.E).main)}.</p>${strip(Object.fromEntries(LETTERS.map((L) => [L, splitParen(also[L]).main])), also.situation)}` : ''}
+      <p class="note">${esc(D.starts.bw.split('. ')[0])}. ${esc(D.settings.alife.leave_alone)}</p>
+      <button type="button" class="full" id="pick-again">Start again</button>
+    </section>`;
+  }
+  function startsTable() {
+    const fn = [];
+    const rows = D.starts.rows.map((r) => {
+      const life = {};
+      LETTERS.forEach((L) => {
+        const s = splitParen(r[L]);
+        const two = s.main.match(/^(f\/[\d.]+) by day, (f\/[\d.]+) in the dark$/);
+        if (two) { fn.push(`${r.situation}, ${L}: ${s.main}`); life[L] = `${two[1]} or ${two[2]} (${fn.length})`; return; }
+        life[L] = s.main;
+        if (s.note) { fn.push(`${r.situation}, ${L}: ${s.note}`); life[L] += ` (${fn.length})`; }
+      });
+      return `<li><p class="lbl">${esc(r.situation)}</p>${strip(life, r.situation)}</li>`;
+    }).join('');
+    return `<ul class="startlist">${rows}</ul><p class="lbl">Notes</p><ol class="note fn">${fn.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  }
+
+  // ------------------------------------------------------------ Looks
+  function renderLooks() {
+    view.innerHTML = `<h1>The seven looks</h1>
+      <p>${esc(thing('L').control)}: press it, pick a look, press MENU/OK.</p>
+      <p class="opinion">${esc(D.looks.opinion.replace('Opinion given to the user: ', 'Opinion: '))}</p>
+      <ul class="looklist">${D.looks.looks.map((l) => `<li><a href="#/looks/${l.slot.toLowerCase()}">
+        <img src="${esc(l.img)}" alt="" width="76" height="96" loading="lazy">
+        <span><b>${esc(l.slot)} ${esc(l.name)}</b><br><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span><br><span class="mute">${esc(l.best_for)}</span></span>
+      </a></li>`).join('')}</ul>
+      <p class="note">${esc(D.looks.sample_credit)}</p>`;
+  }
+  function renderLook(slot) {
+    const all = D.looks.looks;
+    const l = lookBySlot(slot.toUpperCase());
+    if (!l) { location.hash = '#/looks'; return; }
+    const rows = D.starts.rows.filter((r) => r.L.indexOf(l.slot) >= 0);
+    const ms = D.missions.missions.filter((c) => slotOf(c.life.L) === l.slot);
+    const i = all.indexOf(l);
+    const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
+    const c6 = l.slot === 'C6' ? ' Daylight here, so it turns blue: wrong light on purpose. It is made for lamps at night.' : '';
+    view.innerHTML = `<a class="back" href="#/looks">All looks</a>
+      <h1>${esc(l.slot)} ${esc(l.name)}</h1>
+      <p><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span></p>
+      <figure><img class="lookimg" src="${esc(l.img)}" alt="A grey stone church under a cloudy sky, developed in the camera with look ${esc(l.slot)}." width="667" height="1000">
+        <figcaption>Sample: one plain cloudy scene, developed in your camera with this look. It shows tint and contrast, not dynamic range.${c6}</figcaption></figure>
+      <section class="card">
+        <p class="eyebrow">When to use it</p>
+        <p class="key">${esc(l.best_for)}</p>
+        <p><span class="lbl">Exposure dial:</span> start with the value in your starting row (Pick).</p>
+        <p class="note">Recipe author's start, not your starting point: ${esc(l.dial_start)}.</p>
+        ${rows.length ? `<p class="lbl">Starting points that use it</p><ul class="plain">${rows.map((r) => `<li>${esc(r.situation)}: ${esc(r.L)}</li>`).join('')}</ul>` : ''}
+        ${ms.length ? `<p class="lbl">Missions that use it</p><ul class="plain">${ms.map((c) => `<li>${c.n} ${esc(c.title)} (${esc(c.city)})</li>`).join('')}</ul>` : ''}
+      </section>
+      <section class="card">
+        <p class="eyebrow">Stored in ${esc(l.slot)}</p>
+        <table><tbody>${l.values.map(([k, v]) => `<tr><td class="k">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table>
+        <p class="note mt">${esc(D.looks.same)}</p>
+        <p class="note">${esc(D.looks.shadow_sign.join(' ').replace(/^.*?(Positive shadow)/, '$1'))}</p>
+      </section>
+      <div class="row"><a class="btn" href="#/looks/${prev.slot.toLowerCase()}">${esc(prev.slot)}</a><a class="btn" href="#/looks/${next.slot.toLowerCase()}">${esc(next.slot)}</a></div>`;
+  }
+
+  // ------------------------------------------------------------ Trip (missions, drills, bingo)
+  function renderTrip() {
+    const tab = store.get('tripTab', 'ch');
+    const t = ticks();
+    const M = D.missions;
+    const nB = Object.keys(t.bingo).filter((k) => M.bingo[k] && !M.bingo[k].free).length;
+    const bar = (label, n, of) => `<div class="prog"><p><span>${label}</span><span>${n} of ${of}</span></p><progress max="${of}" value="${n}" aria-label="${label}: ${n} of ${of}"></progress></div>`;
+    let body = '';
+    if (tab === 'ch') {
+      const ci = M.intro;
+      body = `<details class="card"><summary class="lbl">How it works</summary><ul class="plain">${ci.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p class="key">${esc(ci.key)}</p><p class="note">${esc(ci.try)}</p></details>`;
+      CITIES.forEach((city) => {
+        body += `<h2>${city}</h2>`;
+        cityMissions(city).forEach((c) => {
+          body += item('ch', c.n, `<span class="n">${c.n}</span>${esc(c.title)}${t.st[c.n] ? ' <span class="star">plus stretch</span>' : ''}`, `<p class="note">${esc(c.place_name)}</p>${strip(c.life, c.title)}
+            <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p><p><span class="lbl">Rules:</span> ${esc(c.rules)}</p><p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
+            <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>
+            <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${!!t.st[c.n]}">${t.st[c.n] ? 'Stretch done. Tap to undo' : `Stretch done, ${c.stretch_points} points`}</button>`);
+        });
+      });
+    } else if (tab === 'dr') {
+      body = `<p class="note">${esc(M.intro.try)}</p><h2>Without the camera</h2>`;
+      M.eye_drills.forEach((d, i) => {
+        if (i === 5) body += '<h2>With the camera</h2>';
+        body += item('dr', d.id, `<span class="n">${esc(d.id)}</span>${esc(d.title)}`, `<p>${esc(d.text)}</p><p><span class="lbl">Time:</span> ${esc(d.time)}</p><p class="pass"><span class="lbl">Done when:</span> ${esc(d.done)}</p>${d.series ? `<p class="note">${esc(d.series)}</p>` : ''}`);
+      });
+    } else {
+      body = `<p class="key">Lines made: ${bingoLines(t.bingo)}</p><div class="bingo">${M.bingo.map((b, i) => `<button type="button" data-bingo="${i}" aria-pressed="${b.free || !!t.bingo[i]}" class="${b.free ? 'free' : ''}"${b.free ? ' disabled' : ''}>${b.free ? '' : `<span class="bn">${b.n}</span>`}${esc(b.text)}</button>`).join('')}</div>
+        ${M.bingo_rules.map((r) => `<p class="note">${esc(r)}</p>`).join('')}
+        <p class="note">Points: ${POINTS.bingo} a square, ${POINTS.line} a line.</p>`;
+    }
+    view.innerHTML = `<h1>Trip missions</h1>
+      <p class="scores">${scoreLine()}</p>
+      ${bar('Missions', Object.keys(t.ch).length, M.missions.length)}${bar('Eye drills', Object.keys(t.dr).length, M.eye_drills.length)}${bar('Bingo squares', nB, M.bingo.filter((b) => !b.free).length)}
+      <div class="seg" role="group" aria-label="Show">
+        ${[['ch', 'Missions'], ['dr', 'Drills'], ['bingo', 'Bingo']].map(([k, l]) => `<button type="button" data-trip="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}
+      </div>${body}
+      <hr><button type="button" class="full" id="trip-reset">Clear all ticks, points and notes</button>
+      <p class="note">Ticks, points and notes stay on this phone only.</p>`;
+    $$('[data-trip]').forEach((b) => b.addEventListener('click', () => { store.set('tripTab', b.dataset.trip); renderTrip(); }));
+    $$('.tick').forEach((b) => b.addEventListener('click', () => { setTick(b.dataset.kind, b.dataset.id, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); }));
+    bindTicks(renderTrip);
+    $$('.open').forEach((b) => b.addEventListener('click', () => {
+      const o = store.get('open', {}); const k = b.dataset.key; o[k] = !o[k]; store.set('open', o);
+      b.setAttribute('aria-expanded', String(!!o[k])); document.getElementById('body-' + k).hidden = !o[k];
+    }));
+    $$('textarea[data-note]').forEach((ta) => {
+      const save = () => { const n = notes(); if (ta.value.trim()) n[ta.dataset.note] = ta.value; else delete n[ta.dataset.note]; store.set('notes', n); };
+      let tmr; ta.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(save, 300); }); ta.addEventListener('blur', save);
+    });
+    $$('[data-bingo]').forEach((b) => b.addEventListener('click', () => { setTick('bingo', b.dataset.bingo, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); }));
+    $('#trip-reset').addEventListener('click', () => {
+      if (window.confirm('Clear every tick, bingo square, point and note?')) { store.set('ticks', {}); store.set('notes', {}); store.set('days', {}); renderTrip(); }
+    });
+  }
+  function item(kind, id, title, inner) {
+    const on = !!(ticks()[kind] || {})[id];
+    const key = `${kind}-${id}`;
+    const open = !!store.get('open', {})[key];
+    const plain = title.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return `<div class="item${on ? ' done' : ''}">
+      <div class="ihead">
+        <button type="button" class="tick" data-kind="${kind}" data-id="${esc(id)}" aria-pressed="${on}" aria-label="Done: ${esc(plain)}"><span class="box"></span></button>
+        <button type="button" class="open" data-key="${key}" aria-expanded="${open}" aria-controls="body-${key}">${title}</button>
+      </div>
+      <div class="ibody" id="body-${key}"${open ? '' : ' hidden'}>${inner}
+        <label class="lbl" for="note-${key}">Note</label>
+        <textarea id="note-${key}" data-note="${key}" rows="2" placeholder="Where, which frame, what to try next">${esc(notes()[key] || '')}</textarea>
+      </div>
+    </div>`;
+  }
+
+  // ------------------------------------------------------------ Learn: cards (Leitner), find it, quiz, lessons
+  let cardRound = null, findRound = null, quizRound = null;
+  const LEARN_TABS = [['cards', 'Cards'], ['find', 'Find it'], ['quiz', 'Quiz'], ['lessons', 'Lessons']];
+  function learnShell(tab, inner) {
+    view.innerHTML = `<h1>Learn</h1><div class="seg" role="group" aria-label="Learn">
+      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="#/learn/${k}" aria-current="${tab === k ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
+  }
+  const deckCards = (deck) => D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck);
+  function newCardRound(deck) {
+    const box = store.get('boxes', {});
+    const cards = shuffle(deckCards(deck)).sort((a, b) => (box[a.id] || 0) - (box[b.id] || 0)).slice(0, 15);
+    cardRound = { deck, queue: cards.map((c) => c.id), shown: false, knew: 0, again: 0 };
+  }
+  function renderCards() {
+    const deck = store.get('deck', 'all');
+    if (!cardRound || cardRound.deck !== deck) newCardRound(deck);
+    const box = store.get('boxes', {});
+    const all = deckCards(deck);
+    const learnt = all.filter((c) => (box[c.id] || 0) >= 3).length;
+    let card;
+    if (!cardRound.queue.length) {
+      card = `<section class="card flash"><h2>Round done</h2><p>Know it: ${cardRound.knew}. Again: ${cardRound.again}.</p><p class="mute">Learnt in this deck: ${learnt} of ${all.length}.</p>
+        <button type="button" class="primary full" id="c-next">Next round</button></section>`;
+    } else {
+      const c = D.drills.flashcards.find((x) => x.id === cardRound.queue[0]);
+      const b = box[c.id] || 0;
+      card = `<section class="card flash">
+        <p class="eyebrow">${esc(c.sheet_title)}</p>
+        <p class="q">${c.letter ? badge(c.letter) + ' ' : ''}${esc(c.q)}</p>
+        ${cardRound.shown ? `<p class="a">${esc(c.a)}</p>${c.hook ? `<p class="h">${esc(c.hook)}</p>` : ''}` : ''}
+        <p class="boxes" aria-label="Box ${b} of 5">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= b ? 'on' : ''}"></span>`).join('')}</p>
+      </section>
+      <p class="mute">${cardRound.queue.length} left in this round. Learnt: ${learnt} of ${all.length}.</p>
+      <div class="drillbar">${cardRound.shown
+        ? '<button type="button" class="again" id="c-again">Again</button><button type="button" class="know" id="c-know">Know it</button>'
+        : '<button type="button" class="primary span2" id="c-show">Show answer</button>'}</div>`;
+    }
+    learnShell('cards', `<div class="chips" role="group" aria-label="Deck">${DECKS.map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${k === deck}">${esc(l)}</button>`).join('')}</div>${card}
+      ${deck === '2' ? `<p class="note">${esc(D.drills.code_legend)}</p>` : ''}
+      <p class="note">Know it moves a card up a box; Again sends it back to box 1, and it comes back soon. Low boxes come first.</p>
+      <p class="note">${esc(D.drills.plan)}</p>`);
+    $$('[data-deck]').forEach((b) => b.addEventListener('click', () => { store.set('deck', b.dataset.deck); newCardRound(b.dataset.deck); renderCards(); }));
+    const on = (id, f) => { const e = document.getElementById(id); if (e) e.addEventListener('click', f); };
+    on('c-show', () => { cardRound.shown = true; renderCards(); });
+    on('c-know', () => { const id = cardRound.queue.shift(); const bx = store.get('boxes', {}); bx[id] = Math.min(5, (bx[id] || 0) + 1); store.set('boxes', bx); cardRound.knew++; cardRound.shown = false; if (!cardRound.queue.length) activity(); renderCards(); });
+    on('c-again', () => { const id = cardRound.queue.shift(); const bx = store.get('boxes', {}); bx[id] = 1; store.set('boxes', bx); cardRound.queue.splice(Math.min(3, cardRound.queue.length), 0, id); cardRound.again++; cardRound.shown = false; renderCards(); });
+    on('c-next', () => { newCardRound(deck); renderCards(); });
+  }
+  function renderFind() {
+    const best = store.get('findBest', null);
+    if (!findRound) {
+      learnShell('find', `<section class="card"><h2>Find it on the camera</h2><p>Camera in hand. The app names a control; touch it, then tap Found it and check. Eleven controls, against the clock.</p>
+        ${best ? `<p class="mute">Best: ${best.score} of ${best.of} in ${best.secs} s.</p>` : ''}
+        <button type="button" class="primary full" id="f-start">Start</button></section>
+        <p class="note">${esc(D.drills.find_it.length ? 'If a button does the wrong thing: ' + D.drills.find_it_fail : '')}</p>`);
+      $('#f-start').addEventListener('click', () => { findRound = { queue: shuffle(D.drills.find_it.map((f) => f.id)), shown: false, right: 0, start: Date.now(), of: D.drills.find_it.length }; renderFind(); });
+      return;
+    }
+    const secs = () => Math.round((Date.now() - findRound.start) / 1000);
+    if (!findRound.queue.length) {
+      stopTimer();
+      const s = secs();
+      const b = store.get('findBest', null);
+      if (!b || findRound.right > b.score || (findRound.right === b.score && s < b.secs)) store.set('findBest', { score: findRound.right, of: findRound.of, secs: s });
+      activity();
+      learnShell('find', `<section class="card flash"><h2>${findRound.right} of ${findRound.of} in ${s} s</h2><p class="mute">Not sure about one? Try the button test in Fix it.</p>
+        <button type="button" class="primary full" id="f-again">Play again</button></section>`);
+      $('#f-again').addEventListener('click', () => { findRound = null; renderFind(); });
+      return;
+    }
+    const f = D.drills.find_it.find((x) => x.id === findRound.queue[0]);
+    learnShell('find', `<p class="mute"><span id="clock">${secs()} s</span>. ${findRound.queue.length} to go.</p>
+      <section class="card flash"><p class="eyebrow">Find and touch</p><p class="q">${f.letter ? badge(f.letter) + ' ' : ''}${esc(f.find)}</p>
+      ${findRound.shown ? `<p class="a">${esc(f.where)}</p><p>${esc(f.check)}</p>` : ''}</section>
+      <div class="drillbar">${findRound.shown
+        ? '<button type="button" class="again" id="f-no">Not sure</button><button type="button" class="know" id="f-yes">Got it</button>'
+        : '<button type="button" class="primary span2" id="f-show">Found it</button>'}</div>`);
+    stopTimer();
+    timer = setInterval(() => { const c = $('#clock'); if (c) c.textContent = secs() + ' s'; else stopTimer(); }, 1000);
+    const on = (id, fn) => { const e = document.getElementById(id); if (e) e.addEventListener('click', fn); };
+    on('f-show', () => { findRound.shown = true; renderFind(); });
+    on('f-yes', () => { findRound.queue.shift(); findRound.right++; findRound.shown = false; renderFind(); });
+    on('f-no', () => { findRound.queue.shift(); findRound.shown = false; renderFind(); });
+  }
+  const QUIZ_SECS = 180;
+  function renderQuiz() {
+    const best = store.get('quizBest', null);
+    if (!quizRound) {
+      learnShell('quiz', `<section class="card"><h2>Three minutes before you land</h2><p>Questions from the manual and the A LIFE codes. Say the answer out loud, then check. Mark yourself honestly.</p>
+        ${best ? `<p class="mute">Best: ${best} right.</p>` : ''}<button type="button" class="primary full" id="q-start">Start, 3:00</button></section>`);
+      $('#q-start').addEventListener('click', () => { quizRound = { queue: shuffle(D.drills.quiz.map((q) => q.id)), shown: false, right: 0, wrong: [], end: Date.now() + QUIZ_SECS * 1000 }; renderQuiz(); });
+      return;
+    }
+    const left = () => Math.max(0, Math.round((quizRound.end - Date.now()) / 1000));
+    const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    if (!quizRound.queue.length || left() === 0) {
+      stopTimer();
+      const b = store.get('quizBest', 0);
+      if (quizRound.right > b) store.set('quizBest', quizRound.right);
+      activity();
+      const wrong = quizRound.wrong.map((id) => D.drills.quiz.find((q) => q.id === id));
+      learnShell('quiz', `<section class="card"><h2>${quizRound.right} right${left() === 0 ? ', time is up' : ''}</h2>
+        ${wrong.length ? `<p class="lbl">Look at these again</p><ul class="plain">${wrong.map((q) => `<li>${esc(q.q)} <b>${esc(q.a)}</b></li>`).join('')}</ul>` : '<p>No misses.</p>'}
+        <button type="button" class="primary full" id="q-again">Play again</button></section>`);
+      $('#q-again').addEventListener('click', () => { quizRound = null; renderQuiz(); });
+      return;
+    }
+    const q = D.drills.quiz.find((x) => x.id === quizRound.queue[0]);
+    learnShell('quiz', `<p class="mute"><span id="clock">${mmss(left())}</span> left. ${quizRound.right} right so far.</p>
+      <section class="card flash"><p class="q">${esc(q.q)}</p>${quizRound.shown ? `<p class="a">${esc(q.a)}</p>` : ''}</section>
+      <div class="drillbar">${quizRound.shown
+        ? '<button type="button" class="again" id="q-no">Wrong</button><button type="button" class="know" id="q-yes">Right</button>'
+        : '<button type="button" class="primary span2" id="q-show">Show answer</button>'}</div>`);
+    stopTimer();
+    timer = setInterval(() => { const c = $('#clock'); if (!c) { stopTimer(); return; } c.textContent = mmss(left()); if (left() === 0) renderQuiz(); }, 1000);
+    const on = (id, fn) => { const e = document.getElementById(id); if (e) e.addEventListener('click', fn); };
+    on('q-show', () => { quizRound.shown = true; renderQuiz(); });
+    on('q-yes', () => { quizRound.queue.shift(); quizRound.right++; quizRound.shown = false; renderQuiz(); });
+    on('q-no', () => { quizRound.wrong.push(quizRound.queue.shift()); quizRound.shown = false; renderQuiz(); });
+  }
+  function renderLessons() {
+    const t = ticks();
+    const chapters = [];
+    D.lessons.lessons.forEach((l) => { let c = chapters.find((x) => x.name === l.chapter); if (!c) { c = { name: l.chapter, items: [] }; chapters.push(c); } c.items.push(l); });
+    const n = Object.keys(t.ls).length;
+    learnShell('lessons', `<p class="mute">One idea and one action each. ${n} of ${D.lessons.lessons.length} done. The PDF page has the drawings and the detail.</p>
+      ${chapters.map((c) => `<h2>${esc(c.name)}</h2><ul class="links">${c.items.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${t.ls[l.id] ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
+  }
+  function renderLesson(id) {
+    const all = D.lessons.lessons;
+    const l = all.find((x) => x.id === id);
+    if (!l) { location.hash = '#/learn/lessons'; return; }
+    const i = all.indexOf(l), next = all[i + 1];
+    const done = !!ticks().ls[l.id];
+    const act = l.do || (l.steps.length ? '' : l.try);
+    const ask = l.ask ? l.ask.split(' Answers: ') : null;
+    view.innerHTML = `<a class="back" href="#/learn/lessons">Lessons</a>
+      <p class="eyebrow">${esc(l.chapter)}. Level ${l.level}. Manual page ${esc(l.page)}</p>
+      <h1>${esc(l.title)}</h1>
+      ${l.photos.length ? `<div class="${l.photos.length > 1 ? 'grid3' : ''}">${l.photos.map((p) => `<figure>${photo(p)}${l.photos.length > 1 && l.captions[p] ? `<figcaption>${esc(l.captions[p])}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+      ${l.quick ? `<section class="card"><p>${esc(l.quick)}</p></section>` : ''}
+      ${l.key ? `<p class="key">${esc(l.key)}</p>` : ''}
+      ${l.read.length ? `<ul class="plain">${l.read.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${l.body.map((b) => `<p>${esc(b)}</p>`).join('')}
+      ${l.life ? strip(l.life, 'Settings') : ''}
+      ${l.table.length ? `<div class="scroll"><table class="plain-t">${l.table.map((r, ri) => `<tr>${r.map((c) => ri === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
+      ${l.steps.length ? `<section class="card action"><p class="eyebrow">Do this</p><ol class="steps">${l.steps.map((s) => `<li>${s.b ? badge(s.b, true) + ' ' : ''}${esc(s.text)}</li>`).join('')}</ol>${l.try ? `<p class="note">${esc(l.try)}</p>` : ''}</section>` : ''}
+      ${act ? `<section class="card action"><p class="eyebrow">Do this</p><p>${esc(act)}</p></section>` : ''}
+      ${l.watch ? `<p><span class="lbl">Watch:</span> ${esc(l.watch)}</p>` : ''}
+      ${ask ? `<details class="card"><summary class="lbl">Check yourself</summary><p>${esc(ask[0])}</p>${ask[1] ? `<p class="note">Answers: ${esc(ask[1])}</p>` : ''}</details>` : ''}
+      <p class="note">More in the PDF manual, page ${esc(l.page)}: "${esc(l.title)}".</p>
+      <button type="button" class="full" data-tick="ls" data-id="${esc(l.id)}" aria-pressed="${done}">${done ? 'Done. Tap to undo' : `Mark as done, ${POINTS.lesson} points`}</button>
+      ${next ? `<a class="btn primary full mt" href="#/lesson/${esc(next.id)}">Next: ${esc(next.title)}</a>` : ''}`;
+    bindTicks(() => renderLesson(id));
+  }
+
+  // ------------------------------------------------------------ More: map, fix, pocket, travel, about
+  function renderMore() {
+    view.innerHTML = `<h1>More</h1><ul class="links">
+      ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
+      ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
+      <li><a href="#/fix">Fix it: something looks wrong</a></li>
+      <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
+      <li><a href="#/travel">Flight and battery</a></li>
+      <li><a href="#/about">About, sources and photo credits</a></li></ul>
+      <p class="note">The PDF manual is the master copy. This app is a pocket companion.</p>`;
+  }
+  function shutterLine() { const l = D.settings.also_stored.find((x) => /SHUTTER TYPE/.test(x)) || ''; const m = l.match(/(SHOOTING SETTING): (SHUTTER TYPE [A-Z +]+?);/); return m ? `${m[1]} > SHUTTER TYPE. Stored in every look: ${m[2].replace('SHUTTER TYPE ', '')}` : 'SHOOTING SETTING > SHUTTER TYPE'; }
+  function renderFix() {
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Fix it</h1>
+      <section class="card"><p class="key">${esc(D.fixes.key)}</p></section>
+      ${D.fixes.rows.map((t) => `<section class="card fix"><h3>${esc(t.see)}</h3><p>${esc(t.do)}</p>${/SHUTTER TYPE/.test(t.do) ? `<p class="note">Menu: ${esc(shutterLine())}.</p>` : ''}</section>`).join('')}
+      <h2>Buttons do not do what they should?</h2><p>${esc(D.settings.button_test)}</p>`;
+  }
+  function renderPocket() {
+    const s = D.settings, ft = s.focus.table, strip_txt = (x) => x.replace(/\s*\([^)]*\.txt\)/g, '');
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Pocket card</h1>
+      <h2>Starting points</h2>${startsTable()}
+      ${D.starts.pocket_notes.map((n) => `<p>${esc(n)}</p>`).join('')}
+      <h2>The five controls</h2><ul class="alist">${s.alife.rows.map((r) => `<li>${badge(r.letter)}<div><b>${esc(r.thing)}</b><br>${esc(r.control)}<br><span class="note">${esc(r.values)}</span></div></li>`).join('')}</ul>
+      <p class="note">${esc(s.alife.leave_alone)} ${esc(s.alife.before_leaving)}</p>
+      <h2>ISO modes</h2><table><thead><tr><th>Mode</th><th>Use</th><th>Slowest shutter it aims for</th></tr></thead><tbody>${s.iso.map((r) => `<tr><td><b>${esc(r.mode)}</b></td><td>${esc(r.use)}</td><td>${esc(r.slowest)}</td></tr>`).join('')}</tbody></table>
+      <p class="note mt">ISO ${esc(s.iso[0].default)} to ${esc(s.iso[0].max)} in all three. ${esc(strip_txt(s.iso_notes.join(' ')))}</p>
+      <h2>Sharp zone</h2><p class="note">${esc(s.focus.title)}. Swipe the table sideways for more columns.</p>
+      <div class="scroll"><table><thead><tr>${Object.keys(ft[0]).map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${ft.map((r) => `<tr>${Object.values(r).map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
+      ${s.focus.notes.map((n) => `<p class="note">${esc(strip_txt(n))}</p>`).join('')}`;
+  }
+  function renderTravel() {
+    const tr = D.settings.travel;
+    const fw = tr.camera[2] || '';
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Flight and battery</h1>
+      <ul class="plain">${tr.care.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>Firmware</h2><ul class="plain">${fw ? `<li><b>${esc(cap(fw))}</b></li>` : ''}<li>${esc(tr.camera[1] || '')}</li></ul>`;
+  }
+  function renderAbout() {
+    const ph = Object.values(D.photos.photos).filter((p) => !p.sample);
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>About</h1>
+      <section class="card"><p class="key">The PDFs are the master.</p><p>This app is a pocket companion to the X100VI street manual. If the app and the PDF differ, follow the PDF.</p></section>
+      <h2>Offline on iPhone</h2>
+      <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. Today shows "Ready offline" when every file is saved.</li></ol>
+      <p class="note">Ticks, points, notes and card boxes stay on this phone. Nothing is sent anywhere. The Home Screen icon and Safari may keep separate ticks, so use one of them.</p>
+      <h2>Where the facts come from</h2><ul class="plain">${D.meta.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      <p class="note">${esc(D.meta.disclaimer)}</p>
+      <h2>Photo credits</h2>
+      <ul class="plain credits">${ph.map((p) => `<li><b>${esc(p.title)}</b> by ${esc(p.author)}. <a href="${esc(p.licence_url)}" rel="noopener noreferrer" target="_blank">${esc(p.licence)}</a>. <a href="${esc(p.source)}" rel="noopener noreferrer" target="_blank">Source</a>. ${esc(p.changes)}.</li>`).join('')}
+        <li>${esc(D.looks.sample_credit)}</li></ul>
+      ${D.meta.map_credits ? `<h2>Map</h2><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
+      <p class="note">Build ${esc(D.meta.build || '')}.</p>`;
+  }
+  let mapLoading = null;
+  function loadMap() {
+    if (window.PocketMap) return Promise.resolve();
+    if (mapLoading) return mapLoading;
+    mapLoading = new Promise((res, rej) => {
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'map/pocket-map.css'; document.head.appendChild(css);
+      const js = document.createElement('script'); js.src = 'map/pocket-map.js'; js.onload = () => res(); js.onerror = () => { mapLoading = null; rej(new Error('map')); };
+      document.head.appendChild(js);
+    });
+    return mapLoading;
+  }
+  function renderMap() {
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Map</h1><div id="map-host" class="maphost"><p class="mute">Loading the map...</p></div>`;
+    const host = $('#map-host');
+    loadMap().then(() => {
+      if (!document.body.contains(host)) return;
+      host.innerHTML = '';
+      window.PocketMap.mount(host, { places: D.places || [], missions: D.missions.missions });
+    }).catch(() => { host.innerHTML = '<p>The map could not start. Everything else works without it.</p>'; });
+  }
+
+  // ------------------------------------------------------------ Derive: a random walk
+  function newWalk(len) {
+    const V = D.derive;
+    const moves = shuffle(V.moves), rules = shuffle(V.rules);
+    const squares = shuffle(D.missions.bingo.map((b, i) => Object.assign({ i }, b)).filter((b) => !b.free));
+    const stops = [];
+    for (let k = 0; k < len; k++) stops.push({ move: moves[k % moves.length], rule: rules[k % rules.length], sq: squares[k % squares.length].i });
+    store.set('walk', { stops, at: 0, id: Date.now() });
+  }
+  function renderDerive() {
+    const V = D.derive;
+    const w = store.get('walk', null);
+    const safety = `<ul class="plain note">${V.safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+    if (!w) {
+      view.innerHTML = `<a class="back" href="#/more">More</a><h1>Derive</h1><p>${esc(V.about)}</p>${safety}
+        <div class="row">${V.lengths.map(([k, l, n]) => `<button type="button" class="primary" data-walk="${n}">${esc(l)}, ${n} stops</button>`).join('')}</div>
+        <p class="note mt">A finished walk is worth ${V.points} points. Settings: use Pick for the light you are in.</p>`;
+      $$('[data-walk]').forEach((b) => b.addEventListener('click', () => { newWalk(Number(b.dataset.walk)); renderDerive(); }));
+      return;
+    }
+    if (w.at >= w.stops.length) {
+      view.innerHTML = `<a class="back" href="#/more">More</a><h1>Walk done</h1><section class="card"><p class="key">${esc(V.end)}</p><p>${V.points} points added.</p></section>
+        <button type="button" class="primary full" id="w-new">New walk</button>`;
+      $('#w-new').addEventListener('click', () => { store.set('walk', null); renderDerive(); });
+      return;
+    }
+    const s = w.stops[w.at];
+    const sq = D.missions.bingo[s.sq];
+    const ticked = !!ticks().bingo[s.sq];
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Derive</h1>
+      <p class="mute">Stop ${w.at + 1} of ${w.stops.length}</p>
+      <section class="card flash"><p class="eyebrow">Move</p><p class="q">${esc(s.move)}</p>
+        <p class="eyebrow">Look for</p><p class="key">${esc(sq.text)} <span class="mute">(bingo ${sq.n})</span></p>
+        <p class="eyebrow mt">Photo rule</p><p>${esc(s.rule)}</p></section>
+      <button type="button" class="full" data-tick="bingo" data-id="${s.sq}" aria-pressed="${ticked}">${ticked ? `Bingo ${sq.n} ticked. Tap to undo` : `Found it: tick bingo ${sq.n}`}</button>
+      <div class="row mt"><button type="button" id="w-reroll">Another card</button><button type="button" class="primary" id="w-next">${w.at + 1 === w.stops.length ? 'Finish' : 'Next stop'}</button></div>
+      <button type="button" class="full mt" id="w-end">End this walk</button>${safety}`;
+    bindTicks(renderDerive);
+    $('#w-next').addEventListener('click', () => {
+      w.at++; store.set('walk', w);
+      if (w.at >= w.stops.length) setTick('dv', String(w.id), true); else activity();
+      renderDerive(); window.scrollTo(0, 0);
+    });
+    $('#w-reroll').addEventListener('click', () => {
+      const pick = (arr, not) => { const o = arr.filter((x) => x !== not); return o[Math.floor(Math.random() * o.length)]; };
+      const squares = D.missions.bingo.map((b, i) => i).filter((i) => !D.missions.bingo[i].free && i !== s.sq);
+      w.stops[w.at] = { move: pick(V.moves, s.move), rule: pick(V.rules, s.rule), sq: squares[Math.floor(Math.random() * squares.length)] };
+      store.set('walk', w); renderDerive();
+    });
+    $('#w-end').addEventListener('click', () => { store.set('walk', null); renderDerive(); });
+  }
+
+  // ------------------------------------------------------------ offline status, router
+  async function checkOffline() {
+    const el = $('#offline');
+    if (!el) return;
+    if (!('serviceWorker' in navigator) || !window.caches) { el.textContent = 'No offline support'; return; }
+    try {
+      const looks = D.looks.looks;
+      const a = await caches.match('data/meta.json'), b = await caches.match(looks[looks.length - 1].img);
+      const ready = !!(a && b && navigator.serviceWorker.controller);
+      el.textContent = ready ? 'Ready offline' : 'Saving for offline';
+      el.classList.toggle('ok', ready);
+    } catch (e) { el.textContent = 'Offline unknown'; }
+  }
+  const ROUTES = {
+    today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
+    pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive,
+    learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons }[p] || renderCards)(),
+  };
+  const TAB_OF = { fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn' };
+  function route() {
+    stopTimer();
+    if (location.hash !== '#/learn/find') findRound = null;
+    if (location.hash !== '#/learn/quiz') quizRound = null;
+    const parts = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
+    let name = parts[0];
+    if (name === 'lesson') { renderLesson(parts[1]); }
+    else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
+    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map)) name = 'today'; ROUTES[name](parts[1]); }
+    const tab = TAB_OF[name] || name;
+    $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const h = $('h1', view);
+    document.title = (h ? h.textContent + ' | ' : '') + 'X100VI Pocket';
+    window.scrollTo(0, 0);
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'cached') checkOffline(); });
+    navigator.serviceWorker.addEventListener('controllerchange', checkOffline);
+  }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+  const getJSON = (f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  Promise.all(FILES.map(getJSON)).then((arr) => {
+    D = {};
+    FILES.forEach((f, i) => { D[f === 'starting-points' ? 'starts' : f] = arr[i]; });
+    if (!D.meta.map) { D.places = null; return null; }
+    return getJSON('places').then((p) => { D.places = p; }, () => { D.places = null; });
+  }).then(() => {
+    window.addEventListener('hashchange', route);
+    route();
+  }).catch(() => { view.innerHTML = '<h1>Could not load</h1><p>Open the page once while online. The PDF manual is the master copy.</p>'; });
+})();

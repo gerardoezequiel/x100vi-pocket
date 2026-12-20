@@ -1,0 +1,369 @@
+{
+ "tips": [
+  {
+   "id": "first-hour",
+   "title": "Your first hour: one setting, one street",
+   "key": "My view: the usual mistake is not focus. It is standing too far away.",
+   "opinion": true,
+   "why": "",
+   "watch": "",
+   "do": "",
+   "trip": "",
+   "photo": "",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": []
+  },
+  {
+   "id": "stage",
+   "title": "Find the stage, then wait for the actor",
+   "key": "My view: a good background and ten patient minutes beat an hour of chasing.",
+   "opinion": true,
+   "why": "",
+   "watch": "",
+   "do": "Shoot when the person is mid-step. Pass: three people in ten minutes (drill g). Seat: wait at a doorway. Trip: a sunlit Marrakesh lane.",
+   "trip": "a sunlit Marrakesh lane.",
+   "photo": "",
+   "life": null,
+   "cities": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "background",
+   "title": "One step to the side cleans the background",
+   "key": "Look behind the head before you look at the face.",
+   "opinion": false,
+   "why": "",
+   "watch": "",
+   "do": "Eye round the four edges. Check: no pole in a head. Pass: five clean frames (drill c). Pole still in a head? One more step.",
+   "trip": "",
+   "photo": "",
+   "life": null,
+   "cities": []
+  },
+  {
+   "id": "light-patch",
+   "title": "Photograph the light, not the thing",
+   "key": "Wait where shadow ends: light is the subject. Face too bright? Dial minus.",
+   "opinion": false,
+   "why": "Why: light picks the subject for you; a plain wall with a shadow on it is already a photo. Check: the lit part is not white, and no part of the face blinks.",
+   "watch": "The lit face blinks white. Turn the exposure dial to -1/3, then -2/3.",
+   "do": "Seat: point at the brightest patch in the cabin and say the dial move. Field: five frames, three with a clean lit face. Trip: medina lanes at noon (like challenge 6, which uses C4).",
+   "trip": "medina lanes at noon (like challenge 6, which uses C4).",
+   "photo": "ph-shadow",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "silhouette",
+   "title": "Silhouette: let the person go black",
+   "key": "Bright behind, dial at -1 or lower, legs apart.",
+   "opinion": false,
+   "why": "Why: the camera reads the bright sky, so a lower dial keeps its colour and the person falls to black. Check: person black, sky blue, like the ramparts at sunset. This is the one case where E is not 0 (as challenge 3).",
+   "watch": "Person grey: lower. Sky white: higher.",
+   "do": "Seat: point at a window and name the dial turn. Field: five frames, two clean outlines. Trip: Essaouira ramparts at sunset (challenge 3).",
+   "trip": "Essaouira ramparts at sunset (challenge 3).",
+   "photo": "ph-silhouette-alt",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "-1 or lower"
+   },
+   "cities": [
+    "Essaouira"
+   ]
+  },
+  {
+   "id": "frame",
+   "title": "A door or an arch is a ready-made frame",
+   "key": "Find a shape that can hold a person. Then wait.",
+   "opinion": false,
+   "why": "Why: a frame inside the frame tells the eye where to look. Check: the arch has four clean edges and the person sits inside it.",
+   "watch": "The person touches the edge or hides behind it. Step back, then wait for the next one.",
+   "do": "Seat: frame the cabin door with your fingers. Field: ten frames, three with the person inside the arch. Trip: Marrakesh medina arches and doors (challenge 5).",
+   "trip": "Marrakesh medina arches and doors (challenge 5).",
+   "photo": "ph-frame",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "layers",
+   "title": "Layers: near, middle and far, all sharp",
+   "key": "Leave air between shapes. f/8 keeps all three sharp.",
+   "opinion": false,
+   "why": "Why: three separate shapes give depth, and f/8 at 3 m keeps 1.6 m to 18 m or more sharp. Check: near, middle and far are all sharp, and none touches another.",
+   "watch": "The near layer is closer than 1.6 m, so it goes soft. Step back first, then shoot.",
+   "do": "Seat: name a near, middle and far shape in the cabin. Field: five frames, three with all layers sharp. Trip: a sunlit Marrakesh lane, shoppers near, the arch far.",
+   "trip": "a sunlit Marrakesh lane, shoppers near, the arch far.",
+   "photo": "ph-layers",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "lines",
+   "title": "Lines should end at a person",
+   "key": "Walls, shade and rails lead the eye. Put someone where they meet.",
+   "opinion": false,
+   "why": "Why: the eye follows any line to its end, so end it on something alive. C4 makes this black and white. Check: your eye runs along the lines and the person sits where they meet.",
+   "watch": "The lines end in empty space or a bin. Step until a person fills the end.",
+   "do": "Seat: find two lines that meet, and say where a person would stand. Field: ten frames, three with a person at the meeting point. Trip: Marrakesh shaded lanes (challenge 6). Tracks in snow: C2 at +2/3 (challenge 11).",
+   "trip": "Marrakesh shaded lanes (challenge 6). Tracks in snow: C2 at +2/3 (challenge 11).",
+   "photo": "ph-lines",
+   "life": {
+    "A": "f/8",
+    "L": "C4",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": [
+    "Marrakesh",
+    "Toubkal"
+   ]
+  },
+  {
+   "id": "reflection",
+   "title": "Reflections: two worlds in one photo",
+   "key": "Hold the camera low. At f/8 the reflection is usually inside the zone, so just shoot.",
+   "opinion": false,
+   "why": "Why: a reflection adds a second scene, and a low camera shows more of it. Check: the person and their reflection are both on the screen and sharp.",
+   "watch": "Your own shadow or reflection sneaks in. Step aside and look at the four edges again.",
+   "do": "Seat: find a window reflection. Field: five frames, two with a person and a reflection. Trip: wet stone, Essaouira port puddles.",
+   "trip": "wet stone, Essaouira port puddles.",
+   "photo": "ph-reflection",
+   "life": {
+    "A": "f/8",
+    "L": "C4",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": [
+    "Essaouira"
+   ]
+  },
+  {
+   "id": "contrast",
+   "title": "Two things that do not belong together",
+   "key": "Old and new, big and small, the same colour twice.",
+   "opinion": false,
+   "why": "",
+   "watch": "",
+   "do": "Find three pairs in the cabin without standing up. Field pass: three pairs in one day; both things sharp (bingo 18). Trip: blue door and an orange sack in Essaouira (bingo 2).",
+   "trip": "blue door and an orange sack in Essaouira (bingo 2).",
+   "photo": "",
+   "life": null,
+   "cities": [
+    "Essaouira"
+   ]
+  },
+  {
+   "id": "gesture",
+   "title": "Wait for the hand or the look",
+   "key": "Someone standing is a record. Someone doing something is a photo.",
+   "opinion": false,
+   "why": "Why: a hand at its peak says more than a face.",
+   "watch": "The hand has gone before you press. Press a little early. A seller at work: ask first.",
+   "do": "Watch hands: pouring tea, counting coins. Seat: watch a hand in the cabin and say when it peaks. Press a little early, because you react more slowly than the camera. Check: the hand is mid-move. Pass: five frames, two at the peak. Trip: a tea pourer or leather worker in a Marrakesh souk, after a yes (challenge 7).",
+   "trip": "a tea pourer or leather worker in a Marrakesh souk, after a yes (challenge 7).",
+   "photo": "ph-gesture",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "discreet",
+   "title": "Be calm and open, not hidden",
+   "key": "My view: slow hands and a smile are quieter than a silent shutter.",
+   "opinion": true,
+   "why": "",
+   "watch": "",
+   "do": "Quiet place: SOUND & FLASH to OFF and SHUTTER TYPE to ELECTRONIC. Silent does not mean allowed.",
+   "trip": "",
+   "photo": "",
+   "life": null,
+   "cities": []
+  },
+  {
+   "id": "asking",
+   "title": "Asking: the short way to a better portrait",
+   "key": "Ask first. Children are never the subject. A no is a full answer.",
+   "opinion": false,
+   "why": "",
+   "watch": "",
+   "do": "",
+   "trip": "",
+   "photo": "",
+   "life": null,
+   "cities": []
+  },
+  {
+   "id": "read-medina",
+   "title": "Read a photo: medina sun",
+   "key": "Why it works. Her dark red coat stands out against the orange walls and pale cobbles.",
+   "opinion": false,
+   "read": [
+    "Stage. A lane between tall walls, an arch at the far end.",
+    "Light. Sun on the right wall, shade on the left. Bright sky at the end.",
+    "Moment. One woman mid-step, left of centre, clear of other shapes.",
+    "Why it works. Her dark red coat stands out against the orange walls and pale cobbles."
+   ],
+   "why": "",
+   "watch": "",
+   "do": "Seat: set this strip. Then stand where the lane leads to the arch. Wait until the person is clear of the lamp posts. Field. Five frames of one sunlit lane, a different person each time. Pass: two frames where nobody touches a wall or pole.",
+   "do_title": "Try next time: strong sun",
+   "trip": "",
+   "photo": "ph-medina-sun",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "cities": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "read-night",
+   "title": "Read a photo: the night square",
+   "key": "Why it works. The walker is a dark shape on bright food, so his outline reads.",
+   "opinion": false,
+   "read": [
+    "Stage. A row of food stalls under red awnings; lit minaret top left.",
+    "Light. The stalls are the light. Sky and ground are nearly black.",
+    "Moment. A man crosses the bright counter in the centre; a dark figure frames the right edge.",
+    "Why it works. The walker is a dark shape on bright food, so his outline reads."
+   ],
+   "why": "",
+   "watch": "",
+   "do": "Seat: set this strip. Then half-press on the bright counter, then wait for someone to cross it. Field. Ten frames of people crossing a lit stall. Pass: three with a whole figure against the bright part. Ask before any close portrait.",
+   "do_title": "Try next time: dark, people moving",
+   "trip": "",
+   "photo": "ph-jemaa-night",
+   "life": {
+    "A": "f/2",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "S",
+    "E": "0"
+   },
+   "cities": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "read-snow",
+   "title": "Read a photo: two people on snow",
+   "key": "Why it works. Two small figures in coloured jackets, alone in all that white, show the size.",
+   "opinion": false,
+   "read": [
+    "Stage. A huge snow slope, dark rocks above, low walls at its foot.",
+    "Light. Soft and grey overhead. White fills most of the frame.",
+    "Moment. Two walkers, lower centre, one step apart, between wall and boulder.",
+    "Why it works. Two small figures in coloured jackets, alone in all that white, show the size."
+   ],
+   "why": "",
+   "watch": "",
+   "do": "Seat: set this strip. Snow looks grey? Add plus on the dial. Field. One snow scene at 0 and at +2/3. Pass: the snow looks white and the rocks keep detail.",
+   "do_title": "Try next time: snow",
+   "trip": "",
+   "photo": "ph-toubkal-snow",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "+2/3"
+   },
+   "cities": [
+    "Toubkal"
+   ]
+  }
+ ],
+ "five_days": [
+  {
+   "day": "1 Distance",
+   "only": "M, f/8, 3 m. People at least half the height of the frame",
+   "win": "Ten photos have sharp people"
+  },
+  {
+   "day": "2 Stage",
+   "only": "One place for 30 minutes",
+   "win": "One background, five actors"
+  },
+  {
+   "day": "3 Light",
+   "only": "Light and shadow, C2 or C4",
+   "win": "You used the dial below 0"
+  },
+  {
+   "day": "4 Night",
+   "only": "f/2, S, C1, AUTO2, small frame",
+   "win": "The eyes are sharp, not the wall"
+  },
+  {
+   "day": "5 People",
+   "only": "Ask three people",
+   "win": "You showed them the photo"
+  }
+ ],
+ "first_hour": [
+  {
+   "min": "0-10",
+   "do": "Walk without shooting. Find where light falls and where people cross it."
+  },
+  {
+   "min": "10-25",
+   "do": "Stand in one good place. Let people come to you."
+  },
+  {
+   "min": "25-45",
+   "do": "Walk slowly. Photograph what makes you stop, from 2 to 5 m."
+  },
+  {
+   "min": "45-60",
+   "do": "Sit down. Look at the photos once. Choose one thing to do better."
+  }
+ ]
+}

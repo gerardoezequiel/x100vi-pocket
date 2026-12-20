@@ -1,0 +1,79 @@
+{
+ "sources": [
+  "Looks, ISO modes and focus settings: read from your camera on 20 December 2026, firmware 1.32. Fn1 and Fn2 were read too. Everything else under SET UP, AUTO UPDATE CUSTOM SETTING and AF RANGE LIMITER follows your setup list. The Quick Menu is a plan, not yet on the camera.",
+  "Functions and menus: Fujifilm X100VI owner's manual, fujifilm-dsc.com/en/manual/x100vi",
+  "The looks: Fuji X Weekly, seven film simulation recipes for the X100VI, 28 February 2024. CLARITY is changed to 0.",
+  "Focus distances: calculated for 23 mm and a blur circle of 0.019 mm.",
+  "Movement: calculated for 1.4 m/s walking and 8 m/s on a scooter.",
+  "Morocco: UK Foreign Office travel advice, read on 20 December 2026.",
+  "Look samples: one RAW file, \"Fujifilm X100VI, 14bit lossless compressed (3:2)\", raw.pixls.us, CC0 1.0, developed in your camera with your seven looks and resized.",
+  "Street advice: common practice and opinion. Keep what works for you."
+ ],
+ "disclaimer": "Independent guide, not made or approved by Fujifilm. Names belong to their owners. All drawings are original.",
+ "words": [
+  {
+   "word": "Aperture",
+   "means": "The hole in the lens. Small number, big hole"
+  },
+  {
+   "word": "Crop",
+   "means": "To cut away the edges of a photo"
+  },
+  {
+   "word": "DR200, DR400",
+   "means": "Protects bright areas such as the sky"
+  },
+  {
+   "word": "EVF, OVF",
+   "means": "Electronic finder, optical finder"
+  },
+  {
+   "word": "Exposure",
+   "means": "How bright the photo is"
+  },
+  {
+   "word": "Film simulation",
+   "means": "Fujifilm colour style, the base of a look"
+  },
+  {
+   "word": "Half-press",
+   "means": "The first stop of the shutter button"
+  },
+  {
+   "word": "Histogram",
+   "means": "The hill that shows dark to bright"
+  },
+  {
+   "word": "ISO",
+   "means": "How much the camera lifts the light"
+  },
+  {
+   "word": "JPEG, RAW",
+   "means": "Finished photo, raw material"
+  },
+  {
+   "word": "Look",
+   "means": "A stored set, C1 to C7. On screen: CUSTOM"
+  },
+  {
+   "word": "ND filter",
+   "means": "Dark glass inside the lens"
+  },
+  {
+   "word": "Sharp zone",
+   "means": "Near to far that looks sharp (depth of field)"
+  },
+  {
+   "word": "Stop",
+   "means": "Double the light, or half"
+  },
+  {
+   "word": "Zone focus",
+   "means": "Set the distance once, then only shoot"
+  }
+ ],
+ "built_from": "FACTS.md sections 2 to 10 and 18; pages 02 to 05, 10, 10c, 11b, 12c, 13-back; photos/credits.json; manual build report for page numbers",
+ "build": "20 Dec 2026 23:08",
+ "map": false,
+ "camera": false
+}

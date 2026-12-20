@@ -1,0 +1,1337 @@
+{
+ "pdf_pages": 161,
+ "lessons": [
+  {
+   "id": "cam-top",
+   "chapter": "Your camera",
+   "level": 1,
+   "title": "The top: three of your five letters live here",
+   "key": "",
+   "quick": "The aperture ring, Fn1 and the exposure dial change the photo. The shutter speed dial and the ISO dial stay on A.",
+   "body": [],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "A",
+     "Aperture ring: f/8 by day, f/2 in the dark. Never on its own A"
+    ],
+    [
+     "L",
+     "Fn1: pick a look, C1 to C7"
+    ],
+    [
+     "E",
+     "Exposure dial, top right corner"
+    ],
+    [
+     "1",
+     "ON/OFF switch, a ring round the shutter button: slide its lever"
+    ],
+    [
+     "2",
+     "Shutter button: half-press, then press"
+    ],
+    [
+     "3",
+     "Shutter speed dial: turn it. Lift and turn: ISO. Both on A"
+    ]
+   ],
+   "do": "",
+   "try": "Eyes shut: touch Fn1, then the exposure dial. Eyes open to check. Ten of ten.",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 15
+  },
+  {
+   "id": "cam-back",
+   "chapter": "Your camera",
+   "level": 1,
+   "title": "The back: your thumb does the rest",
+   "key": "Lost in a menu? Half-press the shutter.",
+   "quick": "",
+   "body": [],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "I",
+     "Rear dial: press, turn to AUTO1, 2 or 3, press (test)"
+    ],
+    [
+     "F",
+     "AEL/AFL: focus once with your thumb"
+    ],
+    [
+     "1",
+     "DRIVE/DELETE: burst or timer sign on screen? Press it, pick STILL IMAGE"
+    ],
+    [
+     "2",
+     "Q: Quick Menu"
+    ],
+    [
+     "3",
+     "Focus stick: moves the focus frame, the small square on the screen"
+    ],
+    [
+     "4",
+     "MENU/OK: open the menus, confirm"
+    ],
+    [
+     "5",
+     "PLAY: see your photos"
+    ],
+    [
+     "6",
+     "DISP/BACK: more or less information, go back"
+    ]
+   ],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 16
+  },
+  {
+   "id": "cam-side",
+   "chapter": "Your camera",
+   "level": 1,
+   "title": "Side and front: who focuses, and the finder",
+   "key": "M by day. S in the dark. C for one moving person.",
+   "quick": "",
+   "body": [
+    "On M, AEL/AFL focuses. The ring is OFF, but on M it still focuses by hand."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "1",
+     "Viewfinder selector. Pull: other finder. Hold turned: ND filter"
+    ],
+    [
+     "2",
+     "Fn2: face detection on or off"
+    ],
+    [
+     "3",
+     "Control ring: OFF in the menu"
+    ]
+   ],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 17
+  },
+  {
+   "id": "btn-test",
+   "chapter": "Your camera",
+   "level": 1,
+   "title": "Test your buttons: six presses",
+   "key": "One fails? Set it in FUNCTION (Fn) SETTING, then test again.",
+   "quick": "",
+   "body": [
+    "Only Fn1 and Fn2 are confirmed on your camera. Check the others before you rely on them.",
+    "SET UP > BUTTON/DIAL SETTING > FUNCTION (Fn) SETTING"
+   ],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "",
+     "Press",
+     "You should see"
+    ],
+    [
+     "",
+     "1 Fn1",
+     "The list of looks, C1 to C7"
+    ],
+    [
+     "",
+     "2 Fn2",
+     "Face detection on, press again for off. Screen or electronic finder only"
+    ],
+    [
+     "",
+     "3 Rear dial, press",
+     "AUTO1, AUTO2, AUTO3"
+    ],
+    [
+     "",
+     "4 AEL/AFL (switch on M)",
+     "The camera focuses"
+    ],
+    [
+     "",
+     "5 Selector, hold turned",
+     "The ND sign (dark filter for strong sun). Again to remove it"
+    ],
+    [
+     "",
+     "6 Q",
+     "The Quick Menu"
+    ]
+   ],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 18
+  },
+  {
+   "id": "finder",
+   "chapter": "Your camera",
+   "level": 1,
+   "title": "Two finders in one window",
+   "key": "Optical shows people before they enter the frame. Electronic shows the finished photo.",
+   "quick": "",
+   "body": [
+    "My view: start with the electronic one: it shows faces and focus."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Pull the viewfinder selector to change. In the optical one, pull again for the inset (SINGLE POINT). Blurred? Turn the diopter control.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 19
+  },
+  {
+   "id": "screen",
+   "chapter": "Your camera",
+   "level": 1,
+   "title": "The screen shows your five letters",
+   "key": "Before you shoot, glance at the bottom line.",
+   "quick": "",
+   "body": [],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "",
+   "watch": "No distance scale? Press DISP/BACK until it returns. Each remembers its own view.",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 20
+  },
+  {
+   "id": "press",
+   "chapter": "Your camera",
+   "level": 1,
+   "title": "Press in two steps: ready, then shoot",
+   "key": "Half-press = get ready. Full press = photo.",
+   "quick": "",
+   "body": [
+    "Hold with both hands, elbows in. The half-press locks the brightness; on S it also focuses, on C it keeps following. On M a half-press does not focus: press straight through. AEL/AFL focuses."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "1. Which button picks a look? 2. What stays on A? 3. Which focus switch position goes with your thumb? Answers: Fn1. Shutter speed dial and ISO dial. M.",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 21
+  },
+  {
+   "id": "three",
+   "chapter": "Light",
+   "level": 1,
+   "title": "You set the aperture, the camera does the rest",
+   "key": "A sharp photo with grain beats a smooth photo that is blurred.",
+   "quick": "A photo needs the right amount of light. Aperture, shutter speed and ISO share that job. You choose the aperture; your ISO mode and the exposure dial steer the rest.",
+   "body": [
+    "Aperture: the size of the hole in the lens. Shutter speed: how long light comes in; 1/250 is a 250th of a second. ISO: how much the camera lifts the light. High ISO adds grain.",
+    "Light is counted in stops. One stop is double the light, or half."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 22
+  },
+  {
+   "id": "aperture",
+   "chapter": "Light",
+   "level": 1,
+   "title": "Aperture: a small number is a big hole",
+   "key": "f/8 = deep sharp zone for the day. f/2 = most light for the dark.",
+   "quick": "",
+   "body": [
+    "f/2 lets in 16 times more light than f/8: four stops.",
+    "The small hole has a gift: much more of the street is sharp, near and far. The big hole blurs the background and misses focus more easily."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Turn the aperture ring to f/8, f/4 or f/2 and stay on a number. Check: the screen shows f/8, f/4 or f/2 as you turn. A on the ring: the camera picks.",
+   "try": "Drill: set f/2, then f/8. Pass: you say which lets in more light.",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 23
+  },
+  {
+   "id": "movement",
+   "chapter": "Light",
+   "level": 1,
+   "title": "Shutter speed: how far people move while you shoot",
+   "key": "Standing 1/125. Walking 1/250. Fast 1/500.",
+   "quick": "",
+   "body": [
+    "Your ISO mode sets the slowest time. Check: the shutter speed shows on the screen; it slows in a dark corner. The stabiliser steadies your hands, not walkers."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Drill: f/2, dim room, rear dial to AUTO2, then AUTO3. Pass: the shutter speed on screen is slower on AUTO2.",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 24
+  },
+  {
+   "id": "exposure",
+   "chapter": "Light",
+   "level": 1,
+   "title": "Exposure dial: correct the camera's guess",
+   "key": "Mostly white scene: plus. Mostly black scene: minus.",
+   "quick": "",
+   "body": [
+    "The camera makes every scene medium bright, so snow turns grey. Help it with +2/3."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Turn towards + to brighten, - to darken. One click is a third of a stop. Never leave it on C. Check: the screen picture gets lighter towards +. Mistake: +2/3 left on after snow; back to 0.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 25
+  },
+  {
+   "id": "exposure-see",
+   "chapter": "Light",
+   "level": 1,
+   "title": "One stop darker, normal, one stop brighter",
+   "key": "Minus keeps the sky. Plus opens the shadows.",
+   "quick": "",
+   "body": [
+    "My view: in the street, save the face. Trip: Essaouira white wall, +2/3.",
+    "The live view is not exact: half-press for a truer view (on M this does not focus)."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat drill: window, half-press at -1, 0, +1, then back to 0. Pass: the sky keeps detail at -1, the dark side shows detail at +1, and you say which you pick for a face.",
+   "watch": "",
+   "ask": "",
+   "photos": [
+    "ev-minus",
+    "ev-zero",
+    "ev-plus"
+   ],
+   "captions": {
+    "ev-minus": "-1",
+    "ev-zero": "0",
+    "ev-plus": "+1"
+   },
+   "life": null,
+   "page": 26
+  },
+  {
+   "id": "histogram",
+   "chapter": "Light",
+   "level": 1,
+   "title": "Two warnings: the hill and the blinking",
+   "key": "Something important blinks? One click to minus.",
+   "quick": "",
+   "body": [
+    "The histogram is a hill: black on the left, white on the right. The highlight alert is quicker: lost areas blink. Needs the highlight alert on. A blinking lamp or the sun itself is fine. A blinking wall or face: -1/3, then -2/3."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "1. Which lets in more light, f/2 or f/8? 2. Snow looks grey: plus or minus? Answers: f/2. Plus.",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 27
+  },
+  {
+   "id": "light-field",
+   "chapter": "Light",
+   "level": 1,
+   "title": "Three light tests for Morocco",
+   "key": "Read the scene, turn the dial, check the screen, shoot.",
+   "quick": "",
+   "body": [],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "White wall, Essaouira. C1, or C5 on the coast. Shoot at 0, then +2/3. Pass: white wall, texture kept. If it blinks, one click back.",
+   "try": "",
+   "watch": "",
+   "ask": "1. Snow looks grey: plus or minus? 2. Lit face blinks: how far? Answers: Plus. -1/3, then -2/3.",
+   "photos": [
+    "ph-toubkal-snow"
+   ],
+   "captions": {
+    "ph-toubkal-snow": ""
+   },
+   "life": null,
+   "page": 28
+  },
+  {
+   "id": "scm",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "S, C or M: who focuses, and when",
+   "key": "M is not harder. It is the fastest, because the camera has nothing left to do.",
+   "quick": "",
+   "body": [
+    "On S the half-press focuses. On C it keeps following. Seat: switch to M, half-press (nothing moves), press AEL/AFL (line moves). Pass: the line moves only on AEL/AFL."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Slide the focus switch (side of the body) to M. The shutter button no longer refocuses.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 29
+  },
+  {
+   "id": "zone",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "Zone focus: set it once, then just shoot",
+   "key": "f/8 at 3 m: sharp from about 1.6 m to 18 m or more.",
+   "quick": "",
+   "body": [
+    "A zone in front and behind the focus looks sharp too. At f/8 it is very deep. Put it where people walk."
+   ],
+   "steps": [
+    {
+     "b": "A",
+     "text": "Aperture ring on f/8."
+    },
+    {
+     "b": "F",
+     "text": "Slide the focus switch (side of the body) to M. Point at something 3 m away. Press AEL/AFL once."
+    }
+   ],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Mistake: the camera slept or was switched off. Press AEL/AFL again and check the ISO mode. Seat: M, f/8, press AEL/AFL on a wall, read the white line.",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 30
+  },
+  {
+   "id": "zone-check",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "Check it: the white line and the blue bar",
+   "key": "Check: white line on 3, long blue bar. You are ready.",
+   "quick": "",
+   "body": [
+    "The white line is the distance in metres. The blue bar is the sharp zone: short at f/2, long at f/8.",
+    "Line in the wrong place? The camera caught something behind your target. Point at a clear edge and press again, or turn the control ring by hand."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: M, f/8, press AEL/AFL on a seat four rows ahead, read the line. Medina lane: set 3 m, shoot ten; pass at eight sharp.",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 31
+  },
+  {
+   "id": "three-metres",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "Learn to see 3 metres: four steps",
+   "key": "At 3 m a standing adult just fits in a horizontal photo, head to toe.",
+   "quick": "",
+   "body": [
+    "Four normal steps are about 3 m; check against your own stride. Feet cut off? Closer than 3 m. Lots of space above and below? Further away, and still in your zone."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: guess five distances, press AEL/AFL on each, read the white line. Pass: four within half a metre. Field: same in a Marrakesh street; pace one to check.",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 32
+  },
+  {
+   "id": "width",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "The picture is as wide as you are far",
+   "key": "3 m away = a photo about 3 m wide and 2 m high.",
+   "quick": "",
+   "body": [
+    "A doorway 2 m wide fills the frame from 2 m.",
+    "My view: the zoom is your feet. One step closer changes the photo more than any setting."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: finger frame, drill b. Pass: a doorway fills the frame from 2 m. Field: guess a width, then check with a photo. Mistake: cut off? Step back.",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 33
+  },
+  {
+   "id": "close",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "In a tight crowd, bring the zone closer",
+   "key": "f/8 at 1.5 m: sharp from about 1.1 m to 2.6 m.",
+   "quick": "",
+   "body": [
+    "Markets put people one to two metres away. Focus at 1.5 m and they are sharp again. The price: the background turns soft."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Press AEL/AFL on a shop front or wall about 1.5 m away. Or, camera at your eye, point at your feet. Check the white line. When the crowd opens, set 3 m again. Souk, ten passers-by: pass at seven sharp.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 34
+  },
+  {
+   "id": "dark",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "In the dark: your finger and a small frame",
+   "key": "At f/2 the sharp zone is thin, so focus every time.",
+   "quick": "",
+   "body": [
+    "Jemaa at night: five still people; four sharp."
+   ],
+   "steps": [
+    {
+     "b": "",
+     "text": "Focus switch S, ring to f/2. Small frame: tilt the stick, turn the rear dial."
+    },
+    {
+     "b": "",
+     "text": "Half-press on a lit edge. Check: green frame. Press fully."
+    }
+   ],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "",
+   "watch": "Red frame? Aim at a lit collar or lamp rim at the same distance.",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 35
+  },
+  {
+   "id": "one-person",
+   "chapter": "Focus",
+   "level": 1,
+   "title": "One person: let the camera follow the face",
+   "key": "One person: focus switch on C, Fn2 on, f/4 by day. Off again in a crowd.",
+   "quick": "",
+   "body": [
+    "Electronic finder or screen, ZONE area 3 x 3 or 5 x 5. Hold the half-press. Check: a box on the face. A look turns faces off: Fn1 first, Fn2 after. Essaouira, one person who agreed: eyes sharp three times."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "1. Why not M at f/2 in the dark? 2. Nothing is sharp after a coffee break. Why? 3. When is Fn2 on? Answers: the sharp zone is too thin to guess. The camera slept: press AEL/AFL again. With one person.",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 36
+  },
+  {
+   "id": "iso-which",
+   "chapter": "ISO modes",
+   "level": 1,
+   "title": "Which ISO mode? Ask who is moving",
+   "key": "Only the slowest shutter differs: 1/250, 1/125, 1/500.",
+   "quick": "AUTO1 for most things. AUTO2 in the dark when people stand still. AUTO3 for fast action by day.",
+   "body": [],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Press the rear dial, turn, press. Check: the mode shows. Seat: name the mode: souk walkers, a singer, beach football (next page).",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 37
+  },
+  {
+   "id": "iso-how",
+   "chapter": "ISO modes",
+   "level": 1,
+   "title": "What the camera does as the light falls",
+   "key": "First the shutter slows down. Then ISO climbs.",
+   "quick": "",
+   "body": [
+    "1/60 in a dark alley is fine. Chart: C1. Drill: f/2, dim room, still person, AUTO1 then AUTO2. Pass: AUTO2 shows less grain."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "1. Night market, people walking? 2. A singer on a chair at night? 3. Beach football at noon? Answers: AUTO1. AUTO2. AUTO3.",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 38
+  },
+  {
+   "id": "first-hour",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Your first hour: one setting, one street",
+   "key": "My view: the usual mistake is not focus. It is standing too far away.",
+   "quick": "Set the camera once. Then forget it, and look at people, light and shapes.",
+   "body": [
+    "Ask first for any close portrait.",
+    "Check: people fill at least half the frame height. Pass: ten photos with a sharp person, from 2 to 5 m."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "Minutes",
+     "Do this"
+    ],
+    [
+     "0-10",
+     "Walk without shooting. Find where light falls and where people cross it."
+    ],
+    [
+     "10-25",
+     "Stand in one good place. Let people come to you."
+    ],
+    [
+     "25-45",
+     "Walk slowly. Photograph what makes you stop, from 2 to 5 m."
+    ],
+    [
+     "45-60",
+     "Sit down. Look at the photos once. Choose one thing to do better."
+    ]
+   ],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 64
+  },
+  {
+   "id": "stage",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Find the stage, then wait for the actor",
+   "key": "My view: a good background and ten patient minutes beat an hour of chasing.",
+   "quick": "",
+   "body": [
+    "A stage is a patch of sun, a coloured wall, a doorway or some steps. People soon stop noticing someone who stays still."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Shoot when the person is mid-step. Pass: three people in ten minutes (drill g). Seat: wait at a doorway. Trip: a sunlit Marrakesh lane.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 65
+  },
+  {
+   "id": "background",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "One step to the side cleans the background",
+   "key": "Look behind the head before you look at the face.",
+   "quick": "",
+   "body": [
+    "At f/8 the background is sharp too, so the pole, the bin and the parked car show. Step aside, bend your knees, or come closer at f/4 so it softens."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Eye round the four edges. Check: no pole in a head. Pass: five clean frames (drill c). Pole still in a head? One more step.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 66
+  },
+  {
+   "id": "light-patch",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Photograph the light, not the thing",
+   "key": "Wait where shadow ends: light is the subject. Face too bright? Dial minus.",
+   "quick": "",
+   "body": [
+    "Why: light picks the subject for you; a plain wall with a shadow on it is already a photo. Check: the lit part is not white, and no part of the face blinks."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: point at the brightest patch in the cabin and say the dial move. Field: five frames, three with a clean lit face. Trip: medina lanes at noon (like challenge 6, which uses C4).",
+   "watch": "The lit face blinks white. Turn the exposure dial to -1/3, then -2/3.",
+   "ask": "",
+   "photos": [
+    "ph-shadow"
+   ],
+   "captions": {
+    "ph-shadow": "Sun on a wall: the patch is the subject"
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 67
+  },
+  {
+   "id": "silhouette",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Silhouette: let the person go black",
+   "key": "Bright behind, dial at -1 or lower, legs apart.",
+   "quick": "",
+   "body": [
+    "Why: the camera reads the bright sky, so a lower dial keeps its colour and the person falls to black. Check: person black, sky blue, like the ramparts at sunset. This is the one case where E is not 0 (as challenge 3)."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: point at a window and name the dial turn. Field: five frames, two clean outlines. Trip: Essaouira ramparts at sunset (challenge 3).",
+   "watch": "Person grey: lower. Sky white: higher.",
+   "ask": "",
+   "photos": [
+    "ph-silhouette-alt"
+   ],
+   "captions": {
+    "ph-silhouette-alt": "Toubkal, backlit: normal snow stays +2/3."
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "-1 or lower"
+   },
+   "page": 68
+  },
+  {
+   "id": "frame",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "A door or an arch is a ready-made frame",
+   "key": "Find a shape that can hold a person. Then wait.",
+   "quick": "",
+   "body": [
+    "Why: a frame inside the frame tells the eye where to look. Check: the arch has four clean edges and the person sits inside it."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: frame the cabin door with your fingers. Field: ten frames, three with the person inside the arch. Trip: Marrakesh medina arches and doors (challenge 5).",
+   "watch": "The person touches the edge or hides behind it. Step back, then wait for the next one.",
+   "ask": "",
+   "photos": [
+    "ph-frame"
+   ],
+   "captions": {
+    "ph-frame": "Essaouira port: wait for someone to walk into the arch"
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 69
+  },
+  {
+   "id": "layers",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Layers: near, middle and far, all sharp",
+   "key": "Leave air between shapes. f/8 keeps all three sharp.",
+   "quick": "",
+   "body": [
+    "Why: three separate shapes give depth, and f/8 at 3 m keeps 1.6 m to 18 m or more sharp. Check: near, middle and far are all sharp, and none touches another."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: name a near, middle and far shape in the cabin. Field: five frames, three with all layers sharp. Trip: a sunlit Marrakesh lane, shoppers near, the arch far.",
+   "watch": "The near layer is closer than 1.6 m, so it goes soft. Step back first, then shoot.",
+   "ask": "",
+   "photos": [
+    "ph-layers"
+   ],
+   "captions": {
+    "ph-layers": ""
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 70
+  },
+  {
+   "id": "lines",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Lines should end at a person",
+   "key": "Walls, shade and rails lead the eye. Put someone where they meet.",
+   "quick": "",
+   "body": [
+    "Why: the eye follows any line to its end, so end it on something alive. C4 makes this black and white. Check: your eye runs along the lines and the person sits where they meet."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: find two lines that meet, and say where a person would stand. Field: ten frames, three with a person at the meeting point. Trip: Marrakesh shaded lanes (challenge 6). Tracks in snow: C2 at +2/3 (challenge 11).",
+   "watch": "The lines end in empty space or a bin. Step until a person fills the end.",
+   "ask": "",
+   "photos": [
+    "ph-lines"
+   ],
+   "captions": {
+    "ph-lines": ""
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C4",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 71
+  },
+  {
+   "id": "reflection",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Reflections: two worlds in one photo",
+   "key": "Hold the camera low. At f/8 the reflection is usually inside the zone, so just shoot.",
+   "quick": "",
+   "body": [
+    "Why: a reflection adds a second scene, and a low camera shows more of it. Check: the person and their reflection are both on the screen and sharp."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Seat: find a window reflection. Field: five frames, two with a person and a reflection. Trip: wet stone, Essaouira port puddles.",
+   "watch": "Your own shadow or reflection sneaks in. Step aside and look at the four edges again.",
+   "ask": "",
+   "photos": [
+    "ph-reflection"
+   ],
+   "captions": {
+    "ph-reflection": ""
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C4",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 72
+  },
+  {
+   "id": "contrast",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Two things that do not belong together",
+   "key": "Old and new, big and small, the same colour twice.",
+   "quick": "",
+   "body": [
+    "A photo of one thing is a record. A photo of two things asks a question. When you see the first one, look around for its partner, and choose the angle that puts both in the frame."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "",
+   "try": "Find three pairs in the cabin without standing up. Field pass: three pairs in one day; both things sharp (bingo 18). Trip: blue door and an orange sack in Essaouira (bingo 2).",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 73
+  },
+  {
+   "id": "gesture",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Wait for the hand or the look",
+   "key": "Someone standing is a record. Someone doing something is a photo.",
+   "quick": "",
+   "body": [
+    "Why: a hand at its peak says more than a face."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Watch hands: pouring tea, counting coins. Seat: watch a hand in the cabin and say when it peaks. Press a little early, because you react more slowly than the camera. Check: the hand is mid-move. Pass: five frames, two at the peak. Trip: a tea pourer or leather worker in a Marrakesh souk, after a yes (challenge 7).",
+   "try": "",
+   "watch": "The hand has gone before you press. Press a little early. A seller at work: ask first.",
+   "ask": "",
+   "photos": [
+    "ph-gesture"
+   ],
+   "captions": {
+    "ph-gesture": ""
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 74
+  },
+  {
+   "id": "discreet",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Be calm and open, not hidden",
+   "key": "My view: slow hands and a smile are quieter than a silent shutter.",
+   "quick": "",
+   "body": [
+    "My view: lift the camera once and keep it up.",
+    "Someone sees you: smile, nod, show the photo. They mind: delete it in front of them and say sorry.",
+    "To delete: PLAY, DRIVE/DELETE, FRAME, MENU/OK. There is no confirmation: it goes at once."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [],
+   "do": "Quiet place: SOUND & FLASH to OFF and SHUTTER TYPE to ELECTRONIC. Silent does not mean allowed.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 75
+  },
+  {
+   "id": "asking",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Asking: the short way to a better portrait",
+   "key": "Ask first. Children are never the subject. A no is a full answer.",
+   "quick": "",
+   "body": [
+    "Greet or buy first. Check words locally. Women often decline: accept it. Pass: one yes of three."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "Salam alaykum",
+     "Hello, peace be with you"
+    ],
+    [
+     "Mumkin sura?",
+     "May I take a photo?"
+    ],
+    [
+     "Shukran, la shukran",
+     "Thank you, no thank you"
+    ]
+   ],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 76
+  },
+  {
+   "id": "practice",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Five days, one lesson a day",
+   "key": "One lesson a day is enough. Repeat the one you liked.",
+   "quick": "",
+   "body": [
+    "Check: each night, press PLAY and count the photos that meet the win line. Pass: three of five days won. Day 1 to 3 work in the medina; day 4 is Jemaa el-Fnaa."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "Day",
+     "Only this",
+     "You win when"
+    ],
+    [
+     "1 Distance",
+     "M, f/8, 3 m. People at least half the height of the frame",
+     "Ten photos have sharp people"
+    ],
+    [
+     "2 Stage",
+     "One place for 30 minutes",
+     "One background, five actors"
+    ],
+    [
+     "3 Light",
+     "Light and shadow, C2 or C4",
+     "You used the dial below 0"
+    ],
+    [
+     "4 Night",
+     "f/2, S, C1, AUTO2, small frame",
+     "The eyes are sharp, not the wall"
+    ],
+    [
+     "5 People",
+     "Ask three people",
+     "You showed them the photo"
+    ]
+   ],
+   "do": "",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 77
+  },
+  {
+   "id": "editing",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Each evening: choose, do not delete",
+   "key": "My view: five good photos tell the trip better than five hundred.",
+   "quick": "",
+   "body": [
+    "Pass: ten minutes, one photo, one sentence.",
+    "Do not judge on the day you shoot: you still feel the moment."
+   ],
+   "steps": [
+    {
+     "b": "",
+     "text": "From memory. Which photos do you remember? Find those first."
+    },
+    {
+     "b": "",
+     "text": "Tiny. Look at nine photos at once. Keep what still works when it is small."
+    },
+    {
+     "b": "",
+     "text": "One. Pick the photo of the day. Write one sentence on why."
+    }
+   ],
+   "read": [],
+   "table": [],
+   "do": "Press PLAY, then turn the rear dial left: nine photos. DISP/BACK returns.",
+   "try": "",
+   "watch": "",
+   "ask": "1. What comes first, the stage or the person? 2. Why f/8 for layers? 3. Someone minds. What do you do? Answers: the stage. Near and far are both sharp. Delete it in front of them and say sorry.",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 78
+  },
+  {
+   "id": "read-medina",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Read a photo: medina sun",
+   "key": "",
+   "quick": "",
+   "body": [],
+   "steps": [],
+   "read": [
+    "Stage. A lane between tall walls, an arch at the far end.",
+    "Light. Sun on the right wall, shade on the left. Bright sky at the end.",
+    "Moment. One woman mid-step, left of centre, clear of other shapes.",
+    "Why it works. Her dark red coat stands out against the orange walls and pale cobbles."
+   ],
+   "table": [],
+   "do": "Seat: set this strip. Then stand where the lane leads to the arch. Wait until the person is clear of the lamp posts. Field. Five frames of one sunlit lane, a different person each time. Pass: two frames where nobody touches a wall or pole.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [
+    "ph-medina-sun"
+   ],
+   "captions": {
+    "ph-medina-sun": ""
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "page": 79
+  },
+  {
+   "id": "read-night",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Read a photo: the night square",
+   "key": "",
+   "quick": "",
+   "body": [],
+   "steps": [],
+   "read": [
+    "Stage. A row of food stalls under red awnings; lit minaret top left.",
+    "Light. The stalls are the light. Sky and ground are nearly black.",
+    "Moment. A man crosses the bright counter in the centre; a dark figure frames the right edge.",
+    "Why it works. The walker is a dark shape on bright food, so his outline reads."
+   ],
+   "table": [],
+   "do": "Seat: set this strip. Then half-press on the bright counter, then wait for someone to cross it. Field. Ten frames of people crossing a lit stall. Pass: three with a whole figure against the bright part. Ask before any close portrait.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [
+    "ph-jemaa-night"
+   ],
+   "captions": {
+    "ph-jemaa-night": ""
+   },
+   "life": {
+    "A": "f/2",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "S",
+    "E": "0"
+   },
+   "page": 80
+  },
+  {
+   "id": "read-snow",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "Read a photo: two people on snow",
+   "key": "",
+   "quick": "",
+   "body": [],
+   "steps": [],
+   "read": [
+    "Stage. A huge snow slope, dark rocks above, low walls at its foot.",
+    "Light. Soft and grey overhead. White fills most of the frame.",
+    "Moment. Two walkers, lower centre, one step apart, between wall and boulder.",
+    "Why it works. Two small figures in coloured jackets, alone in all that white, show the size."
+   ],
+   "table": [],
+   "do": "Seat: set this strip. Snow looks grey? Add plus on the dial. Field. One snow scene at 0 and at +2/3. Pass: the snow looks white and the rocks keep detail.",
+   "try": "",
+   "watch": "",
+   "ask": "",
+   "photos": [
+    "ph-toubkal-snow"
+   ],
+   "captions": {
+    "ph-toubkal-snow": ""
+   },
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "+2/3"
+   },
+   "page": 81
+  },
+  {
+   "id": "read-alife-ten",
+   "chapter": "Street photography",
+   "level": 2,
+   "title": "A LIFE in ten seconds",
+   "key": "Say A, L, I, F, E in order. The habit is the speed.",
+   "quick": "",
+   "body": [
+    "Cover the right column. Medina, souk, square, coast, snow: say the five values, set them, check the screen."
+   ],
+   "steps": [],
+   "read": [],
+   "table": [
+    [
+     "",
+     "Situation",
+     "Answer: A L I F E"
+    ],
+    [
+     "1",
+     "Daytime street",
+     "f/8, C1, AUTO1, M, 0"
+    ],
+    [
+     "2",
+     "Strong sun",
+     "f/8, C2, AUTO1, M, 0"
+    ],
+    [
+     "3",
+     "Snow",
+     "f/8, C2, AUTO1, M, +2/3"
+    ],
+    [
+     "4",
+     "Coast",
+     "f/8, C5, AUTO1, M, +2/3 to +1"
+    ],
+    [
+     "5",
+     "Souk, still people",
+     "f/2, C3, AUTO2, S, 0"
+    ],
+    [
+     "6",
+     "Night, still people",
+     "f/2, C1, AUTO2, S, 0"
+    ],
+    [
+     "7",
+     "Dark, people moving",
+     "f/2, C1, AUTO1, S, 0"
+    ],
+    [
+     "8",
+     "Fast, daylight",
+     "f/8, C1, AUTO3, M, 0"
+    ],
+    [
+     "9",
+     "One person, by day",
+     "f/4, C1, AUTO1, C, Fn2, 0"
+    ],
+    [
+     "10",
+     "Black and white",
+     "C4; E as that row"
+    ]
+   ],
+   "do": "",
+   "try": "Shuffle, use a timer. Pass: eight of ten right, each under ten seconds, twice running. Paper drill. Next: three rows a day.",
+   "watch": "",
+   "ask": "1. Snow: which value is not 0? 2. Black and white: which look? Answers: E, +2/3. C4.",
+   "photos": [],
+   "captions": {},
+   "life": null,
+   "page": 82
+  }
+ ]
+}

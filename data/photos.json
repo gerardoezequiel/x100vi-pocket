@@ -1,0 +1,166 @@
+{
+ "photos": {
+  "ev-minus": {
+   "img": "img/ev-minus.jpg",
+   "src": "looks/ev-minus.jpg",
+   "alt": "The church sample in look C2 at exposure -1.",
+   "title": "Fujifilm X100VI, 14bit lossless compressed (3:2)",
+   "author": "raw.pixls.us",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://raw.pixls.us/",
+   "changes": "Developed in the camera, resized",
+   "sample": true
+  },
+  "ev-plus": {
+   "img": "img/ev-plus.jpg",
+   "src": "looks/ev-plus.jpg",
+   "alt": "The church sample in look C2 at exposure +1.",
+   "title": "Fujifilm X100VI, 14bit lossless compressed (3:2)",
+   "author": "raw.pixls.us",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://raw.pixls.us/",
+   "changes": "Developed in the camera, resized",
+   "sample": true
+  },
+  "ev-zero": {
+   "img": "img/ev-zero.jpg",
+   "src": "looks/ev-zero.jpg",
+   "alt": "The church sample in look C2 at exposure 0.",
+   "title": "Fujifilm X100VI, 14bit lossless compressed (3:2)",
+   "author": "raw.pixls.us",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://raw.pixls.us/",
+   "changes": "Developed in the camera, resized",
+   "sample": true
+  },
+  "ph-essaouira": {
+   "img": "img/ph-essaouira.jpg",
+   "src": "photos/ph-essaouira.jpg",
+   "alt": "Blue wooden boats crowd the harbour below the stone fort of Essaouira, under a clear blue sky with gulls.",
+   "title": "\"Drehort für viele Filme und Serien\". 06",
+   "author": "Holger Uwe Schmitt",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Drehort_f%C3%BCr_viele_Filme_und_Serien%22._06.jpg",
+   "changes": "Resized"
+  },
+  "ph-frame": {
+   "img": "img/ph-frame.jpg",
+   "src": "photos/ph-frame.jpg",
+   "alt": "A dark stone arch frames people walking towards the bright harbour of Essaouira.",
+   "title": "2010-06-21 - Marokko - Essaouira - panoramio (1)",
+   "author": "giggel",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2010-06-21_-_Marokko_-_Essaouira_-_panoramio_(1).jpg",
+   "changes": "Resized"
+  },
+  "ph-gesture": {
+   "img": "img/ph-gesture.jpg",
+   "src": "photos/ph-gesture.jpg",
+   "alt": "Two men seen from behind carry a crate of fish between them, in black and white.",
+   "title": "Fishermen in Essaouira",
+   "author": "Juan Antonio Segal",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fishermen_in_Essaouira.jpg",
+   "changes": "Resized"
+  },
+  "ph-jemaa-night": {
+   "img": "img/ph-jemaa-night.jpg",
+   "src": "photos/ph-jemaa-night.jpg",
+   "alt": "Food stalls glow under red awnings at night on Jemaa el-Fnaa, with dark figures in front and a lit minaret behind.",
+   "title": "Food Court Jamaa el Fna (17615333556)",
+   "author": "Benh LIEU SONG from Torcy, France",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Food_Court_Jamaa_el_Fna_(17615333556).jpg",
+   "changes": "Resized"
+  },
+  "ph-layers": {
+   "img": "img/ph-layers.jpg",
+   "src": "photos/ph-layers.jpg",
+   "alt": "A couple seen from behind walks into a covered market street in Marrakesh, with shoppers further away and an old arched door on the right.",
+   "title": "A04 - Marrakech, bazaar",
+   "author": "Misa.stefanovic.07",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A04_-_Marrakech,_bazaar.jpg",
+   "changes": "Resized"
+  },
+  "ph-lines": {
+   "img": "img/ph-lines.jpg",
+   "src": "photos/ph-lines.jpg",
+   "alt": "Bright lines of light and dark walls run towards one small figure in a tunnel, in black and white.",
+   "title": "Along the line - Flickr - d26b73",
+   "author": "d26b73 from Vienna, Austria",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Along_the_line_-_Flickr_-_d26b73.jpg",
+   "changes": "Resized"
+  },
+  "ph-medina-sun": {
+   "img": "img/ph-medina-sun.jpg",
+   "src": "photos/ph-medina-sun.jpg",
+   "alt": "A woman in a dark red dress walks away down a wide lane between tall orange walls in Marrakesh.",
+   "title": "Mešita Mulaje el Jazída a okolí, Marrákeš, 2025 (13)",
+   "author": "Draceane",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Me%C5%A1ita_Mulaje_el_Jaz%C3%ADda_a_okol%C3%AD,_Marr%C3%A1ke%C5%A1,_2025_(13).jpg",
+   "changes": "Resized"
+  },
+  "ph-reflection": {
+   "img": "img/ph-reflection.jpg",
+   "src": "photos/ph-reflection.jpg",
+   "alt": "Two people stride past a wide puddle that mirrors them and the cloudy sky, in black and white.",
+   "title": "AfterRainStopped - Flickr - d26b73",
+   "author": "d26b73 from Vienna, Austria",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:AfterRainStopped_-_Flickr_-_d26b73.jpg",
+   "changes": "Resized"
+  },
+  "ph-shadow": {
+   "img": "img/ph-shadow.jpg",
+   "src": "photos/ph-shadow.jpg",
+   "alt": "Low sun throws the long shadow of a person bending down across a bright orange house wall.",
+   "title": "Casa sul Canale Maggiore - panoramio",
+   "author": "Carlo Pelagalli",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Casa_sul_Canale_Maggiore_-_panoramio.jpg",
+   "changes": "Resized"
+  },
+  "ph-silhouette-alt": {
+   "img": "img/ph-silhouette-alt.jpg",
+   "src": "photos/ph-silhouette-alt.jpg",
+   "alt": "Two hikers with poles walk up a snowy ridge towards the Toubkal summit pyramid, dark against a blue sky.",
+   "title": "Tizi n Toubkal(1)",
+   "author": "Toubkal4167",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tizi_n_Toubkal(1).jpg",
+   "changes": "Resized"
+  },
+  "ph-toubkal-snow": {
+   "img": "img/ph-toubkal-snow.jpg",
+   "src": "photos/ph-toubkal-snow.jpg",
+   "alt": "Two tiny people walk across a huge snowy slope below the rocks of Toubkal.",
+   "title": "Mount Toubkal in Winter",
+   "author": "Anass ERRIHANI",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mount_Toubkal_in_Winter.jpg",
+   "changes": "Resized"
+  }
+ },
+ "city_photo": {
+  "Essaouira": "ph-essaouira",
+  "Marrakesh": "ph-medina-sun",
+  "Toubkal": "ph-toubkal-snow"
+ }
+}

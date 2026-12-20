@@ -1,0 +1,227 @@
+{
+ "alife": {
+  "rows": [
+   {
+    "letter": "A",
+    "thing": "Aperture",
+    "control": "Ring on the lens",
+    "values": "f/8 by day, f/2 in the dark (f/2.8 where there is a little more light)"
+   },
+   {
+    "letter": "L",
+    "thing": "Look",
+    "control": "Fn1, on top next to the shutter button",
+    "values": "C1 to C7"
+   },
+   {
+    "letter": "I",
+    "thing": "ISO mode",
+    "control": "Press the rear dial, turn it to pick, press again",
+    "values": "AUTO1, AUTO2, AUTO3"
+   },
+   {
+    "letter": "F",
+    "thing": "Focus",
+    "control": "S/C/M switch on the side of the body, and the AEL/AFL button on the back",
+    "values": "M by day: press AEL/AFL once with the thumb. S in the dark: half-press the shutter. C for one moving person, with face detection (Fn2)"
+   },
+   {
+    "letter": "E",
+    "thing": "Exposure",
+    "control": "Exposure compensation dial, right corner of the top",
+    "values": "Start at 0"
+   }
+  ],
+  "leave_alone": "Leave alone: shutter speed dial on A, ISO dial on A.",
+  "before_leaving": "Before leaving: f/8, C1, AUTO1, switch on M, exposure dial 0, battery full."
+ },
+ "buttons": [
+  {
+   "control": "Fn1 (top)",
+   "set_to": "SELECT CUSTOM SETTING",
+   "why": "One press changes the look and brings back all its stored settings",
+   "alt": "SPOT METERING LOCK, if looks move to Quick Menu tile 1"
+  },
+  {
+   "control": "Fn2 (front, centre of the viewfinder selector)",
+   "set_to": "FACE DETECTION ON/OFF",
+   "why": "Off in crowds, on for one person",
+   "alt": "none needed"
+  },
+  {
+   "control": "Rear dial, press",
+   "set_to": "ISO AUTO SETTING",
+   "why": "Changes the slowest shutter speed in one press",
+   "alt": "none needed"
+  },
+  {
+   "control": "AEL/AFL",
+   "set_to": "AF-ON",
+   "why": "Focus with the thumb, so the shutter never waits for focus in M",
+   "alt": "none needed"
+  },
+  {
+   "control": "Viewfinder selector, flick",
+   "set_to": "Optical or electronic finder (factory)",
+   "why": "",
+   "alt": ""
+  },
+  {
+   "control": "Viewfinder selector, turn and hold",
+   "set_to": "ND FILTER on or off (factory)",
+   "why": "Like sunglasses for f/2 in the sun",
+   "alt": ""
+  },
+  {
+   "control": "Q",
+   "set_to": "Quick Menu",
+   "why": "16 tiles, section 8",
+   "alt": ""
+  },
+  {
+   "control": "Control ring",
+   "set_to": "OFF",
+   "why": "Easy to knock. With the switch on M it still focuses by hand",
+   "alt": "DIGITAL TELE-CONV.: 35, 50, 70 mm framing on S or C; JPEG cropped, RAW not"
+  },
+  {
+   "control": "Touch screen",
+   "set_to": "OFF",
+   "why": "A nose or thumb cannot move the focus frame",
+   "alt": ""
+  },
+  {
+   "control": "Focus stick",
+   "set_to": "Moves the focus frame. Tilt it, then turn the rear dial to change the frame size",
+   "why": "",
+   "alt": ""
+  }
+ ],
+ "button_test": "Button test for the reader: 1) Fn1 opens the list of looks. 2) Fn2 turns face detection on or off (screen or electronic finder only). 3) Pressing the rear dial opens AUTO1, AUTO2, AUTO3. 4) With the focus switch on M, AEL/AFL makes the camera focus. 5) Turning and holding the viewfinder selector shows the ND filter icon. 6) Q opens the Quick Menu. If one fails: SET UP > BUTTON/DIAL SETTING > FUNCTION (Fn) SETTING.",
+ "iso": [
+  {
+   "mode": "AUTO1",
+   "use": "normal, and dark places with people moving",
+   "default": "125",
+   "max": "12800",
+   "slowest": "1/250"
+  },
+  {
+   "mode": "AUTO2",
+   "use": "dark, people still",
+   "default": "125",
+   "max": "12800",
+   "slowest": "1/125"
+  },
+  {
+   "mode": "AUTO3",
+   "use": "fast action in daylight",
+   "default": "125",
+   "max": "12800",
+   "slowest": "1/500"
+  }
+ ],
+ "iso_notes": [
+  "The modes differ only in shutter speed. In bright light the camera keeps the lowest ISO and uses a fast shutter. As light falls the shutter slows to the minimum, then ISO rises to 12800, and only then does the shutter go slower than the minimum (taking_photo__iso.txt). With no look selected the camera uses other ISO settings, so always pick a look."
+ ],
+ "focus": {
+  "title": "Focus numbers (computed: 23 mm lens, circle of confusion 0.019 mm = sharp at normal viewing size)",
+  "table": [
+   {
+    "Aperture": "f/2",
+    "Hyperfocal": "13.9 m",
+    "Focus at 1.5 m": "1.4 to 1.7 m",
+    "Focus at 2 m": "1.8 to 2.3 m",
+    "Focus at 3 m": "2.5 to 3.8 m",
+    "Focus at 5 m": "3.7 to 7.8 m"
+   },
+   {
+    "Aperture": "f/2.8",
+    "Hyperfocal": "10.0 m",
+    "Focus at 1.5 m": "1.3 to 1.8 m",
+    "Focus at 2 m": "1.7 to 2.5 m",
+    "Focus at 3 m": "2.3 to 4.3 m",
+    "Focus at 5 m": "3.3 to 10.0 m"
+   },
+   {
+    "Aperture": "f/4",
+    "Hyperfocal": "7.0 m",
+    "Focus at 1.5 m": "1.2 to 1.9 m",
+    "Focus at 2 m": "1.6 to 2.8 m",
+    "Focus at 3 m": "2.1 to 5.2 m",
+    "Focus at 5 m": "2.9 to 17.5 m"
+   },
+   {
+    "Aperture": "f/5.6",
+    "Hyperfocal": "5.0 m",
+    "Focus at 1.5 m": "1.2 to 2.1 m",
+    "Focus at 2 m": "1.4 to 3.3 m",
+    "Focus at 3 m": "1.9 to 7.5 m",
+    "Focus at 5 m": "2.5 to infinity"
+   },
+   {
+    "Aperture": "f/8",
+    "Hyperfocal": "3.5 m",
+    "Focus at 1.5 m": "1.1 to 2.6 m",
+    "Focus at 2 m": "1.3 to 4.6 m",
+    "Focus at 3 m": "1.6 to 20.7 m",
+    "Focus at 5 m": "2.1 to infinity"
+   },
+   {
+    "Aperture": "f/11",
+    "Hyperfocal": "2.6 m",
+    "Focus at 1.5 m": "0.9 to 3.6 m",
+    "Focus at 2 m": "1.1 to 9.1 m",
+    "Focus at 3 m": "1.4 to infinity",
+    "Focus at 5 m": "1.7 to infinity"
+   }
+  ],
+  "notes": [
+   "Say \"about 1.6 m to 18 m or more\" for f/8 at 3 m. If the photo is cropped heavily the zone is only about 2.4 m to 4.1 m. f/8 focused at 3.5 m: about 1.8 m to the horizon.",
+   "The picture is about as wide as you are far: at 3 m it covers about 3.1 m by 2.0 m (width = 1.02 x distance, height = 0.68 x distance).",
+   "On the screen: white line = focus distance, blue bar = the sharp zone (taking_photo__manual-focus.txt).",
+   "After the camera sleeps or is switched off, press AEL/AFL again and check the ISO mode."
+  ]
+ },
+ "also_stored": [
+  "SHOOTING SETTING: SHUTTER TYPE MECHANICAL + ELECTRONIC; IS MODE SHOOTING ONLY; FLICKER REDUCTION OFF; ND FILTER OFF; SELF-TIMER OFF.",
+  "AF/MF SETTING: AF MODE ALL; AF-C CUSTOM SETTINGS SET 1; INSTANT AF SETTING AF-S; FOCUS CHECK OFF; PRE-AF OFF; FACE/EYE DETECTION OFF; SUBJECT DETECTION OFF; AF ILLUMINATOR OFF; DEPTH-OF-FIELD SCALE FILM FORMAT BASIS; RELEASE/FOCUS PRIORITY: AF-S FOCUS, AF-C RELEASE; NUMBER OF FOCUS POINTS 117; AF+MF OFF; MF ASSIST standard; INTERLOCK SPOT AE & FOCUS AREA ON.",
+  "IMAGE QUALITY SETTING: IMAGE QUALITY FINE+RAW; RAW RECORDING LOSSLESS COMPRESSED; LONG EXPOSURE NR OFF; COLOR SPACE sRGB; CLARITY 0."
+ ],
+ "set_once": [
+  "IMAGE QUALITY SETTING > AUTO UPDATE CUSTOM SETTING: DISABLE",
+  "AF/MF SETTING > AF RANGE LIMITER: OFF",
+  "SET UP > SCREEN SETTING > IMAGE DISP.: OFF",
+  "SET UP > SCREEN SETTING > FOCUS SCALE UNITS: METERS",
+  "SET UP > SCREEN SETTING > DISP. CUSTOM SETTING: tick AF DISTANCE INDICATOR, MF DISTANCE INDICATOR, LIVE VIEW HIGHLIGHT ALERT",
+  "SET UP > BUTTON/DIAL SETTING > FUNCTION (Fn) SETTING: the four buttons in section 3",
+  "SET UP > BUTTON/DIAL SETTING > SHUTTER AF > AF-S: ON",
+  "SET UP > BUTTON/DIAL SETTING > SHOOT WITHOUT CARD: OFF",
+  "SET UP > BUTTON/DIAL SETTING > CONTROL RING SETTING: OFF",
+  "SET UP > BUTTON/DIAL SETTING > TOUCH SCREEN SETTING > TOUCH SCREEN SETTING: OFF",
+  "Optional: SET UP > USER SETTING > SENSOR CLEANING: WHEN SWITCHED OFF (starts slightly faster). SET UP > POWER MANAGEMENT > PERFORMANCE: NORMAL."
+ ],
+ "quick_menu_plan": [
+  "To choose tiles: hold Q while shooting, pick a tile, MENU/OK, pick the item (shortcuts__quick_menu.txt). To use: press Q, move with the focus stick, change with the rear dial, press Q again.",
+  "The look: 1 SELECT CUSTOM SETTING (shows your look), 2 FILM SIMULATION (try another film), 3 DYNAMIC RANGE (DR400 if the sky burns out), 4 WHITE BALANCE (odd colour under lamps)",
+  "Face and AI focus: 5 FACE/EYE DETECTION SETTING (EYE AUTO for one person), 6 SUBJECT DETECTION SETTING (cats, dogs, motorbikes), 7 AF-C CUSTOM SETTINGS (SET 1; SET 2 in crowds), 8 MF ASSIST (FOCUS PEAK HIGHLIGHT)",
+  "The light: 9 HIGHLIGHT TONE (lower for harsh sun), 10 SHADOW TONE (lower opens dark areas), 11 FLASH FUNCTION SETTING (OFF; TTL at night), 12 PHOTOMETRY (MULTI; SPOT for a lit face)",
+  "Speed and quiet: 13 SELF-TIMER (OFF), 14 SHUTTER TYPE (ELECTRONIC for silence, but it can bend fast movement), 15 SOUND & FLASH (ON; OFF when quiet; the flash needs it ON), 16 CLARITY (keep 0, other values add a pause)",
+  "Changed from the factory layout: tiles 2, 5, 6, 7, 8, 14, 15, 16. Face and subject detection turn each other off. PHOTOMETRY has no effect while either is on (taking_photo__photometry.txt). To undo tile changes: pick the look again with Fn1, then check flash, metering and sound."
+ ],
+ "travel": {
+  "camera": [
+   "Firmware 1.32 is newer than anything Fujifilm publishes: the X100VI download page lists Ver.1.31 as latest, \"Last Updated 26.07.2025\". What 1.32 changes is not published.",
+   "A firmware update cannot be undone (\"It is not possible to return to a previous version\"), takes up to about 10 minutes, and shows nothing in the electronic finder.",
+   "Do not update the firmware before or during the trip."
+  ],
+  "care": [
+   "Shots per charge (CIPA, normal): 320 with the screen, 310 electronic finder, 450 optical finder; fewer in the cold.",
+   "USB charging: only with the camera off, about 5 hours, 2.5 to 7.5 W for full speed, a certified adapter of 7.5 W or more recommended. Switching on while charging stops the charge and runs the camera from USB.",
+   "Do not put batteries in direct contact with hand warmers.",
+   "Bluetooth drains the battery when not connected: turn it off, or use AIRPLANE MODE, when location is not needed.",
+   "AIRPLANE MODE ON before boarding; the camera \"may emit radio-frequency radiation even when off\".",
+   "Card slot UHS-I."
+  ]
+ }
+}

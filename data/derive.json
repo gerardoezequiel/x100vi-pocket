@@ -1,0 +1,45 @@
+{
+ "about": "A derive is a walk with no destination. Pull a card at each stop, follow it, take the photo, then pull the next. Inspired by the Derive project's oracles; the wording here is original.",
+ "safety": [
+  "Stay in public lanes and squares. Never near guarded buildings, police or military sites.",
+  "Ask before any close portrait. A no is a full answer.",
+  "In the mountains, stay with your guide and group."
+ ],
+ "moves": [
+  "Take the next turn towards the brighter side.",
+  "Follow the first blue thing you see until it leaves you.",
+  "Turn where the smell changes.",
+  "Walk until you hear tea being poured, then stop.",
+  "Go where the shade is longest.",
+  "Take the narrower of the next two lanes, if it is public and open.",
+  "Let the next red thing you see choose your direction.",
+  "Turn towards the loudest sound, then away from the next one.",
+  "Count forty steps, stop, and turn round slowly.",
+  "Keep the sun on one side until something makes you smile.",
+  "Go through the next arch, or wait beside it.",
+  "Turn whenever you see a cat.",
+  "Follow a wall until it meets a doorway.",
+  "Climb if you can: steps, a slope, a terrace open to the public.",
+  "Go where people are going, at half their speed.",
+  "Stop at the next corner and stay five minutes.",
+  "Leave the main street at the first chance.",
+  "Follow your own shadow.",
+  "Walk towards the highest thing you can see.",
+  "Choose the path with the most texture underfoot."
+ ],
+ "rules": [
+  "One frame only at this stop.",
+  "Shoot from knee height.",
+  "No people: photograph the light only.",
+  "Choose the stage, then wait for someone to walk in.",
+  "Three frames, each one step closer.",
+  "Vertical frames only.",
+  "Shoot through something: a doorway, a gap, a window.",
+  "Camera down for two minutes. See five photos before you take one.",
+  "Find two things that do not belong together.",
+  "Black and white: C4 for this stop."
+ ],
+ "lengths": [["short", "Short walk", 5], ["long", "Long walk", 9]],
+ "end": "Sit down somewhere. Look at the photos once and keep one. Write one sentence on why.",
+ "points": 5
+}

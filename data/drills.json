@@ -1,0 +1,880 @@
+{
+ "plan": "Read a sheet once. Cover, say, touch the control, tick. Take-off: sheets 2 to 5. Meal: 6 to 10, then your misses from 2 to 5. Landing: all ten, blind drill on sheet 2. Mornings: three minutes, yesterday's misses and today's place. Recalling beats rereading.",
+ "code_legend": "A aperture ring: f/8. L look: C1. I ISO mode: AUTO1. F focus switch: M. E exposure dial: 0.",
+ "flashcards": [
+  {
+   "id": "cheat-drills-1",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "Day street. Say A, L, I, F, E.",
+   "a": "f/8, C1, AUTO1, M, 0",
+   "hook": "8 1 1: all ones"
+  },
+  {
+   "id": "cheat-drills-2",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "Strong sun",
+   "a": "f/8, C2, AUTO1, M, 0",
+   "hook": "8 2 1: look 2"
+  },
+  {
+   "id": "cheat-drills-3",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "Snow",
+   "a": "f/8, C2, AUTO1, M, +2/3",
+   "hook": "8 2 1, plus 2/3"
+  },
+  {
+   "id": "cheat-drills-4",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "Souk, people still",
+   "a": "f/2, C3, AUTO2, S, 0",
+   "hook": "2 3 2: souk is 3"
+  },
+  {
+   "id": "cheat-drills-5",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "Night, people still",
+   "a": "f/2, C1, AUTO2, S, 0",
+   "hook": "2 1 2. C6 is green"
+  },
+  {
+   "id": "cheat-drills-6",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "Dark, people moving",
+   "a": "f/2, C1, AUTO1, S, 0",
+   "hook": "2 1 1: moving, one"
+  },
+  {
+   "id": "cheat-drills-7",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "Fast, in daylight",
+   "a": "f/8, C1, AUTO3, M, 0",
+   "hook": "8 1 3: three, racing"
+  },
+  {
+   "id": "cheat-drills-8",
+   "sheet": 2,
+   "sheet_title": "Sheet 2: say each row as a code",
+   "letter": "",
+   "q": "One person, by day (dark: f/2)",
+   "a": "f/4, C1, AUTO1, C, Fn2, 0",
+   "hook": "4 1 1. C, Fn2 = face"
+  },
+  {
+   "id": "cs-buttons-1",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "L",
+   "q": "Change the look.",
+   "a": "Fn1, top",
+   "hook": "Fn1: first, the look",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-2",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "",
+   "q": "Face detection on or off.",
+   "a": "Fn2, front",
+   "hook": "Fn2: face. Crowd off, one on",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-3",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "I",
+   "q": "Pick AUTO1, 2 or 3 (ISO mode).",
+   "a": "Press, turn, press the rear dial",
+   "hook": "Back. Test it",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-4",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "F",
+   "q": "Distance, switch on M.",
+   "a": "AEL/AFL, back, thumb",
+   "hook": "Thumb sets it once",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-5",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "",
+   "q": "Darken for f/2 in sun (ND).",
+   "a": "Turn and hold the front selector",
+   "hook": "ND = dark glass",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-6",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "",
+   "q": "Dials that stay on A?",
+   "a": "Shutter and ISO, top",
+   "hook": "Two As, untouched",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-7",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "",
+   "q": "Two things stay OFF?",
+   "a": "Control ring, touch screen",
+   "hook": "Both get knocked",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-8",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "",
+   "q": "Plan: use the Quick Menu.",
+   "a": "Q, stick, dial, Q",
+   "hook": "Hold Q: pick tiles",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-buttons-9",
+   "sheet": 3,
+   "sheet_title": "Sheet 3: which button does what",
+   "letter": "",
+   "q": "Plan: the 16 tiles?",
+   "a": "Look, face, light, speed",
+   "hook": "4 groups x 4 = 16",
+   "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
+  },
+  {
+   "id": "cs-iso-1",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "I",
+   "q": "AUTO1: shutter? Use?",
+   "a": "1/250. Normal, walkers",
+   "hook": "1 walks",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-2",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "I",
+   "q": "AUTO2?",
+   "a": "1/125. People still",
+   "hook": "2 still",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-3",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "I",
+   "q": "AUTO3?",
+   "a": "1/500. Racing",
+   "hook": "3 races",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-4",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "",
+   "q": "Same in all three?",
+   "a": "ISO 125 to 12800",
+   "hook": "Only shutter differs",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-5",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "",
+   "q": "Light falls: what moves, in order?",
+   "a": "Shutter, ISO, shutter",
+   "hook": "Slow, raise ISO, slow",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-6",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "",
+   "q": "Walker at 1/30?",
+   "a": "47 mm",
+   "hook": "A matchbox",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-7",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "",
+   "q": "At 1/125?",
+   "a": "11 mm",
+   "hook": "A fingernail",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-8",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "",
+   "q": "At 1/250?",
+   "a": "6 mm",
+   "hook": "A rice grain",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-iso-9",
+   "sheet": 4,
+   "sheet_title": "Sheet 4: three ISO modes, and how far people move",
+   "letter": "",
+   "q": "At 1/500?",
+   "a": "3 mm",
+   "hook": "A coin edge",
+   "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
+  },
+  {
+   "id": "cs-zone-1",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "F",
+   "q": "f/8, focus 3 m: sharp from?",
+   "a": "1.6 m to 18 m or more",
+   "hook": "Eight is deep: 1.6 to 18",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-zone-2",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "F",
+   "q": "f/8, focus 3.5 m?",
+   "a": "1.8 m to the horizon",
+   "hook": "Far is free",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-zone-3",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "A",
+   "q": "f/2, focus 3 m?",
+   "a": "2.5 m to 3.8 m only",
+   "hook": "Two is thin: 2.5 to 3.8",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-zone-4",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "F",
+   "q": "Close crowd: focus at?",
+   "a": "1.5 m, at your feet",
+   "hook": "Aim at your shoes",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-zone-5",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "F",
+   "q": "How far is 3 m?",
+   "a": "Four normal steps",
+   "hook": "Pace it once, at home",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-zone-6",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "",
+   "q": "White line? Blue bar?",
+   "a": "Distance; sharp zone",
+   "hook": "White where, blue deep",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-zone-7",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "",
+   "q": "Picture width at 3 m?",
+   "a": "3.1 m by 2.0 m",
+   "hook": "As wide as you are far",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-zone-8",
+   "sheet": 5,
+   "sheet_title": "Sheet 5: zone focus, say the numbers",
+   "letter": "",
+   "q": "Cropped hard, f/8, 3 m?",
+   "a": "2.4 m to 4.1 m",
+   "hook": "Crop hard, zone small",
+   "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
+  },
+  {
+   "id": "cs-exposure-1",
+   "sheet": 6,
+   "sheet_title": "Sheet 6: white plus, black minus",
+   "letter": "E",
+   "q": "The E dial, top right: how does it move?",
+   "a": "Three clicks, one stop",
+   "hook": "Bigger plus = brighter",
+   "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
+  },
+  {
+   "id": "cs-exposure-2",
+   "sheet": 6,
+   "sheet_title": "Sheet 6: white plus, black minus",
+   "letter": "E",
+   "q": "Snow looks grey (C2).",
+   "a": "+2/3",
+   "hook": "Grey: more plus. White plus",
+   "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
+  },
+  {
+   "id": "cs-exposure-3",
+   "sheet": 6,
+   "sheet_title": "Sheet 6: white plus, black minus",
+   "letter": "E",
+   "q": "Coast, white walls.",
+   "a": "+2/3 to +1",
+   "hook": "White again: plus",
+   "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
+  },
+  {
+   "id": "cs-exposure-4",
+   "sheet": 6,
+   "sheet_title": "Sheet 6: white plus, black minus",
+   "letter": "E",
+   "q": "Lit face blinks.",
+   "a": "-1/3, then -2/3",
+   "hook": "A third, then two thirds",
+   "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
+  },
+  {
+   "id": "cs-exposure-5",
+   "sheet": 6,
+   "sheet_title": "Sheet 6: white plus, black minus",
+   "letter": "E",
+   "q": "Silhouette: bright behind a person.",
+   "a": "-1 or lower",
+   "hook": "Black minus",
+   "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
+  },
+  {
+   "id": "cs-exposure-6",
+   "sheet": 6,
+   "sheet_title": "Sheet 6: white plus, black minus",
+   "letter": "L",
+   "q": "Lamps at night, C6.",
+   "a": "-1/3 to -2/3",
+   "hook": "Night is minus",
+   "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
+  },
+  {
+   "id": "cs-exposure-7",
+   "sheet": 6,
+   "sheet_title": "Sheet 6: white plus, black minus",
+   "letter": "E",
+   "q": "Done?",
+   "a": "Dial back to 0",
+   "hook": "Done, zero",
+   "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
+  },
+  {
+   "id": "cs-comp-1",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Good place, empty door",
+   "a": "Wait for someone to walk in",
+   "hook": "Stage first, actor second",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-2",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "A patch of sun",
+   "a": "Stand and wait in the sun patch",
+   "hook": "The sun is a spotlight",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-3",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Bright behind them",
+   "a": "Dial -1 or lower",
+   "hook": "Bright behind, go black",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-4",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Arch, door, window",
+   "a": "Person inside it",
+   "hook": "A frame in the frame",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-5",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Near, middle, far",
+   "a": "Three layers at f/8",
+   "hook": "Three layers, one eight",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-6",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Walls run one way",
+   "a": "Lines end at a person",
+   "hook": "Lines are arrows",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-7",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Glass or a puddle",
+   "a": "Hold low, shoot",
+   "hook": "Low camera, see the reflection",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-8",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Big beside small",
+   "a": "Two things, one frame",
+   "hook": "Big and small, side by side",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-comp-9",
+   "sheet": 7,
+   "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
+   "letter": "",
+   "q": "Pole on a head",
+   "a": "One step sideways",
+   "hook": "Step aside, pole out",
+   "sheet_key": "Focus first. Take three frames; go closer."
+  },
+  {
+   "id": "cs-light-1",
+   "sheet": 8,
+   "sheet_title": "Sheet 8: light first, people second",
+   "letter": "",
+   "q": "Sun behind you, beside, in front?",
+   "a": "Flat, shape, outline",
+   "hook": "F S O",
+   "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
+  },
+  {
+   "id": "cs-light-2",
+   "sheet": 8,
+   "sheet_title": "Sheet 8: light first, people second",
+   "letter": "",
+   "q": "Which side do you walk?",
+   "a": "The shade side",
+   "hook": "Walk in shade, look at sun",
+   "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
+  },
+  {
+   "id": "cs-light-3",
+   "sheet": 8,
+   "sheet_title": "Sheet 8: light first, people second",
+   "letter": "",
+   "q": "People stepping into light?",
+   "a": "You stand in shade",
+   "hook": "Shade you, light them",
+   "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
+  },
+  {
+   "id": "cs-light-4",
+   "sheet": 8,
+   "sheet_title": "Sheet 8: light first, people second",
+   "letter": "",
+   "q": "Long shadows?",
+   "a": "Early and late",
+   "hook": "Low sun, long shadow",
+   "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
+  },
+  {
+   "id": "cs-light-5",
+   "sheet": 8,
+   "sheet_title": "Sheet 8: light first, people second",
+   "letter": "",
+   "q": "After a yes: soft portrait?",
+   "a": "Open shade by a sunny street",
+   "hook": "Shade beside the sun",
+   "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
+  },
+  {
+   "id": "cs-light-6",
+   "sheet": 8,
+   "sheet_title": "Sheet 8: light first, people second",
+   "letter": "",
+   "q": "At night?",
+   "a": "One lamp, one face",
+   "hook": "Ask first. A tip is polite (opinion)",
+   "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
+  },
+  {
+   "id": "cs-people-1",
+   "sheet": 9,
+   "sheet_title": "Sheet 9: be calm, ask, accept a no",
+   "letter": "",
+   "q": "Someone looks at you.",
+   "a": "Lower it, smile",
+   "hook": "Look? Lower and smile",
+   "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
+  },
+  {
+   "id": "cs-people-2",
+   "sheet": 9,
+   "sheet_title": "Sheet 9: be calm, ask, accept a no",
+   "letter": "",
+   "q": "They mind. Delete.",
+   "a": "1 PLAY 2 DRIVE/DELETE 3 FRAME 4 MENU/OK",
+   "hook": "No confirm. Check both files went",
+   "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
+  },
+  {
+   "id": "cs-people-3",
+   "sheet": 9,
+   "sheet_title": "Sheet 9: be calm, ask, accept a no",
+   "letter": "",
+   "q": "A quiet place.",
+   "a": "SOUND & FLASH OFF; SHUTTER TYPE ELECTRONIC",
+   "hook": "Silent is not allowed. Undo after",
+   "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
+  },
+  {
+   "id": "cs-people-4",
+   "sheet": 9,
+   "sheet_title": "Sheet 9: be calm, ask, accept a no",
+   "letter": "",
+   "q": "Order? And a no?",
+   "a": "Greet, talk, ask. A no is final",
+   "hook": "Hello first",
+   "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
+  },
+  {
+   "id": "cs-people-5",
+   "sheet": 9,
+   "sheet_title": "Sheet 9: be calm, ask, accept a no",
+   "letter": "",
+   "q": "Never photograph?",
+   "a": "Children; police, military; palaces",
+   "hook": "Kids, police, palaces. Camera down at prayer",
+   "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
+  },
+  {
+   "id": "cs-people-6",
+   "sheet": 9,
+   "sheet_title": "Sheet 9: be calm, ask, accept a no",
+   "letter": "",
+   "q": "Darija: hello, photo?, thanks, no thanks",
+   "a": "Salam alaykum. Mumkin sura? Shukran. La shukran.",
+   "hook": "S S S. Check with a local",
+   "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
+  },
+  {
+   "id": "cs-fixes-1",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "Too dark or too bright.",
+   "a": "Dial 0, both dials A, ND off",
+   "hook": "Zero, A, off",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  },
+  {
+   "id": "cs-fixes-2",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "Nothing is sharp.",
+   "a": "M: AEL/AFL again. S: half-press",
+   "hook": "Thumb M, finger S",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  },
+  {
+   "id": "cs-fixes-3",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "People are blurred.",
+   "a": "Day AUTO3. Dark AUTO1",
+   "hook": "Blur? 3 by day, 1 in the dark",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  },
+  {
+   "id": "cs-fixes-4",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "Stripes under lamps.",
+   "a": "SHUTTER TYPE MECHANICAL",
+   "hook": "Loud: not for quiet places",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  },
+  {
+   "id": "cs-fixes-5",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "Odd colours, plain photos.",
+   "a": "Fn1, pick the look again",
+   "hook": "Fn1: the look, again",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  },
+  {
+   "id": "cs-fixes-6",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "The camera slept.",
+   "a": "Half-press to wake, then AEL/AFL again (M)",
+   "hook": "Thumb again",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  },
+  {
+   "id": "cs-fixes-7",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "Fn2 does nothing.",
+   "a": "Leave the optical finder",
+   "hook": "Fn2 needs a screen",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  },
+  {
+   "id": "cs-fixes-8",
+   "sheet": 10,
+   "sheet_title": "Sheet 10: seen it, fix it",
+   "letter": "",
+   "q": "Buttons do nothing.",
+   "a": "Hold MENU/OK",
+   "hook": "Locked: hold OK",
+   "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
+  }
+ ],
+ "find_it": [
+  {
+   "id": "find-a",
+   "letter": "A",
+   "find": "Aperture (A)",
+   "where": "Ring on the lens",
+   "check": "Set it to f/8 for the day."
+  },
+  {
+   "id": "find-l",
+   "letter": "L",
+   "find": "The look (L)",
+   "where": "Fn1, on top next to the shutter button",
+   "check": "Fn1 opens the list of looks."
+  },
+  {
+   "id": "find-i",
+   "letter": "I",
+   "find": "The ISO mode (I)",
+   "where": "Press the rear dial, turn it to pick, press again",
+   "check": "Pressing the rear dial opens AUTO1, AUTO2, AUTO3."
+  },
+  {
+   "id": "find-f",
+   "letter": "F",
+   "find": "The focus switch (F)",
+   "where": "S/C/M switch on the side of the body",
+   "check": "Slide it to M for the day."
+  },
+  {
+   "id": "find-ael",
+   "letter": "F",
+   "find": "The focus button for the thumb (F)",
+   "where": "The AEL/AFL button on the back",
+   "check": "With the focus switch on M, AEL/AFL makes the camera focus."
+  },
+  {
+   "id": "find-e",
+   "letter": "E",
+   "find": "Exposure (E)",
+   "where": "Exposure compensation dial, right corner of the top",
+   "check": "Start at 0."
+  },
+  {
+   "id": "find-fn2",
+   "letter": "",
+   "find": "Face detection on or off",
+   "where": "Fn2 (front, centre of the viewfinder selector)",
+   "check": "Fn2 turns face detection on or off (screen or electronic finder only)."
+  },
+  {
+   "id": "find-nd",
+   "letter": "",
+   "find": "The ND filter (dark glass for f/2 in sun)",
+   "where": "Viewfinder selector, turn and hold",
+   "check": "Turning and holding the viewfinder selector shows the ND filter icon."
+  },
+  {
+   "id": "find-q",
+   "letter": "",
+   "find": "The Quick Menu",
+   "where": "Q",
+   "check": "Q opens the Quick Menu."
+  },
+  {
+   "id": "find-dials",
+   "letter": "",
+   "find": "The two dials you leave alone",
+   "where": "Shutter and ISO, top",
+   "check": "Leave alone: shutter speed dial on A, ISO dial on A."
+  },
+  {
+   "id": "find-stick",
+   "letter": "",
+   "find": "The focus stick",
+   "where": "Focus stick",
+   "check": "Moves the focus frame. Tilt it, then turn the rear dial to change the frame size."
+  }
+ ],
+ "find_it_fail": "SET UP > BUTTON/DIAL SETTING > FUNCTION (Fn) SETTING.",
+ "quiz": [
+  {
+   "id": "quiz-1",
+   "q": "Say the five letters and touch each control.",
+   "a": "Aperture ring, Fn1, rear dial, side switch with AEL/AFL, exposure dial."
+  },
+  {
+   "id": "quiz-2",
+   "q": "What is \"back to normal\"?",
+   "a": "f/8, C1, AUTO1, M, dial 0."
+  },
+  {
+   "id": "quiz-3",
+   "q": "f/8 at 3 m: sharp from where to where?",
+   "a": "About 1.6 m to 18 m or more."
+  },
+  {
+   "id": "quiz-4",
+   "q": "A dark souk, people still. Change three things.",
+   "a": "f/2, AUTO2, switch on S."
+  },
+  {
+   "id": "quiz-5",
+   "q": "They start walking. Change one thing.",
+   "a": "AUTO1."
+  },
+  {
+   "id": "quiz-6",
+   "q": "Your snow is grey. What do you turn?",
+   "a": "The exposure dial, to plus."
+  },
+  {
+   "id": "quiz-7",
+   "q": "A white wall blinks. What do you do?",
+   "a": "One click to minus."
+  },
+  {
+   "id": "quiz-8",
+   "q": "The camera slept. What do you press?",
+   "a": "AEL/AFL, then check the ISO mode."
+  },
+  {
+   "id": "quiz-9",
+   "q": "A portrait, they said yes. Switch, button, aperture?",
+   "a": "C, Fn2, f/4 by day or f/2 in the dark."
+  },
+  {
+   "id": "quiz-10",
+   "q": "You no longer know what you changed. How do you reset?",
+   "a": "Both dials on A. f/8, C1, AUTO1, switch on M, dial 0, thumb at 3 m."
+  },
+  {
+   "id": "code-1",
+   "q": "Daytime street: say A, L, I, F, E.",
+   "a": "f/8, C1, AUTO1, M, 0"
+  },
+  {
+   "id": "code-2",
+   "q": "Strong sun: say A, L, I, F, E.",
+   "a": "f/8, C2, AUTO1, M, 0"
+  },
+  {
+   "id": "code-3",
+   "q": "Snow: say A, L, I, F, E.",
+   "a": "f/8, C2, AUTO1, M, +2/3"
+  },
+  {
+   "id": "code-4",
+   "q": "Coast: say A, L, I, F, E.",
+   "a": "f/8, C5, AUTO1, M, +2/3 to +1"
+  },
+  {
+   "id": "code-5",
+   "q": "Souk, still people: say A, L, I, F, E.",
+   "a": "f/2, C3, AUTO2, S, 0"
+  },
+  {
+   "id": "code-6",
+   "q": "Night, still people: say A, L, I, F, E.",
+   "a": "f/2, C1, AUTO2, S, 0"
+  },
+  {
+   "id": "code-7",
+   "q": "Dark, people moving: say A, L, I, F, E.",
+   "a": "f/2, C1, AUTO1, S, 0"
+  },
+  {
+   "id": "code-8",
+   "q": "Fast, daylight: say A, L, I, F, E.",
+   "a": "f/8, C1, AUTO3, M, 0"
+  },
+  {
+   "id": "code-9",
+   "q": "One person, by day: say A, L, I, F, E.",
+   "a": "f/4, C1, AUTO1, C, Fn2, 0"
+  },
+  {
+   "id": "code-10",
+   "q": "Black and white: which look, and which dial?",
+   "a": "C4; E as that row"
+  }
+ ]
+}

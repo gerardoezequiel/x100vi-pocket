@@ -1,0 +1,95 @@
+{
+ "key": "Quickest cure: dials on A, f/8, C1, AUTO1, M, dial 0, thumb at 3 m.",
+ "rows": [
+  {
+   "see": "Too dark or too bright",
+   "do": "Exposure dial 0. Shutter speed and ISO dials on A. ND off"
+  },
+  {
+   "see": "Nothing is sharp",
+   "do": "M: AEL/AFL again, read the white line. S: half-press a lit edge"
+  },
+  {
+   "see": "People blurred",
+   "do": "Day: AUTO3. Dark: AUTO1 if they move. Wipe the lens"
+  },
+  {
+   "see": "Stripes under lamps",
+   "do": "SHUTTER TYPE to MECHANICAL"
+  },
+  {
+   "see": "Odd colours, plain photos",
+   "do": "Fn1, pick your look again. Under lamps C1, not C2"
+  },
+  {
+   "see": "Camera asleep",
+   "do": "Half-press the shutter, then focus again"
+  },
+  {
+   "see": "No photo is taken",
+   "do": "Card in? Full? Battery? On S, is the frame red?"
+  },
+  {
+   "see": "Finder stays dark",
+   "do": "Push the tilted screen flat"
+  },
+  {
+   "see": "Fn2 does nothing",
+   "do": "Leave the optical finder"
+  },
+  {
+   "see": "Buttons do nothing",
+   "do": "Locked: hold MENU/OK"
+  },
+  {
+   "see": "Flash does not fire",
+   "do": "SOUND & FLASH ON, mechanical shutter"
+  },
+  {
+   "see": "Battery empties fast",
+   "do": "Warm it in a pocket. Bluetooth off"
+  }
+ ],
+ "hooks": [
+  {
+   "see": "Too dark or too bright.",
+   "do": "Dial 0, both dials A, ND off",
+   "hook": "Zero, A, off"
+  },
+  {
+   "see": "Nothing is sharp.",
+   "do": "M: AEL/AFL again. S: half-press",
+   "hook": "Thumb M, finger S"
+  },
+  {
+   "see": "People are blurred.",
+   "do": "Day AUTO3. Dark AUTO1",
+   "hook": "Blur? 3 by day, 1 in the dark"
+  },
+  {
+   "see": "Stripes under lamps.",
+   "do": "SHUTTER TYPE MECHANICAL",
+   "hook": "Loud: not for quiet places"
+  },
+  {
+   "see": "Odd colours, plain photos.",
+   "do": "Fn1, pick the look again",
+   "hook": "Fn1: the look, again"
+  },
+  {
+   "see": "The camera slept.",
+   "do": "Half-press to wake, then AEL/AFL again (M)",
+   "hook": "Thumb again"
+  },
+  {
+   "see": "Fn2 does nothing.",
+   "do": "Leave the optical finder",
+   "hook": "Fn2 needs a screen"
+  },
+  {
+   "see": "Buttons do nothing.",
+   "do": "Hold MENU/OK",
+   "hook": "Locked: hold OK"
+  }
+ ]
+}
