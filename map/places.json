@@ -1,0 +1,161 @@
+[
+ {
+  "id": "essaouira-port",
+  "name": "Essaouira port",
+  "city": "Essaouira",
+  "lat": 31.509,
+  "lon": -9.7742,
+  "note": "Rows of blue fishing boats, nets, crates and gulls, with fish stalls alongside. Blue and white in every direction.",
+  "light": "Low winter sun. In the morning it is behind you when you face the sea; late in the day it is in front of you over the water: silhouettes and glitter."
+ },
+ {
+  "id": "essaouira-skala-port",
+  "name": "Skala du Port",
+  "city": "Essaouira",
+  "lat": 31.50993,
+  "lon": -9.77338,
+  "note": "Sea bastion over the harbour. Look down on the boats for layers, or out to sea for gulls in the wind."
+ },
+ {
+  "id": "essaouira-moulay-hassan",
+  "name": "Place Moulay Hassan",
+  "city": "Essaouira",
+  "lat": 31.51175,
+  "lon": -9.772,
+  "note": "Open square between the port and the medina. Cafés and walkers: sit still and let people cross your frame.",
+  "light": "Long shadows across the open square in the late afternoon."
+ },
+ {
+  "id": "essaouira-ramparts",
+  "name": "Essaouira ramparts",
+  "city": "Essaouira",
+  "lat": 31.5142,
+  "lon": -9.7724,
+  "note": "Skala de la Ville: ramparts with old cannons facing the Atlantic.",
+  "light": "The sun sets over the sea in front of the walls, so figures on the ramparts turn into silhouettes in the last hour."
+ },
+ {
+  "id": "essaouira-medina",
+  "name": "Essaouira medina",
+  "city": "Essaouira",
+  "lat": 31.51434,
+  "lon": -9.76802,
+  "note": "Souk Jedid and the main streets: spices, fish, everyday shopping. Ask before photographing stallholders.",
+  "light": "White walls bounce light into the lanes. With the low winter sun one side of a street is bright and the other in shade."
+ },
+ {
+  "id": "essaouira-beach",
+  "name": "Essaouira beach",
+  "city": "Essaouira",
+  "lat": 31.506,
+  "lon": -9.764,
+  "note": "Long, windy beach south of the medina. Kites, surfers and football on the sand: something is always moving.",
+  "light": "Open sky and no shade. Glare off wet sand at midday; long shadows across the sand before sunset."
+ },
+ {
+  "id": "jemaa-el-fnaa",
+  "name": "Jemaa el-Fnaa",
+  "city": "Marrakesh",
+  "lat": 31.62583,
+  "lon": -7.98892,
+  "note": "The main square. Open by day; after dark it fills with food stalls, smoke and lamps. Performers expect money for photos: agree first.",
+  "light": "Hard, flat light by day. After dark, stall lamps and smoke: the place for one lit face (f/2, C1, or C6 for the green night look)."
+ },
+ {
+  "id": "marrakesh-koutoubia",
+  "name": "Koutoubia Mosque",
+  "city": "Marrakesh",
+  "lat": 31.62375,
+  "lon": -7.99336,
+  "note": "The tall minaret is the landmark you can find from much of the medina. Non-Muslims do not go inside; photograph it from the gardens.",
+  "light": "The minaret catches the low sun in the late afternoon; the gardens give you room to step back."
+ },
+ {
+  "id": "marrakesh-souks",
+  "name": "Marrakesh souks",
+  "city": "Marrakesh",
+  "lat": 31.628,
+  "lon": -7.98807,
+  "note": "Souk Semmarine, the main covered souk street north of the square. Narrow, busy and close. Mopeds pass at speed: keep to the side and keep the strap on.",
+  "light": "Slatted roofs throw stripes of light on people and goods. It is darker inside than it looks."
+ },
+ {
+  "id": "marrakesh-rahba-kedima",
+  "name": "Rahba Kedima",
+  "city": "Marrakesh",
+  "lat": 31.62887,
+  "lon": -7.98721,
+  "note": "Small square inside the souks with spice and basket stalls, open to the sky.",
+  "light": "Hard light in the middle, striped shade under the awnings around it."
+ },
+ {
+  "id": "marrakesh-medina",
+  "name": "Marrakesh medina",
+  "city": "Marrakesh",
+  "lat": 31.62988,
+  "lon": -7.98927,
+  "note": "The Mouassine fountain, with carved arches, near the Mouassine Mosque. Doorways and arches all around: frame first, then wait for someone to walk in.",
+  "light": "Narrow lanes: direct sun reaches the ground only briefly in winter, and the rest is open shade, soft on faces."
+ },
+ {
+  "id": "marrakesh-dyers",
+  "name": "Souk des Teinturiers",
+  "city": "Marrakesh",
+  "lat": 31.63037,
+  "lon": -7.98858,
+  "note": "The dyers' souk: skeins of coloured wool hung up to dry and people working below. Workplaces need a yes before the camera comes up.",
+  "light": "Mostly shade, with colour overhead. f/2 if it is dark."
+ },
+ {
+  "id": "marrakesh-jardin-secret",
+  "name": "Le Jardin Secret",
+  "city": "Marrakesh",
+  "lat": 31.63088,
+  "lon": -7.99005,
+  "note": "Restored garden inside the medina, with a ticket. Calm after the souks; a good place to sit and check the last hour of photos."
+ },
+ {
+  "id": "marrakesh-ben-youssef",
+  "name": "Ben Youssef Madrasa",
+  "city": "Marrakesh",
+  "lat": 31.63199,
+  "lon": -7.98604,
+  "note": "Carved courtyard, with a ticket. The lanes around it are full of arches and doorways."
+ },
+ {
+  "id": "imlil",
+  "name": "Imlil",
+  "city": "Toubkal",
+  "lat": 31.13576,
+  "lon": -7.91866,
+  "note": "Trailhead village where groups meet guides and mules. Village life, not a stage: ask before any portrait, adults only.",
+  "light": "Mountains all round: the valley floor gets the sun later and loses it earlier than the peaks."
+ },
+ {
+  "id": "toubkal-trail",
+  "name": "Trail at Sidi Chamharouch",
+  "city": "Toubkal",
+  "lat": 31.09776,
+  "lon": -7.91189,
+  "note": "Sidi Chamharouch: shrine and small cafés by the stream on the way up. Non-Muslims do not cross to the shrine; keep the camera for the trail and the valley.",
+  "light": "Snow and bright rock fool the meter: C2, dial at +2/3 on snow."
+ },
+ {
+  "id": "toubkal-refuges",
+  "name": "Toubkal refuges",
+  "city": "Toubkal",
+  "lat": 31.06349,
+  "lon": -7.93756,
+  "note": "Two refuges where groups sleep before the summit. At first light, tracks in the snow lead away from the door.",
+  "light": "First light reaches the peaks above while the refuges are still in shade."
+ },
+ {
+  "id": "toubkal-summit",
+  "name": "Jbel Toubkal summit",
+  "city": "Toubkal",
+  "lat": 31.05983,
+  "lon": -7.91494,
+  "note": "The highest summit in North Africa, with a metal marker on top. Stay with the guide and the group; shoot when you stop, not while you climb.",
+  "light": "Snow all round: C2, or C4 for harder black and white, dial at +2/3 on snow."
+ }
+]

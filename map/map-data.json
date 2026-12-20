@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "attribution": "© OpenStreetMap contributors · Protomaps",
+  "built_from": "Protomaps basemap build 2026-12-20 (v4.15.2), OpenStreetMap data. Spot coordinates read from the same OSM data.",
+  "overview": {
+    "file": "tiles/overview.pmtiles",
+    "minzoom": 0,
+    "maxzoom": 11,
+    "bounds": [
+      -10.0,
+      30.8,
+      -7.4,
+      32.0
+    ]
+  },
+  "mission_spots": {
+    "1": "essaouira-port",
+    "2": "essaouira-beach",
+    "3": "essaouira-ramparts",
+    "4": "marrakesh-souks",
+    "5": "marrakesh-medina",
+    "6": "marrakesh-rahba-kedima",
+    "7": "marrakesh-dyers",
+    "8": "jemaa-el-fnaa",
+    "9": "marrakesh-koutoubia",
+    "10": "toubkal-trail",
+    "11": "toubkal-refuges",
+    "12": "imlil"
+  },
+  "areas": [
+    {
+      "id": "essaouira",
+      "name": "Essaouira",
+      "sub": "Medina, port and beach",
+      "center": [
+        -9.769,
+        31.511
+      ],
+      "zoom": 15,
+      "bounds": [
+        -9.8,
+        31.48,
+        -9.735,
+        31.535
+      ],
+      "tiles": "tiles/essaouira.pmtiles",
+      "missions": [
+        1,
+        2,
+        3
+      ],
+      "view": [
+        -9.777,
+        31.504,
+        -9.76,
+        31.5175
+      ]
+    },
+    {
+      "id": "marrakesh",
+      "name": "Marrakesh",
+      "sub": "Medina, Jemaa el-Fnaa and the souks",
+      "center": [
+        -7.9895,
+        31.6283
+      ],
+      "zoom": 15.4,
+      "bounds": [
+        -8.035,
+        31.598,
+        -7.955,
+        31.66
+      ],
+      "tiles": "tiles/marrakesh.pmtiles",
+      "missions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "view": [
+        -7.995,
+        31.6225,
+        -7.984,
+        31.633
+      ]
+    },
+    {
+      "id": "toubkal",
+      "name": "Toubkal",
+      "sub": "Imlil to the summit",
+      "center": [
+        -7.923,
+        31.0975
+      ],
+      "zoom": 12.4,
+      "bounds": [
+        -7.965,
+        31.04,
+        -7.87,
+        31.165
+      ],
+      "tiles": "tiles/toubkal.pmtiles",
+      "missions": [
+        10,
+        11,
+        12
+      ],
+      "view": [
+        -7.942,
+        31.058,
+        -7.908,
+        31.138
+      ]
+    }
+  ],
+  "places_file": "places.json",
+  "hide_basemap_labels": [
+    "Imlil",
+    "Sidi Chamarouch",
+    "Jemaa El-Fna",
+    "Jamaâ el-Fna Plaza",
+    "Place Jemaa el-Fna",
+    "Place Djemaa el-Fna",
+    "Rahba Kedima Square",
+    "Rahba Kedima",
+    "Le Jardin Secret",
+    "Koutoubia Mosque",
+    "Koutoubia mosque",
+    "Ben Youssef Madrasa",
+    "Souk of the dyers",
+    "Skala De La Ville",
+    "Skala Du Port",
+    "Place Moulay Hassan",
+    "Souk Jedid",
+    "Refuge des Mouflons",
+    "Refuge CAF du Toubkal",
+    "Refuge Louis Neltner",
+    "Fontaine Mouassine",
+    "Souk Semmarine",
+    "Toubkal",
+    "Jbel Toubkal"
+  ]
+}

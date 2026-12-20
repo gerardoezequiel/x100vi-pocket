@@ -118,6 +118,7 @@
       <p><span class="lbl">Rules:</span> ${esc(c.rules)}</p>
       <p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
       <button type="button" class="full mt" data-tick="ch" data-id="${c.n}" aria-pressed="${done}">${done ? `Done, ${c.points} points. Tap to undo` : `Mark as done, ${c.points} points`}</button>
+      ${D.meta.map ? `<a class="btn full mt" href="#/map/${c.n}">Show on map</a>` : ''}
       <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>
       <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${sdone}">${sdone ? `Stretch done, ${c.stretch_points} points. Tap to undo` : `Stretch done, ${c.stretch_points} points`}</button>`;
   }
@@ -593,13 +594,20 @@
     });
     return mapLoading;
   }
-  function renderMap() {
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Map</h1><div id="map-host" class="maphost"><p class="mute">Loading the map...</p></div>`;
+  function renderMap(arg) {
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Map</h1><p class="mute">Missions, spots and your own photos. Works offline once saved.</p><div id="map-host" class="maphost"><p class="mute">Loading the map...</p></div>`;
     const host = $('#map-host');
     loadMap().then(() => {
       if (!document.body.contains(host)) return;
       host.innerHTML = '';
-      window.PocketMap.mount(host, { places: D.places || [], missions: D.missions.missions });
+      const t = ticks();
+      const opts = {
+        missions: D.missions.missions,
+        isDone: (m) => !!t.ch[m.n],
+        onMission: (m) => { const o = store.get('open', {}); o['ch-' + m.n] = true; store.set('open', o); store.set('tripTab', 'ch'); location.hash = '#/trip'; },
+      };
+      if (arg && /^\d+$/.test(arg)) opts.focus = { mission: Number(arg) };
+      window.PocketMap.mount(host, opts);
     }).catch(() => { host.innerHTML = '<p>The map could not start. Everything else works without it.</p>'; });
   }
 
@@ -675,6 +683,7 @@
   };
   const TAB_OF = { fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn' };
   function doRoute() {
+    if (window.PocketMap && window.PocketMap.unmount && !/^#\/map/.test(location.hash)) { try { window.PocketMap.unmount(); } catch (e) { /* already gone */ } }
     stopTimer();
     if (location.hash !== '#/learn/find') findRound = null;
     if (location.hash !== '#/learn/quiz') quizRound = null;
@@ -727,8 +736,7 @@
   Promise.all(FILES.map(getJSON)).then((arr) => {
     D = {};
     FILES.forEach((f, i) => { D[f === 'starting-points' ? 'starts' : f] = arr[i]; });
-    if (!D.meta.map) { D.places = null; return null; }
-    return getJSON('places').then((p) => { D.places = p; }, () => { D.places = null; });
+    D.places = null; return null;
   }).then(() => {
     window.addEventListener('hashchange', route);
     route();

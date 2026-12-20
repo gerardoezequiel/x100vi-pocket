@@ -30,8 +30,8 @@ Common shapes:
 - `series`: `rules[]` and `themes[]` with `n`, `name`, `row`, `intro`, `life`, `shots[]` (`role`, `text`), `rules`, `feeds` (mission number or drill to frame numbers).
 - `places`: place id to display name.
 
-## places.json (owned by the map module)
-- Array of `{id, name, city, lat, lon, light?}`; ids match `missions[].place`.
+## places.json (owned by the map module, at map/places.json)
+- Array of `{id, name, city, lat, lon, light?, note?}`; ids match `missions[].place`. The map module also uses map/map-data.json; see map/README.md.
 
 ## drills.json
 - `flashcards[]`: `id`, `sheet` (cheatsheet number), `sheet_title`, `letter` (A LIFE letter or empty), `q`, `a`, `hook` (memory hook), `sheet_key`.
