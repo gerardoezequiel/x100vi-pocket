@@ -427,7 +427,7 @@
     if (!findRound) {
       learnShell('find', `<section class="card"><h2>Find it on the camera</h2><p>Camera in hand. The app names a control; touch it, then tap Found it and check. Eleven controls, against the clock.</p>
         ${best ? `<p class="mute">Best: ${best.score} of ${best.of} in ${best.secs} s.</p>` : ''}
-        <button type="button" class="primary full" id="f-start">Start</button></section>
+        <button type="button" class="primary full" id="f-start">Start</button>${D.meta.camera ? '<a class="btn full mt" href="#/camera/drill">No camera to hand? Drill on the virtual one</a>' : ''}</section>
         <p class="note">${esc(D.drills.find_it.length ? 'If a button does the wrong thing: ' + D.drills.find_it_fail : '')}</p>`);
       $('#f-start').addEventListener('click', () => { findRound = { queue: shuffle(D.drills.find_it.map((f) => f.id)), shown: false, right: 0, start: Date.now(), of: D.drills.find_it.length }; renderFind(); });
       return;
@@ -535,6 +535,7 @@
     view.innerHTML = `<h1>More</h1><ul class="links">
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
+      ${D.meta.camera ? '<li><a href="#/camera">Your camera: explore, drill, simulator</a></li>' : ''}
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
       <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
       <li><a href="#/travel">Flight and battery</a></li>
@@ -611,6 +612,32 @@
     }).catch(() => { host.innerHTML = '<p>The map could not start. Everything else works without it.</p>'; });
   }
 
+  // ------------------------------------------------------------ Camera (module in camera/)
+  let cam = null, camLoading = null;
+  function loadCamera() {
+    if (window.PocketCamera) return Promise.resolve();
+    if (camLoading) return camLoading;
+    camLoading = new Promise((res, rej) => {
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'camera/pocket-camera.css'; document.head.appendChild(css);
+      const js = document.createElement('script'); js.src = 'camera/pocket-camera.js'; js.onload = () => res(); js.onerror = () => { camLoading = null; rej(new Error('camera')); };
+      document.head.appendChild(js);
+    });
+    return camLoading;
+  }
+  const CAM_MODES = [['explore', 'Explore'], ['drill', 'Drill'], ['simulator', 'Simulator']];
+  function renderCamera(mode) {
+    if (!CAM_MODES.some(([k]) => k === mode)) mode = 'explore';
+    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Your camera</h1>
+      <div class="seg" role="group" aria-label="Camera mode">${CAM_MODES.map(([k, l]) => `<a class="btn" href="#/camera/${k}" aria-current="${k === mode ? 'true' : 'false'}">${l}</a>`).join('')}</div>
+      <div id="cam-host" class="camhost"><p class="mute">Loading the camera...</p></div>`;
+    const host = $('#cam-host');
+    loadCamera().then(() => {
+      if (!document.body.contains(host)) return;
+      host.innerHTML = '';
+      cam = window.PocketCamera.mount(host, { mode, switcher: false, onAnswer: (a) => { if (a && a.correct) activity(); } });
+    }).catch(() => { host.innerHTML = '<p>The camera could not start. Everything else works without it.</p>'; });
+  }
+
   // ------------------------------------------------------------ Derive: a random walk
   function newWalk(len) {
     const V = D.derive;
@@ -678,11 +705,12 @@
   }
   const ROUTES = {
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
-    pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive,
+    pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons }[p] || renderCards)(),
   };
-  const TAB_OF = { fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn' };
+  const TAB_OF = { camera: 'more', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn' };
   function doRoute() {
+    if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
     if (window.PocketMap && window.PocketMap.unmount && !/^#\/map/.test(location.hash)) { try { window.PocketMap.unmount(); } catch (e) { /* already gone */ } }
     stopTimer();
     if (location.hash !== '#/learn/find') findRound = null;
@@ -691,7 +719,7 @@
     let name = parts[0];
     if (name === 'lesson') { renderLesson(parts[1]); }
     else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
-    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map)) name = 'today'; ROUTES[name](parts[1]); }
+    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera)) name = 'today'; ROUTES[name](parts[1]); }
     const tab = TAB_OF[name] || name;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const h = $('h1', view);

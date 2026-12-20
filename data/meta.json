@@ -73,8 +73,8 @@
   }
  ],
  "built_from": "FACTS.md sections 2 to 10 and 18; pages 02 to 05, 10, 10c, 11b, 12c, 13-back; photos/credits.json; manual build report for page numbers",
- "build": "20 Dec 2026 23:27",
+ "build": "20 Dec 2026 23:31",
  "map": true,
- "camera": false,
+ "camera": true,
  "map_credits": "Map data © OpenStreetMap contributors, Protomaps. MapLibre GL JS (BSD-3-Clause), PMTiles (BSD-3-Clause), exifr (MIT), Noto Sans glyphs (SIL OFL). Licence files are in map/vendor and map/fonts."
 }

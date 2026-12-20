@@ -326,3 +326,5 @@ button.pop::after, .bingo button.pop::after {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+.camhost { min-height: 60vh; }
