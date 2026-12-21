@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (window.PocketJournal) return;
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var SCRIPT = (document.currentScript && document.currentScript.src) || '';
   var HERE = SCRIPT ? SCRIPT.replace(/[^/]*$/, '') : new URL('journal/', location.href).href;
   var SITE = new URL('../', HERE).href;
@@ -160,7 +160,7 @@
   function newEntry(kind, o) {
     var now = Date.now();
     var e = Object.assign({ id: uid('e'), kind: kind, createdAt: now, updatedAt: now, at: now, title: '', text: '', tags: [],
-      project: null, mission: null, place: null, look: null, life: null, media: null, src: null, deletedAt: null }, o || {});
+      project: null, mission: null, place: null, look: null, life: null, media: null, src: null, deletedAt: null, author: S.meta.me ? S.meta.me.id : null }, o || {});
     e.day = dayKey(e.at);
     return e;
   }
@@ -637,16 +637,17 @@
   function sheet(list, opts) {
     opts = opts || {};
     if (!list.length && !opts.slots) return '';
+    var nums = opts.nums, two = opts.two != null ? opts.two : multi(list);
     var cells = list.map(function (e, i) {
-      var n = pad(i + 1);
-      var label = KIND[e.kind] + ' ' + n + ', ' + hm(e.at) + (e.title ? ', ' + e.title : '');
+      var n = pad(nums ? nums[e.id] : i + 1);
+      var label = KIND[e.kind] + ' ' + n + ', ' + hm(e.at) + (two ? ', by ' + person(authorId(e)).name : '') + (e.title ? ', ' + e.title : '');
       var inner;
       var big = opts.lead === e.id;
       if (e.kind === 'photo') inner = '<canvas data-thumb="' + esc(e.id) + '"' + (big ? ' data-which="main"' : '') + ' data-cover></canvas>';
       else if (e.kind === 'sound') inner = waveSvg(e.media && e.media.peaks) + '<span class="pj-dur">' + mmss(e.media && e.media.dur) + '</span>';
       else inner = '<span class="pj-w">' + esc(((e.title ? e.title + '. ' : '') + (e.text || '')).slice(0, 140)) + '</span>';
-      return '<a class="pj-cell pj-k-' + e.kind + (big ? ' pj-lead' : '') + '" href="' + href('e/' + e.id) + '" aria-label="' + esc(label) + '">' + inner +
-        '<span class="pj-n">' + n + '</span><span class="pj-t">' + hm(e.at) + '</span></a>';
+      return '<a class="pj-cell pj-k-' + e.kind + (two ? ' pj-by' : '') + (big ? ' pj-lead' : '') + '" href="' + href('e/' + e.id) + '" aria-label="' + esc(label) + '">' + inner +
+        (two ? auTag(authorId(e)) : '') + '<span class="pj-n">' + n + '</span><span class="pj-t">' + hm(e.at) + '</span></a>';
     });
     // The lead picture stands first and large; the others follow in their order.
     if (opts.lead) list.forEach(function (e, i) { if (e.id === opts.lead) cells.unshift(cells.splice(i, 1)[0]); });
@@ -684,7 +685,8 @@
     list.forEach(function (e) { var c = cityOf(e.place); if (c) tally[c.name] = (tally[c.name] || 0) + 1; });
     return Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; }).join(' and ');
   }
-  function unexported() { var t = S.meta.lastExport || 0; return live().filter(function (e) { return (e.updatedAt || 0) > t; }); }
+  // Entries written on this phone and not in a file yet (the other person's are on their own phone).
+  function unexported() { var t = S.meta.lastExport || 0; return live().filter(function (e) { return isMine(e) && (e.updatedAt || 0) > t; }); }
 
   function sparkFor(media) {
     var sp = (S.prompts && S.prompts.sparks) || [];
@@ -704,7 +706,7 @@
     var remind = '';
     if (un.length) {
       remind = '<section class="pj-remind' + (evening || un.length >= 12 ? ' pj-strong' : '') + '"><h2 class="pj-h3">' + plural(un.length, 'entry', 'entries') + ' only on this phone</h2>' +
-        '<a class="pj-btn pj-primary" href="' + href('export/new') + '">Export ' + (un.length === todayList.length && todayList.length ? 'today' : 'what is new') + '</a></section>';
+        '<a class="pj-btn pj-primary" href="' + href('export/new') + '">Export ' + (un.length === todayList.filter(isMine).length ? 'today' : 'what is new') + '</a></section>';
     } else if (L.length) {
       remind = '<p class="pj-quiet pj-okline">Exported' + (S.meta.lastExport ? ' ' + dayShort(dayKey(S.meta.lastExport)) + ', ' + hm(S.meta.lastExport) : '') + '</p>';
     }
@@ -714,10 +716,10 @@
     var projRows = S.projects.filter(function (p) { return !p.deletedAt; }).sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); }).slice(0, 4).map(projRow).join('');
     M.root.innerHTML = head('Journal', esc(dayLong(today)) + ' · ' + (todayList.length ? counts(todayList) : 'nothing yet')) +
       recBanner + (un.length && (evening || un.length >= 12) ? remind : '') +
-      (todayList.length ? sheet(todayList, { lead: leadOf(todayList) }) +
+      (todayList.length ? whoChips(todayList) + sheet(pick(todayList), { nums: numbersOf(todayList), two: multi(todayList), lead: leadOf(pick(todayList)) }) +
         '<div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('play/' + today) + '">Play</a><a class="pj-btn" href="' + href('map/' + today) + '">Map</a></div>'
         : '') +
-      sparkHtml + (un.length && (evening || un.length >= 12) ? '' : remind) +
+      sparkHtml + togetherRow() + (un.length && (evening || un.length >= 12) ? '' : remind) +
       (dayKeys.length ? '<h2>Days</h2><div class="pj-rows">' + dayKeys.map(function (k) {
         var l = days[k], pl = placeOfList(l);
         return '<a class="pj-rowlink" href="' + href('day/' + k) + '"><span class="pj-rt">' + esc(dayLong(k)) + '</span><span class="pj-rs">' + (pl ? esc(pl) + ' · ' : '') + counts(l) + '</span></a>';
@@ -725,7 +727,7 @@
       '<h2>Projects</h2>' + (projRows ? '<div class="pj-rows">' + projRows + '</div>' : '') +
       '<a class="pj-btn pj-full" href="' + href('projects') + '">' + (projRows ? 'All projects and ideas' : 'Start a project') + '</a>' +
       footer() + captureBar(null);
-    paintAll(M.root); bindCapture(); bindFooter();
+    paintAll(M.root); bindCapture(); bindFooter(); bindWho();
     leadBar(spark);
     on(q('#pj-spark-new'), 'click', function () { var s = sparkFor(); if (s) { var t = q('#pj-spark-text'); t.textContent = s.text; leadBar(s); pulse(t); } });
   }
@@ -758,15 +760,15 @@
 
   // ------------------------------------------------------------------ Day
   function renderDay(key) {
-    var list = live().filter(function (e) { return e.day === key; });
-    var d = walked(list), pl = placeOfList(list);
-    M.root.innerHTML = head(dayLong(key), [pl, counts(list), d >= 0.05 ? d.toFixed(1) + ' km between entries' : ''].filter(Boolean).map(esc).join(' · '), [href(''), 'Journal']) +
-      (list.length ? sheet(list) : '<p class="pj-quiet">Nothing on this day.</p>') +
+    var full = live().filter(function (e) { return e.day === key; }), list = pick(full), two = multi(full);
+    var pl = placeOfList(list);
+    M.root.innerHTML = head(dayLong(key), [pl, counts(list), kmText(list)].filter(Boolean).map(esc).join(' · '), [href(''), 'Journal']) + whoChips(full) +
+      (list.length ? sheet(list, { nums: numbersOf(full), two: two }) : '<p class="pj-quiet">Nothing on this day.</p>') +
       '<div class="pj-row3"><a class="pj-btn pj-primary" href="' + href('play/' + key) + '">Play the day</a><a class="pj-btn" href="' + href('map/' + key) + '">Map</a><a class="pj-btn" href="' + href('export/' + key) + '">Export</a></div>' +
       (list.some(function (e) { return e.kind === 'words' || e.text; }) ? '<h2>Words of the day</h2><div class="pj-read">' + list.filter(function (e) { return e.title || e.text; }).map(function (e) {
-        return '<p><span class="pj-num pj-at">' + hm(e.at) + '</span> ' + (e.title ? '<b>' + esc(e.title) + '.</b> ' : '') + esc(e.text) + '</p>';
+        return '<p>' + (two ? auTag(authorId(e)) + ' ' : '') + '<span class="pj-num pj-at">' + hm(e.at) + (two ? ', ' + esc(person(authorId(e)).name) : '') + '</span> ' + (e.title ? '<b>' + esc(e.title) + '.</b> ' : '') + esc(e.text) + '</p>';
       }).join('') + '</div>' : '');
-    paintAll(M.root);
+    paintAll(M.root); bindWho();
   }
 
   // ------------------------------------------------------------------ Entry editor
@@ -777,12 +779,8 @@
     var L = live(), sameDay = L.filter(function (x) { return x.day === e.day; }), n = sameDay.indexOf(e) + 1;
     var proj = e.project ? projById(e.project) : null;
     var back = proj ? [href('p/' + proj.id), proj.title] : [href('day/' + e.day), dayLong(e.day)];
-    var media = '';
-    if (e.kind === 'photo') media = '<div class="pj-photo"><canvas data-thumb="' + esc(e.id) + '" data-which="main"></canvas></div>' +
-      (e.media && e.media.name ? '<p class="pj-quiet pj-fine">' + esc(e.media.name) + (e.media.camera ? ' · ' + esc(e.media.camera) : '') + '</p>' : '');
-    if (e.kind === 'sound') media = '<div class="pj-player instrument"><div class="pj-wavebox">' + waveSvg(e.media && e.media.peaks, 'pj-wave pj-wave-big') + '<span class="pj-playhead" aria-hidden="true"></span></div>' +
-      '<div class="pj-playrow"><button type="button" class="pj-btn pj-primary" id="pj-play">Play</button><span class="pj-num" id="pj-ptime">00:00 / ' + mmss(e.media && e.media.dur) + '</span></div>' +
-      '<p class="pj-quiet pj-fine">No sound? Check the silent switch and the volume.</p></div>';
+    if (!isMine(e)) { renderTheirs(e, n, back); return; }
+    var media = mediaHtml(e);
     var looks = (S.looks || []);
     var lookChips = '<div class="pj-chips" role="group" aria-label="Look">' + ['', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'].map(function (c) {
       var l = looks.filter(function (x) { return x.slot === c; })[0];
@@ -812,6 +810,7 @@
       (!mis && proj && proj.life ? '<button type="button" class="pj-btn pj-ghost pj-full" id="pj-useproj">Use the series settings (' + esc([proj.life.L, proj.life.A].filter(Boolean).join(', ')) + ')</button>' : '') +
       '<label class="pj-lbl" for="pj-proj">Project</label><select class="pj-input" id="pj-proj">' + projOpts + '</select>' +
       '<label class="pj-lbl" for="pj-time">Time</label><input class="pj-input pj-num" id="pj-time" type="datetime-local" value="' + localIso(e.at) + '">' +
+      (me() ? '<label class="pj-toggle pj-onlyme"><input type="checkbox" id="pj-onlyme"' + (e.onlyMe ? ' checked' : '') + '> Only for me</label>' : '') +
       '<div class="pj-row2 pj-endrow"><a class="pj-btn" href="' + href('map/' + e.day) + '">See the day on the map</a><button type="button" class="pj-btn pj-danger" id="pj-del">Delete</button></div>';
     statusEl = q('#pj-status');
     if (e.kind === 'photo') {
@@ -861,11 +860,21 @@
         function (err) { toast(err.message); if (b.isConnected) { b.disabled = false; b.textContent = 'Where I am'; } });
     });
     on(q('#pj-noplace'), 'click', function () { var old = e.place; edit(function (x) { x.place = null; }, ['place']); render(); toast('Place cleared.', 'Undo', function () { e.place = old; saveEntry(e, true).then(render); }); });
+    on(q('#pj-onlyme'), 'change', function (ev) { edit(function (x) { x.onlyMe = ev.target.checked; }, ['onlyMe']); });
     on(q('#pj-del'), 'click', function () { deleteEntry(e); });
     if (e.kind === 'sound') bindPlayer(e);
     // Leave: empty words are not worth keeping; everything else is already saved.
     // Only when really leaving this note (not on a redraw of it), and only if nothing at all was added.
     later(function () { flush(); if (M.path === 'e/' + e.id) return; if (e.kind === 'words' && isBlank(e) && !e.deletedAt) dropEntry(e); });
+  }
+  function mediaHtml(e) {
+    var media = '';
+    if (e.kind === 'photo') media = '<div class="pj-photo"><canvas data-thumb="' + esc(e.id) + '" data-which="main"></canvas></div>' +
+      (e.media && e.media.name && isMine(e) ? '<p class="pj-quiet pj-fine">' + esc(e.media.name) + (e.media.camera ? ' · ' + esc(e.media.camera) : '') + '</p>' : '');
+    if (e.kind === 'sound') media = '<div class="pj-player instrument"><div class="pj-wavebox">' + waveSvg(e.media && e.media.peaks, 'pj-wave pj-wave-big') + '<span class="pj-playhead" aria-hidden="true"></span></div>' +
+      '<div class="pj-playrow"><button type="button" class="pj-btn pj-primary" id="pj-play">Play</button><span class="pj-num" id="pj-ptime">00:00 / ' + mmss(e.media && e.media.dur) + '</span></div>' +
+      '<p class="pj-quiet pj-fine">No sound? Check the silent switch and the volume.</p></div>';
+    return media;
   }
   function isBlank(e) { var lf = e.life || {}; return !e.title && !e.text && !(e.tags || []).length && !e.look && !Object.keys(lf).some(function (k) { return lf[k]; }); }
   function lookName(c) { if (!c) return 'No look picked'; var l = (S.looks || []).filter(function (x) { return x.slot === c; })[0]; return l ? c + ' ' + l.name + (l.best_for ? ' · ' + l.best_for : '') : c; }
@@ -1025,17 +1034,17 @@
   function renderProject(id) {
     var p = projById(id);
     if (!p || p.deletedAt) { go('projects', true); return; }
-    var list = live().filter(function (e) { return e.project === id; });
+    var full = live().filter(function (e) { return e.project === id; }), list = pick(full);
     M.root.innerHTML = head(p.title, esc([p.city && p.city !== 'any' ? p.city.charAt(0).toUpperCase() + p.city.slice(1) : '', 'started ' + dayShort(dayKey(p.createdAt)), counts(list)].filter(Boolean).join(' · ')), [href('projects'), 'Projects']) +
-      (p.count ? segs(Math.min(list.length, p.count), p.count) : '') +
+      (p.count ? segs(Math.min(list.length, p.count), p.count) : '') + whoChips(full) +
       (p.line ? '<p class="pj-statement">' + esc(p.line) + '</p>' : '') +
       (p.how && p.how.length ? '<details class="pj-details"' + (list.length ? '' : ' open') + '><summary class="pj-lbl">How</summary><ol class="pj-how">' + p.how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol></details>' : '') +
-      (list.length || p.count ? sheet(list, { slots: p.count, roles: p.slots }) : '<p class="pj-quiet">Add the first photo, sound or words with the buttons below.</p>') +
+      (list.length || p.count ? sheet(list, { slots: p.count, roles: p.slots, nums: list === full ? null : numbersOf(full), two: multi(full) }) : '<p class="pj-quiet">Add the first photo, sound or words with the buttons below.</p>') +
       (list.length ? '<div class="pj-row3"><a class="pj-btn" href="' + href('play/p-' + id) + '">Play</a><a class="pj-btn" href="' + href('map/p-' + id) + '">Map</a><a class="pj-btn" href="' + href('export/p-' + id) + '">Export</a></div>' : '') +
       '<details class="pj-details"><summary class="pj-lbl">Rename or remove</summary><div class="pj-own"><input class="pj-input" id="pj-rename" value="' + esc(p.title) + '" aria-label="Project name"><button type="button" class="pj-btn" id="pj-rename-ok">Rename</button></div>' +
       '<button type="button" class="pj-btn pj-danger pj-full" id="pj-projdel">Remove the project (its entries stay in the journal)</button></details>' +
       captureBar(id);
-    paintAll(M.root); bindCapture();
+    paintAll(M.root); bindCapture(); bindWho();
     on(q('#pj-rename-ok'), 'click', function () { var v = q('#pj-rename').value.trim(); if (v) { p.title = v; saveProject(p).then(render); } });
     on(q('#pj-projdel'), 'click', function () {
       p.deletedAt = Date.now();
@@ -1058,7 +1067,9 @@
         var t0 = +(b.getAttribute('data-sure-at') || 0), dt = Date.now() - t0;
         if (!t0 || dt > 8000) { b.setAttribute('data-sure-at', String(Date.now())); b.textContent = 'Tap again to delete for good'; return; }
         if (dt < 700) return;
-        dropEntry(byId(b.getAttribute('data-purge'))).then(render);
+        var gone = byId(b.getAttribute('data-purge'));
+        if (isMine(gone) && S.meta.lastShare) setMeta('purged', (S.meta.purged || []).concat(gone.id).slice(-500)).catch(function () {});
+        dropEntry(gone).then(render);
       });
     });
   }
@@ -1073,13 +1084,15 @@
   function scopeList(scope) {
     var L = live();
     if (!scope || scope === 'all') return L;
-    if (scope === 'new') { var t = S.meta.lastExport || 0; return L.filter(function (e) { return (e.updatedAt || 0) > t; }); }
+    if (scope === 'new') return unexported();
+    if (/^mine-/.test(scope)) return mineScope(scope);
     if (/^p-/.test(scope)) { var id = scope.slice(2); return L.filter(function (e) { return e.project === id; }); }
     return L.filter(function (e) { return e.day === scope; });
   }
   function scopeTitle(scope) {
     if (!scope || scope === 'all') return 'The whole journal';
     if (scope === 'new') return 'New since the last export';
+    if (/^mine-/.test(scope)) { var ml = mineScope(scope); return (daysText(ml) || 'My day') + (me() ? ', by ' + me().name : ''); }
     if (/^p-/.test(scope)) { var p = projById(scope.slice(2)); return p ? p.title : 'Project'; }
     return dayLong(scope);
   }
@@ -1097,21 +1110,30 @@
     })();
   }
   function lineOf(list) { return list.filter(function (e) { return e.place; }).map(function (e) { return [e.place.lon, e.place.lat]; }); }
-  function addWalk(map, coords) {
-    var data = { type: 'Feature', geometry: { type: 'LineString', coordinates: coords.length > 1 ? coords : [] }, properties: {} };
+  // One walk per person, in time order: ink when one person walked, each author's own colour when both did (drawn side by side).
+  function walksOf(list) {
+    var by = {}, order = [], two = multi(list);
+    list.forEach(function (e) { if (!e.place) return; var a = authorId(e); if (!by[a]) { by[a] = []; order.push(a); } by[a].push([e.place.lon, e.place.lat]); });
+    return order.map(function (a) { var k = two ? person(a).k : 0; return { a: a, c: auColor(k), o: two ? (k === 1 ? -2.5 : k === 2 ? 2.5 : 0) : 0, coords: by[a] }; });
+  }
+  function walkData(walks) {
+    return { type: 'FeatureCollection', features: walks.filter(function (w) { return w.coords.length > 1; }).map(function (w) { return { type: 'Feature', geometry: { type: 'LineString', coordinates: w.coords }, properties: { c: w.c, o: w.o } }; }) };
+  }
+  function addWalk(map, walks) {
+    var data = walkData(walks);
     if (map.getSource('pj-walk')) { map.getSource('pj-walk').setData(data); return; }
     map.addSource('pj-walk', { type: 'geojson', data: data });
-    map.addSource('pj-done', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] }, properties: {} } });
+    map.addSource('pj-done', { type: 'geojson', data: walkData([]) });
     // Footsteps: round dots along the walk; the played part turns into a solid line.
     map.addLayer({ id: 'pj-walk-dots', type: 'line', source: 'pj-walk', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#F3EFE6', 'line-width': 3.5, 'line-opacity': 0.85, 'line-dasharray': [0.1, 2.2] } });
+      paint: { 'line-color': ['get', 'c'], 'line-offset': ['get', 'o'], 'line-width': 3.5, 'line-opacity': 0.85, 'line-dasharray': [0.1, 2.2] } });
     map.addLayer({ id: 'pj-done-line', type: 'line', source: 'pj-done', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#F3EFE6', 'line-width': 3, 'line-opacity': 0.95 } });
+      paint: { 'line-color': ['get', 'c'], 'line-offset': ['get', 'o'], 'line-width': 3, 'line-opacity': 0.95 } });
   }
-  function pinEl(e, n) {
+  function pinEl(e, n, two) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'pj-pin pj-pin-' + e.kind;
-    b.setAttribute('aria-label', KIND[e.kind] + ' ' + pad(n) + ', ' + hm(e.at) + (e.title ? ', ' + e.title : ''));
+    b.setAttribute('aria-label', KIND[e.kind] + ' ' + pad(n) + ', ' + hm(e.at) + (two ? ', by ' + person(authorId(e)).name : '') + (e.title ? ', ' + e.title : ''));
     if (e.kind === 'photo') {
       var cv = document.createElement('canvas'); cv.width = 88; cv.height = 88; b.appendChild(cv);
       thumbBitmap(e.id).then(function (bmp) { if (bmp) { var c = cv.getContext('2d'); var k = Math.max(88 / bmp.width, 88 / bmp.height); c.drawImage(bmp, (88 - bmp.width * k) / 2, (88 - bmp.height * k) / 2, bmp.width * k, bmp.height * k); } });
@@ -1119,6 +1141,7 @@
       var mk = document.createElement('span'); mk.className = 'pj-mark pj-mark-' + e.kind; b.appendChild(mk);
     }
     var num = document.createElement('span'); num.className = 'pj-pin-n'; num.textContent = pad(n); b.appendChild(num);
+    if (two) b.insertAdjacentHTML('beforeend', auTag(authorId(e)));
     return b;
   }
   function fitTo(map, coords, instant) {
@@ -1141,7 +1164,7 @@
       later(function () { markers.forEach(function (m) { m.remove(); }); try { window.PocketMap.unmount(); } catch (e) { /* gone */ } });
       whenStyle(map, function () {
         if (!map.isStyleLoaded() && !map.getStyle()) throw new Error('not yet');
-        addWalk(map, o.noLine ? [] : lineOf(list));
+        addWalk(map, o.noLine ? [] : walksOf(list));
         // Entries made at the same spot fan out side by side instead of hiding each other.
         var spot = function (e) { return e.place.lat.toFixed(4) + ',' + e.place.lon.toFixed(4); };
         var size = {}, seen = {};
@@ -1151,7 +1174,7 @@
           var key = spot(e), k = seen[key] = (seen[key] || 0) + 1, n = size[key];
           var dx = (k - 1 - (n - 1) / 2) * 48, row = Math.floor((k - 1) / 6);
           if (n > 6) dx = ((k - 1) % 6 - Math.min(5, n - 1 - row * 6) / 2) * 48;
-          var el = pinEl(e, i + 1);
+          var el = pinEl(e, o.nums ? o.nums[e.id] : i + 1, o.two);
           el.addEventListener('click', function (ev) { ev.stopPropagation(); if (o.onPin) o.onPin(e, i); });
           markers.push(new maplibregl.Marker({ element: el, anchor: 'center', offset: [dx, row * 52] }).setLngLat([e.place.lon, e.place.lat]).addTo(map));
         });
@@ -1169,25 +1192,27 @@
     var L = live();
     var dayKeys = Object.keys(L.reduce(function (a, e) { a[e.day] = 1; return a; }, {})).sort();
     if (!scope) scope = dayKeys.length ? dayKeys[dayKeys.length - 1] : dayKey(Date.now());
-    var list = scopeList(scope), located = list.filter(function (e) { return e.place; }), d = walked(list);
+    var full = scopeList(scope), list = pick(full), nums = numbersOf(full), two = multi(full), located = list.filter(function (e) { return e.place; }), km = kmText(list);
     var chips = dayKeys.map(function (k) { return '<a class="pj-chip" href="' + href('map/' + k) + '" aria-current="' + (k === scope) + '">' + esc(dayShort(k)) + '</a>'; }).join('');
-    M.root.innerHTML = head('Walk map', esc(scopeTitle(scope)) + ' · ' + plural(located.length, 'entry', 'entries') + ' on the map' + (d >= 0.05 ? ' · ' + d.toFixed(1) + ' km' : ''), [/^p-/.test(scope) ? href('p/' + scope.slice(2)) : href('day/' + scope), /^p-/.test(scope) ? 'Project' : 'Day']) +
-      (chips ? '<div class="pj-chips pj-scroll" role="group" aria-label="Day">' + chips + '</div>' : '') +
+    M.root.innerHTML = head('Walk map', esc(scopeTitle(scope)) + ' · ' + plural(located.length, 'entry', 'entries') + ' on the map' + (km ? ' · ' + esc(km) : ''), [/^p-/.test(scope) ? href('p/' + scope.slice(2)) : href('day/' + scope), /^p-/.test(scope) ? 'Project' : 'Day']) +
+      (chips ? '<div class="pj-chips pj-scroll" role="group" aria-label="Day">' + chips + '</div>' : '') + whoChips(full) +
       '<div id="pj-map"></div><div class="pj-pinsheet" id="pj-pinsheet" hidden></div>' +
       (list.length > located.length ? '<p class="pj-quiet">' + plural(list.length - located.length, 'entry', 'entries') + ' without a place. Open one and tap On the map.</p>' : '') +
       '<label class="pj-toggle"><input type="checkbox" id="pj-showmis"> Show mission pins</label>' +
       '<div class="pj-bar pj-bar1"><a class="pj-btn pj-primary" href="' + href('play/' + scope) + '">Play the walk</a></div>';
     var sheetEl = q('#pj-pinsheet');
     mountJournalMap(q('#pj-map'), list, {
+      nums: nums, two: two,
       onPin: function (e, i) {
         sheetEl.hidden = false;
         sheetEl.innerHTML = '<a class="pj-pinrow" href="' + href('e/' + e.id) + '">' + (e.kind === 'photo' ? '<canvas data-thumb="' + esc(e.id) + '" data-cover></canvas>' : e.kind === 'sound' ? waveSvg(e.media && e.media.peaks) : '') +
-          '<span><span class="pj-rt">' + KIND[e.kind] + ' ' + pad(i + 1) + ' · ' + hm(e.at) + '</span><span class="pj-rs">' + esc(e.title || (e.text || '').slice(0, 90) || 'Open') + '</span></span></a>';
+          '<span><span class="pj-rt">' + KIND[e.kind] + ' ' + pad(nums[e.id]) + ' · ' + hm(e.at) + (two ? ' · ' + esc(person(authorId(e)).name) : '') + '</span><span class="pj-rs">' + esc(e.title || (e.text || '').slice(0, 90) || 'Open') + '</span></span></a>';
         paintAll(sheetEl); pulse(sheetEl);
       }
     });
     var mis = q('#pj-showmis');
     on(mis, 'change', function () { var h = q('#pj-map'); if (h) h.classList.toggle('pj-quietmap', !mis.checked); });
+    bindWho();
   }
 
   // Place an entry: pan the map under a fixed cross, then "Put it here".
@@ -1210,9 +1235,9 @@
 
   // ------------------------------------------------------------------ Playback: walk through a day
   function renderPlay(scope) {
-    var list = scopeList(scope);
+    var full = scopeList(scope), list = pick(full), nums = numbersOf(full), two = multi(list);
     if (!list.length) { M.root.innerHTML = head('Nothing to play', 'Add a photo, a sound or a few words first.', [href(''), 'Journal']); return; }
-    var title = scopeTitle(scope), d = walked(list), pl = placeOfList(list);
+    var title = scopeTitle(scope), km = kmText(list), pl = placeOfList(list);
     var ov = document.createElement('div');
     ov.className = 'pj-theatre'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Playback: ' + title);
     var located = list.some(function (e) { return e.place; });
@@ -1225,7 +1250,7 @@
     document.documentElement.classList.add('pj-theatre-on');
     M.root.innerHTML = head('Playing', esc(title), [href(''), 'Journal']);
     var stage = ov.querySelector('#pj-th-stage'), segEls = ov.querySelectorAll('.pj-th-segs i b');
-    var at = -1, paused = false, timer = 0, stepStart = 0, stepDur = 0, remaining = 0, map = null, coords = [], doneCoords = [], lineRaf = 0, closed = false;
+    var at = -1, paused = false, timer = 0, stepStart = 0, stepDur = 0, remaining = 0, map = null, coords = [], doneIdx = -1, lineRaf = 0, closed = false;
     var close = function () {
       if (closed) return; closed = true;
       clearTimeout(timer); cancelAnimationFrame(lineRaf); stopSound();
@@ -1239,26 +1264,28 @@
     document.addEventListener('keydown', keyH); later(function () { document.removeEventListener('keydown', keyH); });
 
     if (located) {
-      mountJournalMap(ov.querySelector('#pj-th-map'), list, { height: '100%', noLine: false, ready: function (m) {
+      mountJournalMap(ov.querySelector('#pj-th-map'), list, { height: '100%', noLine: false, nums: nums, two: two, ready: function (m) {
         map = m; coords = lineOf(list);
         try { m.setPaintProperty('pj-walk-dots', 'line-opacity', 0.45); } catch (e) { /* no layer */ }
         if (at >= 0) moveTo(at, true);
       } });
     }
     function seg(i, f) { for (var k = 0; k < segEls.length; k++) segEls[k].style.transform = 'scaleX(' + (k < i ? 1 : k === i ? f : 0) + ')'; }
+    // The played part of the walk: each person's line grows with their own entries.
     function growLine(toIdx) {
       if (!map) return;
-      var target = [];
-      for (var k = 0; k <= toIdx; k++) if (list[k].place) target.push([list[k].place.lon, list[k].place.lat]);
       var src = map.getSource('pj-done'); if (!src) return;
+      var walks = walksOf(list.slice(0, toIdx + 1)).map(function (w) { if (two) { var k = person(w.a).k; w.c = auColor(k); w.o = k === 1 ? -2.5 : k === 2 ? 2.5 : 0; } return w; });
+      var e = list[toIdx], w = e && e.place ? walks.filter(function (x) { return x.a === authorId(e); })[0] : null;
+      var forward = toIdx > doneIdx; doneIdx = toIdx;
       cancelAnimationFrame(lineRaf);
-      if (calm() || target.length < 2 || target.length <= doneCoords.length) { doneCoords = target; src.setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: target.length > 1 ? target : [] }, properties: {} }); return; }
-      var from = target[target.length - 2], to = target[target.length - 1], base = target.slice(0, -1), t0 = performance.now(), D = 1400;
+      if (calm() || !forward || !w || w.coords.length < 2) { src.setData(walkData(walks)); return; }
+      var all = w.coords, from = all[all.length - 2], to = all[all.length - 1], base = all.slice(0, -1), t0 = performance.now(), D = 1400;
       var tick = function (now) {
-        var f = Math.min(1, (now - t0) / D), ef = 1 - Math.pow(1 - f, 3);
-        var pt = [from[0] + (to[0] - from[0]) * ef, from[1] + (to[1] - from[1]) * ef];
-        src.setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: base.concat([pt]) }, properties: {} });
-        if (f < 1) lineRaf = requestAnimationFrame(tick); else doneCoords = target;
+        var f = Math.min(1, Math.max(0, (now - t0) / D)), ef = 1 - Math.pow(1 - f, 3);
+        w.coords = base.concat([[from[0] + (to[0] - from[0]) * ef, from[1] + (to[1] - from[1]) * ef]]);
+        src.setData(walkData(walks));
+        if (f < 1) lineRaf = requestAnimationFrame(tick);
       };
       lineRaf = requestAnimationFrame(tick);
     }
@@ -1273,6 +1300,7 @@
     }
     function card(e, i) {
       var meta = KIND[e.kind] + ' ' + pad(i + 1) + ' of ' + pad(list.length) + ' · ' + hm(e.at) + (cityOf(e.place) ? ' · ' + cityOf(e.place).name : '');
+      var by = two ? '<p class="pj-byline pj-th-by">' + auTag(authorId(e)) + '<span>' + esc(person(authorId(e)).name) + '</span></p>' : '';
       var body = '';
       if (e.kind === 'photo') body = '<div class="pj-th-photo"><canvas data-thumb="' + esc(e.id) + '" data-which="main"></canvas></div>';
       if (e.kind === 'sound') body = '<div class="pj-th-sound">' + waveSvg(e.media && e.media.peaks, 'pj-wave pj-wave-big') + '<span class="pj-playhead" aria-hidden="true"></span></div>';
@@ -1280,11 +1308,11 @@
       var lf = e.life || {}, cells = [];
       ['A', 'L', 'I', 'F', 'E'].forEach(function (k) { var v = k === 'L' ? e.look : lf[k]; if (v) cells.push('<span class="pj-th-lv"><span class="pj-badge pj-b-' + k + '">' + k + '</span><span class="pj-num">' + esc(v) + '</span></span>'); });
       var lifeRow = cells.length ? '<div class="pj-th-life" aria-label="Look and settings">' + cells.join('') + '</div>' : '';
-      return '<article class="pj-th-card pj-k-' + e.kind + '">' + body + '<div class="pj-th-cap"><p class="pj-th-meta pj-num">' + esc(meta) + '</p>' + lifeRow + (e.title && e.kind !== 'words' ? '<h2 class="pj-th-title">' + esc(e.title) + '</h2>' : (e.title && e.text ? '<h2 class="pj-th-title">' + esc(e.title) + '</h2>' : '')) + words + '</div></article>';
+      return '<article class="pj-th-card pj-k-' + e.kind + '">' + body + '<div class="pj-th-cap">' + by + '<p class="pj-th-meta pj-num">' + esc(meta) + '</p>' + lifeRow + (e.title && e.kind !== 'words' ? '<h2 class="pj-th-title">' + esc(e.title) + '</h2>' : (e.title && e.text ? '<h2 class="pj-th-title">' + esc(e.title) + '</h2>' : '')) + words + '</div></article>';
     }
     function endCard() {
       return '<article class="pj-th-card pj-th-end"><div class="pj-th-cap"><p class="pj-th-meta pj-num">' + esc(title) + '</p><h2 class="pj-th-title">' + plural(list.length, 'moment') + (pl ? ' in ' + esc(pl) : '') + '</h2>' +
-        '<p class="pj-th-text">' + (d >= 0.05 ? d.toFixed(1) + ' km walked between ' + hm(list[0].at) + ' and ' + hm(list[list.length - 1].at) + '. ' : '') + counts(list) + '.</p>' +
+        '<p class="pj-th-text">' + (km ? esc(two ? km : km.replace(' between entries', ' walked')) + ', from ' + hm(list[0].at) + ' to ' + hm(list[list.length - 1].at) + '. ' : '') + counts(list) + '.</p>' +
         '<div class="pj-row2"><button type="button" class="pj-btn" id="pj-th-again">Play again</button><button type="button" class="pj-btn pj-primary" id="pj-th-done">Done</button></div></div></article>';
     }
     function durFor(e) {
@@ -1306,7 +1334,7 @@
       if (i >= list.length) {
         at = list.length; seg(list.length, 1);
         var w0 = show(endCard());
-        w0.querySelector('#pj-th-again').addEventListener('click', function () { doneCoords = []; if (map && map.getSource('pj-done')) map.getSource('pj-done').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [] }, properties: {} }); step(0); });
+        w0.querySelector('#pj-th-again').addEventListener('click', function () { doneIdx = -1; if (map && map.getSource('pj-done')) map.getSource('pj-done').setData(walkData([])); step(0); });
         w0.querySelector('#pj-th-done').addEventListener('click', exit);
         if (map) fitTo(map, coords, false);
         return;
@@ -1345,10 +1373,307 @@
     ov.querySelector('#pj-th-next').addEventListener('click', function () { paused = false; pauseBtn.textContent = 'Pause'; step(at + 1); });
     ov.querySelector('#pj-th-prev').addEventListener('click', function () { paused = false; pauseBtn.textContent = 'Pause'; step(at - 1); });
     // A title card first, then the walk.
-    var start = show('<article class="pj-th-card pj-th-end"><div class="pj-th-cap"><p class="pj-th-meta pj-num">' + esc(counts(list)) + '</p><h2 class="pj-th-title pj-th-big">' + esc(title) + '</h2>' + (pl ? '<p class="pj-th-text">' + esc(pl) + '</p>' : '') + '</div></article>');
+    var start = show('<article class="pj-th-card pj-th-end"><div class="pj-th-cap"><p class="pj-th-meta pj-num">' + esc(counts(list)) + '</p><h2 class="pj-th-title pj-th-big">' + esc(title) + '</h2>' + (pl || two ? '<p class="pj-th-text">' + esc([two ? namesOf(list) : '', pl].filter(Boolean).join(' · ')) + '</p>' : '') + '</div></article>');
     timer = setTimeout(function () { if (!closed && at < 0) step(0); }, calm() ? 1200 : 2200);
     start.addEventListener('click', function () { if (at < 0) step(0); });
   }
+  // ------------------------------------------------------------------ Together: two journals, one trip
+  // Each phone keeps its own journal. "Share my day" makes one file with the entries written here; the other phone
+  // adds it. Nothing is sent by the app itself: the phone's share sheet does it, to whom the user picks.
+  // A person is { id, name, pick (1 or 2), since }. Names are typed on the phone and never leave it except inside a shared file.
+  var AU = { 0: '#F3EFE6', 1: '#8FC7DC', 2: '#E8B08A', 3: '#D8D0C2' };
+  function auColor(k) {
+    var v = '';
+    try { v = M.root ? getComputedStyle(M.root).getPropertyValue('--pj-au' + k).trim() : ''; } catch (e) { /* default below */ }
+    return /^#[0-9a-f]{6}$/i.test(v) ? v : AU[k] || AU[0];
+  }
+  function me() { return S.meta.me || null; }
+  // Entries written before the name was set have no author: they belong to this phone.
+  function isMine(e) { var m = me(); return !e.author || !!(m && (e.author === m.id || (m.also || []).indexOf(e.author) >= 0)); }
+  function authorId(e) { var m = me(); return isMine(e) ? (m ? m.id : '') : e.author; }
+  function others() { var p = S.meta.people || {}, m = me(); return Object.keys(p).map(function (k) { return p[k]; }).filter(function (x) { return !m || (x.id !== m.id && (m.also || []).indexOf(x.id) < 0); }); }
+  function people() { return others().concat([me() || { id: '', name: 'This phone', pick: 1, since: 9e15 }]).sort(function (a, b) { return (a.since || 0) - (b.since || 0) || (a.id < b.id ? -1 : 1); }); }
+  // Both phones work out the same marks: whoever set a name first keeps the pick, the other takes the free one.
+  function marks() {
+    var used = {}, out = {};
+    people().forEach(function (p) { var k = p.pick === 2 ? 2 : 1; if (used[k]) k = used[3 - k] ? 3 : 3 - k; used[k] = 1; out[p.id] = k; });
+    return out;
+  }
+  function person(id) {
+    var p = people().filter(function (x) { return x.id === id; })[0] || { id: id, name: 'Someone' };
+    return { id: p.id, name: p.name, k: marks()[p.id] || 3, mine: p.id === (me() ? me().id : '') };
+  }
+  function initial(name) { return (Array.from(String(name || '').trim())[0] || '?').toUpperCase(); }
+  function auTag(id) { var p = person(id); return '<span class="pj-au pj-au-' + p.k + '" aria-hidden="true">' + esc(initial(p.name)) + '</span>'; }
+  function multi(list) { var a = null, two = false; list.forEach(function (e) { var x = authorId(e); if (a === null) a = x; else if (x !== a) two = true; }); return two; }
+  // The author filter (Both, or one person), kept while the app is open. It only acts where two people have entries.
+  function pick(list) { if (!M.who || !multi(list)) return list; var f = list.filter(function (e) { return authorId(e) === M.who; }); return f.length ? f : list; }
+  function whoChips(list) {
+    if (!multi(list)) return '';
+    var ids = {}; list.forEach(function (e) { ids[authorId(e)] = 1; });
+    var who = M.who && ids[M.who] ? M.who : '';
+    var ps = Object.keys(ids).map(person).sort(function (a, b) { return (b.mine ? 1 : 0) - (a.mine ? 1 : 0); });
+    return '<div class="pj-chips" role="group" aria-label="Whose entries"><button type="button" class="pj-chip" data-who="" aria-pressed="' + !who + '">' + (ps.length > 2 ? 'All' : 'Both') + '</button>' +
+      ps.map(function (p) { return '<button type="button" class="pj-chip pj-whochip" data-who="' + esc(p.id) + '" aria-pressed="' + (who === p.id) + '">' + auTag(p.id) + '<span>' + esc(p.name) + '</span></button>'; }).join('') + '</div>';
+  }
+  function bindWho() { qa('[data-who]').forEach(function (b) { on(b, 'click', function () { M.who = b.getAttribute('data-who') || ''; render(); }); }); }
+  // Frame numbers always come from the whole list, so a filtered view keeps them.
+  function numbersOf(list) { var n = {}; list.forEach(function (e, i) { n[e.id] = i + 1; }); return n; }
+  // Kilometres between entries, each person's own walk.
+  function kmText(list) {
+    var by = {}, order = [];
+    list.forEach(function (e) { var a = authorId(e); if (!by[a]) { by[a] = []; order.push(a); } by[a].push(e); });
+    var one = order.map(function (a) { return { a: a, d: walked(by[a]) }; }).filter(function (x) { return x.d >= 0.05; });
+    if (!one.length) return '';
+    if (order.length < 2) return one[0].d.toFixed(1) + ' km between entries';
+    return one.map(function (x) { return person(x.a).name + ' ' + x.d.toFixed(1) + ' km'; }).join(', ');
+  }
+  function namesOf(list) { var ids = {}; list.forEach(function (e) { ids[authorId(e)] = 1; }); return Object.keys(ids).map(function (i) { return person(i).name; }).join(' and '); }
+
+  // ---- what goes in the file
+  function blankWords(e) { return e.kind === 'words' && isBlank(e); }
+  function shareable(e) { return isMine(e) && !e.deletedAt && !e.onlyMe && !blankWords(e); }
+  function mineScope(scope) {
+    var day = scope.slice(5);
+    if (day === 'new') { var t = S.meta.lastShare || 0; return live().filter(function (e) { return shareable(e) && (e.updatedAt || 0) > t; }); }
+    return live().filter(function (e) { return shareable(e) && e.day === day; });
+  }
+  // Entries the other phone should put away: deleted here, or marked "only for me" after they were shared.
+  function goneIds() {
+    return S.entries.filter(function (e) { return isMine(e) && (e.deletedAt || e.onlyMe); }).map(function (e) { return e.id; }).concat(S.meta.purged || []);
+  }
+  function shareTag(list) { var m = me(); return 'day-' + (slug(m && m.name) || 'my') + '-' + (list.length ? list[list.length - 1].day : dayKey(Date.now())); }
+  function daysText(list) {
+    var d = Object.keys(list.reduce(function (a, e) { a[e.day] = 1; return a; }, {})).sort();
+    if (!d.length) return '';
+    if (d.length === 1) return dayLong(d[0]);
+    if (d.length === 2) return dayShort(d[0]) + ' and ' + dayShort(d[1]);
+    return dayShort(d[0]) + ' to ' + dayShort(d[d.length - 1]);
+  }
+
+  // ---- what comes in: the file was made on another phone, so every field is checked before it is kept or drawn
+  function cleanEntry(r) {
+    if (!r || typeof r !== 'object' || !/^[a-z0-9]{3,40}$/i.test(String(r.id)) || !Object.prototype.hasOwnProperty.call(KIND, r.kind)) return null;
+    var at = Number(r.at); if (!isFinite(at) || r.at == null) return null;
+    var str = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; };
+    var num = function (v) { v = Number(v); return isFinite(v) ? v : null; };
+    var id = function (v) { return typeof v === 'string' && /^[a-z0-9-]{1,40}$/i.test(v) ? v : null; };
+    var o = Object.assign({}, r), p = r.place, m = r.media, now = Date.now();
+    o.id = String(r.id); o.at = at; o.day = /^\d{4}-\d{2}-\d{2}$/.test(r.day) ? r.day : dayKey(at);
+    o.createdAt = num(r.createdAt) || at; o.updatedAt = Math.min(num(r.updatedAt) || at, now); o.deletedAt = r.deletedAt ? num(r.deletedAt) || now : null;
+    o.title = str(r.title, 300); o.text = str(r.text, 60000);
+    o.tags = (Array.isArray(r.tags) ? r.tags : []).filter(function (t) { return typeof t === 'string'; }).slice(0, 12).map(function (t) { return t.slice(0, 40); });
+    o.project = id(r.project); o.mission = num(r.mission); if (r.mission == null) o.mission = null;
+    o.look = /^C[1-7]$/.test(r.look) ? r.look : null;
+    o.life = r.life && typeof r.life === 'object' ? ['A', 'I', 'F', 'E'].reduce(function (a, k) { if (r.life[k]) a[k] = str(String(r.life[k]), 24); return a; }, {}) : null;
+    var lat = p && num(p.lat), lon = p && num(p.lon);
+    o.place = p && p.lat != null && p.lon != null && lat !== null && lon !== null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat: lat, lon: lon, src: ['photo', 'phone', 'map'].indexOf(p.src) >= 0 ? p.src : 'phone' } : null;
+    if (o.place && num(p.acc)) o.place.acc = num(p.acc);
+    o.src = typeof r.src === 'string' ? r.src.slice(0, 300) : null;
+    o.media = m && typeof m === 'object' ? { mime: /^(image|audio)\/[a-z0-9.+-]+(;\s*codecs=[a-z0-9.,"]+)?$/i.test(m.mime) ? m.mime : (r.kind === 'photo' ? 'image/jpeg' : 'audio/mp4'), w: num(m.w), h: num(m.h), size: num(m.size), dur: num(m.dur),
+      name: str(m.name, 200) || null, camera: str(m.camera, 80) || null, peaks: Array.isArray(m.peaks) ? m.peaks.slice(0, 200).map(function (x) { return Math.max(0, Math.min(1, Number(x) || 0)); }) : null } : null;
+    o.author = id(r.author); o.onlyMe = !!r.onlyMe;
+    delete o.file; delete o.withdrawn;
+    return o;
+  }
+  function cleanPerson(p) {
+    if (!p || typeof p !== 'object' || !/^[a-z0-9]{3,40}$/i.test(String(p.id)) || typeof p.name !== 'string' || !p.name.trim()) return null;
+    return { id: String(p.id), name: p.name.trim().slice(0, 24), pick: p.pick === 2 ? 2 : 1, since: Number(p.since) || 0 };
+  }
+  function cleanProject(p) {
+    if (!p || typeof p !== 'object' || !/^[a-z0-9-]{3,40}$/i.test(String(p.id))) return null;
+    var s = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; };
+    return Object.assign({}, p, { id: String(p.id), title: s(p.title, 200) || 'Project', line: s(p.line, 2000), how: (Array.isArray(p.how) ? p.how : []).map(function (h) { return s(h, 1000); }).filter(Boolean).slice(0, 30),
+      count: p.count > 0 && p.count < 100 ? Math.round(p.count) : null, createdAt: Number(p.createdAt) || Date.now(), city: s(p.city, 40),
+      slots: Array.isArray(p.slots) ? p.slots.slice(0, 40).filter(function (x) { return x && typeof x === 'object'; }) : p.slots ? null : p.slots });
+  }
+  function putEntry(rec, m, tb) {
+    return tx(['entries', 'media'], 'readwrite', function (t) {
+      t.objectStore('entries').put(JSON.parse(JSON.stringify(rec)));
+      if (m) t.objectStore('media').put({ id: rec.id + ':main', buf: m, mime: (rec.media && rec.media.mime) || 'application/octet-stream' });
+      if (tb) t.objectStore('media').put({ id: rec.id + ':thumb', buf: tb, mime: 'image/jpeg' });
+    });
+  }
+  function thumbOf(m, kind) {
+    if (!m || kind !== 'photo') return Promise.resolve(null);
+    return createImageBitmap(new Blob([m], { type: 'image/jpeg' })).then(function (b) { return toJpeg(b, 360, 0.8, 1).then(function (t) { if (b.close) b.close(); return t.buf; }); }).catch(function () { return null; });
+  }
+
+  // Add the other person's day. Their entries stay theirs: nothing written on this phone is changed, and adding twice adds nothing.
+  var SHARED_FIELDS = ['at', 'day', 'title', 'text', 'tags', 'place', 'look', 'life', 'mission', 'project', 'updatedAt'];
+  function mergeDay(j, files) {
+    var from = cleanPerson(j.from), m = me();
+    if (!from) return Promise.reject(new Error('This file does not say who wrote it. On the other phone, open Journal, then Together, type the name, and share again.'));
+    if (m && (from.id === m.id || (m.also || []).indexOf(from.id) >= 0)) return Promise.reject(new Error('This is your own day, made on this phone. Pick the file that came from the other phone.'));
+    var r = { from: from, added: [], updated: 0, same: 0, put: 0, away: 0, failed: 0, missing: 0 };
+    var ppl = Object.assign({}, S.meta.people || {}); ppl[from.id] = from;
+    var haveP = {}; (j.projects || []).forEach(function (p) { haveP[p && p.id] = 1; });
+    return idbKeys('media').then(function (keys) {
+      var has = {}; keys.forEach(function (k) { has[k] = 1; });
+      return setMeta('people', ppl).then(function () {
+        return (j.projects || []).map(cleanProject).filter(function (p) { return p && !projById(p.id); }).reduce(function (pr, p) { return pr.then(function () { return saveProject(p); }); }, Promise.resolve());
+      }).then(function () {
+        return (Array.isArray(j.entries) ? j.entries : []).reduce(function (pr, raw) {
+          return pr.then(function () {
+            var e = cleanEntry(raw);
+            if (!e) { r.failed++; return null; }
+            // Only their own entries: anything marked private, deleted, or written by someone else is left out.
+            if (e.author && e.author !== from.id) return null;
+            if (e.onlyMe || e.deletedAt) return null;
+            e.author = from.id; e.srcAt = e.updatedAt;
+            var file = raw.file && files[raw.file] instanceof ArrayBuffer ? files[raw.file] : null, old = byId(e.id);
+            if (!old) {
+              if (e.kind !== 'words' && !file) r.missing++;
+              return thumbOf(file, e.kind).then(function (tb) { return putEntry(e, file, tb); }).then(function () { S.entries.push(e); r.added.push(e); });
+            }
+            if (isMine(old) || old.author !== from.id) return null;
+            var fill = file && !has[e.id + ':main'] ? file : null;          // the photo or sound was missing the first time
+            var newer = e.srcAt > (old.srcAt || 0);
+            if (old.deletedAt && !(old.withdrawn && newer)) return null;    // put away on this phone: stays away
+            if (!fill && !newer) { r.same++; return null; }
+            return thumbOf(fill, e.kind).then(function (tb) {
+              var next = Object.assign({}, old);
+              if (newer) { SHARED_FIELDS.forEach(function (f) { next[f] = e[f]; }); next.srcAt = e.srcAt; next.deletedAt = null; next.withdrawn = false; }
+              return putEntry(next, fill, tb).then(function () { Object.assign(old, next); thumbCache.delete(e.id + ':thumb'); if (newer) r.updated++; else r.put++; });
+            });
+          }).catch(function (err) { r.failed++; r.lastError = err && err.name === 'QuotaExceededError' ? 'the phone\'s storage is full' : err && err.message; });
+        }, Promise.resolve());
+      }).then(function () {
+        var gone = {}; (Array.isArray(j.gone) ? j.gone : []).forEach(function (g) { gone[String(g)] = 1; });
+        return S.entries.filter(function (e) { return gone[e.id] && !isMine(e) && e.author === from.id && !e.deletedAt; }).reduce(function (pr, e) {
+          return pr.then(function () { var next = Object.assign({}, e, { deletedAt: Date.now(), withdrawn: true }); return putEntry(next).then(function () { Object.assign(e, next); r.away++; }); }).catch(function () { r.failed++; });
+        }, Promise.resolve());
+      });
+    }).then(function () { askPersist(); return r; });
+  }
+  function mergeFile(file) {
+    toast('Reading the file...', null, null, 60000);
+    return openJournalFile(file).then(function (o) { return mergeDay(o.json, o.files); }).then(function (r) {
+      M.lastMerge = r;
+      if (r.added.length || r.updated || r.put || r.away) toast(r.added.length ? plural(r.added.length, 'entry', 'entries') + ' from ' + r.from.name + '.' : 'Brought up to date.');
+      else toast(r.failed ? 'Could not add this day' + (r.lastError ? ': ' + r.lastError : '') + '.' : 'You already have everything in this file.');
+      return r;
+    }, function (err) { toast('Could not add it: ' + (err && err.message || err), null, null, 9000); throw err; });
+  }
+
+  // ---- the screen
+  function halfInner(e) {
+    return e.kind === 'photo' ? '<canvas data-thumb="' + esc(e.id) + '" data-which="main" data-cover></canvas>' : e.kind === 'sound' ? waveSvg(e.media && e.media.peaks) : '<span class="pj-w">' + esc((e.text || e.title).slice(0, 120)) + '</span>';
+  }
+  function markButton(k, sel, label) { return '<button type="button" class="pj-chip pj-markpick" data-markpick="' + k + '" aria-pressed="' + (sel === k) + '"><span class="pj-au pj-au-' + k + '" aria-hidden="true"></span><span>' + label + '</span></button>'; }
+  function whoForm(m) {
+    return '<input class="pj-input" aria-label="Your name, or an initial" id="pj-myname" maxlength="24" autocomplete="off" autocapitalize="words" value="' + esc(m ? m.name : '') + '" placeholder="Your name, or an initial">' +
+      '<div class="pj-chips" role="group" aria-label="Your mark">' + markButton(1, m && m.pick === 2 ? 2 : 1, 'Square') + markButton(2, m && m.pick === 2 ? 2 : 1, 'Round') + '</div>' +
+      '<button type="button" class="pj-btn pj-primary pj-full" id="pj-saveme">' + (m ? 'Save' : 'This is me') + '</button>';
+  }
+  function bindWhoForm(m) {
+    var sel = m && m.pick === 2 ? 2 : 1;
+    qa('[data-markpick]').forEach(function (b) { on(b, 'click', function () { sel = +b.getAttribute('data-markpick'); qa('[data-markpick]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); press(b); }); });
+    on(q('#pj-saveme'), 'click', function () {
+      var name = q('#pj-myname').value.trim().slice(0, 24);
+      if (!name) { toast('Type a name or an initial first.'); q('#pj-myname').focus(); return; }
+      setMeta('me', m ? Object.assign({}, m, { name: name, pick: sel }) : { id: uid('a'), name: name, pick: sel, since: Date.now(), also: [] })
+        .then(function () { askPersist(); toast(m ? 'Saved.' : 'Your entries now carry your name.'); render(); }, function (err) { toast('Could not save the name: ' + (err && err.message || err)); });
+    });
+  }
+  function mergeInput() {
+    return '<label class="pj-btn pj-filebtn"><input type="file" accept=".zip,application/zip,application/x-zip-compressed,.json" class="pj-mergefile">Add their day</label>';
+  }
+  function mergeResult(r) {
+    var bits = [], n = r.added.length;
+    if (r.updated) bits.push(plural(r.updated, 'entry', 'entries') + ' brought up to date');
+    if (r.put) bits.push(plural(r.put, 'missing photo or sound', 'missing photos and sounds') + ' filled in');
+    if (r.away) bits.push(r.away + ' taken back by ' + r.from.name + ' (in Recently deleted)');
+    if (r.missing) bits.push(r.missing + ' came without the photo or sound: use the ZIP as it was sent');
+    if (r.failed) bits.push(r.failed + ' could not be read' + (r.lastError ? ' (' + r.lastError + ')' : ''));
+    var days = r.added.map(function (e) { return e.day; }).sort(), day = days[days.length - 1];
+    return '<section class="pj-merged" id="pj-merged"><h2 class="pj-h3 pj-byline">' + auTag(r.from.id) + '<span>From ' + esc(r.from.name) + ': ' + (n ? plural(n, 'new entry', 'new entries') : 'nothing new') + '</span></h2>' +
+      (bits.length ? '<p class="pj-quiet">' + esc(bits.join('. ')) + '.</p>' : '') +
+      (day ? '<div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('play/' + day) + '">Play it</a><a class="pj-btn" href="' + href('day/' + day) + '">See the day</a></div>' : '') + '</section>';
+  }
+  function renderTogether() {
+    var m = me(), L = live(), oth = others();
+    if (!m) {
+      M.root.innerHTML = head('Who writes on this phone?', '', [href(''), 'Journal']) + '<div class="pj-who">' + whoForm(null) + '</div>';
+      bindWhoForm(null); return;
+    }
+    var fresh = mineScope('mine-new'), kept = L.filter(function (e) { return isMine(e) && e.onlyMe && (e.updatedAt || 0) > (S.meta.lastShare || 0); }).length;
+    var o1 = oth[0] || null, mineL = L.filter(isMine), theirL = o1 ? L.filter(function (e) { return e.author === o1.id; }) : [];
+    var days = {}; L.filter(shareable).forEach(function (e) { (days[e.day] = days[e.day] || []).push(e); });
+    var lastShare = S.meta.lastShare ? dayShort(dayKey(S.meta.lastShare)) + ', ' + hm(S.meta.lastShare) : '';
+    // Two columns, two people: the last picture each one kept, and under it what each can do.
+    var face1 = function (l, id, empty) { var e = l.filter(function (x) { return x.kind === 'photo'; }).pop() || l[l.length - 1]; return e ? '<a class="pj-face" href="' + href('e/' + e.id) + '" aria-label="' + esc('Last kept by ' + person(id).name) + '">' + halfInner(e) + auTag(id) + '</a>' : '<span class="pj-face pj-faceempty">' + (id ? auTag(id) : '') + (empty || '') + '</span>'; };
+    M.root.innerHTML = head('Together', '', [href(''), 'Journal']) + (M.lastMerge ? mergeResult(M.lastMerge) : '') +
+      '<div class="pj-sides"><section>' + face1(mineL, m.id) + '<h2 class="pj-h3">' + esc(m.name) + '</h2>' +
+      (fresh.length ? '<button type="button" class="pj-btn pj-primary" id="pj-share" disabled>Share my day</button><p class="pj-quiet" id="pj-sharestate">' + esc(counts(fresh)) + (kept ? '<br>' + kept + ' kept for you' : '') + '</p>'
+        : '<p class="pj-quiet">' + (lastShare ? 'Shared ' + esc(lastShare) : 'Nothing kept yet') + '</p>') + '</section>' +
+      '<section>' + face1(theirL, o1 && o1.id) + '<h2 class="pj-h3">' + esc(o1 ? o1.name : 'The other phone') + '</h2>' + mergeInput() + (theirL.length ? '<p class="pj-quiet">' + esc(counts(theirL)) + '</p>' : '') + '</section></div>' +
+      '<details class="pj-details"><summary class="pj-lbl">How to swap</summary><ol class="pj-how"><li>Tap Share my day, then AirDrop or a message to the other phone.</li><li>On that phone, save it to Files. Leave it as a ZIP.</li><li>Open Together there, tap Add their day and pick it.</li></ol></details>' +
+      (Object.keys(days).length ? '<details class="pj-details"><summary class="pj-lbl">Send one day again</summary><div class="pj-rows">' + Object.keys(days).sort().reverse().map(function (k) {
+        return '<button type="button" class="pj-rowlink" data-again="' + k + '"><span class="pj-rt">' + esc(dayLong(k)) + '</span><span class="pj-rs">' + esc(counts(days[k])) + '</span></button>';
+      }).join('') + '</div></details>' : '') +
+      '<details class="pj-details"><summary class="pj-lbl">My name and mark</summary>' + whoForm(m) + '</details>';
+    paintAll(M.root);
+    bindWhoForm(m);
+    var ready = null, btn = q('#pj-share');
+    var make = function (scope) {
+      var at = Date.now();
+      return flush().then(function () { return buildExport(scope); }).then(function (x) { return { at: at, scope: scope, n: x.list.length, name: 'altair-' + x.tag + '.zip', zip: makeZip(x.files) }; });
+    };
+    var sent = function (r) {
+      M.lastMerge = null;
+      return (r.scope === 'mine-new' ? setMeta('lastShare', Math.max(S.meta.lastShare || 0, r.at)) : Promise.resolve()).then(function () { toast(plural(r.n, 'entry', 'entries') + ' shared.'); if (M.path === 'together') render(); });
+    };
+    var send = function (r) {
+      var f = window.File ? new File([r.zip], r.name, { type: 'application/zip' }) : null;
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+        return navigator.share({ files: [f] }).then(function () { return sent(r); }, function (err) {
+          if (err && err.name === 'AbortError') toast('Not shared. It is still ready here.');
+          else { download(r.zip, r.name); return sent(r); }
+        });
+      }
+      download(r.zip, r.name); return sent(r);
+    };
+    if (btn) make('mine-new').then(function (r) {
+      ready = r; if (!btn.isConnected) return;
+      btn.disabled = false;
+    }, function (err) { if (btn.isConnected) { q('#pj-sharestate').textContent = 'Could not get it ready: ' + (err && err.message || err) + '. Leave this screen and come back to try again.'; } });
+    on(btn, 'click', function () { if (ready) send(ready); });
+    // One day again: the first tap makes the file, the second opens the share sheet (iOS wants a fresh tap for that).
+    qa('[data-again]').forEach(function (b) {
+      var r = null;
+      on(b, 'click', function () {
+        if (r) { send(r); return; }
+        var s = b.querySelector('.pj-rs'); b.disabled = true; s.textContent = 'Getting it ready...';
+        make('mine-' + b.getAttribute('data-again')).then(function (x) { r = x; b.disabled = false; s.textContent = 'Ready (' + mb(x.zip.size) + '). Tap again to share.'; }, function (err) { b.disabled = false; s.textContent = 'Could not get it ready: ' + (err && err.message || err); });
+      });
+    });
+    var inp = q('.pj-mergefile');
+    on(inp, 'change', function () { var f = inp.files && inp.files[0]; inp.value = ''; if (f) mergeFile(f).then(function () { if (M.path === 'together') { render(); var el = q('#pj-merged'); if (el) el.scrollIntoView({ block: 'center' }); } }, function () {}); });
+  }
+  // The row on the home screen.
+  function togetherRow() {
+    var m = me(), n = m ? mineScope('mine-new').length : 0, oth = others();
+    var line = m && n ? plural(n, 'entry', 'entries') + ' to share' + (oth.length === 1 ? ' with ' + oth[0].name : '') : '';
+    return '<div class="pj-rows"><a class="pj-rowlink" href="' + href('together') + '"><span class="pj-rt">Together</span>' + (line ? '<span class="pj-rs">' + esc(line) + '</span>' : '') + '</a></div>';
+  }
+
+  // An entry written by the other person: read it, hear it, find it on the map. It is changed only on their phone.
+  function renderTheirs(e, n, back) {
+    var p = person(e.author), lf = e.life || {}, cells = [];
+    ['A', 'L', 'I', 'F', 'E'].forEach(function (k) { var v = k === 'L' ? e.look : lf[k]; if (v) cells.push('<span class="pj-th-lv"><span class="pj-badge pj-b-' + k + '">' + k + '</span><span class="pj-num">' + esc(v) + '</span></span>'); });
+    M.root.innerHTML = '<a class="back pj-back" href="' + back[0] + '">' + esc(back[1]) + '</a>' +
+      '<div class="pj-head pj-head-entry"><h1 class="pj-kind">' + KIND[e.kind] + ' ' + pad(n) + '</h1><span class="pj-byline">' + auTag(p.id) + '<span>' + esc(p.name) + '</span></span></div>' +
+      mediaHtml(e) + (e.title ? '<h2 class="pj-theirtitle">' + esc(e.title) + '</h2>' : '') +
+      '<p class="pj-meta">' + esc(dayShort(e.day) + ', ' + hm(e.at)) + (cityOf(e.place) ? ' · ' + esc(cityOf(e.place).name) : '') + '</p>' +
+      (e.text ? '<p class="pj-theirtext">' + esc(e.text) + '</p>' : '') + ((e.tags || []).length ? '<p class="pj-quiet">' + esc(e.tags.join(', ')) + '</p>' : '') +
+      (cells.length ? '<div class="pj-th-life" aria-label="Look and settings">' + cells.join('') + '</div>' : '') +
+      '<div class="pj-row2 pj-endrow">' + (e.place ? '<a class="pj-btn" href="' + href('map/' + e.day) + '">See the day on the map</a>' : '<a class="pj-btn" href="' + href('day/' + e.day) + '">See the day</a>') + '<button type="button" class="pj-btn pj-danger" id="pj-del">Remove here</button></div>';
+    if (e.kind === 'photo') { var box = q('.pj-photo'); if (e.media && e.media.w && e.media.h) box.style.aspectRatio = e.media.w + ' / ' + e.media.h; paintAll(M.root); }
+    if (e.kind === 'sound') bindPlayer(e);
+    on(q('#pj-del'), 'click', function () { deleteEntry(e); });
+  }
+
 
   // ------------------------------------------------------------------ Export: files or one ZIP, then share or download
   var CRC = null;
@@ -1415,7 +1740,7 @@
   }
   function buildExport(scope) {
     var list = scopeList(scope), title = scopeTitle(scope);
-    var files = [], md = [], feats = [], enc = new TextEncoder(), fileOf = {};
+    var files = [], md = [], feats = [], enc = new TextEncoder(), fileOf = {}, two = multi(list);
     md.push('# ' + title, '', 'Exported from Altair on ' + dayLong(dayKey(Date.now())) + ' at ' + hm(Date.now()) + '. ' + counts(list) + '.', '');
     var lastDay = '';
     var gone = scope === 'all' ? S.entries.filter(function (e) { return e.deletedAt; }) : [];
@@ -1431,6 +1756,7 @@
           md.push('### ' + hm(e.at) + ' · ' + KIND[e.kind] + ' ' + pad(n) + (e.title ? ' · ' + e.title : ''));
           if (e.text) md.push('', e.text);
           var meta = [];
+          if (two) meta.push('By: ' + person(authorId(e)).name);
           if (e.place) meta.push('Place: ' + placeLine(e.place));
           if (lifeLine(e)) meta.push('Look and settings: ' + lifeLine(e));
           if (e.tags && e.tags.length) meta.push('Tags: ' + e.tags.join(', '));
@@ -1440,17 +1766,18 @@
           if (meta.length) md.push('', meta.join('  \n'));
           md.push('');
           if (e.place) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [e.place.lon, e.place.lat] },
-            properties: { n: n, kind: e.kind, time: new Date(e.at).toISOString(), title: e.title || null, text: e.text || null, look: e.look || null, file: file ? 'media/' + file : null } });
+            properties: { n: n, kind: e.kind, time: new Date(e.at).toISOString(), title: e.title || null, text: e.text || null, look: e.look || null, by: me() || two ? person(authorId(e)).name : undefined, file: file ? 'media/' + file : null } });
         });
       });
     }, Promise.resolve()).then(function () {
-      var line = lineOf(list);
-      if (line.length > 1) feats.unshift({ type: 'Feature', geometry: { type: 'LineString', coordinates: line }, properties: { name: 'walk', km: Math.round(walked(list) * 100) / 100 } });
+      walksOf(list).forEach(function (w) { if (w.coords.length > 1) feats.unshift({ type: 'Feature', geometry: { type: 'LineString', coordinates: w.coords }, properties: { name: 'walk', by: me() || two ? person(w.a).name : undefined, km: Math.round(walked(list.filter(function (e) { return authorId(e) === w.a; })) * 100) / 100 } }); });
       var stamp = dayKey(Date.now());
-      var tag = /^\d{4}-/.test(scope) ? scope : /^p-/.test(scope) ? slug(title) : scope === 'new' ? 'new-' + stamp : 'backup-' + stamp;
+      var tag = /^mine-/.test(scope) ? shareTag(list) : /^\d{4}-/.test(scope) ? scope : /^p-/.test(scope) ? slug(title) : scope === 'new' ? 'new-' + stamp : 'backup-' + stamp;
       var projIds = {}; list.forEach(function (e) { if (e.project) projIds[e.project] = 1; });
       var json = { app: 'x100vi-pocket-journal', version: 1, exportedAt: new Date().toISOString(), scope: scope,
-        entries: list.concat(gone).map(function (e) { return Object.assign({}, e); }), projects: S.projects.filter(function (p) { return scope === 'all' || projIds[p.id]; }),
+        from: me() ? { id: me().id, name: me().name, pick: me().pick, since: me().since } : null, people: scope === 'all' ? others() : undefined,
+        share: /^mine-/.test(scope) || undefined, gone: /^mine-/.test(scope) ? goneIds() : undefined,
+        entries: list.concat(gone).map(function (e) { return Object.assign({}, e, { author: authorId(e) || null }); }), projects: S.projects.filter(function (p) { return scope === 'all' || projIds[p.id]; }),
         files: files.map(function (f) { return f.name; }) };
       json.entries.forEach(function (e) { e.file = fileOf[e.id] || null; });
       files.push({ name: 'notes.md', buf: enc.encode(md.join('\n')).buffer, mime: 'text/markdown', time: Date.now() });
@@ -1469,7 +1796,7 @@
   function markExported(list, at) {
     var t = S.meta.lastExport || 0, covered = {};
     list.forEach(function (e) { covered[e.id] = 1; });
-    var missed = live().some(function (e) { var u = e.updatedAt || 0; return u > t && u <= at && !covered[e.id]; });
+    var missed = live().some(function (e) { if (!isMine(e)) return false; var u = e.updatedAt || 0; return u > t && u <= at && !covered[e.id]; });
     if (missed) return setMeta('lastPartialExport', Date.now());
     return setMeta('lastExport', Math.max(t, at));
   }
@@ -1526,46 +1853,62 @@
     });
   }
 
-  // ------------------------------------------------------------------ Restore: add what is missing from a backup
-  function restoreBackup(file) {
-    toast('Reading the backup...', null, null, 60000);
-    file.arrayBuffer().then(function (buf) {
+  // ------------------------------------------------------------------ Read a journal file (a ZIP from Export or Share, or its journal.json)
+  function openJournalFile(file) {
+    return file.arrayBuffer().then(function (buf) {
       var raw = /\.json$/i.test(file.name) ? { 'journal.json': buf } : readZip(buf);
       var names = Object.keys(raw);
       var jn = names.filter(function (n) { return /(^|\/)journal\.json$/.test(n); }).sort(function (a, b) { return a.length - b.length; })[0];
-      if (!jn) throw new Error('No journal.json inside. Pick a file made by Export.');
+      if (!jn) throw new Error('No journal.json inside. Pick the ZIP made by Share my day or Export.');
       var prefix = jn.slice(0, -'journal.json'.length);
       return Promise.all(names.map(function (n) {
         if (!raw[n] || !raw[n].deflated) return null;
         return inflateRaw(raw[n].deflated).then(function (b) { raw[n] = b; });
       })).then(function () {
-      var files = {};
-      names.forEach(function (n) { if (n.indexOf(prefix) === 0) files[n.slice(prefix.length)] = raw[n]; });
-      var j = JSON.parse(new TextDecoder().decode(files['journal.json']));
-      if (!j || j.app !== 'x100vi-pocket-journal') throw new Error('This is not a journal backup.');
-      var added = 0, missing = 0;
-      var projs = (j.projects || []).filter(function (p) { return !projById(p.id); });
-      return Promise.all(projs.map(function (p) { return saveProject(p); })).then(function () {
-        return (j.entries || []).reduce(function (pr, e) {
+        var files = {};
+        names.forEach(function (n) { if (n.indexOf(prefix) === 0) files[n.slice(prefix.length)] = raw[n]; });
+        var j = JSON.parse(new TextDecoder().decode(files['journal.json']));
+        if (!j || j.app !== 'x100vi-pocket-journal') throw new Error('This is not a journal file from this app.');
+        return { json: j, files: files };
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------ Restore: add what is missing from a backup
+  function restoreBackup(file) {
+    toast('Reading the backup...', null, null, 60000);
+    openJournalFile(file).then(function (o) {
+      var j = o.json, files = o.files, f = cleanPerson(j.from), m = me();
+      var same = function (a, b) { return a.name.trim().toLowerCase() === b.name.trim().toLowerCase(); };
+      var theirs = f && m && f.id !== m.id && (m.also || []).indexOf(f.id) < 0 && !same(f, m);
+      // A day shared by the other person belongs in Together, whichever button it came through.
+      if (j.share && f && (theirs || (!m && S.entries.length))) return mergeDay(j, files).then(function (r) { M.lastMerge = r; toast(plural(r.added.length, 'entry', 'entries') + ' from ' + r.from.name + '.'); go('together'); });
+      var who = Promise.resolve();
+      if (f && !m && !S.entries.length) who = setMeta('me', Object.assign({ also: [] }, f));                       // a new phone: take the name back
+      else if (f && m && f.id !== m.id && !theirs) who = setMeta('me', Object.assign({}, m, { also: (m.also || []).concat(f.id) }));  // the same person, set up twice
+      else if (theirs || (f && !m)) { var one = Object.assign({}, S.meta.people || {}); one[f.id] = f; who = setMeta('people', one); }
+      var added = 0, missing = 0, unread = 0;
+      return who.then(function () {
+        var ppl = Object.assign({}, S.meta.people || {}), n = 0;
+        (Array.isArray(j.people) ? j.people : []).map(cleanPerson).forEach(function (p) { if (p && !ppl[p.id] && (!me() || p.id !== me().id)) { ppl[p.id] = p; n++; } });
+        return n ? setMeta('people', ppl) : null;
+      }).then(function () {
+        return Promise.all((Array.isArray(j.projects) ? j.projects : []).map(cleanProject).filter(function (p) { return p && !projById(p.id); }).map(function (p) { return saveProject(p); }));
+      }).then(function () {
+        return (Array.isArray(j.entries) ? j.entries : []).reduce(function (pr, raw) {
           return pr.then(function () {
+            var e = cleanEntry(raw);
+            if (!e) { unread++; return null; }
             if (byId(e.id)) return null;
-            var m = e.file && files[e.file];
-            if (e.kind !== 'words' && !m) missing++;
-            var rec = Object.assign({}, e); delete rec.file;
-            var thumbP = m && e.kind === 'photo' ? createImageBitmap(new Blob([m], { type: 'image/jpeg' })).then(function (b) { return toJpeg(b, 360, 0.8, 1).then(function (t) { if (b.close) b.close(); return t.buf; }); }).catch(function () { return null; }) : Promise.resolve(null);
-            return thumbP.then(function (tb) {
-              return tx(['entries', 'media'], 'readwrite', function (t) {
-                t.objectStore('entries').put(rec);
-                if (m) t.objectStore('media').put({ id: e.id + ':main', buf: m, mime: (e.media && e.media.mime) || 'application/octet-stream' });
-                if (tb) t.objectStore('media').put({ id: e.id + ':thumb', buf: tb, mime: 'image/jpeg' });
-              }).then(function () { S.entries.push(rec); added++; });
-            });
+            var mf = raw.file && files[raw.file];
+            if (e.kind !== 'words' && !mf) missing++;
+            delete e.file;
+            return thumbOf(mf, e.kind).then(function (tb) { return putEntry(e, mf, tb); }).then(function () { S.entries.push(e); added++; });
           });
         }, Promise.resolve());
       }).then(function () {
-        toast('Restored ' + plural(added, 'entry', 'entries') + (missing ? ' (' + missing + ' without their file)' : '') + '. Nothing here was changed.');
+        toast('Restored ' + plural(added, 'entry', 'entries') + (missing ? ' (' + missing + ' without their file)' : '') + (unread ? ' (' + unread + ' could not be read)' : '') + '. Nothing here was changed.');
         render();
-      });
       });
     }).catch(function (err) { toast('Could not restore: ' + (err && err.message || err)); });
   }
@@ -1598,6 +1941,7 @@
       else if (v === 'play') renderPlay(parts[1]);
       else if (v === 'export') renderExport(parts[1]);
       else if (v === 'trash') renderTrash();
+      else if (v === 'together') renderTogether();
       else renderHome();
     } catch (err) {
       M.root.innerHTML = head('Journal', 'Something went wrong on this screen. Your entries are safe.') + '<p class="pj-quiet">' + esc(err && err.message || err) + '</p><a class="pj-btn" href="' + href('') + '">Back to the journal</a>';
@@ -1655,7 +1999,8 @@
     flush: flush,
     files: ['pocket-journal.js', 'pocket-journal.css', 'prompts.json'].map(abs),
     // For tests and the owner: counts without opening a screen.
-    stats: function () { return load().then(function () { var l = live(); return { entries: l.length, photos: l.filter(function (e) { return e.kind === 'photo'; }).length, sounds: l.filter(function (e) { return e.kind === 'sound'; }).length, words: l.filter(function (e) { return e.kind === 'words'; }).length, projects: S.projects.filter(function (p) { return !p.deletedAt; }).length, unexported: unexported().length }; }); }
+    stats: function () { return load().then(function () { var l = live(); return { entries: l.length, photos: l.filter(function (e) { return e.kind === 'photo'; }).length, sounds: l.filter(function (e) { return e.kind === 'sound'; }).length, words: l.filter(function (e) { return e.kind === 'words'; }).length, projects: S.projects.filter(function (p) { return !p.deletedAt; }).length, unexported: unexported().length,
+      named: !!me(), toShare: me() ? mineScope('mine-new').length : 0, authors: Object.keys(l.reduce(function (a, e) { a[authorId(e)] = 1; return a; }, {})).length }; }); }
   };
   window.PocketJournal = api;
 })();

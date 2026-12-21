@@ -61,6 +61,7 @@
     var intro = root.querySelector('.' + P + 'intro');
 
     function counts() {
+      if (dead) return; // a part that loads after the reader has left
       LAYERS.forEach(function (l) {
         var w = window.PocketWidgets && window.PocketWidgets[l.widget];
         var el = root.querySelector('[data-count="' + l.id + '"]');
