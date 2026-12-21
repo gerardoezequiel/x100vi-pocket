@@ -2518,7 +2518,7 @@
     {
      "id": "rc-classic-bw",
      "slot": "C6",
-     "name": "CLASSIC B&W",
+     "name": "CLASSIC BW",
      "title": "Classic B&W",
      "author": "Fuji X Weekly (the recipe author's page)",
      "source_url": "https://fujixweekly.com/2025/08/03/classic-bw-film-simulation-recipe/",
@@ -2779,7 +2779,95 @@
    "tweaks": [],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/06/20/easy-reala-ace-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/easy-reala-ace.json"
+   "json": "recipes/easy-reala-ace.json",
+   "load": {
+    "fujistyle": {
+     "name": "EASY REALA ACE",
+     "places": [
+      "Set 1 C1"
+     ],
+     "steps": [
+      "Already on your camera (Set 1). Nothing to load unless the slot was overwritten; Camera Recipes in FUJISTYLE reads it back.",
+      "Home screen > Create Recipe. Name: EASY REALA ACE. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 1 C1), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "EASY REALA ACE",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "REALA ACE",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, shift R 0, B 0",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1, SHADOWS 0",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "0",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "0",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "kodachrome-64",
@@ -2860,7 +2948,96 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/kodachrome-64.json"
+   "json": "recipes/kodachrome-64.json",
+   "load": {
+    "fujistyle": {
+     "name": "KODACHROME 64",
+     "places": [
+      "Set 1 C2",
+      "Set 4 C2"
+     ],
+     "steps": [
+      "Already on your camera (Set 1). Nothing to load unless the slot was overwritten; Camera Recipes in FUJISTYLE reads it back.",
+      "Home screen > Create Recipe. Name: KODACHROME 64. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 1 C2; Set 4 C2), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "KODACHROME 64",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R +2, B -5",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS 0, SHADOWS +0.5",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+2",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "+1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "appalachian-negative",
@@ -2939,7 +3116,95 @@
    "tweaks": [],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/06/18/appalachian-negative-fujifilm-x100vi-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/appalachian-negative.json"
+   "json": "recipes/appalachian-negative.json",
+   "load": {
+    "fujistyle": {
+     "name": "APPALACHIAN NEG",
+     "places": [
+      "Set 1 C3"
+     ],
+     "steps": [
+      "Already on your camera (Set 1). Nothing to load unless the slot was overwritten; Camera Recipes in FUJISTYLE reads it back.",
+      "Home screen > Create Recipe. Name: APPALACHIAN NEG. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 1 C3), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "APPALACHIAN NEG",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "NOSTALGIC Neg.",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 5200K, shift R +2, B -2",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1.5, SHADOWS 0",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "+2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "tri-x-400",
@@ -3022,7 +3287,98 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/",
-   "json": "recipes/tri-x-400.json"
+   "json": "recipes/tri-x-400.json",
+   "load": {
+    "fujistyle": {
+     "name": "TRI-X 400",
+     "places": [
+      "Set 1 C4",
+      "Set 4 C4",
+      "Set 5 C4"
+     ],
+     "steps": [
+      "Already on your camera (Set 1). Nothing to load unless the slot was overwritten; Camera Recipes in FUJISTYLE reads it back.",
+      "Home screen > Create Recipe. Name: TRI-X 400. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 1 C4; Set 4 C4; Set 5 C4), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, MONOCHROMATIC COLOR WC 0, MG 0, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF).",
+      "MONOCHROMATIC COLOR (WC 0, MG 0) is not written by FUJISTYLE: if the slot shows other values, set them by hand."
+     ]
+    },
+    "camera": {
+     "name": "TRI-X 400",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "ACROS+R FILTER",
+       ""
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC 0, MG 0",
+       "WARM-COOL and G-M on one grid; move with the focus lever."
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R +9, B -9",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS +1, SHADOWS +4",
+       "One screen, two values."
+      ],
+      [
+       "SHARPNESS",
+       "+1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "pacific-blues",
@@ -3103,7 +3459,96 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/pacific-blues.json"
+   "json": "recipes/pacific-blues.json",
+   "load": {
+    "fujistyle": {
+     "name": "PACIFIC BLUES",
+     "places": [
+      "Set 1 C5",
+      "Set 3 C5"
+     ],
+     "steps": [
+      "Already on your camera (Set 1). Nothing to load unless the slot was overwritten; Camera Recipes in FUJISTYLE reads it back.",
+      "Home screen > Create Recipe. Name: PACIFIC BLUES. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 1 C5; Set 3 C5), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "PACIFIC BLUES",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg.",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 5800K, shift R +1, B -3",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -2, SHADOWS +3",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "fluorescent-night",
@@ -3184,7 +3629,95 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2023/12/04/fluorescent-night-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/fluorescent-night.json"
+   "json": "recipes/fluorescent-night.json",
+   "load": {
+    "fujistyle": {
+     "name": "FLUOR NIGHT",
+     "places": [
+      "Set 1 C6"
+     ],
+     "steps": [
+      "Already on your camera (Set 1). Nothing to load unless the slot was overwritten; Camera Recipes in FUJISTYLE reads it back.",
+      "Home screen > Create Recipe. Name: FLUOR NIGHT. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 1 C6), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "FLUOR NIGHT",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "NOSTALGIC Neg.",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "FLUORESCENT LIGHT-2, shift R -8, B -1",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1, SHADOWS -1.5",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "tmax-p3200",
@@ -3266,7 +3799,100 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/",
-   "json": "recipes/tmax-p3200.json"
+   "json": "recipes/tmax-p3200.json",
+   "load": {
+    "fujistyle": {
+     "name": "TMAX P3200",
+     "places": [
+      "Set 1 C7",
+      "Set 2 C7",
+      "Set 3 C7",
+      "Set 4 C7",
+      "Set 5 C7"
+     ],
+     "steps": [
+      "Already on your camera (Set 1). Nothing to load unless the slot was overwritten; Camera Recipes in FUJISTYLE reads it back.",
+      "Home screen > Create Recipe. Name: TMAX P3200. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 1 C7; Set 2 C7; Set 3 C7; Set 4 C7; Set 5 C7), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, MONOCHROMATIC COLOR WC -1, MG -1, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF).",
+      "MONOCHROMATIC COLOR (WC -1, MG -1) is not written by FUJISTYLE: if the slot shows other values, set them by hand."
+     ]
+    },
+    "camera": {
+     "name": "TMAX P3200",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "ACROS",
+       ""
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC -1, MG -1",
+       "WARM-COOL and G-M on one grid; move with the focus lever."
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 5500K, shift R +4, B +7",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS +1, SHADOWS +3",
+       "One screen, two values."
+      ],
+      [
+       "SHARPNESS",
+       "+2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "kinacolor-26",
@@ -3345,7 +3971,94 @@
    "tweaks": [],
    "adapted": [],
    "source": "https://fujixweekly.com/2026/10/22/kinacolor-26-film-simulation-recipe/",
-   "json": "recipes/kinacolor-26.json"
+   "json": "recipes/kinacolor-26.json",
+   "load": {
+    "fujistyle": {
+     "name": "KINACOLOR 26",
+     "places": [
+      "Set 2 C6"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: KINACOLOR 26. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 2 C6), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "KINACOLOR 26",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg.",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, shift R +3, B -5",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS +1, SHADOWS -1",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "texas-sun",
@@ -3424,7 +4137,94 @@
    "tweaks": [],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/12/04/texas-sun-fujifilm-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/texas-sun.json"
+   "json": "recipes/texas-sun.json",
+   "load": {
+    "fujistyle": {
+     "name": "TEXAS SUN",
+     "places": [
+      "Set 2 C5"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: TEXAS SUN. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 2 C5), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "TEXAS SUN",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 6500K, shift R +2, B -6",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -2, SHADOWS -0.5",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "pro-negative-160c",
@@ -3505,7 +4305,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/03/27/pro-negative-160c-fujifilm-x100vi-film-simulation-recipe/",
-   "json": "recipes/pro-negative-160c.json"
+   "json": "recipes/pro-negative-160c.json",
+   "load": {
+    "fujistyle": {
+     "name": "PRO NEG 160C",
+     "places": [
+      "Set 3 C1"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: PRO NEG 160C. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 3 C1), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "PRO NEG 160C",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "REALA ACE",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, shift R +1, B -2",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1, SHADOWS -1",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "atlantic-sunrise",
@@ -3584,7 +4471,94 @@
    "tweaks": [],
    "adapted": [],
    "source": "https://fujixweekly.com/2026/11/06/atlantic-sunrise-a-fujifilm-film-simulation-recipe/",
-   "json": "recipes/atlantic-sunrise.json"
+   "json": "recipes/atlantic-sunrise.json",
+   "load": {
+    "fujistyle": {
+     "name": "ATLANTIC SUN",
+     "places": [
+      "Set 3 C2"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: ATLANTIC SUN. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 3 C2), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "ATLANTIC SUN",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "PROVIA/STANDARD",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R +4, B -2",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1, SHADOWS -1",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+2",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "+1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "universal-pulled-negative",
@@ -3663,7 +4637,94 @@
    "tweaks": [],
    "adapted": [],
    "source": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
-   "json": "recipes/universal-pulled-negative.json"
+   "json": "recipes/universal-pulled-negative.json",
+   "load": {
+    "fujistyle": {
+     "name": "PULLED NEGATIVE",
+     "places": [
+      "Set 4 C1"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: PULLED NEGATIVE. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 4 C1), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "PULLED NEGATIVE",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "PRO Neg. Std",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "STRONG",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 4000K, shift R 0, B -5",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS 0, SHADOWS -2",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "-2",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "universal-retro-negative",
@@ -3742,7 +4803,94 @@
    "tweaks": [],
    "adapted": [],
    "source": "https://fujixweekly.com/2025/03/28/universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14/",
-   "json": "recipes/universal-retro-negative.json"
+   "json": "recipes/universal-retro-negative.json",
+   "load": {
+    "fujistyle": {
+     "name": "RETRO NEGATIVE",
+     "places": [
+      "Set 4 C5"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: RETRO NEGATIVE. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 4 C5), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "RETRO NEGATIVE",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "REALA ACE",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "STRONG",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 4000K, shift R 0, B -5",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS 0, SHADOWS -2",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "-2",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "cinestill-800t",
@@ -3823,7 +4971,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/04/16/cinestill-800t-fujifilm-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/cinestill-800t.json"
+   "json": "recipes/cinestill-800t.json",
+   "load": {
+    "fujistyle": {
+     "name": "CINESTILL 800T",
+     "places": [
+      "Set 4 C6"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: CINESTILL 800T. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 4 C6), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "CINESTILL 800T",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "ETERNA/CINEMA",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "FLUORESCENT LIGHT-3, shift R -6, B -4",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS 0, SHADOWS +2",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-3",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "tmax-100-hard",
@@ -3904,12 +5139,100 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/10/04/kodak-t-max-100-hard-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-1/",
-   "json": "recipes/tmax-100-hard.json"
+   "json": "recipes/tmax-100-hard.json",
+   "load": {
+    "fujistyle": {
+     "name": "TMAX 100 HARD",
+     "places": [
+      "Set 5 C5"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: TMAX 100 HARD. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 5 C5), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, MONOCHROMATIC COLOR WC 0, MG 0, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF).",
+      "MONOCHROMATIC COLOR (WC 0, MG 0) is not written by FUJISTYLE: if the slot shows other values, set them by hand."
+     ]
+    },
+    "camera": {
+     "name": "TMAX 100 HARD",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME+G FILTER",
+       ""
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC 0, MG 0",
+       "WARM-COOL and G-M on one grid; move with the focus lever."
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R -6, B -3",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS +0.5, SHADOWS +2.5",
+       "One screen, two values."
+      ],
+      [
+       "SHARPNESS",
+       "-1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "classic-bw",
    "title": "Classic B&W",
-   "name": "CLASSIC B&W",
+   "name": "CLASSIC BW",
    "kind": "bw",
    "why": "Very hard ACROS+G contrast; much of its bite came from Clarity +3 [opinion].",
    "when": "Lamps, smoke and silhouettes at night.",
@@ -3985,7 +5308,95 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2025/08/03/classic-bw-film-simulation-recipe/",
-   "json": "recipes/classic-bw.json"
+   "json": "recipes/classic-bw.json",
+   "load": {
+    "fujistyle": {
+     "name": "CLASSIC BW",
+     "places": [
+      "Set 5 C6"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: CLASSIC BW. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 5 C6), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, MONOCHROMATIC COLOR WC 0, MG 0, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF).",
+      "MONOCHROMATIC COLOR (WC 0, MG 0) is not written by FUJISTYLE: if the slot shows other values, set them by hand."
+     ]
+    },
+    "camera": {
+     "name": "CLASSIC BW",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "ACROS+G FILTER",
+       ""
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC 0, MG 0",
+       "WARM-COOL and G-M on one grid; move with the focus lever."
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "INCANDESCENT, shift R -9, B +9",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS +3, SHADOWS +4",
+       "One screen, two values."
+      ],
+      [
+       "SHARPNESS",
+       "+1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "reggies-portra",
@@ -4066,7 +5477,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2022/06/11/fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra/",
-   "json": "recipes/reggies-portra.json"
+   "json": "recipes/reggies-portra.json",
+   "load": {
+    "fujistyle": {
+     "name": "REGGIES PORTRA",
+     "places": [
+      "Set 2 C1"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: REGGIES PORTRA. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 2 C1), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "REGGIES PORTRA",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, shift R +2, B -4",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "AUTO",
+       ""
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1, SHADOWS -1",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+2",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "kodak-gold-200",
@@ -4147,7 +5645,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/kodak-gold-200.json"
+   "json": "recipes/kodak-gold-200.json",
+   "load": {
+    "fujistyle": {
+     "name": "KODAK GOLD 200",
+     "places": [
+      "Set 2 C2"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: KODAK GOLD 200. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 2 C2), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "KODAK GOLD 200",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "WEAK",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R +4, B -5",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1.5, SHADOWS +0.5",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+3",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "portra-400-v2",
@@ -4228,7 +5813,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2022/12/16/kodak-portra-400-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/portra-400-v2.json"
+   "json": "recipes/portra-400-v2.json",
+   "load": {
+    "fujistyle": {
+     "name": "PORTRA 400 V2",
+     "places": [
+      "Set 2 C3"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: PORTRA 400 V2. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 2 C3), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "PORTRA 400 V2",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 5200K, shift R +1, B -6",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS 0, SHADOWS -2",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+2",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "hp5-plus-400",
@@ -4309,7 +5981,96 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2022/03/23/fujifilm-x-trans-iv-film-simulation-recipe-ilford-hp5-plus-400/",
-   "json": "recipes/hp5-plus-400.json"
+   "json": "recipes/hp5-plus-400.json",
+   "load": {
+    "fujistyle": {
+     "name": "HP5 PLUS 400",
+     "places": [
+      "Set 2 C4",
+      "Set 5 C1"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: HP5 PLUS 400. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 2 C4; Set 5 C1), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, MONOCHROMATIC COLOR WC 0, MG 0, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF).",
+      "MONOCHROMATIC COLOR (WC 0, MG 0) is not written by FUJISTYLE: if the slot shows other values, set them by hand."
+     ]
+    },
+    "camera": {
+     "name": "HP5 PLUS 400",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME",
+       ""
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC 0, MG 0",
+       "WARM-COOL and G-M on one grid; move with the focus lever."
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R +1, B -8",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1, SHADOWS +1",
+       "One screen, two values."
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "portra-800-v3",
@@ -4390,7 +6151,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/02/14/kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe/",
-   "json": "recipes/portra-800-v3.json"
+   "json": "recipes/portra-800-v3.json",
+   "load": {
+    "fujistyle": {
+     "name": "PORTRA 800 V3",
+     "places": [
+      "Set 3 C3"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: PORTRA 800 V3. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 3 C3), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "PORTRA 800 V3",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC CHROME",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "STRONG",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "COLOR TEMPERATURE 6600K, shift R -1, B -3",
+       "Pick COLOR TEMPERATURE, set the K value with the focus lever (rear dial: 10 K steps), MENU/OK, then move to the shift with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -2, SHADOWS -0.5",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+3",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-2",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "fp4-plus-125",
@@ -4471,7 +6319,96 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2022/12/28/ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe/",
-   "json": "recipes/fp4-plus-125.json"
+   "json": "recipes/fp4-plus-125.json",
+   "load": {
+    "fujistyle": {
+     "name": "FP4 PLUS 125",
+     "places": [
+      "Set 3 C4",
+      "Set 5 C2"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: FP4 PLUS 125. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 3 C4; Set 5 C2), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, MONOCHROMATIC COLOR WC 0, MG 0, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF).",
+      "MONOCHROMATIC COLOR (WC 0, MG 0) is not written by FUJISTYLE: if the slot shows other values, set them by hand."
+     ]
+    },
+    "camera": {
+     "name": "FP4 PLUS 125",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME",
+       ""
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC 0, MG 0",
+       "WARM-COOL and G-M on one grid; move with the focus lever."
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R +6, B -8",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -0.5, SHADOWS -1.5",
+       "One screen, two values."
+      ],
+      [
+       "SHARPNESS",
+       "0",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "super-hg-v2",
@@ -4552,7 +6489,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2023/07/20/fujicolor-super-hg-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/super-hg-v2.json"
+   "json": "recipes/super-hg-v2.json",
+   "load": {
+    "fujistyle": {
+     "name": "SUPER HG V2",
+     "places": [
+      "Set 3 C6"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: SUPER HG V2. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 3 C6), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "SUPER HG V2",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg.",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "WEAK",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "WHITE PRIORITY, shift R -3, B -1",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -1, SHADOWS +1",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+2",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "0",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "superia-xtra-400",
@@ -4633,7 +6657,94 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2022/12/09/superia-xtra-400-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
-   "json": "recipes/superia-xtra-400.json"
+   "json": "recipes/superia-xtra-400.json",
+   "load": {
+    "fujistyle": {
+     "name": "SUPERIA 400",
+     "places": [
+      "Set 4 C3"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: SUPERIA 400. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 4 C3), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF)."
+     ]
+    },
+    "camera": {
+     "name": "SUPERIA 400",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "CLASSIC Neg.",
+       ""
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS STRONG, SIZE SMALL",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "WEAK",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "AUTO, shift R +3, B -5",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR400",
+       "DR400 needs ISO 500 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS 0, SHADOWS -1",
+       "One screen, two values."
+      ],
+      [
+       "COLOR",
+       "+4",
+       ""
+      ],
+      [
+       "SHARPNESS",
+       "-1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "tmax-100-soft",
@@ -4714,7 +6825,95 @@
    ],
    "adapted": [],
    "source": "https://fujixweekly.com/2024/10/07/kodak-t-max-100-soft-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-2/",
-   "json": "recipes/tmax-100-soft.json"
+   "json": "recipes/tmax-100-soft.json",
+   "load": {
+    "fujistyle": {
+     "name": "TMAX 100 SOFT",
+     "places": [
+      "Set 5 C3"
+     ],
+     "steps": [
+      "Home screen > Create Recipe. Name: TMAX 100 SOFT. Type the values in the card above, top to bottom. Save to My Recipes.",
+      "Add it to its set (Set 5 C3), or send it alone to one slot.",
+      "Send by cable or Bluetooth, as in Send a set with FUJISTYLE.",
+      "Check on the camera: EDIT/SAVE CUSTOM SETTING > the slot > EDIT/CHECK shows CLARITY 0, D RANGE PRIORITY OFF, MONOCHROMATIC COLOR WC 0, MG 0, IMAGE QUALITY FINE+RAW."
+     ],
+     "not_written": [
+      "D RANGE PRIORITY is not written by FUJISTYLE: the slot keeps what it had (should be OFF).",
+      "MONOCHROMATIC COLOR (WC 0, MG 0) is not written by FUJISTYLE: if the slot shows other values, set them by hand."
+     ]
+    },
+    "camera": {
+     "name": "TMAX 100 SOFT",
+     "rows": [
+      [
+       "FILM SIMULATION",
+       "MONOCHROME+G FILTER",
+       ""
+      ],
+      [
+       "MONOCHROMATIC COLOR",
+       "WC 0, MG 0",
+       "WARM-COOL and G-M on one grid; move with the focus lever."
+      ],
+      [
+       "GRAIN EFFECT",
+       "ROUGHNESS WEAK, SIZE LARGE",
+       "Two lines inside: ROUGHNESS, then SIZE."
+      ],
+      [
+       "COLOR CHROME EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "COLOR CHROME FX BLUE",
+       "OFF",
+       ""
+      ],
+      [
+       "SMOOTH SKIN EFFECT",
+       "OFF",
+       ""
+      ],
+      [
+       "WHITE BALANCE",
+       "DAYLIGHT, shift R -6, B -3",
+       "Pick the option and press MENU/OK; the shift grid opens. Move with the focus lever, MENU/OK."
+      ],
+      [
+       "DYNAMIC RANGE",
+       "DR200",
+       "DR200 needs ISO 250 or more."
+      ],
+      [
+       "D RANGE PRIORITY",
+       "OFF",
+       "Any other value takes over DYNAMIC RANGE and TONE CURVE."
+      ],
+      [
+       "TONE CURVE",
+       "HIGHLIGHTS -0.5, SHADOWS +1.5",
+       "One screen, two values."
+      ],
+      [
+       "SHARPNESS",
+       "-1",
+       ""
+      ],
+      [
+       "HIGH ISO NR",
+       "-4",
+       ""
+      ],
+      [
+       "CLARITY",
+       "0",
+       "0, so the camera never pauses after a shot."
+      ]
+     ]
+    }
+   }
   }
  ],
  "send": {
@@ -4775,7 +6974,7 @@
     ]
    }
   ],
-  "which_app": "Opinion: FUJISTYLE Pro, if the one-slot test passes. It is the only app that sends a set of seven in one go, over Bluetooth or a cable, has been out since 2024 and shows no tracking. Buy the monthly plan for the test first. Runner-up: Fuji-X Recipes (backs up before every write, one slot at a time)."
+  "which_app": "Opinion: FUJISTYLE Pro, by cable, a whole set at a time, if the one-slot test passes. It is the only app that sends a set of seven in one go, has been out since 2024 and shows no tracking. Buy the monthly plan for the test first. Until then, or if the test fails, enter recipes by hand on the camera: each card has How to load it > On the camera. No QR: FUJISTYLE's QR codes open recipes held on its server. Runner-up: Fuji-X Recipes (backs up all slots before its first write, one slot at a time)."
  },
  "not_included": [
   {
@@ -4810,5 +7009,198 @@
    "title": "Fujifilm Negative, California Summer, Classic Color, 1970's Summer",
    "why": "Fujifilm Negative and California Summer are in the top 25 of 2025 and 2026 so far, Classic Color in 2024 and 2025, and 1970's Summer is on the author's 2026 travel list; their pages were not checked tonight, so they are not included."
   }
- ]
+ ],
+ "load": {
+  "gate": "Only after the one-slot test passes.",
+  "fujistyle_title": "With FUJISTYLE (phone)",
+  "camera_title": "By hand on the camera",
+  "camera_steps": [
+   "MENU/OK > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING. Pick the slot this recipe replaces and press MENU/OK.",
+   "Highlight EDIT/CHECK and press MENU/OK. The camera lists the shooting menu items.",
+   "Change only the lines below, top to bottom: highlight a line, press MENU/OK, set the value, press MENU/OK. Leave IMAGE SIZE, IMAGE QUALITY, ISO and focus as they are.",
+   "AUTO UPDATE CUSTOM SETTING is DISABLE on this camera, so edited lines get a red dot and are not saved yet. Go back one screen and select SAVE THE CHANGES. RESET THE CHANGES cancels them all.",
+   "Name: on the same screen, EDIT CUSTOM NAME, type the name, select SET.",
+   "Press Fn1, pick the slot and take a test shot."
+  ],
+  "camera_why": "Editing a slot this way changes only the lines you touch, so the slot keeps its ISO AUTO, focus and FINE+RAW. About 5 to 10 minutes per recipe (opinion). Free, no phone, no app.",
+  "camera_order_note": "Order: the look lines appear in the same order as the IMAGE QUALITY SETTING menu in the manual, FILM SIMULATION down to CLARITY. COLOR is not offered with black and white film simulations.",
+  "camera_source": "camera manual, IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING and AUTO UPDATE CUSTOM SETTING",
+  "fujistyle_notes": [
+   "FUJISTYLE says one write replaces only the 15 JPEG settings in the slot you pick. It does not say whether ISO AUTO, focus or FINE+RAW stay: that is what the one-slot test checks.",
+   "Names: up to 15 characters. Its Bluetooth guide asks for letters and numbers only; if a name is refused, drop the hyphen or spaces (TRIX400).",
+   "No QR: FUJISTYLE's QR codes and share links open a recipe held on its own server by ID, so this app cannot make one for these recipes. Type the values instead."
+  ],
+  "fast": {
+   "title": "Fast entry on the camera",
+   "intro": "Pick the slot to change and the recipe you want in it. You see only the lines that differ, in the order the camera lists them.",
+   "open": "MENU/OK > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > {slot} > EDIT/CHECK",
+   "save": [
+    "SAVE THE CHANGES",
+    "Go back one screen and select it. AUTO UPDATE CUSTOM SETTING is DISABLE, so nothing is kept until you do."
+   ],
+   "name_hint": "On the same screen as SAVE THE CHANGES. Type the name, select SET.",
+   "tip": "Tip: start from the slot whose look is closest.",
+   "replaces": "This replaces the look in that slot.",
+   "now_set1": "from Set 1, the looks on the camera now",
+   "now_set": "from {set}, sent with FUJISTYLE",
+   "now_saved": "saved here by you",
+   "unknown_was": "not shown for the look now in the slot",
+   "estimate": {
+    "base": 60,
+    "line": 20,
+    "save": 10,
+    "name": 60,
+    "extra": {
+     "WHITE BALANCE": 25,
+     "GRAIN EFFECT": 10,
+     "TONE CURVE": 10,
+     "MONOCHROMATIC COLOR": 10
+    },
+    "kelvin_extra": 15,
+    "note": "Estimate (opinion): 1 minute to open the slot, about 20 seconds a line, longer for white balance, 1 minute for the name."
+   },
+   "same": "This recipe is already in {slot}. Nothing to change.",
+   "saved_btn": "I saved it: {slot} now holds {title}",
+   "base_label": "On the camera now",
+   "warn": "The app only knows what you tell it here. After sending a set with FUJISTYLE, choose that set under On the camera now."
+  }
+ },
+ "samples": {
+  "dir": "widgets/recipes/samples/",
+  "scene": "CC0 X100VI sample RAF from raw.pixls.us (grey church under cloud, ISO 125, shot at DR100), developed on the camera with x100vi preview",
+  "note": "The RAF was shot at DR100, so the camera develops every recipe at DR100: DR200, DR400 and DR AUTO do not show here. Exposure as shot (no dial offset). One scene only; no second X100VI RAF was available.",
+  "caption": "Same test scene for every recipe, developed on the camera.",
+  "credit": "Sample RAF CC0, raw.pixls.us.",
+  "items": {
+   "kinacolor-26": {
+    "file": "kinacolor-26.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "texas-sun": {
+    "file": "texas-sun.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "pro-negative-160c": {
+    "file": "pro-negative-160c.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "atlantic-sunrise": {
+    "file": "atlantic-sunrise.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "universal-pulled-negative": {
+    "file": "universal-pulled-negative.jpg",
+    "w": 600,
+    "h": 900,
+    "light_note": "White balance is set for lamps, so this daylight scene turns blue or cyan; under street lamps it looks right."
+   },
+   "universal-retro-negative": {
+    "file": "universal-retro-negative.jpg",
+    "w": 600,
+    "h": 900,
+    "light_note": "White balance is set for lamps, so this daylight scene turns blue or cyan; under street lamps it looks right."
+   },
+   "cinestill-800t": {
+    "file": "cinestill-800t.jpg",
+    "w": 600,
+    "h": 900,
+    "light_note": "White balance is set for lamps, so this daylight scene turns blue or cyan; under street lamps it looks right."
+   },
+   "tmax-100-hard": {
+    "file": "tmax-100-hard.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "classic-bw": {
+    "file": "classic-bw.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "reggies-portra": {
+    "file": "reggies-portra.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "kodak-gold-200": {
+    "file": "kodak-gold-200.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "portra-400-v2": {
+    "file": "portra-400-v2.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "hp5-plus-400": {
+    "file": "hp5-plus-400.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "portra-800-v3": {
+    "file": "portra-800-v3.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "fp4-plus-125": {
+    "file": "fp4-plus-125.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "super-hg-v2": {
+    "file": "super-hg-v2.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "superia-xtra-400": {
+    "file": "superia-xtra-400.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "tmax-100-soft": {
+    "file": "tmax-100-soft.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "easy-reala-ace": {
+    "file": "easy-reala-ace.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "kodachrome-64": {
+    "file": "kodachrome-64.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "appalachian-negative": {
+    "file": "appalachian-negative.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "tri-x-400": {
+    "file": "tri-x-400.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "pacific-blues": {
+    "file": "pacific-blues.jpg",
+    "w": 600,
+    "h": 900
+   },
+   "fluorescent-night": {
+    "file": "fluorescent-night.jpg",
+    "w": 600,
+    "h": 900,
+    "light_note": "White balance is set for lamps, so this daylight scene turns blue or cyan; under street lamps it looks right."
+   },
+   "tmax-p3200": {
+    "file": "tmax-p3200.jpg",
+    "w": 600,
+    "h": 900
+   }
+  }
+ }
 }

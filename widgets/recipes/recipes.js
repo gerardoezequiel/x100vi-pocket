@@ -10,7 +10,11 @@
   window.PocketWidgets = window.PocketWidgets || {};
 
   var PFX = 'x100vi-recipes-';
-  var K_TYPED = PFX + 'typed', K_SEND = PFX + 'send', K_SET = PFX + 'set';
+  var K_TYPED = PFX + 'typed', K_SEND = PFX + 'send', K_SET = PFX + 'set', K_TAB = PFX + 'loadtab', K_CMP = PFX + 'compare',
+    K_FAST = PFX + 'fast', K_SLOTS = PFX + 'slots', K_BASE = PFX + 'base';
+  // Compare order: the look lines as listed in the cards (camera menu order), then exposure and ISO.
+  var CMP_ORDER = ['FILM SIMULATION', 'MONOCHROMATIC COLOR', 'GRAIN EFFECT', 'COLOR CHROME EFFECT', 'COLOR CHROME FX BLUE',
+    'WHITE BALANCE', 'DYNAMIC RANGE', 'HIGHLIGHT', 'SHADOW', 'COLOR', 'SHARPNESS', 'HIGH ISO NR', 'CLARITY'];
   var QCOUNT = 5;
   var live = []; // mounted instances, so a second mount on the same element replaces the first
   var uid = 0;
@@ -127,6 +131,8 @@
       el.slots = h('ul', { class: 'w-recipes-slots' });
       shell.appendChild(el.slots);
 
+      if (data.load && data.load.fast) shell.appendChild(buildFast());
+      shell.appendChild(buildCompare());
       shell.appendChild(buildSend());
       el.quizHost = h('section', { class: 'w-recipes-sec w-recipes-quiz', 'aria-labelledby': 'w-recipes-q-h' + id });
       shell.appendChild(el.quizHost);
@@ -135,7 +141,11 @@
       renderSet();
       newQuiz();
       refreshTyped();
+      drawCompare();
+      if (el.fastSec) drawFast();
       if (options.section === 'send') { el.sendTog.click(); el.sendSec.scrollIntoView(); }
+      else if (options.section === 'compare') el.cmpSec.scrollIntoView();
+      else if (options.section === 'fast' && el.fastSec) el.fastSec.scrollIntoView();
       else if (options.section === 'practice') el.quizHost.scrollIntoView();
     }
 
@@ -199,7 +209,12 @@
     function card(r, sr) {
       var c = h('div', { class: 'w-recipes-card' });
       c.appendChild(h('p', { class: 'w-recipes-kind', text: r.kind === 'bw' ? 'Black and white' : 'Colour' }));
-      if (sr && sr.sample) {
+      var smp = sampleOf(r.id);
+      if (smp) {
+        c.appendChild(h('figure', { class: 'w-recipes-fig' }, [sampleImg(smp, 'Sample: ' + r.title),
+          h('figcaption', { class: 'w-recipes-note', text: smp.caption }),
+          smp.light ? h('p', { class: 'w-recipes-light', text: smp.light }) : null]));
+      } else if (sr && sr.sample) {
         var im = h('img', { class: 'w-recipes-sample', src: base + sr.sample, alt: 'Sample: ' + r.title + ' on the camera', loading: 'lazy', decoding: 'async' });
         c.appendChild(h('figure', { class: 'w-recipes-fig' }, [im, h('figcaption', { class: 'w-recipes-note', text: 'Sample from your camera' })]));
       }
@@ -239,6 +254,11 @@
         c.appendChild(ua);
       }
 
+      if (r.load) c.appendChild(loadPanel(r));
+      var cb = h('button', { type: 'button', class: 'w-recipes-cmpbtn', text: 'Compare with another recipe' });
+      on(cb, 'click', function () { setCompare(r.id, null); el.cmpSec.scrollIntoView({ block: 'start' }); el.cmpA.focus({ preventScroll: true }); });
+      c.appendChild(cb);
+
       c.appendChild(h('p', { class: 'w-recipes-meta', text: r.made_for + '. Published ' + r.published + '.' }));
       c.appendChild(h('p', { class: 'w-recipes-meta', text: r.popularity }));
       if (set1Ids[r.id]) c.appendChild(h('p', { class: 'w-recipes-meta', text: 'In Set 1, so it is already on your camera. Typing it is optional.' }));
@@ -258,6 +278,330 @@
       refs.typedBtns.push(t);
       c.appendChild(t);
       return c;
+    }
+
+    /* ---------- samples ---------- */
+    function sampleOf(rid) {
+      var S = data.samples;
+      if (!S || !S.items || !S.items[rid]) return null;
+      var it = S.items[rid];
+      return { src: base + S.dir + it.file, w: it.w, h: it.h, caption: S.caption || '', light: it.light_note || '' };
+    }
+    function sampleImg(smp, alt) {
+      return h('img', { class: 'w-recipes-sample wide', src: smp.src, width: smp.w, height: smp.h, alt: alt, loading: 'lazy', decoding: 'async' });
+    }
+
+    /* ---------- how to load (per recipe) ---------- */
+    function loadPanel(r) {
+      var L = data.load || {}, ld = r.load;
+      var wrap = h('section', { class: 'w-recipes-load', 'aria-label': 'How to load ' + r.title });
+      wrap.appendChild(h('h3', { class: 'w-recipes-h3', text: 'How to load it' }));
+      var tabs = [{ k: 'fujistyle', t: 'FUJISTYLE' }, { k: 'camera', t: 'On the camera' }];
+      var want = load(K_TAB, 'fujistyle');
+      if (!tabs.some(function (x) { return x.k === want; })) want = 'fujistyle';
+      var bar = h('div', { class: 'w-recipes-tabs', role: 'group', 'aria-label': 'Choose how to load' });
+      var body = h('div', { class: 'w-recipes-tabbody', 'aria-live': 'polite' });
+      var btns = tabs.map(function (tb) {
+        var b = h('button', { type: 'button', class: 'w-recipes-tab', 'aria-pressed': 'false', text: tb.t });
+        on(b, 'click', function () { show(tb.k); save(K_TAB, tb.k); });
+        bar.appendChild(b);
+        return b;
+      });
+      function show(k) {
+        tabs.forEach(function (tb, i) { btns[i].setAttribute('aria-pressed', tb.k === k ? 'true' : 'false'); });
+        body.textContent = '';
+        if (k === 'fujistyle') {
+          body.appendChild(h('div', { class: 'w-recipes-gate small', role: 'note' }, [
+            h('span', { class: 'w-recipes-gate-k', text: 'Gate' }), h('p', { text: L.gate || '' })]));
+          body.appendChild(ordered(ld.fujistyle.steps));
+          if (ld.fujistyle.not_written && ld.fujistyle.not_written.length) {
+            body.appendChild(h('p', { class: 'w-recipes-lab', text: 'Not written by FUJISTYLE' }));
+            body.appendChild(list(ld.fujistyle.not_written));
+          }
+          if (L.fujistyle_notes && L.fujistyle_notes.length) {
+            body.appendChild(h('p', { class: 'w-recipes-lab', text: 'Good to know' }));
+            body.appendChild(list(L.fujistyle_notes));
+          }
+        } else if (k === 'camera') {
+          body.appendChild(h('p', { class: 'w-recipes-why', text: L.camera_why || '' }));
+          body.appendChild(ordered(L.camera_steps || []));
+          body.appendChild(h('p', { class: 'w-recipes-lab', text: 'Lines to change, in the camera\'s order' }));
+          var ol = h('ol', { class: 'w-recipes-vals w-recipes-cam' });
+          ld.camera.rows.forEach(function (row) {
+            var li = h('li', {}, [h('span', { class: 'w-recipes-vl', text: row[0] }), h('span', { class: 'w-recipes-val', text: row[1] })]);
+            if (row[2]) li.appendChild(h('span', { class: 'w-recipes-hint', text: row[2] }));
+            ol.appendChild(li);
+          });
+          body.appendChild(ol);
+          body.appendChild(h('div', { class: 'w-recipes-name' }, [
+            h('span', { class: 'w-recipes-lab', text: 'EDIT CUSTOM NAME' }), h('span', { class: 'w-recipes-nameval', text: ld.camera.name })]));
+          body.appendChild(h('p', { class: 'w-recipes-note', text: L.camera_order_note || '' }));
+          if (L.camera_source) body.appendChild(h('p', { class: 'w-recipes-note', text: 'Source: ' + L.camera_source + '.' }));
+          if (el.fastSec) {
+            var fb2 = h('button', { type: 'button', class: 'w-recipes-cmpbtn', text: 'Fast entry: only the lines that change' });
+            on(fb2, 'click', function () { setFast(null, r.id); el.fastSec.scrollIntoView({ block: 'start' }); });
+            body.appendChild(fb2);
+          }
+        }
+      }
+      show(want);
+      wrap.appendChild(bar); wrap.appendChild(body);
+      return wrap;
+    }
+    function ordered(items) {
+      var ol = h('ol', { class: 'w-recipes-ord' });
+      items.forEach(function (t) { ol.appendChild(h('li', { text: t })); });
+      return ol;
+    }
+
+    /* ---------- fast entry: only the lines that differ from what the slot holds now ---------- */
+    var fast = { slot: 'C1', rid: null, done: {} };
+    function fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in o ? o[k] : m; }); }
+    function slotsNow() {
+      var bi = load(K_BASE, 0);
+      if (typeof bi !== 'number' || !data.sets[bi]) bi = 0;
+      var mine = load(K_SLOTS, {}) || {};
+      var out = {};
+      data.sets[bi].slots.forEach(function (s) {
+        out[s.slot] = byId[mine[s.slot]] ? { rid: mine[s.slot], from: 'saved' } : { rid: s.recipe, from: 'set' };
+      });
+      return { base: bi, slots: out };
+    }
+    function fastDiff(fromId, toId) {
+      var F = data.load.fast, from = {}, out = [];
+      byId[fromId].load.camera.rows.forEach(function (x) { from[x[0]] = x[1]; });
+      byId[toId].load.camera.rows.forEach(function (x) {
+        if (!(x[0] in from)) out.push({ k: x[0], v: x[1], hint: x[2], was: F.unknown_was });
+        else if (from[x[0]] !== x[1]) out.push({ k: x[0], v: x[1], hint: x[2], was: from[x[0]] });
+      });
+      var n = out.length;
+      if (n || byId[fromId].name !== byId[toId].name) {
+        out.push({ k: F.save[0], v: '', hint: F.save[1], step: true });
+        if (byId[fromId].name !== byId[toId].name) out.push({ k: 'EDIT CUSTOM NAME', v: byId[toId].name, hint: F.name_hint, was: byId[fromId].name, name: true });
+      }
+      return out;
+    }
+    function changes(list) { return list.filter(function (x) { return !x.step; }).length; }
+    function estimate(list) {
+      var E = data.load.fast.estimate, s = E.base;
+      list.forEach(function (x) {
+        if (x.step) s += E.save;
+        else if (x.name) s += E.name;
+        else s += E.line + (E.extra[x.k] || 0) + (x.k === 'WHITE BALANCE' && /TEMPERATURE/.test(x.v) ? E.kelvin_extra : 0);
+      });
+      return Math.max(1, Math.round(s / 60));
+    }
+    function closest(toId, now) {
+      var best = null;
+      Object.keys(now.slots).forEach(function (sl) {
+        var n = changes(fastDiff(now.slots[sl].rid, toId));
+        if (!best || n < best.n) best = { slot: sl, n: n };
+      });
+      return best;
+    }
+    function buildFast() {
+      var F = data.load.fast;
+      var sec = h('section', { class: 'w-recipes-sec w-recipes-fast', 'aria-labelledby': 'w-recipes-f-h' + id });
+      sec.appendChild(h('h2', { class: 'w-recipes-h2', id: 'w-recipes-f-h' + id, text: F.title }));
+      sec.appendChild(h('p', { class: 'w-recipes-note', text: F.intro }));
+      var sv = load(K_FAST, null);
+      if (sv && /^C[1-7]$/.test(sv.slot)) fast.slot = sv.slot;
+      fast.rid = sv && byId[sv.rid] ? sv.rid : data.sets[cur === 0 ? 1 : cur].slots[0].recipe;
+      if (sv && sv.done && sv.slot === fast.slot && sv.rid === fast.rid) sv.done.forEach(function (k) { fast.done[k] = true; });
+
+      el.fastBase = h('select', { class: 'w-recipes-select', 'aria-label': F.base_label });
+      data.sets.forEach(function (s, i) { el.fastBase.appendChild(h('option', { value: String(i), text: s.title })); });
+      on(el.fastBase, 'change', function () { save(K_BASE, Number(el.fastBase.value)); save(K_SLOTS, {}); fast.done = {}; drawFast(); });
+      sec.appendChild(h('label', { class: 'w-recipes-lab w-recipes-fastbase' }, [F.base_label, el.fastBase]));
+
+      var grid = h('div', { class: 'w-recipes-fastslots', role: 'group', 'aria-label': 'Slot to change' });
+      el.fastSlotBtns = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'].map(function (sl) {
+        var b = h('button', { type: 'button', class: 'w-recipes-fastslot', 'aria-pressed': 'false', text: sl });
+        on(b, 'click', function () { setFast(sl, null); });
+        grid.appendChild(b);
+        return b;
+      });
+      sec.appendChild(grid);
+      el.fastNow = h('p', { class: 'w-recipes-fastnow', 'aria-live': 'polite' });
+      sec.appendChild(el.fastNow);
+
+      el.fastSel = h('select', { class: 'w-recipes-select', 'aria-label': 'Recipe to put in the slot' });
+      [['colour', 'Colour'], ['bw', 'Black and white']].forEach(function (g) {
+        var og = h('optgroup', { label: g[1] });
+        data.recipes.forEach(function (r) { if (r.kind === g[0]) og.appendChild(h('option', { value: r.id, text: r.title })); });
+        el.fastSel.appendChild(og);
+      });
+      on(el.fastSel, 'change', function () { setFast(null, el.fastSel.value); });
+      sec.appendChild(h('label', { class: 'w-recipes-lab' }, ['New recipe', el.fastSel]));
+
+      el.fastTip = h('div', { class: 'w-recipes-fasttip' });
+      sec.appendChild(el.fastTip);
+      el.fastSum = h('div', { class: 'w-recipes-fastsum', 'aria-live': 'polite' });
+      sec.appendChild(el.fastSum);
+      el.fastList = h('ol', { class: 'w-recipes-fastlist' });
+      sec.appendChild(el.fastList);
+      el.fastProg = h('p', { class: 'w-recipes-note', 'aria-live': 'polite' });
+      sec.appendChild(el.fastProg);
+      el.fastSaved = h('button', { type: 'button', class: 'w-recipes-btn primary' });
+      on(el.fastSaved, 'click', function () {
+        var m = load(K_SLOTS, {}) || {};
+        m[fast.slot] = fast.rid; save(K_SLOTS, m);
+        fast.done = {}; persistFast(); drawFast();
+      });
+      sec.appendChild(el.fastSaved);
+      sec.appendChild(h('p', { class: 'w-recipes-note', text: F.warn }));
+      el.fastSec = sec;
+      return sec;
+    }
+    function persistFast() { save(K_FAST, { slot: fast.slot, rid: fast.rid, done: Object.keys(fast.done) }); }
+    function setFast(slot, rid) {
+      if (slot) fast.slot = slot;
+      if (rid) fast.rid = rid;
+      fast.done = {};
+      persistFast();
+      drawFast();
+    }
+    function drawFast() {
+      var F = data.load.fast, now = slotsNow(), cell = now.slots[fast.slot], to = byId[fast.rid], from = byId[cell.rid];
+      el.fastBase.value = String(now.base);
+      el.fastSel.value = fast.rid;
+      el.fastSlotBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === fast.slot ? 'true' : 'false'); });
+      var src = cell.from === 'saved' ? F.now_saved : (now.base === 0 ? F.now_set1 : fmt(F.now_set, { set: 'Set ' + (now.base + 1) }));
+      el.fastNow.textContent = '';
+      el.fastNow.appendChild(h('span', { class: 'w-recipes-lab', text: 'Now in ' + fast.slot }));
+      el.fastNow.appendChild(h('span', { class: 'w-recipes-fastnowv', text: from.title }));
+      el.fastNow.appendChild(h('span', { class: 'w-recipes-note', text: ' (' + src + ')' }));
+
+      var list = fastDiff(from.id, to.id), n = changes(list);
+      // tip: closest slot
+      el.fastTip.textContent = '';
+      var best = closest(to.id, now);
+      var tipLine = h('p', { class: 'w-recipes-why' }, [h('b', { text: F.tip + ' ' })]);
+      if (best && best.slot !== fast.slot && best.n < n) {
+        tipLine.appendChild(document.createTextNode('For ' + to.title + ' that is ' + best.slot + ' (' + byId[now.slots[best.slot].rid].title + '): ' + best.n + ' changes instead of ' + n + '. ' + F.replaces));
+        el.fastTip.appendChild(tipLine);
+        var use = h('button', { type: 'button', class: 'w-recipes-tab w-recipes-usebtn', text: 'Use ' + best.slot });
+        on(use, 'click', function () { setFast(best.slot, null); });
+        el.fastTip.appendChild(use);
+      } else if (n) {
+        tipLine.appendChild(document.createTextNode(fast.slot + ' is already the closest slot for ' + to.title + '. ' + F.replaces));
+        el.fastTip.appendChild(tipLine);
+      }
+
+      el.fastSum.textContent = '';
+      el.fastList.textContent = '';
+      if (!list.length) {
+        el.fastSum.appendChild(h('p', { class: 'w-recipes-fastbig', text: fmt(F.same, { slot: fast.slot }) }));
+        el.fastProg.textContent = ''; el.fastSaved.hidden = true;
+        return;
+      }
+      el.fastSum.appendChild(h('p', { class: 'w-recipes-fastbig' }, [
+        h('span', { class: 'w-recipes-fastn', text: String(n) }), ' ' + (n === 1 ? 'change' : 'changes') + ', about ' + estimate(list) + ' min']));
+      el.fastSum.appendChild(h('p', { class: 'w-recipes-note', text: F.estimate.note }));
+      el.fastSum.appendChild(h('p', { class: 'w-recipes-fastopen' }, [h('span', { class: 'w-recipes-lab', text: 'Open' }), fmt(F.open, { slot: fast.slot })]));
+      list.forEach(function (x) {
+        var key = x.k;
+        var b = h('button', { type: 'button', class: 'w-recipes-fastitem' + (x.step ? ' step' : ''), 'aria-pressed': fast.done[key] ? 'true' : 'false' }, [
+          h('span', { class: 'w-recipes-box', 'aria-hidden': 'true' }),
+          h('span', { class: 'w-recipes-fastmain' }, [
+            h('span', { class: 'w-recipes-fastk', text: x.k }),
+            x.v ? h('span', { class: 'w-recipes-fastv', text: x.v }) : null,
+            x.was ? h('span', { class: 'w-recipes-fastwas', text: 'Now: ' + x.was }) : null,
+            x.hint ? h('span', { class: 'w-recipes-hint', text: x.hint }) : null
+          ])
+        ]);
+        on(b, 'click', function () {
+          if (fast.done[key]) delete fast.done[key]; else fast.done[key] = true;
+          b.setAttribute('aria-pressed', fast.done[key] ? 'true' : 'false');
+          persistFast(); prog();
+        });
+        el.fastList.appendChild(h('li', {}, [b]));
+      });
+      function prog() {
+        var d = list.filter(function (x) { return fast.done[x.k]; }).length;
+        el.fastProg.textContent = d + ' of ' + list.length + ' steps ticked';
+      }
+      prog();
+      el.fastSaved.hidden = false;
+      el.fastSaved.textContent = fmt(F.saved_btn, { slot: fast.slot, title: to.title });
+    }
+
+    /* ---------- compare two recipes ---------- */
+    var cmp = { a: null, b: null, diffOnly: false };
+    function buildCompare() {
+      var sec = h('section', { class: 'w-recipes-sec w-recipes-cmp', 'aria-labelledby': 'w-recipes-c-h' + id });
+      sec.appendChild(h('h2', { class: 'w-recipes-h2', id: 'w-recipes-c-h' + id, text: 'Compare two recipes' }));
+      var saved = load(K_CMP, null);
+      var s0 = data.sets[cur].slots;
+      cmp.a = saved && byId[saved[0]] ? saved[0] : s0[0].recipe;
+      cmp.b = saved && byId[saved[1]] ? saved[1] : s0[1].recipe;
+      function sel(label, which) {
+        var s = h('select', { class: 'w-recipes-select', 'aria-label': label });
+        [['colour', 'Colour'], ['bw', 'Black and white']].forEach(function (g) {
+          var og = h('optgroup', { label: g[1] });
+          data.recipes.forEach(function (r) { if (r.kind === g[0]) og.appendChild(h('option', { value: r.id, text: r.title })); });
+          s.appendChild(og);
+        });
+        on(s, 'change', function () { if (which === 'a') setCompare(s.value, null); else setCompare(null, s.value); });
+        return s;
+      }
+      el.cmpA = sel('First recipe', 'a'); el.cmpB = sel('Second recipe', 'b');
+      sec.appendChild(h('div', { class: 'w-recipes-cmpsel' }, [
+        h('label', { class: 'w-recipes-lab' }, ['First', el.cmpA]), h('label', { class: 'w-recipes-lab' }, ['Second', el.cmpB])]));
+      el.cmpPics = h('div', { class: 'w-recipes-cmppics' });
+      sec.appendChild(el.cmpPics);
+      el.cmpDiff = h('button', { type: 'button', class: 'w-recipes-tab w-recipes-diffbtn', 'aria-pressed': 'false', text: 'Only lines that differ' });
+      on(el.cmpDiff, 'click', function () { cmp.diffOnly = !cmp.diffOnly; drawCompare(); });
+      el.cmpCount = h('p', { class: 'w-recipes-note', 'aria-live': 'polite' });
+      sec.appendChild(h('div', { class: 'w-recipes-cmpbar' }, [el.cmpCount, el.cmpDiff]));
+      el.cmpRows = h('dl', { class: 'w-recipes-cmprows' });
+      sec.appendChild(el.cmpRows);
+      if (data.samples && data.samples.note) sec.appendChild(h('p', { class: 'w-recipes-note', text: data.samples.note + (data.samples.credit ? ' ' + data.samples.credit : '') }));
+      el.cmpSec = sec;
+      return sec;
+    }
+    function setCompare(a, b) {
+      if (a) cmp.a = a;
+      if (b) cmp.b = b;
+      if (cmp.a === cmp.b) {
+        var alt = data.recipes.filter(function (r) { return r.id !== cmp.a; })[0];
+        if (a) cmp.b = alt.id; else cmp.a = alt.id;
+      }
+      save(K_CMP, [cmp.a, cmp.b]);
+      drawCompare();
+    }
+    function valMap(r) {
+      var m = {};
+      r.values.forEach(function (v) { m[v[0]] = v[1]; });
+      m['Exposure dial'] = r.dial; m['ISO'] = r.iso;
+      return m;
+    }
+    function drawCompare() {
+      var A = byId[cmp.a], B = byId[cmp.b];
+      el.cmpA.value = A.id; el.cmpB.value = B.id;
+      el.cmpDiff.setAttribute('aria-pressed', cmp.diffOnly ? 'true' : 'false');
+      el.cmpPics.textContent = '';
+      [A, B].forEach(function (r) {
+        var smp = sampleOf(r.id);
+        var fig = h('figure', { class: 'w-recipes-cmpfig' }, [
+          smp ? sampleImg(smp, 'Sample: ' + r.title) : h('div', { class: 'w-recipes-nosample', text: 'No sample yet' }),
+          h('figcaption', {}, [r.title, smp && smp.light ? h('span', { class: 'w-recipes-light', text: 'Set for lamps: blue in daylight.' }) : null])]);
+        el.cmpPics.appendChild(fig);
+      });
+      var ma = valMap(A), mb = valMap(B);
+      var labels = CMP_ORDER.concat(['Exposure dial', 'ISO']).filter(function (k) { return k in ma || k in mb; });
+      var diff = 0;
+      el.cmpRows.textContent = '';
+      labels.forEach(function (k) {
+        var va = k in ma ? ma[k] : 'Not used', vb = k in mb ? mb[k] : 'Not used';
+        var same = va === vb;
+        if (!same) diff++;
+        if (same && cmp.diffOnly) return;
+        el.cmpRows.appendChild(h('div', { class: 'w-recipes-cmprow' + (same ? ' same' : ' diff') }, [
+          h('dt', {}, [k, same ? null : h('span', { class: 'w-recipes-sr', text: ', differs' })]),
+          h('dd', {}, [h('span', { text: va }), h('span', { text: vb })])]));
+      });
+      el.cmpCount.textContent = diff + ' of ' + labels.length + ' lines differ';
     }
 
     function refreshTyped() {

@@ -795,6 +795,7 @@
     const byId = {};
     (Array.isArray(R.recipes) ? R.recipes : []).forEach((r) => { byId[r.id] = r; });
     return (R.sets || []).map((s) => ({
+      id: s.id || '',
       name: s.title || s.name || '', note: s.theme || s.note || '', on: !!s.on_camera, badge: s.badge || (s.on_camera ? 'On your camera' : ''),
       items: (s.recipes || (s.slots || []).map((x) => Object.assign({ slot: x.slot, role: x.role }, byId[x.recipe] || {}))).filter((r) => r && (r.name || r.title)),
     }));
@@ -813,11 +814,26 @@
       ${/^https:\/\//.test(src) ? `<p class="note">Source: <a href="${esc(src)}" rel="noreferrer noopener" target="_blank">${esc(src.replace(/^https:\/\/(www\.)?/, '').split('/')[0])}</a></p>` : ''}
     </details>`;
   }
-  function renderRecipes() {
+  // The recipes widget (cards with a sample photo, how to load, compare, Fast entry); the plain list only if it cannot start.
+  // #/recipes/fast, /compare, /send and /practice go to that section, #/recipes/set-2 opens that set.
+  function renderRecipes(at) {
     const R = D.learn && D.learn.recipes;
     if (!R) { location.hash = '#/looks'; return; }
+    view.innerHTML = `${back('#/looks', 'Looks')}<h1>Recipes</h1><div id="rc-host"><p class="mute">Loading the recipes…</p></div>`;
+    const host = $('#rc-host');
+    Promise.all([loadOnce('css', 'widgets/recipes/recipes.css'), loadOnce('js', 'widgets/recipes/recipes.js')]).then(() => {
+      if (!host.isConnected) return;
+      const w = window.PocketWidgets && window.PocketWidgets.recipes;
+      if (!w || !w.mount) throw new Error('recipes');
+      host.innerHTML = '';
+      const o = {};  // it reads data/recipes.json itself (its inline data option fails before it is built)
+      if (/^(fast|compare|send|practice)$/.test(at || '')) o.section = at; else if (/^set-\d$/.test(at || '')) o.set = at;
+      widget = w.mount(host, o) || null;
+    }).catch(() => { if (host.isConnected) recipeList(host, R); });
+  }
+  function recipeList(host, R) {
     const sets = recipeSets(R);
-    view.innerHTML = `${back('#/looks', 'Looks')}<h1>Recipes</h1>
+    host.innerHTML = `
       ${R.about ? `<p class="mute">${esc(R.about)}</p>` : R.note ? `<p class="mute">${esc(R.note)}</p>` : ''}
       ${sets.map((s) => `<h2>${esc(s.name)}</h2>
         <p class="${s.on ? 'tag main' : 'tag'}">${s.on ? esc(s.badge || 'On your camera') : 'Not on your camera'}</p>
@@ -941,7 +957,7 @@
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
       <h2>Looks and recipes</h2>
       <ul class="links"><li><a href="#/looks"><span>The seven looks<br><small class="mute">C1 to C7, and what each one is for</small></span></a></li>
-        ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes<br><small class="mute">The settings stored in each slot</small></span></a></li>' : ''}</ul>
+        ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes<br><small class="mute">25 looks with a sample photo, how to load them, Fast entry</small></span></a></li>' : ''}</ul>
       <h2>Practise on the model</h2>
       <ul class="links">${CAM_MODES.map(([k, l]) => `<li><a href="#/camera/${k}"><span>${l}<br><small class="mute">${CAM_NOTE[k]}</small></span></a></li>`).join('')}</ul>`;
     bindFinder();
@@ -1051,7 +1067,7 @@
   const plainText = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const SCREENS = [
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
-    ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'The settings stored in each slot', '#/recipes', 'film simulation'], ['Trip missions', 'Twelve missions, drills and bingo', '#/trip', 'ideas challenge'],
+    ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Twelve missions, drills and bingo', '#/trip', 'ideas challenge'],
     ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
   ];
   let index = null, indexFull = false;
@@ -1066,7 +1082,7 @@
     D.missions.eye_drills.forEach((d) => add('Drill', d.title, d.text, `#/trip/dr-${d.id}`, '', 0));
     storyList().forEach((x) => add('Story', x.title, x.line, `#/story/${x.id}`, `story ${x.say}`, 2));
     SCREENS.forEach((s) => { if (s[2] !== '#/map' || D.meta.map) add('Screen', s[0], s[1], s[2], s[3], 2); });
-    if (D.learn && D.learn.recipes) recipeSets(D.learn.recipes).forEach((s) => s.items.forEach((x) => { if (!s.on) add('Recipe', x.name || x.title, x.when || x.role || x.why || '', '#/recipes', s.name, 0); }));
+    if (D.learn && D.learn.recipes) recipeSets(D.learn.recipes).forEach((s) => s.items.forEach((x) => { if (!s.on) add('Recipe', x.name || x.title, x.when || x.role || x.why || '', /^set-\d$/.test(s.id) ? `#/recipes/${s.id}` : '#/recipes', s.name, 0); }));
     [['cameraBody', 'controls', 'Control', 3], ['cameraScreen', 'screen', 'On the screen', 1], ['menuMap', 'settings', 'Setting', 1]].forEach(([w, layer, kind, k]) => {
       if (W[w] && W[w].list) W[w].list().forEach((x) => add(kind, x.name, x.line, `#/tour/${layer}/${x.id}`, `${x.path || ''} ${x.text || ''}`, x.leave ? k - 3 : k));
     });
