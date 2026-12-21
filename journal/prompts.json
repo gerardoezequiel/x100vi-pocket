@@ -1,0 +1,477 @@
+{
+ "about": "Project ideas and sparks for the Journal. Written from the owner's own Derive project (oracles and prompts) and the app's missions; no third-party text.",
+ "projects": [
+  {
+   "id": "sound-and-light-of-the-medina",
+   "title": "Sound and light of the medina",
+   "kind": "portrait-of-a-place",
+   "city": "marrakesh",
+   "line": "Pair one sound with one patch of light, in the same spot, nine times.",
+   "how": [
+    "Stop where a shaft of light hits a lane. Stand still and record ten seconds of sound on your phone.",
+    "Take one frame of the light, with no one asked to pose.",
+    "Write the sound in three words, then move on.",
+    "Stop after nine pairs and pick the pair that fits best."
+   ],
+   "media": [
+    "photo",
+    "sound",
+    "words"
+   ],
+   "count": 9,
+   "missions": [
+    5,
+    6
+   ],
+   "from": "both",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "id": "turn-with-the-colour",
+   "title": "Turn with the colour",
+   "kind": "derive",
+   "city": "essaouira",
+   "line": "A walk with no destination where the first blue thing you see decides every turn.",
+   "how": [
+    "Pick your start in the old town and set a 40 minute limit.",
+    "Follow the first blue thing you see until it leaves you, then take the next blue thing.",
+    "Stay in public lanes and squares, and skip anything guarded.",
+    "Shoot one frame at each turn. Sit down at the end and keep one."
+   ],
+   "media": [
+    "photo",
+    "words"
+   ],
+   "count": null,
+   "missions": [
+    1
+   ],
+   "from": "both",
+   "source": "app: data/derive.json"
+  },
+  {
+   "id": "series-of-nine-blue-and-ochre",
+   "title": "Series of nine: blue and ochre",
+   "kind": "series",
+   "city": "any",
+   "line": "Nine frames in a three by three grid, each pairing blue with ochre.",
+   "how": [
+    "Choose the grid first: opener, wide, middle, detail, repeated across three rows.",
+    "Only shoot a frame if both colours are in it.",
+    "Swap or reshoot until the grid reads as one set.",
+    "Write one line under the grid that names the thread."
+   ],
+   "media": [
+    "photo",
+    "words"
+   ],
+   "count": 9,
+   "missions": [
+    1,
+    5
+   ],
+   "from": "app",
+   "source": "app: data/derive.json"
+  },
+  {
+   "id": "soundwalk-three-minutes-each",
+   "title": "Soundwalk: three minutes each",
+   "kind": "soundwalk",
+   "city": "any",
+   "line": "Four stops, three minutes of recording at each, and a line about what you did not notice live.",
+   "how": [
+    "Pick four stops: a quiet one, a busy one, one near water or wind, one indoors where public.",
+    "At each, hold the phone steady and say the place and time aloud first.",
+    "Record three minutes without moving, then close your eyes and listen to the end.",
+    "Listen back that evening and write what surprised you."
+   ],
+   "media": [
+    "sound",
+    "words"
+   ],
+   "count": 4,
+   "missions": [],
+   "from": "derive",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "id": "toubkal-small-person-long-line",
+   "title": "Toubkal: the long line",
+   "kind": "series",
+   "city": "toubkal",
+   "line": "One trail, one small figure, shown at three distances from the same bend.",
+   "how": [
+    "Stay with your guide and the group. Shoot only when the group has stopped.",
+    "Frame the trail so it leads to a walker, tiny in the scene.",
+    "Take the same view at the start, midway and the end of the day.",
+    "Record thirty seconds of footsteps and breath at the top of the day."
+   ],
+   "media": [
+    "photo",
+    "sound",
+    "words"
+   ],
+   "count": 3,
+   "missions": [
+    10,
+    11
+   ],
+   "from": "both",
+   "source": "app: data/derive.json"
+  },
+  {
+   "id": "essaouira-harbour-and-wind",
+   "title": "Essaouira: harbour and wind",
+   "kind": "portrait-of-a-place",
+   "city": "essaouira",
+   "line": "Show the wind without showing the wind: flags, nets, gulls, laundry, sand.",
+   "how": [
+    "Walk the harbour wall and list five things the wind is moving.",
+    "Take one frame of each, pressing a little early.",
+    "Record the harbour for one minute: ropes, gulls, engines.",
+    "Write the wind as a sentence with no verb about weather."
+   ],
+   "media": [
+    "photo",
+    "sound",
+    "words"
+   ],
+   "count": 5,
+   "missions": [
+    2,
+    3
+   ],
+   "from": "both",
+   "source": "app: data/derive.json"
+  },
+  {
+   "id": "jemaa-el-fnaa-after-dark",
+   "title": "Night at Jemaa el-Fnaa",
+   "kind": "portrait-of-a-place",
+   "city": "marrakesh",
+   "line": "Smoke, lamps and drums: one slow evening built from light, sound and who you ask.",
+   "how": [
+    "Arrive at dusk, sit down, and see five photos before you take one.",
+    "Ask before any close portrait. A no is a full answer.",
+    "Record two minutes of the drums from where you sit.",
+    "Take three frames of lamps, then one frame of the whole square."
+   ],
+   "media": [
+    "photo",
+    "sound",
+    "words"
+   ],
+   "count": 4,
+   "missions": [
+    8,
+    9
+   ],
+   "from": "both",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "id": "thresholds-and-doors",
+   "title": "Thresholds and doors",
+   "kind": "constraint",
+   "city": "any",
+   "line": "Photograph every threshold that marks a change between public and private, from the public side only.",
+   "how": [
+    "Find a door, arch or step where outside turns inside.",
+    "Stand on the public side, shoot through the gap, and never step past.",
+    "Write what the threshold asks of you in one line.",
+    "Stop at nine and group them by who they seem to welcome."
+   ],
+   "media": [
+    "photo",
+    "words"
+   ],
+   "count": 9,
+   "missions": [
+    5
+   ],
+   "from": "both",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "id": "turn-left-at-every",
+   "title": "Turn left at every arch",
+   "kind": "derive",
+   "city": "marrakesh",
+   "line": "A classic dérive with one rule: take the left at every arch or fork, until you lose your bearings.",
+   "how": [
+    "Pick a start and a time limit of 30 minutes.",
+    "Turn left at every arch or fork that is public and open.",
+    "One frame at each turn, and one line in your notes.",
+    "When time ends, find your way back without a map and note what changed."
+   ],
+   "media": [
+    "photo",
+    "words"
+   ],
+   "count": null,
+   "missions": [
+    4,
+    5
+   ],
+   "from": "derive",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "id": "shadows-only-day",
+   "title": "Shadows only",
+   "kind": "constraint",
+   "city": "marrakesh",
+   "line": "One walk where the shadow is always the subject, and the person or object casting it stays out of frame.",
+   "how": [
+    "Follow your own shadow for the first five minutes.",
+    "Shoot only shadows: on walls, on stairs, across a lane.",
+    "Choose the stage, then wait for someone to walk into the light.",
+    "Keep three and write what each shadow hides."
+   ],
+   "media": [
+    "photo",
+    "words"
+   ],
+   "count": null,
+   "missions": [
+    6
+   ],
+   "from": "both",
+   "source": "app: data/derive.json"
+  },
+  {
+   "id": "hands-at-work-and-their-sound",
+   "title": "Hands at work, with sound",
+   "kind": "series",
+   "city": "marrakesh",
+   "line": "Hands and the noise they make: bread, leather, tea, metal.",
+   "how": [
+    "Ask first and wait for a yes. Take no photo of a hand whose owner declines.",
+    "Take one frame of the hands only, no faces.",
+    "Record ten seconds of the work sound if they agree.",
+    "Write the rhythm as a line of short and long words."
+   ],
+   "media": [
+    "photo",
+    "sound",
+    "words"
+   ],
+   "count": 6,
+   "missions": [
+    7
+   ],
+   "from": "both",
+   "source": "app: data/derive.json"
+  },
+  {
+   "id": "village-and-valley-listening",
+   "title": "Imlil to the ridge: a listening log",
+   "kind": "soundwalk",
+   "city": "toubkal",
+   "line": "A log of what you hear at each rest stop on the way up.",
+   "how": [
+    "At each rest, with the guide's pace, record one minute of sound.",
+    "Note the altitude feeling in one word and the sound in two.",
+    "Never fall behind to record. Catch up first, record at the next stop.",
+    "At the end, list the recordings in order and name the quietest."
+   ],
+   "media": [
+    "sound",
+    "words"
+   ],
+   "count": 6,
+   "missions": [
+    10,
+    11,
+    12
+   ],
+   "from": "derive",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "id": "one-roll-a-day",
+   "title": "One roll: a day like film",
+   "kind": "series",
+   "city": "any",
+   "line": "Thirty six imagined frames, cut down to the twelve that you would print.",
+   "how": [
+    "Set a number in advance and treat it as a roll you cannot top up.",
+    "Shoot slowly from morning to night in the same look.",
+    "Edit down to twelve that you would print.",
+    "Write a caption of one sentence for the first and last frames."
+   ],
+   "media": [
+    "photo",
+    "words"
+   ],
+   "count": 12,
+   "missions": [
+    9
+   ],
+   "from": "app",
+   "source": "app: data/derive.json"
+  }
+ ],
+ "sparks": [
+  {
+   "text": "Find the quietest place within twenty metres and stand on it.",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Record ten seconds of what is behind you, not in front.",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Listen for tea being poured. Stop there.",
+   "media": "sound",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Record a doorway: the sound just before and just after you pass through.",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Say aloud where you are, then record one minute of the room.",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Capture one rhythm: a hammer, a broom, a drum. Keep it going for ten seconds.",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Close your eyes for thirty seconds. Which way does the sound pull you?",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Record a call to prayer from where you stand, then write nothing for a minute.",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Hold the phone still near water or wind for the full minute.",
+   "media": "sound",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Record the loudest sound, then wait for the quietest one.",
+   "media": "sound",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Find a threshold and stand on it. What changes underfoot?",
+   "media": "photo",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Follow your own shadow until something makes you stop.",
+   "media": "photo",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Shoot through something: a doorway, a gap, a window.",
+   "media": "photo",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "One frame only at this stop. Make it count.",
+   "media": "photo",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Photograph the thing that made you smile before you think about it.",
+   "media": "photo",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Find the oldest visible surface and photograph its texture.",
+   "media": "photo",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Frame a stranger's shadow, not the stranger.",
+   "media": "photo",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Shoot from knee height for the next ten minutes.",
+   "media": "photo",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Photograph this from the angle nobody would choose.",
+   "media": "photo",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Find two things that do not belong together and put them in one frame.",
+   "media": "photo",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Find a space made for something it no longer does.",
+   "media": "photo",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Take three frames, each one step closer.",
+   "media": "photo",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Write what this place assumes about the people who pass through it.",
+   "media": "words",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Write three words for this feeling and leave them as they are.",
+   "media": "words",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Write one sentence about what was lost here. You do not need the answer.",
+   "media": "words",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Write what a child would notice here that you have learned to ignore.",
+   "media": "words",
+   "source": "Derive: derive/src/lib/oracle-generator.ts"
+  },
+  {
+   "text": "Sit down somewhere. Keep one photo and write one sentence on why.",
+   "media": "words",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Describe the smell of this lane in a colour.",
+   "media": "words",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "Write the first thing you heard today, in five words.",
+   "media": "words",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Write down a door you did not open, and why.",
+   "media": "words",
+   "source": "Derive: derive/src/lib/constants.ts"
+  },
+  {
+   "text": "List five things the wind is moving. Do not use the word wind.",
+   "media": "words",
+   "source": "app: data/derive.json"
+  },
+  {
+   "text": "Write the street as a map you could draw from memory.",
+   "media": "words",
+   "source": "Derive: derive/src/lib/constants.ts"
+  }
+ ]
+}

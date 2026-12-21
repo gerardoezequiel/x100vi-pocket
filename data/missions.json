@@ -28,7 +28,7 @@
    "goal": "ten frames of the town's blue and white.",
    "rules": "both colours each frame: boats, doors, walls. C2 is stronger: same dial, one click back if a wall blinks.",
    "pass": "ten frames, one with a person.",
-   "stretch": "Series theme 3 Blue and ochre: frame 1 (Opener: a blue wall), frame 2 (Wide: street, one colour), frame 3 (Middle: person in blue).",
+   "stretch": "Take three frames for a blue and ochre set: a blue wall, a street in one colour, and a person in blue. To keep them together, start the Blue and ochre series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 3,
     "slots": [
@@ -57,7 +57,7 @@
    "goal": "the high point of a movement: gull, kite, wave.",
    "rules": "something moves in every frame. Press a little early.",
    "pass": "three frames at the peak.",
-   "stretch": "Series theme 6 Wind: frame 4 (Detail: scarf or flag), frame 9 (Closer: gull in the air).",
+   "stretch": "Take two wind photos: a scarf or a flag, and a gull in the air. To keep them together, start the Wind series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 6,
     "slots": [
@@ -138,7 +138,7 @@
    "goal": "arches and doors, each with a person inside.",
    "rules": "frame first, then wait. Never near guarded buildings.",
    "pass": "ten frames, ten people.",
-   "stretch": "Series theme 1 Thresholds and doors: frame 3 (Middle: person in a door), frame 5 (Person: a yes, in a door).",
+   "stretch": "Take a person in a doorway, then one more person in a doorway who said yes. To keep them together, start the Thresholds and doors series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 1,
     "slots": [
@@ -166,7 +166,7 @@
    "goal": "the shadow is the subject.",
    "rules": "C4. One click below your usual C4 start deepens shadows (opinion). Walk in shade; watch where the sun hits the wall.",
    "pass": "shadow seen before person.",
-   "stretch": "Series theme 4 Light and shade: frame 4 (Detail: shadow on a wall), frame 6 (Abstract: stripes of light).",
+   "stretch": "Take a shadow on a wall, and stripes of light. To keep them together, start the Light and shade series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 4,
     "slots": [
@@ -194,7 +194,7 @@
    "goal": "hands only: bread, leather, tea.",
    "rules": "ask first; workplaces need a yes. C1 if very dark.",
    "pass": "six crafts, six yeses.",
-   "stretch": "Series theme 2 Hands at work: frame 3 (Middle: hands, a tool), frame 4 (Detail: tea poured high), frame 5 (Person: the maker, a yes).",
+   "stretch": "Take hands with a tool, tea poured high, and the maker after a yes. To keep them together, start the Hands at work series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 2,
     "slots": [
@@ -223,7 +223,7 @@
    "goal": "one lit face, dark all round.",
    "rules": "agree with performers first; they expect money. Skip animal acts; strap on wrist, bag in front.",
    "pass": "sharp eyes, dark behind.",
-   "stretch": "Series theme 8 Night lamps: frame 3 (Middle: stall, one lamp), frame 5 (Person: a yes, one lamp).",
+   "stretch": "Take a stall lit by one lamp, and a person under one lamp after a yes. To keep them together, start the Night lamps series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 8,
     "slots": [
@@ -275,7 +275,7 @@
    "goal": "a tiny figure in a huge scene.",
    "rules": "snow or slope behind. At f/8, 3.5 m is sharp from about 1.8 m to the horizon.",
    "pass": "figure under a tenth of the frame.",
-   "stretch": "Series theme 7 Above the snowline: frame 2 (Wide: valley, one figure), frame 3 (Middle: group on a ridge).",
+   "stretch": "Take a valley with one small figure, and a group on a ridge. To keep them together, start the Above the snowline series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 7,
     "slots": [
@@ -303,7 +303,7 @@
    "goal": "footprints, ridges, paths that end at a person.",
    "rules": "stop, then shoot; stay with the guide and group. C4 for harder black and white, also +2/3.",
    "pass": "one line ending at a figure.",
-   "stretch": "Series theme 7 Above the snowline: frame 6 (Abstract: tracks in snow).",
+   "stretch": "Take tracks in the snow as an abstract pattern. To keep them together, start the Above the snowline series in the Journal, under Projects.",
    "stretch_ref": {
     "theme": 7,
     "slots": [
@@ -396,7 +396,7 @@
    "time": "Ten minutes.",
    "done": "three people, one stage.",
    "camera": true,
-   "series": "Series theme 5 Waiting: frames 2 and 5."
+   "series": "For your series: add a waiting scene, such as someone seated or a person on a bench."
   },
   {
    "id": "h",
@@ -645,7 +645,7 @@
       "text": "finished piece"
      }
     ],
-    "rules": "Cards: 7 feeds slots 3 to 5. Daylight: use the Day row. Hands, not faces.",
+    "rules": "Cards: 7 feeds slots 3 to 5. Daylight: use the daytime street settings. Hands, not faces.",
     "feeds": {
      "7": [
       3,
@@ -658,7 +658,7 @@
     "n": 3,
     "name": "Blue and ochre",
     "row": "Coast row",
-    "intro": "Sea blue and warm ochre; both in one frame. Essaouira boats and shutters; Marrakesh ochre walls (Strong sun row there).",
+    "intro": "Sea blue and warm ochre; both in one frame. Essaouira boats and shutters; Marrakesh ochre walls (use C2 for strong sun there).",
     "life": {
      "A": "f/8",
      "L": "C5",
