@@ -16,7 +16,7 @@
    "sheet": 2,
    "sheet_title": "Sheet 2: say each row as a code",
    "letter": "",
-   "q": "Strong sun",
+   "q": "Strong sun. Say A, L, I, F, E.",
    "a": "f/8, C2, AUTO1, M, 0",
    "hook": "8 2 1: look 2"
   },
@@ -25,7 +25,7 @@
    "sheet": 2,
    "sheet_title": "Sheet 2: say each row as a code",
    "letter": "",
-   "q": "Snow",
+   "q": "Snow. Say A, L, I, F, E.",
    "a": "f/8, C2, AUTO1, M, +2/3",
    "hook": "8 2 1, plus 2/3"
   },
@@ -34,7 +34,7 @@
    "sheet": 2,
    "sheet_title": "Sheet 2: say each row as a code",
    "letter": "",
-   "q": "Souk, people still",
+   "q": "Souk, people still. Say A, L, I, F, E.",
    "a": "f/2, C3, AUTO2, S, 0",
    "hook": "2 3 2: souk is 3"
   },
@@ -43,7 +43,7 @@
    "sheet": 2,
    "sheet_title": "Sheet 2: say each row as a code",
    "letter": "",
-   "q": "Night, people still",
+   "q": "Night, people still. Say A, L, I, F, E.",
    "a": "f/2, C1, AUTO2, S, 0",
    "hook": "2 1 2. C6 is green"
   },
@@ -52,7 +52,7 @@
    "sheet": 2,
    "sheet_title": "Sheet 2: say each row as a code",
    "letter": "",
-   "q": "Dark, people moving",
+   "q": "Dark, people moving. Say A, L, I, F, E.",
    "a": "f/2, C1, AUTO1, S, 0",
    "hook": "2 1 1: moving, one"
   },
@@ -61,7 +61,7 @@
    "sheet": 2,
    "sheet_title": "Sheet 2: say each row as a code",
    "letter": "",
-   "q": "Fast, in daylight",
+   "q": "Fast action in daylight. Say A, L, I, F, E.",
    "a": "f/8, C1, AUTO3, M, 0",
    "hook": "8 1 3: three, racing"
   },
@@ -70,7 +70,7 @@
    "sheet": 2,
    "sheet_title": "Sheet 2: say each row as a code",
    "letter": "",
-   "q": "One person, by day (dark: f/2)",
+   "q": "One person, by day (in the dark: f/2). Say A, L, I, F, E.",
    "a": "f/4, C1, AUTO1, C, Fn2, 0",
    "hook": "4 1 1. C, Fn2 = face"
   },
@@ -79,7 +79,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "L",
-   "q": "Change the look.",
+   "q": "Which button changes the look?",
    "a": "Fn1, top",
    "hook": "Fn1: first, the look",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -89,7 +89,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "",
-   "q": "Face detection on or off.",
+   "q": "Which button turns face detection on or off?",
    "a": "Fn2, front",
    "hook": "Fn2: face. Crowd off, one on",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -99,7 +99,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "I",
-   "q": "Pick AUTO1, 2 or 3 (ISO mode).",
+   "q": "How do you pick AUTO1, 2 or 3 (the ISO mode)?",
    "a": "Press, turn, press the rear dial",
    "hook": "Back. Test it",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -109,7 +109,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "F",
-   "q": "Distance, switch on M.",
+   "q": "Switch on M: which button sets the focus distance?",
    "a": "AEL/AFL, back, thumb",
    "hook": "Thumb sets it once",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -119,7 +119,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "",
-   "q": "Darken for f/2 in sun (ND).",
+   "q": "f/2 in strong sun: how do you switch the ND filter on?",
    "a": "Turn and hold the front selector",
    "hook": "ND = dark glass",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -129,7 +129,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "",
-   "q": "Dials that stay on A?",
+   "q": "Which two dials stay on A?",
    "a": "Shutter and ISO, top",
    "hook": "Two As, untouched",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -139,7 +139,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "",
-   "q": "Two things stay OFF?",
+   "q": "Which two controls stay OFF?",
    "a": "Control ring, touch screen",
    "hook": "Both get knocked",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -149,7 +149,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "",
-   "q": "Plan: use the Quick Menu.",
+   "q": "How do you use the Quick Menu (once the plan is set)?",
    "a": "Q, stick, dial, Q",
    "hook": "Hold Q: pick tiles",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -159,7 +159,7 @@
    "sheet": 3,
    "sheet_title": "Sheet 3: which button does what",
    "letter": "",
-   "q": "Plan: the 16 tiles?",
+   "q": "The sixteen Quick Menu tiles in the plan: which four rows?",
    "a": "Look, face, light, speed",
    "hook": "4 groups x 4 = 16",
    "sheet_key": "Fn1 and Fn2 are confirmed. Rows 8 and 9 are a plan."
@@ -169,8 +169,8 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "I",
-   "q": "AUTO1: shutter? Use?",
-   "a": "1/250. Normal, walkers",
+   "q": "AUTO1: slowest shutter it aims for, and when to use it?",
+   "a": "1/250. Normal days, and walkers in the dark.",
    "hook": "1 walks",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
   },
@@ -179,8 +179,8 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "I",
-   "q": "AUTO2?",
-   "a": "1/125. People still",
+   "q": "AUTO2: slowest shutter it aims for, and when to use it?",
+   "a": "1/125. People standing still in the dark.",
    "hook": "2 still",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
   },
@@ -189,8 +189,8 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "I",
-   "q": "AUTO3?",
-   "a": "1/500. Racing",
+   "q": "AUTO3: slowest shutter it aims for, and when to use it?",
+   "a": "1/500. Fast action in daylight.",
    "hook": "3 races",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
   },
@@ -199,7 +199,7 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "",
-   "q": "Same in all three?",
+   "q": "What is the same in AUTO1, AUTO2 and AUTO3?",
    "a": "ISO 125 to 12800",
    "hook": "Only shutter differs",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
@@ -209,7 +209,7 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "",
-   "q": "Light falls: what moves, in order?",
+   "q": "As the light falls, what changes, in order?",
    "a": "Shutter, ISO, shutter",
    "hook": "Slow, raise ISO, slow",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
@@ -219,8 +219,8 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "",
-   "q": "Walker at 1/30?",
-   "a": "47 mm",
+   "q": "A walker at 1/30: how far do they move during the photo?",
+   "a": "About 47 mm.",
    "hook": "A matchbox",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
   },
@@ -229,8 +229,8 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "",
-   "q": "At 1/125?",
-   "a": "11 mm",
+   "q": "A walker at 1/125: how far do they move during the photo?",
+   "a": "About 11 mm.",
    "hook": "A fingernail",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
   },
@@ -239,8 +239,8 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "",
-   "q": "At 1/250?",
-   "a": "6 mm",
+   "q": "A walker at 1/250: how far do they move during the photo?",
+   "a": "About 6 mm.",
    "hook": "A rice grain",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
   },
@@ -249,8 +249,8 @@
    "sheet": 4,
    "sheet_title": "Sheet 4: three ISO modes, and how far people move",
    "letter": "",
-   "q": "At 1/500?",
-   "a": "3 mm",
+   "q": "A walker at 1/500: how far do they move during the photo?",
+   "a": "About 3 mm.",
    "hook": "A coin edge",
    "sheet_key": "Twice the speed, half the blur. AUTO 2, 1, 3 = 125, 250, 500. Change it: press, turn, press. The comparisons are approximate."
   },
@@ -259,7 +259,7 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "F",
-   "q": "f/8, focus 3 m: sharp from?",
+   "q": "f/8, focused at 3 m: sharp from where to where?",
    "a": "1.6 m to 18 m or more",
    "hook": "Eight is deep: 1.6 to 18",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
@@ -269,7 +269,7 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "F",
-   "q": "f/8, focus 3.5 m?",
+   "q": "f/8, focused at 3.5 m: sharp from where to where?",
    "a": "1.8 m to the horizon",
    "hook": "Far is free",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
@@ -279,7 +279,7 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "A",
-   "q": "f/2, focus 3 m?",
+   "q": "f/2, focused at 3 m: sharp from where to where?",
    "a": "2.5 m to 3.8 m only",
    "hook": "Two is thin: 2.5 to 3.8",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
@@ -289,7 +289,7 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "F",
-   "q": "Close crowd: focus at?",
+   "q": "A tight crowd: where do you focus?",
    "a": "1.5 m, at your feet",
    "hook": "Aim at your shoes",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
@@ -299,7 +299,7 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "F",
-   "q": "How far is 3 m?",
+   "q": "How far is 3 m in steps?",
    "a": "Four normal steps",
    "hook": "Pace it once, at home",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
@@ -309,8 +309,8 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "",
-   "q": "White line? Blue bar?",
-   "a": "Distance; sharp zone",
+   "q": "On the screen, what do the white line and the blue bar show?",
+   "a": "White line: the focus distance. Blue bar: the sharp zone.",
    "hook": "White where, blue deep",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
   },
@@ -319,7 +319,7 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "",
-   "q": "Picture width at 3 m?",
+   "q": "At 3 m, how much does the photo cover?",
    "a": "3.1 m by 2.0 m",
    "hook": "As wide as you are far",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
@@ -329,7 +329,7 @@
    "sheet": 5,
    "sheet_title": "Sheet 5: zone focus, say the numbers",
    "letter": "",
-   "q": "Cropped hard, f/8, 3 m?",
+   "q": "f/8 at 3 m, but you will crop the photo hard: what is sharp?",
    "a": "2.4 m to 4.1 m",
    "hook": "Crop hard, zone small",
    "sheet_key": "Both focused at 3 m: f/8 is deep (1.6 to 18), f/2 is thin (2.5 to 3.8). Read the white line."
@@ -339,8 +339,8 @@
    "sheet": 6,
    "sheet_title": "Sheet 6: white plus, black minus",
    "letter": "E",
-   "q": "The E dial, top right: how does it move?",
-   "a": "Three clicks, one stop",
+   "q": "The exposure dial, top right: how far is one click?",
+   "a": "Three clicks make one stop.",
    "hook": "Bigger plus = brighter",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
   },
@@ -349,7 +349,7 @@
    "sheet": 6,
    "sheet_title": "Sheet 6: white plus, black minus",
    "letter": "E",
-   "q": "Snow looks grey (C2).",
+   "q": "Snow looks grey (C2). Which dial value?",
    "a": "+2/3",
    "hook": "Grey: more plus. White plus",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
@@ -359,7 +359,7 @@
    "sheet": 6,
    "sheet_title": "Sheet 6: white plus, black minus",
    "letter": "E",
-   "q": "Coast, white walls.",
+   "q": "Coast, white walls. Which dial value?",
    "a": "+2/3 to +1",
    "hook": "White again: plus",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
@@ -369,7 +369,7 @@
    "sheet": 6,
    "sheet_title": "Sheet 6: white plus, black minus",
    "letter": "E",
-   "q": "Lit face blinks.",
+   "q": "A lit face blinks. Which dial value?",
    "a": "-1/3, then -2/3",
    "hook": "A third, then two thirds",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
@@ -379,7 +379,7 @@
    "sheet": 6,
    "sheet_title": "Sheet 6: white plus, black minus",
    "letter": "E",
-   "q": "Silhouette: bright behind a person.",
+   "q": "Silhouette: bright behind a person. Which dial value?",
    "a": "-1 or lower",
    "hook": "Black minus",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
@@ -389,7 +389,7 @@
    "sheet": 6,
    "sheet_title": "Sheet 6: white plus, black minus",
    "letter": "L",
-   "q": "Lamps at night, C6.",
+   "q": "Lamps at night with C6. Which dial value?",
    "a": "-1/3 to -2/3",
    "hook": "Night is minus",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
@@ -399,7 +399,7 @@
    "sheet": 6,
    "sheet_title": "Sheet 6: white plus, black minus",
    "letter": "E",
-   "q": "Done?",
+   "q": "Finished with a dial change. Then?",
    "a": "Dial back to 0",
    "hook": "Done, zero",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
@@ -409,7 +409,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Good place, empty door",
+   "q": "A good place, but the door is empty. What do you do?",
    "a": "Wait for someone to walk in",
    "hook": "Stage first, actor second",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -419,7 +419,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "A patch of sun",
+   "q": "You find a patch of sun. What do you do?",
    "a": "Stand and wait in the sun patch",
    "hook": "The sun is a spotlight",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -429,7 +429,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Bright behind them",
+   "q": "Bright light behind a person. What do you do?",
    "a": "Dial -1 or lower",
    "hook": "Bright behind, go black",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -439,7 +439,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Arch, door, window",
+   "q": "An arch, a door or a window. Where does the person go?",
    "a": "Person inside it",
    "hook": "A frame in the frame",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -449,7 +449,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Near, middle, far",
+   "q": "Near, middle and far shapes. How do you keep all three sharp?",
    "a": "Three layers at f/8",
    "hook": "Three layers, one eight",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -459,7 +459,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Walls run one way",
+   "q": "Walls and rails all run one way. Where do the lines end?",
    "a": "Lines end at a person",
    "hook": "Lines are arrows",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -469,7 +469,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Glass or a puddle",
+   "q": "Glass or a puddle. How do you hold the camera?",
    "a": "Hold low, shoot",
    "hook": "Low camera, see the reflection",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -479,7 +479,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Big beside small",
+   "q": "Something big beside something small. What is the photo?",
    "a": "Two things, one frame",
    "hook": "Big and small, side by side",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -489,7 +489,7 @@
    "sheet": 7,
    "sheet_title": "Sheet 7: nine picture tricks, one drawing each",
    "letter": "",
-   "q": "Pole on a head",
+   "q": "A pole grows out of a head. What do you do?",
    "a": "One step sideways",
    "hook": "Step aside, pole out",
    "sheet_key": "Focus first. Take three frames; go closer."
@@ -499,9 +499,9 @@
    "sheet": 8,
    "sheet_title": "Sheet 8: light first, people second",
    "letter": "",
-   "q": "Sun behind you, beside, in front?",
+   "q": "Sun behind you, beside you, in front of you: what does each give?",
    "a": "Flat, shape, outline",
-   "hook": "F S O",
+   "hook": "Flat, shape, outline",
    "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
   },
   {
@@ -509,7 +509,7 @@
    "sheet": 8,
    "sheet_title": "Sheet 8: light first, people second",
    "letter": "",
-   "q": "Which side do you walk?",
+   "q": "Sun and shade in a lane: which side do you walk on?",
    "a": "The shade side",
    "hook": "Walk in shade, look at sun",
    "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
@@ -519,9 +519,9 @@
    "sheet": 8,
    "sheet_title": "Sheet 8: light first, people second",
    "letter": "",
-   "q": "People stepping into light?",
+   "q": "People step into the light. Where do you stand?",
    "a": "You stand in shade",
-   "hook": "Shade you, light them",
+   "hook": "Shade for you, light for them",
    "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
   },
   {
@@ -529,7 +529,7 @@
    "sheet": 8,
    "sheet_title": "Sheet 8: light first, people second",
    "letter": "",
-   "q": "Long shadows?",
+   "q": "When are the shadows long?",
    "a": "Early and late",
    "hook": "Low sun, long shadow",
    "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
@@ -539,7 +539,7 @@
    "sheet": 8,
    "sheet_title": "Sheet 8: light first, people second",
    "letter": "",
-   "q": "After a yes: soft portrait?",
+   "q": "After a yes: where is the softest portrait light?",
    "a": "Open shade by a sunny street",
    "hook": "Shade beside the sun",
    "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
@@ -549,7 +549,7 @@
    "sheet": 8,
    "sheet_title": "Sheet 8: light first, people second",
    "letter": "",
-   "q": "At night?",
+   "q": "At night: what do you look for?",
    "a": "One lamp, one face",
    "hook": "Ask first. A tip is polite (opinion)",
    "sheet_key": "Look for light first, people second. A lit face blinks: sheet 6."
@@ -559,7 +559,7 @@
    "sheet": 9,
    "sheet_title": "Sheet 9: be calm, ask, accept a no",
    "letter": "",
-   "q": "Someone looks at you.",
+   "q": "Someone looks at you and your camera. What do you do?",
    "a": "Lower it, smile",
    "hook": "Look? Lower and smile",
    "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
@@ -569,7 +569,7 @@
    "sheet": 9,
    "sheet_title": "Sheet 9: be calm, ask, accept a no",
    "letter": "",
-   "q": "They mind. Delete.",
+   "q": "Someone minds. Delete the photo: which four presses?",
    "a": "1 PLAY 2 DRIVE/DELETE 3 FRAME 4 MENU/OK",
    "hook": "No confirm. Check both files went",
    "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
@@ -579,9 +579,9 @@
    "sheet": 9,
    "sheet_title": "Sheet 9: be calm, ask, accept a no",
    "letter": "",
-   "q": "A quiet place.",
+   "q": "A quiet place. Which two settings?",
    "a": "SOUND & FLASH OFF; SHUTTER TYPE ELECTRONIC",
-   "hook": "Silent is not allowed. Undo after",
+   "hook": "Silent does not mean allowed. Undo after",
    "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
   },
   {
@@ -589,7 +589,7 @@
    "sheet": 9,
    "sheet_title": "Sheet 9: be calm, ask, accept a no",
    "letter": "",
-   "q": "Order? And a no?",
+   "q": "Asking for a photo: in what order? And after a no?",
    "a": "Greet, talk, ask. A no is final",
    "hook": "Hello first",
    "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
@@ -599,7 +599,7 @@
    "sheet": 9,
    "sheet_title": "Sheet 9: be calm, ask, accept a no",
    "letter": "",
-   "q": "Never photograph?",
+   "q": "What do you never photograph?",
    "a": "Children; police, military; palaces",
    "hook": "Kids, police, palaces. Camera down at prayer",
    "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
@@ -609,7 +609,7 @@
    "sheet": 9,
    "sheet_title": "Sheet 9: be calm, ask, accept a no",
    "letter": "",
-   "q": "Darija: hello, photo?, thanks, no thanks",
+   "q": "In Darija: hello, may I take a photo, thank you, no thank you?",
    "a": "Salam alaykum. Mumkin sura? Shukran. La shukran.",
    "hook": "S S S. Check with a local",
    "sheet_key": "Ask performers first. Lamps band: sheet 10, row 4."
@@ -619,7 +619,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "Too dark or too bright.",
+   "q": "Photos too dark or too bright. The fix?",
    "a": "Dial 0, both dials A, ND off",
    "hook": "Zero, A, off",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -629,7 +629,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "Nothing is sharp.",
+   "q": "Nothing is sharp. The fix?",
    "a": "M: AEL/AFL again. S: half-press",
    "hook": "Thumb M, finger S",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -639,7 +639,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "People are blurred.",
+   "q": "People are blurred. The fix?",
    "a": "Day AUTO3. Dark AUTO1",
    "hook": "Blur? 3 by day, 1 in the dark",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -649,7 +649,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "Stripes under lamps.",
+   "q": "Stripes under lamps. The fix?",
    "a": "SHUTTER TYPE MECHANICAL",
    "hook": "Loud: not for quiet places",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -659,7 +659,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "Odd colours, plain photos.",
+   "q": "Odd colours, plain photos. The fix?",
    "a": "Fn1, pick the look again",
    "hook": "Fn1: the look, again",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -669,7 +669,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "The camera slept.",
+   "q": "The camera slept. The fix?",
    "a": "Half-press to wake, then AEL/AFL again (M)",
    "hook": "Thumb again",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -679,7 +679,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "Fn2 does nothing.",
+   "q": "Fn2 does nothing. The fix?",
    "a": "Leave the optical finder",
    "hook": "Fn2 needs a screen",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -689,7 +689,7 @@
    "sheet": 10,
    "sheet_title": "Sheet 10: seen it, fix it",
    "letter": "",
-   "q": "Buttons do nothing.",
+   "q": "Buttons do nothing. The fix?",
    "a": "Hold MENU/OK",
    "hook": "Locked: hold OK",
    "sheet_key": "Lost? Sheet 2, row 1. Both dials on A, thumb at 3 m."
@@ -874,7 +874,7 @@
   {
    "id": "code-10",
    "q": "Black and white: which look, and which dial?",
-   "a": "C4; E as that row"
+   "a": "C4 in any row, with the dial for that place."
   }
  ]
 }

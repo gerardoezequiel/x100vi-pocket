@@ -172,7 +172,7 @@
       ${t.life ? strip(t.life, 'Settings for this tip') : ''}
       ${t.watch ? `<p><span class="lbl">Watch:</span> ${esc(t.watch)}</p>` : ''}
       ${t.do ? `<p class="note">${t.do_title ? esc(t.do_title) + '. ' : ''}${esc(t.do)}</p>` : ''}
-      <a class="btn full" href="#/lesson/${esc(t.id)}">Open the lesson</a>
+      <a class="btn full" href="#/lesson/${esc(t.lesson || t.id)}">Open the lesson</a>
     </section>`;
   }
 

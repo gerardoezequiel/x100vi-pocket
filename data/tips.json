@@ -17,7 +17,8 @@
     "F": "M, 3 m",
     "E": "0"
    },
-   "cities": []
+   "cities": [],
+   "lesson": "st-first-hour"
   },
   {
    "id": "stage",
@@ -26,13 +27,14 @@
    "opinion": true,
    "why": "",
    "watch": "",
-   "do": "Shoot when the person is mid-step. Pass: three people in ten minutes (drill g). Seat: wait at a doorway. Trip: a sunlit Marrakesh lane.",
+   "do": "Shoot when the person is mid-step. On the plane: picture a doorway and where someone would stand. On the street: wait at one stage; you pass with three people in ten minutes. In Morocco: a sunlit Marrakesh lane.",
    "trip": "a sunlit Marrakesh lane.",
    "photo": "",
    "life": null,
    "cities": [
     "Marrakesh"
-   ]
+   ],
+   "lesson": "st-stage"
   },
   {
    "id": "background",
@@ -41,21 +43,22 @@
    "opinion": false,
    "why": "",
    "watch": "",
-   "do": "Eye round the four edges. Check: no pole in a head. Pass: five clean frames (drill c). Pole still in a head? One more step.",
+   "do": "Run your eye round the four edges: no pole in a head. You pass with five clean frames. Pole still in a head? One more step.",
    "trip": "",
    "photo": "",
    "life": null,
-   "cities": []
+   "cities": [],
+   "lesson": "st-background"
   },
   {
    "id": "light-patch",
    "title": "Photograph the light, not the thing",
-   "key": "Wait where shadow ends: light is the subject. Face too bright? Dial minus.",
+   "key": "Wait where the shadow ends: the light is the subject. Face too bright? Dial minus.",
    "opinion": false,
    "why": "Why: light picks the subject for you; a plain wall with a shadow on it is already a photo. Check: the lit part is not white, and no part of the face blinks.",
    "watch": "The lit face blinks white. Turn the exposure dial to -1/3, then -2/3.",
-   "do": "Seat: point at the brightest patch in the cabin and say the dial move. Field: five frames, three with a clean lit face. Trip: medina lanes at noon (like challenge 6, which uses C4).",
-   "trip": "medina lanes at noon (like challenge 6, which uses C4).",
+   "do": "On the plane: point at the brightest patch in the cabin and say the dial move. On the street: five frames, three with a clean lit face. In Morocco: medina lanes at noon (like mission 6, which uses C4).",
+   "trip": "medina lanes at noon (like mission 6, which uses C4).",
    "photo": "ph-shadow",
    "life": {
     "A": "f/8",
@@ -66,17 +69,18 @@
    },
    "cities": [
     "Marrakesh"
-   ]
+   ],
+   "lesson": "st-light-patch"
   },
   {
    "id": "silhouette",
    "title": "Silhouette: let the person go black",
    "key": "Bright behind, dial at -1 or lower, legs apart.",
    "opinion": false,
-   "why": "Why: the camera reads the bright sky, so a lower dial keeps its colour and the person falls to black. Check: person black, sky blue, like the ramparts at sunset. This is the one case where E is not 0 (as challenge 3).",
+   "why": "Why: the camera reads the bright sky, so a lower dial keeps its colour and the person falls to black. Check: person black, sky blue, like the ramparts at sunset. In strong sun the dial is usually 0; a silhouette is the exception (mission 3).",
    "watch": "Person grey: lower. Sky white: higher.",
-   "do": "Seat: point at a window and name the dial turn. Field: five frames, two clean outlines. Trip: Essaouira ramparts at sunset (challenge 3).",
-   "trip": "Essaouira ramparts at sunset (challenge 3).",
+   "do": "On the plane: point at a window and name the dial turn. On the street: five frames, two clean outlines. In Morocco: Essaouira ramparts at sunset (mission 3).",
+   "trip": "Essaouira ramparts at sunset (mission 3).",
    "photo": "ph-silhouette-alt",
    "life": {
     "A": "f/8",
@@ -87,7 +91,8 @@
    },
    "cities": [
     "Essaouira"
-   ]
+   ],
+   "lesson": "st-silhouette"
   },
   {
    "id": "frame",
@@ -96,8 +101,8 @@
    "opinion": false,
    "why": "Why: a frame inside the frame tells the eye where to look. Check: the arch has four clean edges and the person sits inside it.",
    "watch": "The person touches the edge or hides behind it. Step back, then wait for the next one.",
-   "do": "Seat: frame the cabin door with your fingers. Field: ten frames, three with the person inside the arch. Trip: Marrakesh medina arches and doors (challenge 5).",
-   "trip": "Marrakesh medina arches and doors (challenge 5).",
+   "do": "On the plane: frame the cabin door with your fingers. On the street: ten frames, three with the person inside the arch. In Morocco: Marrakesh medina arches and doors (mission 5).",
+   "trip": "Marrakesh medina arches and doors (mission 5).",
    "photo": "ph-frame",
    "life": {
     "A": "f/8",
@@ -108,7 +113,8 @@
    },
    "cities": [
     "Marrakesh"
-   ]
+   ],
+   "lesson": "st-frame"
   },
   {
    "id": "layers",
@@ -117,7 +123,7 @@
    "opinion": false,
    "why": "Why: three separate shapes give depth, and f/8 at 3 m keeps 1.6 m to 18 m or more sharp. Check: near, middle and far are all sharp, and none touches another.",
    "watch": "The near layer is closer than 1.6 m, so it goes soft. Step back first, then shoot.",
-   "do": "Seat: name a near, middle and far shape in the cabin. Field: five frames, three with all layers sharp. Trip: a sunlit Marrakesh lane, shoppers near, the arch far.",
+   "do": "On the plane: name a near, middle and far shape in the cabin. On the street: five frames, three with all layers sharp. In Morocco: a sunlit Marrakesh lane, shoppers near, the arch far.",
    "trip": "a sunlit Marrakesh lane, shoppers near, the arch far.",
    "photo": "ph-layers",
    "life": {
@@ -129,7 +135,8 @@
    },
    "cities": [
     "Marrakesh"
-   ]
+   ],
+   "lesson": "st-layers"
   },
   {
    "id": "lines",
@@ -138,8 +145,8 @@
    "opinion": false,
    "why": "Why: the eye follows any line to its end, so end it on something alive. C4 makes this black and white. Check: your eye runs along the lines and the person sits where they meet.",
    "watch": "The lines end in empty space or a bin. Step until a person fills the end.",
-   "do": "Seat: find two lines that meet, and say where a person would stand. Field: ten frames, three with a person at the meeting point. Trip: Marrakesh shaded lanes (challenge 6). Tracks in snow: C2 at +2/3 (challenge 11).",
-   "trip": "Marrakesh shaded lanes (challenge 6). Tracks in snow: C2 at +2/3 (challenge 11).",
+   "do": "On the plane: find two lines that meet, and say where a person would stand. On the street: ten frames, three with a person at the meeting point. In Morocco: Marrakesh shaded lanes (mission 6). Tracks in snow: C2 at +2/3 (mission 11).",
+   "trip": "Marrakesh shaded lanes (mission 6). Tracks in snow: C2 at +2/3 (mission 11).",
    "photo": "ph-lines",
    "life": {
     "A": "f/8",
@@ -151,7 +158,8 @@
    "cities": [
     "Marrakesh",
     "Toubkal"
-   ]
+   ],
+   "lesson": "st-lines"
   },
   {
    "id": "reflection",
@@ -160,7 +168,7 @@
    "opinion": false,
    "why": "Why: a reflection adds a second scene, and a low camera shows more of it. Check: the person and their reflection are both on the screen and sharp.",
    "watch": "Your own shadow or reflection sneaks in. Step aside and look at the four edges again.",
-   "do": "Seat: find a window reflection. Field: five frames, two with a person and a reflection. Trip: wet stone, Essaouira port puddles.",
+   "do": "On the plane: find a window reflection. On the street: five frames, two with a person and a reflection. In Morocco: wet stone, Essaouira port puddles.",
    "trip": "wet stone, Essaouira port puddles.",
    "photo": "ph-reflection",
    "life": {
@@ -172,7 +180,8 @@
    },
    "cities": [
     "Essaouira"
-   ]
+   ],
+   "lesson": "st-reflection"
   },
   {
    "id": "contrast",
@@ -181,13 +190,14 @@
    "opinion": false,
    "why": "",
    "watch": "",
-   "do": "Find three pairs in the cabin without standing up. Field pass: three pairs in one day; both things sharp (bingo 18). Trip: blue door and an orange sack in Essaouira (bingo 2).",
+   "do": "On the plane: find three pairs in the cabin without standing up. On the street: three pairs in one day, both things sharp (bingo square 18). In Morocco: a blue door and an orange sack in Essaouira (bingo square 2).",
    "trip": "blue door and an orange sack in Essaouira (bingo 2).",
    "photo": "",
    "life": null,
    "cities": [
     "Essaouira"
-   ]
+   ],
+   "lesson": "st-contrast"
   },
   {
    "id": "gesture",
@@ -196,8 +206,8 @@
    "opinion": false,
    "why": "Why: a hand at its peak says more than a face.",
    "watch": "The hand has gone before you press. Press a little early. A seller at work: ask first.",
-   "do": "Watch hands: pouring tea, counting coins. Seat: watch a hand in the cabin and say when it peaks. Press a little early, because you react more slowly than the camera. Check: the hand is mid-move. Pass: five frames, two at the peak. Trip: a tea pourer or leather worker in a Marrakesh souk, after a yes (challenge 7).",
-   "trip": "a tea pourer or leather worker in a Marrakesh souk, after a yes (challenge 7).",
+   "do": "Watch hands: pouring tea, counting coins. On the plane: watch a hand in the cabin and say when it peaks. Press a little early, because you react more slowly than the camera. You pass with five frames, two at the peak. In Morocco: a tea pourer or leather worker in a Marrakesh souk, after a yes (mission 7).",
+   "trip": "a tea pourer or leather worker in a Marrakesh souk, after a yes (mission 7).",
    "photo": "ph-gesture",
    "life": {
     "A": "f/8",
@@ -208,7 +218,8 @@
    },
    "cities": [
     "Marrakesh"
-   ]
+   ],
+   "lesson": "st-gesture"
   },
   {
    "id": "discreet",
@@ -221,7 +232,8 @@
    "trip": "",
    "photo": "",
    "life": null,
-   "cities": []
+   "cities": [],
+   "lesson": "st-discreet"
   },
   {
    "id": "asking",
@@ -234,7 +246,8 @@
    "trip": "",
    "photo": "",
    "life": null,
-   "cities": []
+   "cities": [],
+   "lesson": "st-pe-phrases"
   },
   {
    "id": "read-medina",
@@ -249,7 +262,7 @@
    ],
    "why": "",
    "watch": "",
-   "do": "Seat: set this strip. Then stand where the lane leads to the arch. Wait until the person is clear of the lamp posts. Field. Five frames of one sunlit lane, a different person each time. Pass: two frames where nobody touches a wall or pole.",
+   "do": "Set the settings above. Then stand where the lane leads to the arch, and wait until the person is clear of the lamp posts. On the street: five frames of one sunlit lane, a different person each time. You pass with two frames where nobody touches a wall or pole.",
    "do_title": "Try next time: strong sun",
    "trip": "",
    "photo": "ph-medina-sun",
@@ -262,7 +275,8 @@
    },
    "cities": [
     "Marrakesh"
-   ]
+   ],
+   "lesson": "st-read-medina"
   },
   {
    "id": "read-night",
@@ -277,7 +291,7 @@
    ],
    "why": "",
    "watch": "",
-   "do": "Seat: set this strip. Then half-press on the bright counter, then wait for someone to cross it. Field. Ten frames of people crossing a lit stall. Pass: three with a whole figure against the bright part. Ask before any close portrait.",
+   "do": "Set the settings above. Then half-press on the bright counter and wait for someone to cross it. On the street: ten frames of people crossing a lit stall. You pass with three where a whole figure stands against the bright part. Ask before any close portrait.",
    "do_title": "Try next time: dark, people moving",
    "trip": "",
    "photo": "ph-jemaa-night",
@@ -290,7 +304,8 @@
    },
    "cities": [
     "Marrakesh"
-   ]
+   ],
+   "lesson": "st-read-night"
   },
   {
    "id": "read-snow",
@@ -305,7 +320,7 @@
    ],
    "why": "",
    "watch": "",
-   "do": "Seat: set this strip. Snow looks grey? Add plus on the dial. Field. One snow scene at 0 and at +2/3. Pass: the snow looks white and the rocks keep detail.",
+   "do": "Set the settings above. Snow looks grey? Add plus on the dial. On the street: one snow scene at 0 and at +2/3. You pass when the snow looks white and the rocks keep detail.",
    "do_title": "Try next time: snow",
    "trip": "",
    "photo": "ph-toubkal-snow",
@@ -318,7 +333,8 @@
    },
    "cities": [
     "Toubkal"
-   ]
+   ],
+   "lesson": "st-read-snow"
   }
  ],
  "five_days": [

@@ -1,14 +1,14 @@
 {
  "intro": {
-  "title": "One card a day, one theme, ten minutes at night",
+  "title": "One mission a day, one theme, ten minutes at night",
   "steps": [
-   "Morning. Pick the card for where you are: Essaouira 1 to 3, Marrakesh 4 to 9, Toubkal 10 to 12. Set its A, L, I, F, E row.",
+   "Morning. Pick the mission for where you are: Essaouira 1 to 3, Marrakesh 4 to 9, Toubkal 10 to 12. Set its five letters.",
    "Walk. Follow the one rule; ignore other photos.",
    "Evening. Ten minutes: tick the tracker, keep three photos, pick one for your series."
   ],
   "key": "One rule, one walk, three keepers.",
-  "line": "One theme for the whole trip: add a photo whenever a card allows, up to nine or twelve. Bingo runs all trip: tick a square when you spot it.",
-  "try": "One drill before each card (a to e first). Short trip: cards 1, 4, 7, 10 only."
+  "line": "One theme for the whole trip: add a photo whenever a mission allows, up to nine or twelve. Bingo runs all trip: tick a square when you spot it.",
+  "try": "One eye drill before each mission (a to e first). Short trip: missions 1, 4, 7 and 10 only."
  },
  "missions": [
   {
@@ -83,7 +83,7 @@
     "E": "-1 or lower"
    },
    "goal": "dark figures on bright sky.",
-   "rules": "ramparts or beach, dial -1 or lower (the Strong sun row says 0; this is the exception). Legs apart.",
+   "rules": "ramparts or beach, dial -1 or lower (strong sun is normally 0; this is the exception). Legs apart.",
    "pass": "two clean outlines.",
    "stretch": "One outline with a gesture at its peak: bingo 5 (A silhouette) and 21 (A gesture at its peak) in one frame.",
    "stretch_ref": {
@@ -249,7 +249,7 @@
     "E": "0"
    },
    "goal": "a day like film.",
-   "rules": "36 frames, one look (C4, black and white; exposure per row), no reviewing until evening; delete at once only if someone minds. 36 is the limit.",
+   "rules": "36 frames, one look (C4, black and white; the dial as usual for the light), no reviewing until evening; delete at once only if someone minds. 36 is the limit.",
    "pass": "36 frames, five keepers.",
    "stretch": "That evening, pick the photo of the day from the roll and write one sentence on why.",
    "stretch_ref": {
