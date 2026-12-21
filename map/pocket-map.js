@@ -844,12 +844,12 @@
   MapView.prototype.addPlaceMarkers = function () {
     var self = this;
     (this.markers.places || []).forEach(function (mk) { mk.remove(); });
-    this.markers.places = places.map(function (p) {
+    this.markers.places = places.map(function (p) { // Toubkal is close below Marrakesh: one label under its point, one above
       var n = missions.filter(function (m) { return m.placeId === p.id; }).length;
       var btn = h('button', { type: 'button', class: 'pm-place', onclick: function (e) { e.stopPropagation(); self.show(p.id); } }, [
         h('b', { text: p.name }), n ? h('span', { text: n + (n === 1 ? ' mission' : ' missions') }) : null
       ]);
-      return new maplibregl.Marker({ element: btn, anchor: 'center' }).setLngLat(p.center).addTo(self.map);
+      return new maplibregl.Marker({ element: btn, anchor: p.id === 'toubkal' ? 'top' : p.id === 'marrakesh' ? 'bottom' : 'center' }).setLngLat(p.center).addTo(self.map);
     });
   };
 

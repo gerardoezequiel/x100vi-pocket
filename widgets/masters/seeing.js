@@ -70,7 +70,7 @@
       tint: function (c) { parts.forEach(function (p) { p.setAttribute('fill', c); }); } };
   }
   /* overlay marks: white line with a dark edge, numbered like the list under the picture */
-  function line(d, dash) { return v('g', null, [path(d, 'none', { stroke: '#000', 'stroke-opacity': 0.55, 'stroke-width': 5, 'stroke-linecap': 'round' }), path(d, 'none', { stroke: '#FFFDFA', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-dasharray': dash || null })]); }
+  function line(d, dash) { return v('g', null, [path(d, 'none', { stroke: '#000', 'stroke-opacity': 0.55, 'stroke-width': 4.5, 'stroke-linecap': 'round' }), path(d, 'none', { stroke: '#F3EFE6', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-dasharray': dash || null })]); }
   function num(n, x, y) { return v('g', null, [circ(x, y, 11, '#FFFDFA', { stroke: '#000', 'stroke-opacity': 0.5 }), v('text', { x: x, y: y + 5, 'text-anchor': 'middle', class: 'w-ms-n', text: String(n) })]); }
   function ring(x, y, r) { return line('M' + (x - r) + ' ' + y + ' A' + r + ' ' + r + ' 0 1 0 ' + (x + r) + ' ' + y + ' A' + r + ' ' + r + ' 0 1 0 ' + (x - r) + ' ' + y + ' Z'); }
   M.kit = { h: h, v: v, rect: rect, path: path, circ: circ, set: set, at: at, fig: fig, jointed: jointed, line: line, num: num, ring: ring, lerp: lerp, clamp: clamp, mix: mix, P: P, F: F, store: store };
@@ -87,7 +87,7 @@
       return { els: [v('defs', null, [clip]), rect(0, 0, 360, 240, '#3A332C'), rect(0, 196, 360, 44, '#2C2621'), path('M34 196 V112 Q34 88 58 88 Q82 88 82 112 V196 Z', '#2A241F'), rect(278, 92, 46, 60, '#2A241F'), path('M301 92 V152 M278 122 H324', 'none', { stroke: '#3A332C', 'stroke-width': 3 }),
           path('M150 0 L252 0 L212 196 L110 196 Z', '#D9BC82'), path('M110 196 L212 196 L236 240 L88 240 Z', P.sun), path('M0 0 H360 V14 H0 Z', '#1C1815'), dark, v('g', { 'clip-path': 'url(#' + id + ')' }, [sh, lit])],
         draw: function (q) { var x = me.x(q[0]); at(dark, x, 216, 0.98); at(lit, x, 216, 0.98); at(sh, x, 216, 1); },
-        marks: function (q) { return [line('M150 2 L252 2 L212 196 L236 238 L88 238 L110 196 Z', '6 6'), num(1, 226, 40), num(2, me.x(q[0]) + 28, 122), num(3, 312, 178)]; } };
+        marks: function (q) { return [line('M150 2 L252 2 L212 196 L236 238 L88 238 L110 196 Z', '4 4'), num(1, 226, 40), num(2, me.x(q[0]) + 28, 122), num(3, 312, 178)]; } };
     },
     judge: function (q) { var x = this.x(q[0]); return x < 140 ? [0, 'Too early. The face is still in the shade.'] : x > 206 ? [0, 'Too late. The light is behind them now.'] : [1, 'Kept. The light chose your subject.']; },
     why: ['The eye goes to the brightest shape first.', 'The person is inside that shape, so they are seen first.', 'The shade hides everything you do not need.']
@@ -123,7 +123,7 @@
       var me = this, wall = path('M-900 -900 H900 V900 H-900 Z M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90 Z', '#1B1714', { 'fill-rule': 'evenodd' }), rim = path('M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90', 'none', { stroke: '#4A3E33', 'stroke-width': 5 });
       var a = v('g', null, [wall, rim]), who = fig('walk', P.dark), yard = v('g', null, [rect(-400, -260, 800, 330, '#E6CF9C'), rect(-400, 62, 800, 200, '#F2E2BA'), rect(-128, -40, 44, 102, '#C9AC74'), rect(92, -40, 44, 102, '#C9AC74'), rect(-26, -14, 52, 30, '#C9AC74')]);
       return { els: [yard, who, a], draw: function (q) { var s = me.s(q[0]); at(a, 180, 142, s); at(yard, 180, 142, 0.6 + 0.4 * s); at(who, me.x(q[1], s), 142 + 74 * (0.6 + 0.4 * s), 0.86 * (0.6 + 0.4 * s)); },
-        marks: function (q) { var s = me.s(q[0]), w = 74 * s, t = 142 - 112 * s, k = 142 - 34 * s, x = me.x(q[1], s); return [line('M' + (180 - w) + ' 238 V' + k + ' Q' + (180 - w) + ' ' + (142 - 104 * s) + ' 180 ' + t + ' Q' + (180 + w) + ' ' + (142 - 104 * s) + ' ' + (180 + w) + ' ' + k + ' V238', '6 6'), num(1, 180 + w, k), num(2, x + 24, 142), num(3, 34, 150)]; } };
+        marks: function (q) { var s = me.s(q[0]), w = 74 * s, t = 142 - 112 * s, k = 142 - 34 * s, x = me.x(q[1], s); return [line('M' + (180 - w) + ' 238 V' + k + ' Q' + (180 - w) + ' ' + (142 - 104 * s) + ' 180 ' + t + ' Q' + (180 + w) + ' ' + (142 - 104 * s) + ' ' + (180 + w) + ' ' + k + ' V238', '4 4'), num(1, 180 + w, k), num(2, x + 24, 142), num(3, 34, 150)]; } };
     },
     judge: function (q) {
       var s = this.s(q[0]), x = this.x(q[1], s), half = 74 * s;
@@ -153,7 +153,7 @@
           [[34, 42], [50, 64], [80, 108]].forEach(function (z) { g.appendChild(quad(-3, -1.5, 0.7, z[0], z[1], c, '#5E3A28')); g.appendChild(quad(3, -1.5, 0.7, z[0], z[1], c, '#472B1F')); });
           [-3, 3].forEach(function (X) { g.appendChild(path('M180 96 L' + pt(X, 1.25, 400, c), 'none', { stroke: '#E9D9B4', 'stroke-width': 2.5 })); });
           at(who, 180 + (0.6 - c) * 58, 96 + 1.5 * 58, 1);
-        }, marks: function (q) { return [line('M8 236 L172 104 M352 236 L188 104 M4 22 L166 90 M356 34 L196 90', '6 6'), num(1, 60, 194), num(2, 212, 118), num(3, 300, 60)]; } };
+        }, marks: function (q) { return [line('M8 236 L172 104 M352 236 L188 104 M4 22 L166 90 M356 34 L196 90', '4 4'), num(1, 60, 194), num(2, 212, 118), num(3, 300, 60)]; } };
     },
     judge: function (q) { var x = 180 + (0.6 - this.c(q[0])) * 58; return Math.abs(x - 180) < 12 ? [1, 'Kept. Every line now ends on a person.'] : [0, x > 180 ? 'The lines end in an empty street. Keep going right.' : 'You stepped past. The lines miss the person on the other side.']; },
     why: ['Paving and walls pull the eye along.', 'The person stands where the lines meet, so the eye arrives and stays.', 'You moved, not the person: one step changes where lines end.']
@@ -229,7 +229,7 @@
       function world(k) { return [rect(0, 0, 360, 132, k ? '#A9BBC2' : P.sky), path('M56 132 V40 H92 V132 Z M50 40 H98 V32 H50 Z M64 32 V14 H84 V32 Z M70 14 L74 4 L78 14 Z', k ? '#7F6146' : '#9C7754'), rect(112, 92, 248, 40, k ? '#A68A62' : '#C9AC7C'), at(fig('brolly', k ? '#2B2622' : P.dark), 214, 132, 0.84)]; }
       return { els: [v('defs', null, [clip])].concat(world(0), [rect(0, 131, 360, 109, '#A79878'), v('g', { 'clip-path': 'url(#' + id + ')' }, [v('g', { transform: 'translate(0 264) scale(1 -1)' }, world(1)), rect(0, 132, 360, 108, '#22303A', { opacity: 0.16 })]), rim]),
         draw: function (q) { var t = q[0], a = { cx: lerp(206, 190, t).toFixed(1), cy: lerp(160, 184, t).toFixed(1), rx: lerp(34, 176, t).toFixed(1), ry: lerp(9, 54, t).toFixed(1) }; set(el, a); set(rim, a); },
-        marks: function (q) { return [line('M8 132 H352', '6 6'), num(1, 300, 132), num(2, 250, 88), num(3, 252, 190)]; } };
+        marks: function (q) { return [line('M8 132 H352', '4 4'), num(1, 300, 132), num(2, 250, 88), num(3, 252, 190)]; } };
     },
     judge: function (q) { return q[0] < 0.4 ? [0, 'Only shoes and paving in the water. Bend your knees.'] : q[0] < 0.8 ? [0, 'Half a person. Lower still: hold the camera just above the water.'] : [1, 'Kept. Two worlds, one frame.']; },
     why: ['The line between the two worlds is level.', 'The real person is whole.', 'The person in the water is whole too. Turn the photo upside down and it still works.']
@@ -263,7 +263,7 @@
       var me = this, bike = fig('bike', P.night), bird = fig('bird', '#D9CDB4'), man = at(fig('stand', '#171411'), 44, 214, 0.92);
       return { els: [rect(0, 0, 360, 240, '#4B4138'), rect(0, 208, 360, 32, '#2B2520'), path('M0 40 H360 M0 84 H360 M0 128 H360 M0 172 H360', 'none', { stroke: '#433A32', 'stroke-width': 2 }), circ(236, 142, 74, '#EBD7A8'), rect(162, 208, 148, 14, '#C9B27F'), man, bike, bird],
         draw: function (q) { at(bike, me.x(q[0]), 210, 1.12); at(bird, lerp(420, 60, q[0] / 0.8), lerp(24, 74, q[0]), 1.15, true); },
-        marks: function (q) { return [ring(236, 142, 78), line('M50 118 L112 72 L204 104', '6 6'), num(1, 306, 84), num(2, 112, 34), num(3, 80, 176)]; } };
+        marks: function (q) { return [ring(236, 142, 78), line('M50 118 L112 72 L204 104', '4 4'), num(1, 306, 84), num(2, 112, 34), num(3, 80, 176)]; } };
     },
     judge: function (q) { var x = this.x(q[0]); return x < 218 ? [0, x > 196 ? 'A hair early. You saw it, but the wheel still cuts the circle.' : 'Too early. The parts have not met.'] : x > 254 ? [0, x < 276 ? 'A hair late. Press just before you see it, not when you see it.' : 'Too late. The cyclist has left the circle.'] : [1, 'Kept. Everything meets once, then it is gone.']; },
     why: ['The cyclist is whole inside the circle.', 'The bird fills the empty corner at the same instant.', 'The standing man was there all along. He gives the scale and the waiting.']
@@ -277,7 +277,7 @@
     build: function () {
       var me = this, near = fig('stand', '#17130F'), mid = fig('hood', P.red), far = fig('walk', '#6B5B48'), bg = v('g', null, [rect(-60, 0, 170, 168, '#C2A272'), rect(110, 0, 34, 168, '#D8BE8E'), rect(262, 0, 180, 168, '#A98A5E'), rect(144, 0, 118, 168, '#EAD9B2'), path('M144 40 H262 V60 H144 Z', '#C98B4B'), rect(20, 92, 40, 76, '#7E6440'), rect(300, 84, 44, 84, '#735936')]);
       return { els: [rect(0, 0, 360, 240, '#D9C49A'), bg, far, mid, near], draw: function (q) { var k = me.k(q[0]); set(bg, { transform: 'translate(' + (-10 * k).toFixed(1) + ' 0)' }); at(near, me.n(k), 262, 1.95); at(mid, me.m(k), 206, 1.08); at(far, me.f(k), 178, 0.56); },
-        marks: function (q) { var k = me.k(q[0]), n = me.n(k), m = me.m(k), f = me.f(k); return [line('M' + n + ' 84 L' + m + ' 118 L' + f + ' 128', '6 6'), num(1, n, 170), num(2, m, 164), num(3, f + 24, 150)]; } };
+        marks: function (q) { var k = me.k(q[0]), n = me.n(k), m = me.m(k), f = me.f(k); return [line('M' + n + ' 84 L' + m + ' 118 L' + f + ' 128', '4 4'), num(1, n, 170), num(2, m, 164), num(3, f + 24, 150)]; } };
     },
     judge: function (q) {
       var k = this.k(q[0]), n = this.n(k), m = this.m(k), f = this.f(k);
@@ -301,7 +301,7 @@
       var ln = 'M14 0 Q40 -28 88 -30 M14 8 Q44 -10 82 -10 M14 14 Q40 4 64 6';
       function w(sx) { return v('g', { transform: 'translate(' + (190 + sx * 12) + ' 122) scale(' + sx + ' 1)' }, [path(wing, '#F1EBDD'), path(ln, 'none', { stroke: '#BFC7BE', 'stroke-width': 3, 'stroke-linecap': 'round' })]); }
       return { els: [rect(0, 0, 360, 240, '#7E9A92'), rect(0, 208, 360, 32, '#B7AC98'), rect(0, 204, 360, 5, '#5F776F'), w(1), w(-1), man], draw: function (q) { at(man, me.x(q[0]), 226, 1.32); },
-        marks: function (q) { return [line('M84 84 Q190 40 296 84', '6 6'), num(1, 84, 112), num(2, 190, 168), num(3, 190, 58)]; } };
+        marks: function (q) { return [line('M84 84 Q190 40 296 84', '4 4'), num(1, 84, 112), num(2, 190, 168), num(3, 190, 58)]; } };
     },
     judge: function (q) { var x = this.x(q[0]); return x < 176 ? [0, x > 150 ? 'So close. One wing only: he looks as if he drags it.' : 'A man and a mural. Two photos, not one.'] : x > 204 ? [0, 'Past it. The wings are on their own again.'] : [1, 'Kept. Now it is a story: an angel doing the shopping.']; },
     why: ['One thing says: free, light, magic.', 'The other says: tired, heavy, Tuesday.', 'They touch in one frame, and the viewer makes the joke. Never explain it.']
@@ -330,10 +330,15 @@
     return { svg: svg, draw: function (q) { cur = q; b.draw(q); }, marks: function (on) { over.textContent = ''; if (on) b.marks(cur).forEach(function (m) { over.appendChild(m); }); svg.classList.toggle('is-marked', !!on); } };
   }
   M.stage = stage;
+  /* the camera's bright frame lines: corner ticks and the focus square, shared with the stories and the Journal */
+  function finder() {
+    var d = 'M22 28 V14 H36 M324 14 H338 V28 M338 212 V226 H324 M36 226 H22 V212 M173 113 H187 V127 H173 Z';
+    return v('g', { class: 'w-ms-finder' }, [path(d, 'none', { stroke: '#000', 'stroke-opacity': 0.4, 'stroke-width': 4 }), path(d, 'none', { stroke: '#F3EFE6', 'stroke-opacity': 0.9, 'stroke-width': 1.7 })]);
+  }
   function snap(svg) { /* a still copy for the contact sheet, with its own ids */
     var c = svg.cloneNode(true), n = '-c' + (++uid);
     c.querySelectorAll('[id]').forEach(function (e) { e.id += n; }); c.querySelectorAll('[clip-path]').forEach(function (e) { e.setAttribute('clip-path', e.getAttribute('clip-path').replace(')', n + ')')); });
-    var o = c.querySelector('.w-ms-over'); if (o) o.remove(); c.removeAttribute('role'); c.removeAttribute('aria-label'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('class', 'w-ms-svg'); return c;
+    c.querySelectorAll('.w-ms-over, .w-ms-finder').forEach(function (o) { o.remove(); }); c.removeAttribute('role'); c.removeAttribute('aria-label'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('class', 'w-ms-svg'); return c;
   }
 
   /* ================= shared blocks: the real picture, and the exercise outside ================= */
@@ -341,7 +346,7 @@
     if (!list || !list.length) return null;
     return h('section', { class: 'w-ms-look' }, [h('h3', { class: 'w-ms-h', text: list.length > 1 ? 'See the real pictures' : 'See the real picture' }),
       h('ul', { class: 'w-ms-links' }, list.map(function (l) {
-        return h('li', null, [h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, [h('b', { text: l.by }), h('span', { text: l.title + (l.year ? ', ' + l.year : '') }), h('small', { text: l.where + '. Opens their page, needs internet.' })]), l.note ? h('p', { class: 'w-ms-note', text: l.note }) : null]);
+        return h('li', null, [h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, [h('b', { text: l.by }), h('span', { text: l.title + (l.year ? ', ' + l.year : '') }), h('small', { text: l.where + '. Opens on the web, needs a connection.' })]), l.note ? h('p', { class: 'w-ms-note', text: l.note }) : null]);
       }))]);
   }
   var MANNERS = 'In Morocco: ask before any close photo of a person, never children, a no is final, no police, military sites or palaces, camera down at prayer.';
@@ -365,7 +370,9 @@
   /* ================= mastersSeeing ================= */
   W.mastersSeeing = { mount: function (el, o) {
     o = o || {}; var sc = S[o.scene]; if (!sc) throw new Error('masters: no scene ' + o.scene);
-    var q = sc.controls.map(function (c) { return c.start; }), st = stage(sc), kept = false, shots = 0, raf = 0, timer = 0, dead = false;
+    var q = sc.controls.map(function (c) { return c.start; }), st = stage(sc), kept = false, shots = 0, keeps = 0, raf = 0, timer = 0, dead = false;
+    st.svg.insertBefore(finder(), st.svg.querySelector('.w-ms-over'));
+    var tally = h('p', { class: 'w-ms-tally' }, [h('span', { text: 'Taken ' }), h('b', { text: '0' }), h('span', { text: 'Kept ' }), h('b', { text: '0' })]);
     var frame = h('div', { class: 'w-ms-frame' }, [st.svg]), say = h('p', { class: 'w-ms-say', role: 'status', 'aria-live': 'polite', text: '' });
     var press = h('button', { type: 'button', class: 'w-ms-press', text: 'Take the photo' }), sheet = h('ol', { class: 'w-ms-sheet', 'aria-label': 'Your contact sheet' }), why = h('div', { class: 'w-ms-why' }); why.hidden = true; sheet.hidden = true;
     var inputs = sc.controls.map(function (c, i) {
@@ -389,14 +396,14 @@
     }
     function clean() { st.marks(false); }
     press.addEventListener('click', function () {
-      stop(); inputs.forEach(function (a) { a.txt(); }); var r = sc.judge(q); shots++;
+      stop(); inputs.forEach(function (a) { a.txt(); }); var r = sc.judge(q); shots++; if (r[0]) keeps++; tally.children[1].textContent = shots; tally.children[3].textContent = keeps;
       frame.classList.add('is-shut'); clearTimeout(timer); timer = setTimeout(function () { frame.classList.remove('is-shut'); }, 90);
       sheet.hidden = false; var li = h('li', { class: r[0] ? 'ok' : 'no' }, [snap(st.svg), h('span', { text: r[0] ? 'Keep' : 'No' })]); sheet.appendChild(li); while (sheet.children.length > 4) sheet.removeChild(sheet.firstChild);
       say.textContent = r[1]; say.className = 'w-ms-say ' + (r[0] ? 'ok' : 'no');
       if (r[0]) { st.marks(true); why.hidden = false; if (!kept) { kept = true; press.textContent = 'Take another'; if (typeof o.onDone === 'function') { try { o.onDone({ correct: true }); } catch (e) { /* host */ } } } }
     });
     fill(why, null, [h('h3', { class: 'w-ms-h', text: 'Why it works' }), h('ol', { class: 'w-ms-whyl' }, sc.why.map(function (t) { return h('li', { text: t }); }))]);
-    var root = h('div', { class: 'w-ms' }, [h('p', { class: 'w-ms-task', text: o.task || sc.task }), frame].concat(inputs.map(function (a) { return a.row; }), [press, say, sheet, why, looks(o.look), field(o.field, o.id || o.scene)]));
+    var root = h('div', { class: 'w-ms' }, [h('p', { class: 'w-ms-task', text: o.task || sc.task }), frame, tally].concat(inputs.map(function (a) { return a.row; }), [press, say, sheet, why, looks(o.look), field(o.field, o.id || o.scene)]));
     el.appendChild(root); st.draw(q); inputs.forEach(function (a) { a.txt(); });
     return { destroy: function () { dead = true; stop(); clearTimeout(timer); if (root.parentNode) root.parentNode.removeChild(root); } };
   } };

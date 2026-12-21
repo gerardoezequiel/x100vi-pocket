@@ -395,10 +395,10 @@ main:has(> #another) .card > .strip { margin: 12px 0 16px; }
 #light time, p.light time, p.light .v { color: var(--ink); font-weight: 700; }
 
 /* ---- 2a. Learn hub: a heading per level (Start, Confident, Expert) with a meta line and a frame counter of its chapters */
-h2.lvl { margin: 40px 0 4px; }
-p.lvl-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 12px; min-height: 28px; color: var(--mute); font-size: 16px; font-variant-numeric: lining-nums tabular-nums; }
-p.lvl-meta progress.segs { flex: none; width: 96px; height: 6px; }
-p.lvl-meta + details.chap { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+h2.lvl { margin: 0; }
+.lvl-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 12px; min-height: 28px; color: var(--mute); font-size: 16px; font-variant-numeric: lining-nums tabular-nums; }
+.lvl-meta progress.segs { flex: none; width: 96px; height: 6px; }
+details.lvls > summary + details.chap { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
 
 /* ---- 2b. chapter badge, small: earned = 28 px inverted plate (ink ground, body-black line mark); not yet = 1 px --line outline. No colour. */
 .bdg {
@@ -637,3 +637,13 @@ html .w-set-t.s { font-size: 16px; }
 html .w-ms-n { font-size: 16px; }
 html .pm-place span, html .pm-count { font-size: 16px; }
 html .pm-pin span { font-size: 16px; }
+
+/* ================================================================ owner, sprint of 21 Dec (from the critic's SPRINT list): keep when merging */
+/* Learn: each level is one closed group; the group with the next lesson is open */
+details.lvls { margin: 0; padding: 0; box-shadow: inset 0 -1px 0 var(--hair); }
+details.lvls[open] { padding-bottom: 16px; box-shadow: none; }
+details.lvls > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 9px; column-gap: 16px; align-items: center; min-height: 88px; padding: 16px 2px; }
+details.lvls > summary::-webkit-details-marker { display: none; }
+details.lvls > summary::after { content: ""; grid-column: 2; grid-row: 1 / span 2; width: 9px; height: 9px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details.lvls[open] > summary::after { transform: rotate(-135deg); }
+details.lvls > summary .lvl-meta { margin: 4px 0 0; }

@@ -83,7 +83,8 @@
     p += Object.keys(t.dv).length * (D.derive ? D.derive.points : 0);
     return p;
   }
-  const scoreLine = () => { const s = streak(); return `<span class="pill">${points()} points</span> <span class="pill">${s} day${s === 1 ? '' : 's'} streak</span>`; };
+  const scoreLine = () => { const s = streak(); if (!points() && !s) return ''; return `<span class="pill">${points()} points</span> <span class="pill">${s} day${s === 1 ? '' : 's'} streak</span>`; };
+  const scoreRow = () => { const t = scoreLine(); return t ? `<p class="scores">${t}</p>` : ''; }; // nothing before the first thing is done
 
   // ------------------------------------------------------------ Today
   const cityMissions = (city) => D.missions.missions.filter((c) => c.city === city);
@@ -166,7 +167,7 @@
     const look = c ? lookBySlot(slotOf(c.life.L)) : null, pic = (D.photos.city_photo || {})[city];
     view.innerHTML = `
       <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
-      ${points() || streak() ? `<p class="scores">${scoreLine()}</p>` : ''}
+      ${scoreRow()}
       ${firstDay()}
       <div class="seg" role="group" aria-label="Where are you today?">
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
@@ -232,7 +233,7 @@
   function renderPick() {
     const p = store.get('pick', {});
     const q = (key, title, opts) => `<h2>${title}</h2><div class="choices" role="group" aria-label="${esc(title)}">${opts.map(([v, l]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${p[key] === v}">${esc(l)}</button>`).join('')}</div>`;
-    let html = '<h1>Pick the settings</h1><p class="mute">Three taps: light, movement, people.</p>';
+    let html = '<h1>Pick the settings</h1>';
     html += q('light', '1. What is the light?', LIGHT);
     if (p.light) html += q('move', '2. How do people move?', MOVE);
     if (p.light && p.move) html += q('people', '3. Who is in the photo?', PEOPLE);
@@ -370,7 +371,7 @@
         <p class="note">Points: ${POINTS.bingo} a square, ${POINTS.line} a line.</p>`;
     }
     view.innerHTML = `${back('#/today', 'Today')}<h1>Trip missions</h1>
-      <p class="scores">${scoreLine()}</p>
+      ${scoreRow()}
       ${bar('Missions', Object.keys(t.ch).length, M.missions.length)}${bar('Eye drills', Object.keys(t.dr).length, M.eye_drills.length)}${bar('Bingo squares', nB, M.bingo.filter((b) => !b.free).length)}
       <div class="seg" role="group" aria-label="Show">
         ${[['ch', 'Missions'], ['dr', 'Drills'], ['bingo', 'Bingo']].map(([k, l]) => `<button type="button" data-trip="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}
@@ -559,7 +560,7 @@
   const storyList = () => (D.meta.stories ? STORIES : []);
   function storyRows() {
     let seen = {}; try { seen = JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { /* none yet */ }
-    return storyList().length ? `<h2>Stories</h2><p class="mute">Scroll with your thumb and the picture moves.</p>
+    return storyList().length ? `<h2>Stories</h2>
       <ul class="looklist stories">${STORIES.map((x) => `<li><a href="#/story/${x.id}"><img src="stories/img/still-${x.id}.webp" alt="" width="112" height="75" loading="lazy">
         <span>${seen[x.id] ? '<span class="donemark">Done</span> ' : ''}<b>${esc(x.title)}</b><br><span class="mute">${esc(x.line)} ${x.minutes}\u00a0min.</span></span></a></li>`).join('')}</ul>` : '';
   }
@@ -601,11 +602,15 @@
   const lessonIdea = (l) => (l.legacy ? (l.raw.key || l.raw.quick || '') : (l.raw.idea || ''));
   const chapterDone = (c) => c.lessons.every((l) => isDone(l.id));
   const BMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>';
-  // A heading where the level changes, with how many of its chapters are done
-  function levelHead(c, i, all) {
-    if (i && all[i - 1].lo === c.lo) return '';
-    const mine = all.filter((x) => x.lo === c.lo), n = mine.filter(chapterDone).length, t = `${n} of ${mine.length} chapters done`;
-    return `<h2 class="lvl">${esc(levelName(c.lo))}</h2><p class="lvl-meta"><span>${t}</span><progress class="segs n${mine.length}" max="${mine.length}" value="${n}" aria-label="${t}"></progress></p>`;
+  // The course by level, with how many of its chapters are done
+  function levelGroups(nx) { // one closed group for each level; the one with the next lesson is open, and in it that chapter
+    const open = (c) => !!nx && c.lessons.indexOf(nx) >= 0, groups = [];
+    COURSE.chapters.forEach((c) => { const g = groups[groups.length - 1]; if (g && g[0].lo === c.lo) g.push(c); else groups.push([c]); });
+    return groups.map((g) => {
+      const n = g.filter(chapterDone).length, t = `${n} of ${g.length} chapters done`;
+      return `<details class="lvls"${g.some(open) ? ' open' : ''}><summary><h2 class="lvl">${esc(levelName(g[0].lo))}</h2><span class="lvl-meta"><span>${t}</span><progress class="segs n${g.length}" max="${g.length}" value="${n}" aria-label="${t}"></progress></span></summary>
+        ${g.map((c) => chapterBlock(c, open(c))).join('')}</details>`;
+    }).join('');
   }
   function chapterBlock(c, open) { // the badge is worked out from the ticks each time, so undoing a lesson takes it back
     const n = c.lessons.filter((l) => isDone(l.id)).length, on = n === c.lessons.length, b = c.badge;
@@ -621,15 +626,15 @@
     const lvl = nx ? nx.level : 3;
     const nextCard = nx
       ? `<section class="next" aria-labelledby="next-t"><h2 id="next-t">${esc(nx.title)}</h2>
-          <p class="mute">Next lesson. ${esc(nx.chapterTitle)}. ${esc(levelName(nx.level))}${nx.minutes ? `. ${esc(nx.minutes)} min` : ''}</p>
+          <p class="mute">Next lesson${nx.minutes ? `, ${esc(nx.minutes)} min` : ''}</p>
           ${lessonIdea(nx) ? `<p class="idea-sm">${esc(lessonIdea(nx))}</p>` : ''}
           <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start the first lesson'}</a></section>`
       : '<section class="next"><h2>All lessons done</h2><p>Open any chapter below to go again. Cards keep the facts fresh.</p></section>';
-    learnShell('hub', `<p class="scores">${scoreLine()}</p>
+    learnShell('hub', `${scoreRow()}
       <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.${done || points() ? ' <a href="#/journey">Your journey, day by day</a>' : ''}</p>
       ${nextCard}
       ${storyRows()}
-      ${COURSE.chapters.map((c, i, all) => levelHead(c, i, all) + chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
+      ${levelGroups(nx)}
       <h2>Practise</h2>
       <ul class="links">
         <li><a href="#/learn/cards"><span>Cards<br><small class="mute">${dueCards().length ? `${dueCards().length} due today` : 'Questions that come back until you know them'}</small></span></a></li>
@@ -651,8 +656,8 @@
     return null;
   }
   function renderJourney() {
-    view.innerHTML = `${back('#/learn', 'Learn')}<h1>Your journey</h1><p class="mute">What you learned and did, day by day. Kept on this phone.</p><p class="scores">${scoreLine()}</p><div id="jy"></div>
-      ${D.meta.journal ? '<ul class="links mt"><li><a href="#/journal"><span>Journal<br><small class="mute">Your photos, sounds and words of the same days</small></span></a></li></ul>' : ''}`;
+    view.innerHTML = `${back('#/journal', 'Journal')}<h1>Your journey</h1>${scoreRow()}<div id="jy"></div>
+      ${D.meta.journal ? '<ul class="links mt"><li><a href="#/journal"><span>Journal</span></a></li></ul>' : ''}`;
     const host = $('#jy'), none = () => { host.innerHTML = `<section class="card"><h2>Nothing yet</h2><p>Finish a lesson or a mission and it is written here, with its date.</p>${nextLesson() ? `<a class="btn primary full" href="#/lesson/${esc(nextLesson().id)}">Start with a lesson</a>` : ''}</section>`; };
     if (!window.PocketProgress) { none(); return; }
     window.PocketProgress.journey().then((all) => {
@@ -963,7 +968,7 @@
     return mapLoading;
   }
   function renderMap(arg) {
-    view.innerHTML = `${back('#/more', 'More')}<h1>Map</h1><p class="mute">Missions, spots and your own photos. Works offline once saved.</p><div id="map-host" class="maphost"><p class="mute">Loading the map…</p></div>`;
+    view.innerHTML = `${back('#/more', 'More')}<h1>Map</h1><div id="map-host" class="maphost"><p class="mute">Loading the map…</p></div>`;
     const host = $('#map-host');
     loadMap().then(() => {
       if (!document.body.contains(host)) return;
@@ -999,7 +1004,7 @@
     view.innerHTML = `<h1>Your camera</h1>${finder()}
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
       <h2>Looks and recipes</h2>
-      <ul class="links"><li><a href="#/looks"><span>The seven looks<br><small class="mute">C1 to C7, and what each one is for</small></span></a></li>
+      <ul class="links"><li><a href="#/looks"><span>The seven looks</span></a></li>
         ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes<br><small class="mute">25 looks with a sample photo, how to load them, Fast entry</small></span></a></li>' : ''}</ul>
       <h2>Practise on the model</h2>
       <ul class="links">${CAM_MODES.map(([k, l]) => `<li><a href="#/camera/${k}"><span>${l}<br><small class="mute">${CAM_NOTE[k]}</small></span></a></li>`).join('')}</ul>`;
@@ -1223,7 +1228,7 @@
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
     recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
-  const TAB_OF = { story: 'learn', journey: 'learn', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;

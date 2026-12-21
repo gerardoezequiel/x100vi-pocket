@@ -1,10 +1,10 @@
 {
  "area": "masters",
- "version": 2,
+ "version": 3,
  "chapters": [
   {
    "id": "ms-see-1",
-   "step": 11.1,
+   "step": 8.1,
    "title": "The language of seeing: one clear subject",
    "level": 2,
    "intro": "How to move, where to stand, and five ideas that make one person stand out.",
@@ -242,6 +242,7 @@
         {
          "by": "Fan Ho",
          "title": "Ten facts about the photographer (article)",
+         "year": "",
          "where": "M+ Magazine",
          "url": "https://www.mplus.org.hk/en/magazine/10-facts-about-the-photographer-who-documented-1950s-and-60s-hong-kong/",
          "note": "M+ says he liked to stage and crop his pictures; you will wait for yours."
@@ -588,7 +589,7 @@
   },
   {
    "id": "ms-see-2",
-   "step": 11.2,
+   "step": 10.1,
    "title": "The language of seeing: colour, space and time",
    "level": 2,
    "intro": "Five ideas that give a picture a mood and a moment.",
@@ -647,7 +648,7 @@
       }
      },
      "success": "You can name the photo by two colours.",
-     "mistake": "Shooting everything colourful. A market stall with ten colours has no accent. Go closer, or choose one.",
+     "mistake": "A market stall with ten colours has no accent. Go closer, or choose one.",
      "check": [
       {
        "q": "What is the opposite of blue on the wheel?",
@@ -975,12 +976,12 @@
   },
   {
    "id": "ms-m1",
-   "step": 11.3,
+   "step": 10.2,
    "title": "Street masters: patience",
    "level": 2,
    "intro": "Three photographers who waited: for geometry, for light, for a face.",
    "badge": {
-    "name": "Patience",
+    "name": "Wait for it",
     "line": "You can build the frame first and wait for one person to finish it."
    },
    "lessons": [
@@ -1344,12 +1345,12 @@
   },
   {
    "id": "ms-m2",
-   "step": 11.4,
+   "step": 10.3,
    "title": "Street masters: closeness and feeling",
    "level": 2,
    "intro": "Five photographers, five ways to be near people.",
    "badge": {
-    "name": "Closeness",
+    "name": "Close and kind",
     "line": "You can work near people in five ways and keep your manners."
    },
    "lessons": [
@@ -1947,7 +1948,7 @@
   },
   {
    "id": "ms-see-3",
-   "step": 11.5,
+   "step": 17.1,
    "title": "The language of seeing: several things at once",
    "level": 3,
    "intro": "The hard ones: layers, contrast and shape. Then name all thirteen ideas.",
@@ -2231,6 +2232,1621 @@
      "see_also": [
       "ms-scan",
       "st-practice"
+     ],
+     "places": [
+      "London"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ms-m3",
+   "step": 17.2,
+   "title": "Street masters: colour, wit and hard light",
+   "level": 3,
+   "intro": "Seven photographers with strong opinions, two of them in Morocco, one in London.",
+   "badge": {
+    "name": "Colour and grit",
+    "line": "You can try colour, flash, grain and hard light, each for a reason."
+   },
+   "lessons": [
+    {
+     "id": "ms-barbey",
+     "title": "Bruno Barbey: distance is respect",
+     "level": 3,
+     "minutes": 5,
+     "idea": "In Morocco, stand back. Let the wall and the shadow do the talking.",
+     "body": [
+      "He grew up in Morocco and came back again and again for about fifty years, often for long stays with no commission.",
+      "He said it is very difficult to photograph there, because in Islam photography is supposed to bring the evil eye. So he seldom made close portraits. He let robes, walls and shadows carry the picture."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-barbey",
+       "scene": "barbey",
+       "who": [
+        [
+         "Lived",
+         "1941 to 2020, born in Morocco, French and Swiss"
+        ],
+        [
+         "Style",
+         "Colour, photojournalism, Magnum"
+        ],
+        [
+         "Film",
+         "Colour from 1966, Kodachrome among others"
+        ],
+        [
+         "The move",
+         "Stand back, wait long, use shadow"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Bruno Barbey's Morocco: the Color of Memory",
+         "year": "1970s to 2010s",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/arts-culture/bruno-barbeys-morocco-the-color-of-memory/",
+         "see": "The first picture: pink walls lead down to a dark blue sea, and one small dark figure walks between them. Further down, a yellow wall with a single arch, and a tiled courtyard seen from straight above."
+        },
+        {
+         "title": "Essaouira",
+         "year": "1985",
+         "where": "Centre Pompidou, Paris",
+         "url": "https://www.centrepompidou.fr/fr/ressources/oeuvre/cxx5L4o",
+         "see": "A seated man, a wall, a pavement. The museum files it under solitude. Look at it before you walk the same streets."
+        }
+       ],
+       "quote": {
+        "text": "The memory of Morocco can only be captured with respect.",
+        "source": "Barbey, quoted by Carole Naggar for Magnum Photos, 2020"
+       },
+       "tryit": [
+        "f/8, C2, AUTO1, M at 3 m, dial 0. C2 is a recipe named after the old film Kodachrome 64.",
+        "Stay 6 m or more away. If the person fills more than a third of the height, step back.",
+        "Find the wall and the shadow first. The person is the last thing you add."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The ramparts of Marrakesh or Essaouira, in the last two hours of light",
+         "text": "Find a wall with the shadow of a palm, a lamp or a tower on it. Stand across the road for twenty minutes.",
+         "pass": "one frame with a wall, a shadow and one distant person"
+        },
+        "London": {
+         "where": "The brick walls of Shoreditch, or the pastel houses of Notting Hill",
+         "text": "Same method: big plain colour, one hard shadow, one person far away. Winter sun helps: it is low all day.",
+         "pass": "one frame with a wall, a shadow and one distant person"
+        }
+       },
+       "care": "His advice to be cunning and to merge into the walls. Being still is good; being sly is not. If someone covers their face or lifts a hand, the camera goes down."
+      }
+     },
+     "success": "The photo feels hot, calm and private.",
+     "mistake": "Following someone to keep them in the frame. Stay where you are; another person will come.",
+     "check": [
+      {
+       "q": "Why so few faces?",
+       "a": "He knew that many people there do not want to be photographed."
+      },
+      {
+       "q": "What do you find first?",
+       "a": "The wall and the shadow."
+      }
+     ],
+     "source": [
+      "https://www.magnumphotos.com/arts-culture/bruno-barbeys-morocco-the-color-of-memory/",
+      "https://www.centrepompidou.fr/fr/ressources/oeuvre/cxx5L4o",
+      "FACTS 5, 9, 14"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-mo-not-photograph",
+      "ms-space"
+     ]
+    },
+    {
+     "id": "ms-gruyaert",
+     "title": "Harry Gruyaert: colour first",
+     "level": 3,
+     "minutes": 5,
+     "idea": "Find the colours, wait for the minute they are strongest, then for a person.",
+     "body": [
+      "He trained in film and was one of the first in Europe to work only in colour. He went back to Morocco again and again over about 25 years.",
+      "He does not explain a place. He stands where colour, light and shape are good, and waits for something to enter."
+     ],
+     "life": {
+      "A": "f/2.8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-gruyaert",
+       "scene": "gruyaert",
+       "who": [
+        [
+         "Born",
+         "1941, Antwerp; still working"
+        ],
+        [
+         "Style",
+         "Pure colour, no story needed"
+        ],
+        [
+         "Film",
+         "Kodachrome for most of his career"
+        ],
+        [
+         "The move",
+         "Choose the place, wait for the light"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Harry Gruyaert: Morocco",
+         "year": "1970s to 1990s",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/arts-culture/art/harry-gruyaert-morocco/",
+         "see": "The first picture is almost black: hills under a heavy sky, and one band of light on the ground. Colour can also mean very little colour."
+        },
+        {
+         "title": "Photographer profile and selected works",
+         "year": "1970s to today",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/photographer/harry-gruyaert/",
+         "see": "Under Selected Works, find the shop window that shines green into a dark street, with a bicycle in front of it. Name the three colours."
+        }
+       ],
+       "quote": {
+        "text": "For me, photography is not only a matter of composition or color, it must also talk about place and time.",
+        "source": "Gruyaert, Magnum Photos profile"
+       },
+       "tryit": [
+        "f/2.8, C2, AUTO1, S, dial 0. If lamps are in the frame, try -2/3 first.",
+        "The time to be there: from sunset until the sky is as dark as the lamps are bright, roughly the half hour after (opinion).",
+        "Stand still with one frame ready. Take the same picture every five minutes and compare them in the evening."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The seafront of Essaouira, or a café on a corner in Gueliz, at dusk",
+         "text": "Choose a lit window with sky beside it. Wait for blue and orange to be equally strong, then for one dark shape to pass.",
+         "pass": "one frame with three colours and one person"
+        },
+        "London": {
+         "where": "The South Bank, a chip shop, or a Tube entrance, about 16:15 in December",
+         "text": "In winter London gives you this light at tea time. Wet pavement doubles it.",
+         "pass": "one frame with three colours and one person"
+        }
+       },
+       "care": "Sitting two metres from people for a long time without a word. He did it with patience; you can do it with a greeting."
+      }
+     },
+     "success": "You would hang it on a wall even without the person.",
+     "mistake": "Coming too early or too late. Go to the place in daylight, choose the frame, and come back.",
+     "check": [
+      {
+       "q": "When do sky and window match?",
+       "a": "At dusk, for a short time after sunset."
+      },
+      {
+       "q": "What does the person add?",
+       "a": "Scale. The colour is the subject."
+      }
+     ],
+     "source": [
+      "https://www.magnumphotos.com/photographer/harry-gruyaert/",
+      "https://www.magnumphotos.com/arts-culture/art/harry-gruyaert-morocco/",
+      "https://loeildelaphotographie.com/en/harry-gruyaert-in-antwerpen-i-have-a-rather-difficult-relationship-with-belgium/",
+      "FACTS 2, 5, 9"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-colour",
+      "st-mo-essaouira"
+     ],
+     "letter": "L"
+    },
+    {
+     "id": "ms-webb",
+     "title": "Alex Webb: fill every corner",
+     "level": 3,
+     "minutes": 6,
+     "idea": "Deep shade, strong colour, and a small story in each part of the frame.",
+     "body": [
+      "He has been a full member of Magnum since 1979. His best known work comes from Mexico, the Caribbean and the border: hard sun, black shade, and life in every opening.",
+      "He says he works by intuition, but the method is clear: find a place with several openings, and stay until each one is alive."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-webb",
+       "scene": "webb",
+       "who": [
+        [
+         "Born",
+         "1952, San Francisco; still working"
+        ],
+        [
+         "Style",
+         "Dense colour, many layers"
+        ],
+        [
+         "Camera",
+         "A Leica, mostly with a 35 mm lens, the same view as yours"
+        ],
+        [
+         "The move",
+         "Walk, watch, wait, build in layers"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Nuevo Laredo, Tamaulipas, Mexico",
+         "year": "1996",
+         "where": "Magnum Photos shop",
+         "url": "https://store.magnumphotos.com/products/nuevo-laredo-tamaulipas-mexico-1996",
+         "see": "Black shade in front, a bright yellow arch behind. A couple in the arch, a man in a pale shirt on the right, a red picture held up on the left. Cover any third with your hand: the rest still works.",
+         "settings": "not recorded. The film was Kodachrome, says the caption."
+        },
+        {
+         "title": "Alex Webb: La Calle",
+         "year": "1975 to 2007",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/arts-culture/travel/alex-webb-la-calle/",
+         "see": "The first picture: a shoe-shine stall glows under a pink evening sky while the traffic goes by. Two worlds, one frame."
+        }
+       ],
+       "quote": {
+        "text": "For what does a street photographer do but walk and watch and wait and talk, and then watch and wait some more ...",
+        "source": "Webb, Magnum Photos profile"
+       },
+       "tryit": [
+        "f/8, C2, AUTO1, M at 3 m. Everything from about 1.6 m on is sharp.",
+        "Expose for the sunny part. If it blinks, one click to minus: the shade may go black.",
+        "Do not chase. Fix the frame, then count: how many openings, how many are alive?"
+       ],
+       "field": {
+        "Morocco": {
+         "where": "An arcade, or a covered lane with side openings, at midday",
+         "text": "Stand in the shade and look out. Give yourself twenty minutes. Two living openings are good, three are rare.",
+         "pass": "one frame with something alive in every third"
+        },
+        "London": {
+         "where": "The arches at Borough Market, or the shopfronts of Brixton on a sunny Saturday",
+         "text": "Pillars, stalls and signs divide the frame for you. Wait until each part has a person.",
+         "pass": "one frame with something alive in every third"
+        }
+       },
+       "care": "Crossing dangerous lines for a picture. He worked in tense places and crossed borders illegally to do it. Your limit is simpler: if a place feels wrong, leave."
+      }
+     },
+     "success": "You find a new person on the third look.",
+     "mistake": "If you cannot say what is in each third, it is a crowd. Simplify, then add one part at a time.",
+     "check": [
+      {
+       "q": "How do you test the frame?",
+       "a": "Cover one third. The rest must still work."
+      },
+      {
+       "q": "What do you expose for?",
+       "a": "The sunny part. The shade can go black."
+      }
+     ],
+     "source": [
+      "https://leica-camera.com/sites/default/files/2023-09/m_magazin_1_e.pdf",
+      "https://www.magnumphotos.com/arts-culture/travel/alex-webb-la-calle/",
+      "https://www.magnumphotos.com/photographer/alex-webb/",
+      "FACTS 1, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-layers",
+      "lf-zone"
+     ],
+     "letter": "F"
+    },
+    {
+     "id": "ms-stuart",
+     "title": "Matt Stuart: London makes jokes",
+     "level": 3,
+     "minutes": 5,
+     "idea": "Two things far apart line up for a second. Be there, and crouch.",
+     "body": [
+      "His book All That Life Can Afford collects London pictures from 2002 to 2015. The jokes are found, not staged: he says he does not interfere.",
+      "He walks the same busy streets for hours. That is the trick. If you know where the posters, cranes and statues are, you only wait for the person."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO3",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-stuart",
+       "scene": "stuart",
+       "who": [
+        [
+         "Born",
+         "1974, Harrow, London; still working"
+        ],
+        [
+         "Style",
+         "Candid colour, wit, coincidence"
+        ],
+        [
+         "Camera",
+         "A Leica with a 35 mm lens, the same view as yours"
+        ],
+        [
+         "The move",
+         "Same streets every day, then line things up"
+        ]
+       ],
+       "works": [
+        {
+         "title": "All That Life Can Afford",
+         "year": "2002 to 2015",
+         "where": "mattstuart.com",
+         "url": "https://www.mattstuart.com/all-that-life-can-afford",
+         "see": "A whole page of London. Find the three red tops in a row, and the pigeon near the end. For each picture ask: what lined up with what?"
+        },
+        {
+         "title": "Prints",
+         "year": "2002 to 2015",
+         "where": "mattstuart.com",
+         "url": "https://www.mattstuart.com/prints",
+         "see": "Read the titles after you have looked, not before. Did you see the joke without them?"
+        }
+       ],
+       "quote": {
+        "text": "I can't hide behind lights and technology, I am reliant on a small camera, patience and lots of optimism.",
+        "source": "Stuart, About page, mattstuart.com"
+       },
+       "tryit": [
+        "f/8, C1, AUTO3, M at 3 m, dial 0. Far and near must both look sharp.",
+        "Move your knees and feet, not the zoom: crouching lifts near things, a side step moves them.",
+        "Learn three fixed jokes on your route: a sign, a statue, a poster. Pass them every day."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The signs, cats and donkeys of any medina",
+         "text": "A cat under a sign with a cat, a cart that seems to wear a hat. Laugh with the street, never at a person.",
+         "pass": "one photo that makes someone smile without a caption"
+        },
+        "London": {
+         "where": "Oxford Circus, Bank, Liverpool Street or Camden, his own ground",
+         "text": "Choose one poster or one crane. Give it twenty minutes at lunch time.",
+         "pass": "one photo that makes someone smile without a caption"
+        }
+       },
+       "care": "His rule: it is all fair game as long as he does not interfere. Ask one more question: would this person laugh too? If not, do not keep it."
+      }
+     },
+     "success": "People smile before you explain.",
+     "mistake": "A gap between the two things. Crouch, stand up, step: the joke needs them to touch.",
+     "check": [
+      {
+       "q": "What does crouching do?",
+       "a": "It lifts near things against the background."
+      },
+      {
+       "q": "What do you look for first?",
+       "a": "The fixed half: a sign, a crane, a statue."
+      }
+     ],
+     "source": [
+      "https://www.mattstuart.com/about",
+      "https://i-d.co/article/shooting-the-streets-of-london-with-magnum-photographer-matt-stuart/",
+      "https://www.mattstuart.com/all-that-life-can-afford",
+      "FACTS 1, 4, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-juxtaposition",
+      "st-background"
+     ]
+    },
+    {
+     "id": "ms-parr",
+     "title": "Martin Parr: flash at noon",
+     "level": 3,
+     "minutes": 5,
+     "idea": "Get close to small, ordinary things. Flash them, in full colour.",
+     "body": [
+      "He photographed how Britain eats, queues, shops and sunbathes. The Last Resort, from New Brighton near Liverpool, made his name in 1986, and made some critics furious.",
+      "Flash in daylight lights the front and lets the sky go darker, so everything looks like an advertisement for real life. He died in December 2025. His foundation in Bristol continues."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-parr",
+       "scene": "parr",
+       "who": [
+        [
+         "Lived",
+         "1952 to 2025, Surrey and Bristol"
+        ],
+        [
+         "Style",
+         "British colour documentary, satire"
+        ],
+        [
+         "Camera",
+         "Medium format with flash in the 1980s, then macro and ring flash"
+        ],
+        [
+         "The move",
+         "Go where people relax, get close"
+        ]
+       ],
+       "works": [
+        {
+         "title": "The Last Resort",
+         "year": "1983 to 1985",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/arts-culture/society-arts-culture/martin-parr-the-last-resort/",
+         "see": "A woman with big hair leans on a counter while children in swimwear wait behind her. Further down, people sunbathe on concrete beside a digger.",
+         "settings": "not recorded. The camera was a Plaubel 6 x 7 with flash."
+        },
+        {
+         "title": "Benidorm",
+         "year": "1997",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/arts-culture/society-arts-culture/martin-parr-benidorm/",
+         "see": "The back of a red cap with the word Benidorm. A fried egg on toast. Two white crochet hats against the hotels. He photographs the holiday by its details.",
+         "settings": "not recorded. Macro lens and ring flash, he says."
+        }
+       ],
+       "quote": {
+        "text": "With photography, I like to create fiction out of reality.",
+        "source": "Parr, Magnum Photos profile"
+       },
+       "tryit": [
+        "f/8, C2, AUTO1, S, dial 0. Quick Menu tile 11: flash to TTL. SOUND & FLASH must be ON.",
+        "Start with things: food, hands, souvenirs, shoes. At f/8 and 1.5 m the sharp zone is 1.1 to 2.6 m.",
+        "Take a test photo first; too dark? Step closer or open to f/5.6. Switch the flash off when you finish."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Your own table: mint tea, pastries, sardines at the harbour",
+         "text": "Flash the food and your friends' hands, not strangers. Ask the cook. The colours will surprise you.",
+         "pass": "five close details that tell the story of one lunch"
+        },
+        "London": {
+         "where": "A market stall, a seaside day in Margate, or a fairground",
+         "text": "Chips, ice cream, gulls, socks and sandals. Close, bright, and kind.",
+         "pass": "five close details that tell the story of one day out"
+        }
+       },
+       "care": "Flash in a stranger's face. The Last Resort was called cruel by some critics when it came out. Things and hands first; faces only after a yes, and never children."
+      }
+     },
+     "success": "It looks like an advertisement that tells the truth.",
+     "mistake": "Too far away. If the ice cream is not huge, it is a view.",
+     "check": [
+      {
+       "q": "What does flash do at noon?",
+       "a": "It lights the front, and the sky goes darker and richer."
+      },
+      {
+       "q": "Where do you start?",
+       "a": "With things: food, hands, souvenirs."
+      }
+     ],
+     "source": [
+      "https://www.magnumphotos.com/arts-culture/society-arts-culture/martin-parr-the-last-resort/",
+      "https://www.magnumphotos.com/photographer/martin-parr/",
+      "https://www.magnumphotos.com/theory-and-practice/martin-parr-beach-therapy/",
+      "FACTS 8, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-colour",
+      "ms-juxtaposition"
+     ]
+    },
+    {
+     "id": "ms-moriyama",
+     "title": "Daido Moriyama: rough on purpose",
+     "level": 3,
+     "minutes": 5,
+     "idea": "Grain, blur, black holes. The feeling matters more than the detail.",
+     "body": [
+      "He joined the magazine Provoke with its second issue. It lasted three issues, from 1968 to 1970, and changed Japanese photography.",
+      "He carries a small camera, walks the back streets for hours and does not judge on the spot. The surprise comes later, in the print."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-moriyama",
+       "scene": "moriyama",
+       "who": [
+        [
+         "Born",
+         "1938, Osaka; lives in Tokyo"
+        ],
+        [
+         "Style",
+         "Are-bure-boke: rough, blurred, out of focus"
+        ],
+        [
+         "Camera",
+         "Small compacts, above all the Ricoh GR with a 28 mm lens"
+        ],
+        [
+         "The move",
+         "Walk fast, shoot without deciding"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Stray Dog, Misawa",
+         "year": "1971",
+         "where": "MoMA, New York",
+         "url": "https://www.moma.org/collection/works/52359",
+         "see": "A big dark dog fills the frame, its head low, and looks back at you. The ground is burnt white. You cannot tell who is more afraid."
+        },
+        {
+         "title": "Lips",
+         "year": "1980",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O62562/",
+         "see": "A mouth from an advertising poster, very close, in hard light and dark. A photo of a photo, and it still feels alive."
+        }
+       ],
+       "quote": {
+        "text": "For my street photography, the camera must be compact and light-weighted.",
+        "source": "Moriyama, Ricoh GR blog, 2019"
+       },
+       "tryit": [
+        "By day: f/8, C4, AUTO1, M at 3 m. By night: f/2, C7, AUTO1, S.",
+        "For blur on purpose, at dusk or indoors, turn the shutter dial to 15 and walk. In daylight that comes out far too bright. Put it back on A afterwards.",
+        "Do not look at the screen for one hour. Take a hundred photos. Choose three the next day."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Back lanes of the medina after sunset: cats, motorbikes, posters, shop shutters",
+         "text": "C7, close, crooked. Photograph things and shadows rather than faces.",
+         "pass": "three frames you would normally delete"
+        },
+        "London": {
+         "where": "Soho, Chinatown or Brick Lane at night",
+         "text": "Neon, wet streets, torn posters. Walk fast, do not stop.",
+         "pass": "three frames you would normally delete"
+        }
+       },
+       "care": "The aggression. His style hides faces, which is not the same as having permission. Rough pictures are fine; rough manners are not."
+      }
+     },
+     "success": "The photo has a mood you cannot explain.",
+     "mistake": "It is only blurred. One thing must be strong: a shape, an eye, a word.",
+     "check": [
+      {
+       "q": "What do the three words mean?",
+       "a": "Rough, blurred, out of focus."
+      },
+      {
+       "q": "When do you choose?",
+       "a": "The next day, not in the street."
+      }
+     ],
+     "source": [
+      "https://www.grblog.jp/en/article/1461/",
+      "https://www.moma.org/collection/works/52359",
+      "https://collections.vam.ac.uk/item/O62562/",
+      "https://en.wikipedia.org/wiki/Provoke_(magazine)",
+      "FACTS 4, 5, 9, 10, 11"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-frank",
+      "lf-zone"
+     ],
+     "letter": "L"
+    },
+    {
+     "id": "ms-parke",
+     "title": "Trent Parke: expose for the light",
+     "level": 3,
+     "minutes": 5,
+     "idea": "Dial down until the crowd is black and one person glows.",
+     "body": [
+      "In 2007 he became the first Australian full member of Magnum. For Dream/Life he walked the streets of Sydney for about five years.",
+      "He uses shadow to delete advertising and clutter, and lets only the lit part live. He keeps moving, but he comes back to a good spot again and again."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO3",
+      "F": "M",
+      "E": "-1"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-parke",
+       "scene": "parke",
+       "who": [
+        [
+         "Born",
+         "1971, Newcastle, Australia; still working"
+        ],
+        [
+         "Style",
+         "Hard light, dream and documentary"
+        ],
+        [
+         "Camera",
+         "A Leica M6 with a 28 mm lens"
+        ],
+        [
+         "The move",
+         "Return to the same shaft of sun"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Dream/Life",
+         "year": "1994 to 1999",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/arts-culture/society-arts-culture/trent-parke-dreamlife/",
+         "see": "A dark man stands in front, seen from behind. Beyond him, rain shines like sparks in low light. Almost everything is black, and the black is not empty."
+        },
+        {
+         "title": "Minutes to Midnight",
+         "year": "about 2004",
+         "where": "Magnum Photos",
+         "url": "https://www.magnumphotos.com/arts-culture/trent-parke-minutes-to-midnight/",
+         "see": "The first picture turns it round: a white sky with dozens of black flying foxes. Same contrast, the other way."
+        }
+       ],
+       "quote": {
+        "text": "I am forever chasing light. Light turns the ordinary into the magical.",
+        "source": "Parke, Magnum Photos profile"
+       },
+       "tryit": [
+        "f/8, C4, AUTO3, M at 3 m, dial -1. If the lit person still blinks, go lower.",
+        "Check the first frame: the lit shirt must have detail, the crowd must not.",
+        "Write down the place and the hour. The same light comes back tomorrow, a minute or two different."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The edge of Jemaa el-Fnaa, where the lanes open, late afternoon",
+         "text": "One strip of sun between dark walls. Dial -1. Wait for a white djellaba to enter it.",
+         "pass": "three frames with one bright person in the dark"
+        },
+        "London": {
+         "where": "Bishopsgate or Liverpool Street, 09:00 or 15:00 in winter",
+         "text": "Glass towers throw sun back into the shade. Find the bright patch on the pavement, dial -1, and wait.",
+         "pass": "three frames with one bright person in the dark"
+        }
+       },
+       "care": "Staying unnoticed at any price. He says he does not stand still because it draws attention. Standing still and being seen is more honest, and people get used to you."
+      }
+     },
+     "success": "You see one person, then slowly the crowd around them.",
+     "mistake": "Grey shadows. The dial is not low enough, or there is no real shaft of sun.",
+     "check": [
+      {
+       "q": "What do you expose for?",
+       "a": "The lit person. Everything else may go black."
+      },
+      {
+       "q": "How do you repeat it?",
+       "a": "Same place, same hour, the next clear day."
+      }
+     ],
+     "source": [
+      "https://www.magnumphotos.com/photographer/trent-parke/",
+      "https://www.magnumphotos.com/arts-culture/society-arts-culture/trent-parke-dreamlife/",
+      "https://leica-camera.com/sites/default/files/2023-09/m_magazin_1_e.pdf",
+      "FACTS 4, 5, 9"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-light",
+      "ms-silhouette"
+     ],
+     "letter": "E"
+    }
+   ]
+  },
+  {
+   "id": "ms-styles",
+   "step": 17.3,
+   "title": "Seven styles, and yours",
+   "level": 3,
+   "intro": "The same corner seen seven ways, a quiz, and a week in London to find your own.",
+   "badge": {
+    "name": "Own style",
+    "line": "You can tell seven styles apart and say which one is yours."
+   },
+   "lessons": [
+    {
+     "id": "ms-sty-humanist",
+     "title": "Style 1: humanist",
+     "level": 3,
+     "minutes": 3,
+     "idea": "People first, with warmth. Paris, 1930s to 1960s.",
+     "body": [
+      "Doisneau, Ronis, Boubat, Izis and Sabine Weiss photographed ordinary people with affection, often for magazines. The French national library calls it a current, not a school.",
+      "Small, quiet cameras helped: the Rolleiflex at the waist and the 35 mm Leica."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyle",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-sty-humanist",
+       "style": "humanist",
+       "signs": [
+        "Ordinary people, shown with affection",
+        "Soft light and many greys",
+        "Close enough to share the moment",
+        "A small story you can tell in one line"
+       ],
+       "wrong": [
+        "A tilted horizon",
+        "Flash and dark backgrounds",
+        "Heavy grain"
+       ],
+       "works": [
+        {
+         "title": "Guinguette, Willy Ronis",
+         "year": "1956",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O1817553/",
+         "see": "A café by the water. A man stands and plays the guitar at one table, and four people sit at the next."
+        },
+        {
+         "title": "Les pains de Picasso, Robert Doisneau",
+         "year": "1952",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O1061153/",
+         "see": "The painter at a table, with bread rolls where his fingers should be. The joke is gentle, and he is in on it."
+        }
+       ],
+       "tryit": [
+        "f/8, C4, AUTO1, M at 3 m. In a café: f/2, C1, AUTO2, S.",
+        "Look for two people and one shared thing: a glass, a newspaper, a dog."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "A café terrace in Essaouira",
+         "text": "Sit for an hour. Talk first. Photograph two friends at their table, with their yes.",
+         "pass": "one photo that makes you like the people"
+        },
+        "London": {
+         "where": "A pub garden, a chess table, Columbia Road on a Sunday",
+         "text": "Look for shared moments between adults, then show them the photo.",
+         "pass": "one photo that makes you like the people"
+        }
+       },
+       "care": "Pretending. Some famous scenes from this time are said to have been acted. If you ask people to repeat something, say so."
+      }
+     },
+     "success": "You smile at the people, not at the photographer.",
+     "mistake": "Sweetness without a story. Wait for something to happen between them.",
+     "check": [
+      {
+       "q": "What is the main sign?",
+       "a": "Affection for ordinary people."
+      }
+     ],
+     "source": [
+      "https://classes.bnf.fr/pdf/humaniste.pdf",
+      "https://en.wikipedia.org/wiki/Humanist_photography",
+      "FACTS 9"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-hcb",
+      "ms-levitt"
+     ]
+    },
+    {
+     "id": "ms-sty-newyork",
+     "title": "Style 2: New York school",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Close, crowded, hard. The city pushes back.",
+     "body": [
+      "The name comes from a book by Jane Livingston, The New York School: Photographs, 1936 to 1963. It joins very different people: Weegee, Lisette Model, William Klein, Louis Faurer, Helen Levitt, Robert Frank.",
+      "What they share: they stand in the city, not in front of it."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO3",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyle",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-sty-newyork",
+       "style": "newyork",
+       "signs": [
+        "Bodies cut by the edges",
+        "A tilted frame",
+        "Deep blacks and hard light",
+        "People very near the lens"
+       ],
+       "wrong": [
+        "Large empty spaces",
+        "One calm person in the centre",
+        "Pastel colours"
+       ],
+       "works": [
+        {
+         "title": "Coney Island, Lisette Model",
+         "year": "about 1940",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O195001/",
+         "see": "A large woman in a bathing suit lies in the edge of the sea, propped on one arm, looking up at us, completely at ease. Close and direct, no flattery and no insult."
+        },
+        {
+         "title": "New York, Garry Winogrand",
+         "year": "1968",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O102542/",
+         "see": "A woman throws her head back and laughs, an ice cream in her hand. Behind her, in the shop window, stands a suit without a head."
+        }
+       ],
+       "tryit": [
+        "f/8, C4, AUTO3, M. Focus once at 2 m: sharp from 1.3 to 4.6 m.",
+        "Let the edges cut people. Keep one person whole."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The busiest lane you know, at the busiest hour",
+         "text": "Walk in the stream. Adults only, camera in plain view. Ask before any close photo; a nod and a thank you after it.",
+         "pass": "three frames that feel crowded and still have one clear person"
+        },
+        "London": {
+         "where": "Oxford Street, Bank, or Notting Hill at carnival",
+         "text": "Go where standing back is impossible. Ask before any close photo of a stranger.",
+         "pass": "three frames that feel crowded and still have one clear person"
+        }
+       },
+       "care": "Photographing people in distress because it looks strong."
+      }
+     },
+     "success": "You feel the noise.",
+     "mistake": "A mess with nobody to hold on to. One person must be whole.",
+     "check": [
+      {
+       "q": "Where does the name come from?",
+       "a": "From Jane Livingston's book on photographs from 1936 to 1963."
+      }
+     ],
+     "source": [
+      "https://en.wikipedia.org/wiki/New_York_school_of_photography",
+      "https://collections.vam.ac.uk/item/O195001/",
+      "FACTS 4, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-winogrand",
+      "ms-frank"
+     ]
+    },
+    {
+     "id": "ms-sty-colour",
+     "title": "Style 3: colour school",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Take the colour away, and the photo is gone.",
+     "body": [
+      "For a long time, serious photography meant black and white. William Eggleston's show at MoMA in 1976 is seen as the turning point, and Sally Eauclaire's book The New Color Photography gave it a name in 1981.",
+      "Saul Leiter had been doing it quietly since the late 1940s."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyle",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-sty-colour",
+       "style": "colour",
+       "signs": [
+        "One or two colours carry the picture",
+        "Ordinary things look important",
+        "A small, strong accent",
+        "Large calm areas of one colour"
+       ],
+       "wrong": [
+        "Grain and blur",
+        "Only black, white and grey",
+        "Every colour at once"
+       ],
+       "works": [
+        {
+         "title": "Untitled (Tricycle, Memphis), William Eggleston",
+         "year": "about 1970",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O82652/",
+         "see": "A child's tricycle, photographed from so low that it looks like a monument. No child, no event. Just a thing, and its colour."
+        },
+        {
+         "title": "Red Curtain, Saul Leiter",
+         "year": "1956",
+         "where": "Saul Leiter Foundation",
+         "url": "https://www.saulleiterfoundation.org/color",
+         "see": "Red cloth fills the bottom of the frame. Above it, small and pale, a figure in the snow. One loud colour, twenty years before colour was allowed in."
+        }
+       ],
+       "tryit": [
+        "f/8, C2, AUTO1, M at 3 m, dial 0.",
+        "Say the two colours aloud before you press.",
+        "Test in the evening: turn the photo to black and white on the phone. If it is still as good, it was not a colour photo."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Essaouira: blue, white and one more",
+         "text": "Pick your third colour in the morning. Look only for that until lunch.",
+         "pass": "three frames that die in black and white"
+        },
+        "London": {
+         "where": "Any grey street, plus one red thing",
+         "text": "Buses, post boxes, coats. Let the grey be large.",
+         "pass": "three frames that die in black and white"
+        }
+       },
+       "care": "Treating people as colour spots. A robe is worn by someone."
+      }
+     },
+     "success": "You can name the photo by its colours.",
+     "mistake": "A colourful subject is not a colour photo. Souvenir stalls are only loud.",
+     "check": [
+      {
+       "q": "How do you test a colour photo?",
+       "a": "Turn it to black and white. It should fall apart."
+      }
+     ],
+     "source": [
+      "https://collections.vam.ac.uk/item/O82652/",
+      "https://www.artforum.com/events/the-new-color-227591/",
+      "https://www.saulleiterfoundation.org/chronology",
+      "FACTS 5, 9"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-colour",
+      "ms-leiter",
+      "ms-gruyaert"
+     ]
+    },
+    {
+     "id": "ms-sty-provoke",
+     "title": "Style 4: are-bure-boke",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Rough, blurred, out of focus. On purpose.",
+     "body": [
+      "Three Japanese words, said ah-reh, boo-reh, bo-keh. They describe the pictures of Provoke, a small Tokyo magazine: three issues from 1968 to 1970, by Takuma Nakahira, Yutaka Takanashi, Koji Taki, Takahiko Okada and, from the second issue, Daido Moriyama.",
+      "The effect came from development and printing as much as from the camera."
+     ],
+     "life": {
+      "A": "f/2",
+      "L": "C7",
+      "I": "AUTO1",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyle",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-sty-provoke",
+       "style": "provoke",
+       "signs": [
+        "Heavy grain",
+        "Things lost in black or white",
+        "Movement smeared across the frame",
+        "A crooked, unfinished frame"
+       ],
+       "wrong": [
+        "Many soft greys",
+        "A level horizon",
+        "Everything sharp from front to back"
+       ],
+       "works": [
+        {
+         "title": "Lips, Daido Moriyama",
+         "year": "1980",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O62562/",
+         "see": "A mouth from a poster, so close that it stops being an advertisement."
+        },
+        {
+         "title": "Stray Dog, Misawa, Daido Moriyama",
+         "year": "1971",
+         "where": "MoMA, New York",
+         "url": "https://www.moma.org/collection/works/52359",
+         "see": "A dark dog, a burnt white ground, one look over the shoulder. All the detail that is missing makes it stronger."
+        }
+       ],
+       "tryit": [
+        "By night: f/2, C7, AUTO1, S.",
+        "At dusk or indoors: f/8, C4, shutter dial at 15 while you walk. Then back to A. Not in daylight: it comes out far too bright.",
+        "One hour, no screen, a hundred photos."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Lanes behind Jemaa el-Fnaa at night",
+         "text": "Lamps, smoke, motorbikes. Move with them. Things and shapes, not faces.",
+         "pass": "one blurred frame that is better than the sharp one"
+        },
+        "London": {
+         "where": "The Tube, escalators, rain on a night bus",
+         "text": "Slow shutter, moving feet. Do not block the way, and never use flash there.",
+         "pass": "one blurred frame that is better than the sharp one"
+        }
+       },
+       "care": "Using blur as an excuse. If the person would mind a sharp photo, a blurred one is not polite either."
+      }
+     },
+     "success": "It feels like the memory of a night.",
+     "mistake": "Random blur. Something must stay readable: an eye, a sign, a line.",
+     "check": [
+      {
+       "q": "What do the words mean?",
+       "a": "Rough, blurred, out of focus."
+      },
+      {
+       "q": "How long did Provoke last?",
+       "a": "Three issues, 1968 to 1970."
+      }
+     ],
+     "source": [
+      "https://en.wikipedia.org/wiki/Provoke_(magazine)",
+      "https://www.moma.org/collection/works/52359",
+      "FACTS 4, 5, 9, 11"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-moriyama"
+     ]
+    },
+    {
+     "id": "ms-sty-flash",
+     "title": "Style 5: flash",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Hard light from your side. The world behind goes dark.",
+     "body": [
+      "It began with press photographers. Weegee kept his big camera set at f/16, 1/200 s and ten feet, so he only had to point and fire. It is one of the few settings anyone wrote down, and it is zone focus.",
+      "Later came Mark Cohen, Martin Parr and Bruce Gilden, all working very close."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyle",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-sty-flash",
+       "style": "flash",
+       "signs": [
+        "The front is bright, the background dark",
+        "A hard shadow right behind the person",
+        "Very close",
+        "Flat, shiny colours or whites"
+       ],
+       "wrong": [
+        "Soft light from a window",
+        "A tiny figure far away",
+        "Long shadows across the ground"
+       ],
+       "works": [
+        {
+         "title": "Arrested for Bribing Basketball Players, Weegee",
+         "year": "1942",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O93817/",
+         "see": "Three men in hats against a wall. Two hide behind white handkerchiefs. They do not want to be there, and the flash does not care."
+        },
+        {
+         "title": "Gum wrapper, Mark Cohen",
+         "year": "1973",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O1332011/",
+         "see": "A scrap on the ground, close up. Flash also works on things, and things do not mind."
+        }
+       ],
+       "tryit": [
+        "Quick Menu tile 11: flash to TTL. SOUND & FLASH must be ON.",
+        "At night: f/8, C1, AUTO1, M, focused at 1.5 m: sharp from 1.1 to 2.6 m. Take a test photo first; too dark? Step closer or open to f/5.6.",
+        "Friends, food, textures, posters. People only after a yes."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Dinner with friends, or your own shoes in the sand",
+         "text": "No flash at strangers, at prayer, near animals or near the police.",
+         "pass": "three flash photos that everyone in them has seen and likes"
+        },
+        "London": {
+         "where": "A party, a fairground, Halloween, a market stall",
+         "text": "Ask, flash, show. People often enjoy it when they are asked.",
+         "pass": "three flash photos that everyone in them has seen and likes"
+        }
+       },
+       "care": "Flash in a stranger's face. It is the fastest way to frighten someone, and it is not needed: this style works just as well with a yes."
+      }
+     },
+     "success": "The subject jumps out of the dark.",
+     "mistake": "Everything is white: you are too close, or the thing is shiny. Step back half a metre.",
+     "check": [
+      {
+       "q": "What was Weegee's fixed setting?",
+       "a": "f/16, 1/200 s, focus at ten feet."
+      },
+      {
+       "q": "Who gets flashed?",
+       "a": "Only people who said yes."
+      }
+     ],
+     "source": [
+      "https://en.wikipedia.org/wiki/Weegee",
+      "https://collections.vam.ac.uk/item/O93817/",
+      "FACTS 8, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-parr"
+     ]
+    },
+    {
+     "id": "ms-sty-minimal",
+     "title": "Style 6: minimalist and abstract",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Take things away until one is left.",
+     "body": [
+      "This is not a historical school. It is a way of working that you find in Harry Callahan, Fan Ho, Saul Leiter and Ernst Haas, and in many street photographers today.",
+      "Minimal means few things. Abstract means that you see a shape first and the place later."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyle",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-sty-minimal",
+       "style": "minimal",
+       "signs": [
+        "A large plain area",
+        "One small figure or shadow",
+        "Few tones or colours",
+        "Simple geometry"
+       ],
+       "wrong": [
+        "A full, busy frame",
+        "Faces very close",
+        "Text and signs everywhere"
+       ],
+       "works": [
+        {
+         "title": "Eleanor and Barbara, Chicago, Harry Callahan",
+         "year": "1953",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O137846/",
+         "see": "His wife and daughter, very small in a big plain space. Two people, and all that air."
+        },
+        {
+         "title": "Journey to Uncertainty, Fan Ho",
+         "year": "1956",
+         "where": "Fan Ho, official site",
+         "url": "https://fanho-forgetmenot.com/work-2",
+         "see": "In the grid of works, find the tall picture with shafts of light and one tiny dark figure at the bottom. Two things, and you remember it."
+        }
+       ],
+       "tryit": [
+        "f/8, C1 or C4, AUTO1, M. Focus once at 3.5 m: sharp from about 1.8 m to the horizon.",
+        "Walls, sky, snow, sand, fog.",
+        "Count the things in the frame. More than three: move, or wait."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The beach at Essaouira, or snow above Imlil",
+         "text": "On snow, dial at +2/3. One walker, one line, nothing else.",
+         "pass": "one frame with three things or fewer"
+        },
+        "London": {
+         "where": "Barbican, Canary Wharf steps, or fog on the Heath",
+         "text": "Look up, look down, find the plain part. One person is enough.",
+         "pass": "one frame with three things or fewer"
+        }
+       },
+       "care": "Forgetting that the small figure is a person. If they come over and ask, show them."
+      }
+     },
+     "success": "Nothing can be removed.",
+     "mistake": "Empty and dull. Minimal needs one strong thing, exactly placed.",
+     "check": [
+      {
+       "q": "How many things?",
+       "a": "Three or fewer."
+      },
+      {
+       "q": "Is it a school?",
+       "a": "No. It is a way of working."
+      }
+     ],
+     "source": [
+      "https://collections.vam.ac.uk/item/O137846/",
+      "https://fanho-forgetmenot.com/work-2",
+      "FACTS 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-space",
+      "ms-fanho"
+     ]
+    },
+    {
+     "id": "ms-sty-documentary",
+     "title": "Style 7: documentary",
+     "level": 3,
+     "minutes": 3,
+     "idea": "One place, many visits, true captions.",
+     "body": [
+      "The word was first used for a film, by John Grierson in 1926. In photography it means staying with a subject: Dorothea Lange, Bill Brandt, Roger Mayne in Southam Street in London, Chris Killip in the north of England. Magnum was founded in 1947 as a cooperative that belongs to its photographers.",
+      "One picture is a claim. A series is an argument."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyle",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-sty-documentary",
+       "style": "documentary",
+       "signs": [
+        "The place and the work are visible",
+        "Level and plain, no tricks",
+        "People in their surroundings",
+        "A caption with who, where and when"
+       ],
+       "wrong": [
+        "Strong tilt and blur",
+        "Only a silhouette",
+        "The place cannot be recognised"
+       ],
+       "works": [
+        {
+         "title": "Southam Street, W10, Roger Mayne",
+         "year": "1956 to 1961",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O133719/",
+         "see": "A street in west London used as a playground: a boy runs after a ball, a woman bends down to a child on the pavement. He came back to the same street for years."
+        },
+        {
+         "title": "Parlourmaid at Window in South Kensington, Bill Brandt",
+         "year": "early 1930s",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O1061794/",
+         "see": "A maid in a white cap holds the curtain of a very tall window. The window is hers to clean, not to look out of."
+        },
+        {
+         "title": "Youth, Jarrow, Chris Killip",
+         "year": "1976",
+         "where": "Victoria and Albert Museum",
+         "url": "https://collections.vam.ac.uk/item/O133763/",
+         "see": "A young man curled up on a wall, head in his hands. One picture from a book made over years, in places he knew well."
+        }
+       ],
+       "tryit": [
+        "f/8, C1, AUTO1, M at 3 m, dial 0. Level the camera.",
+        "Five photos of one place: wide, medium, detail, hands, portrait with permission.",
+        "Write the caption the same evening: who, where, when, and one true sentence."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "One workshop, one boat, one bakery",
+         "text": "Ask to stay for half an hour. Come back the next day with a photo on the phone to show.",
+         "pass": "five photos and five captions"
+        },
+        "London": {
+         "where": "One market, one club, one street near your home",
+         "text": "Go four Saturdays in a row. The fourth visit is the one that counts.",
+         "pass": "five photos and five captions"
+        }
+       },
+       "care": "Taking without giving back. Tell people what it is for, send them the photo, and spell their names right."
+      }
+     },
+     "success": "Someone who was never there understands how it works.",
+     "mistake": "Five nice photos of five places. Stay with one.",
+     "check": [
+      {
+       "q": "What five photos do you need?",
+       "a": "Wide, medium, detail, hands, portrait."
+      },
+      {
+       "q": "What goes in a caption?",
+       "a": "Who, where, when, and one true sentence."
+      }
+     ],
+     "source": [
+      "https://en.wikipedia.org/wiki/Documentary_film (the word)",
+      "https://collections.vam.ac.uk/item/O133719/",
+      "https://collections.vam.ac.uk/item/O1061794/",
+      "https://collections.vam.ac.uk/item/O133763/",
+      "FACTS 9"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-ch-series-rules",
+      "ms-frank"
+     ]
+    },
+    {
+     "id": "ms-sty-quiz",
+     "title": "Which style is it?",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Seven styles, one corner. Say the name before you tap.",
+     "body": [
+      "The corner never changes. The photographer does.",
+      "Five of seven at the first try is a pass."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "mastersStyleQuiz",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "tell": {
+        "humanist": "Two people, one table, many soft greys.",
+        "newyork": "Tilted, crowded, cut by the edges.",
+        "colour": "Blue wall, red umbrella. In black and white it would be gone.",
+        "provoke": "Grain, smear, black holes, crooked.",
+        "flash": "Bright front, dark world, hard shadow.",
+        "minimal": "One small person and a great deal of wall.",
+        "documentary": "A place at work, level and plain. It only needs a caption."
+       }
+      }
+     },
+     "success": "Five of seven or more.",
+     "mistake": "Looking at what is in the picture. Look at how it is made: distance, light, edges, grain.",
+     "check": [
+      {
+       "q": "Which of the seven would you like to have taken?",
+       "a": "Start with that one. Taste is the best teacher."
+      }
+     ],
+     "source": [
+      "Original drawings; signs from the seven style lessons"
+     ],
+     "see_also": [
+      "ms-name"
+     ],
+     "places": [
+      "London"
+     ]
+    },
+    {
+     "id": "ms-own",
+     "title": "Your own style: seven days in London",
+     "level": 3,
+     "minutes": 4,
+     "idea": "Borrow for a week. Keep what felt like you.",
+     "body": [
+      "Nobody starts with a style. You copy an approach, not a picture, and after a while the parts that fit you stay.",
+      "One day each, one hour each. Fujifilm in the bag, no more than thirty photos a day, one kept. After seven days, put the seven side by side.",
+      "Do it again in Morocco terms whenever you travel: change the street, keep the plan."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Day 1, humanist: a café table or a market. One photo that makes you like the people."
+       },
+       {
+        "text": "Day 2, New York: rush hour, C4, AUTO3. Ask before any close photo. One whole person in a crowd."
+       },
+       {
+        "text": "Day 3, colour: one grey street, one red thing, C2."
+       },
+       {
+        "text": "Day 4, are-bure-boke: after dark, C7, no screen for an hour."
+       },
+       {
+        "text": "Day 5, minimalist: Barbican or fog. Three things or fewer."
+       },
+       {
+        "text": "Day 6, flash or hard light: food and friends with TTL, or one shaft of sun with the dial at -1."
+       },
+       {
+        "text": "Day 7, documentary: one place, five photos, five captions."
+       },
+       {
+        "text": "Put your seven kept photos side by side. Choose the two that feel most like you, and give the next month to them."
+       }
+      ]
+     },
+     "success": "Seven photos on one screen, and two that are clearly yours.",
+     "mistake": "Changing style every day for ever. One week to taste, then one month with one.",
+     "check": [
+      {
+       "q": "What do you copy from a master?",
+       "a": "The approach, never the picture."
+      },
+      {
+       "q": "How long do you stay with your choice?",
+       "a": "A month."
+      }
+     ],
+     "source": [
+      "FACTS 4, 5, 8, 9",
+      "Opinion: the seven-day plan is ours"
+     ],
+     "see_also": [
+      "st-evening-edit",
+      "st-ch-series-rules",
+      "ms-move"
      ],
      "places": [
       "London"

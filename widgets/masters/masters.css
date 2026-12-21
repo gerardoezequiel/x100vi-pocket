@@ -16,6 +16,12 @@
 .w-ms-spot circle { transition: fill 0.16s; }
 .w-ms-spot.is-on circle { fill: #E9C46A; }
 
+/* finder readout under the frame, like the camera's: quiet labels, figures in ink */
+.w-ms .w-ms-tally { display: flex; gap: 6px; align-items: baseline; margin: -6px 0 14px; font-family: var(--m-eng); font-weight: 600; font-size: 16px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.w-ms-tally span { color: var(--m-mute); }
+.w-ms-tally b { margin-right: 14px; font-weight: 600; }
+.is-marked .w-ms-finder { opacity: 0; }
+
 /* sliders */
 .w-ms-range { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; margin: 0 0 14px; }
 .w-ms-rh { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--m-eng); font-weight: 600; font-size: 17px; }
@@ -64,6 +70,8 @@
 .w-ms-got[aria-pressed="true"] .w-ms-box { background: var(--m-ok); border-color: var(--m-ok); }
 .w-ms-got[aria-pressed="true"] .w-ms-box::after { content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px; border: solid #0F2418; border-width: 0 3px 3px 0; transform: rotate(45deg); }
 
+.w-ms .w-ms-manners { color: var(--m-mute); font-size: 16px; line-height: 1.45; }
+
 /* answers */
 .w-ms-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
 .w-ms-opts button { min-height: 56px; }
@@ -89,3 +97,7 @@
 .w-ms-try li::marker { color: var(--m-mute); }
 .w-ms-care { margin: 20px 0 0; padding: 14px 16px 4px; background: var(--m-s2); border-radius: 8px; }
 .w-ms-care .w-ms-h { margin-top: 0; }
+.w-ms-signs { display: grid; gap: 8px; margin: 0 0 14px; }
+.w-ms .w-ms-signs button { text-align: left; padding: 10px 14px; }
+.w-ms .w-ms-signs button.ok { background: var(--m-okbg); color: var(--ok-ink, #DDF2E3); box-shadow: inset 0 0 0 2px var(--m-ok); }
+.w-ms .w-ms-signs button.no { background: var(--m-badbg); color: var(--m-bad); }
