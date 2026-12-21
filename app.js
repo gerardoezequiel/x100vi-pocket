@@ -109,17 +109,21 @@
     st.tip = m > 1 ? (st.tip + 1 + Math.floor(Math.random() * (m - 1))) % m : 0;
     all[city] = st; store.set('today', all);
   }
+  const seriesLink = (c) => { // "start the Wind series in the Journal" opens that series there
+    const n = c.stretch_ref && c.stretch_ref.theme, t = n && D.meta.journal ? ((D.missions.series || {}).themes || []).find((x) => x.n === n) : null;
+    return t ? `<a class="btn full" href="#/journal/projects/${n}">Series: ${esc(t.name)}</a>` : '';
+  };
   function missionCard(c, headingId) {
     const t = ticks();
     const done = !!t.ch[c.n], sdone = !!t.st[c.n];
     return `<h2 id="${headingId}">${esc(c.title)}</h2>
-      <p class="eyebrow">Mission ${c.n} of 12. ${esc(c.place_name)}</p>
+      <p class="eyebrow">Mission ${c.n}. ${esc(c.place_name)}</p>
       ${strip(c.life, 'Settings for this mission')}
       <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p>
       <p><span class="lbl">Rules:</span> ${esc(c.rules)}</p>
       <p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
       <div class="actionbar">${D.meta.map ? `<a class="btn full" href="#/map/${c.n}">Show on map</a>` : ''}<button type="button" class="full${done ? '' : ' primary'}" data-tick="ch" data-id="${c.n}" aria-pressed="${done}" aria-label="${done ? `Done, ${c.points} points. Tap to undo` : `Mark as done, ${c.points} points`}">${done ? 'Done' : 'Mark as done'}</button></div>
-      <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>
+      <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>${seriesLink(c)}
       <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${sdone}">${sdone ? `Stretch done, ${c.stretch_points} points. Tap to undo` : `Stretch done, ${c.stretch_points} points`}</button>`;
   }
   function bindTicks(rerender) {
@@ -162,7 +166,7 @@
     view.innerHTML = `
       <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
       ${points() || streak() ? `<p class="scores">${scoreLine()}</p>` : ''}
-      ${evening()}${firstDay()}
+      ${firstDay()}${evening()}
       <div class="seg" role="group" aria-label="Where are you today?">
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
       </div>
@@ -348,7 +352,7 @@
         cityMissions(city).forEach((c) => {
           body += item('ch', c.n, `<span class="n">${c.n}</span>${esc(c.title)}${t.st[c.n] ? ' <span class="star">plus stretch</span>' : ''}`, `<p class="note">${esc(c.place_name)}</p>${strip(c.life, c.title)}
             <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p><p><span class="lbl">Rules:</span> ${esc(c.rules)}</p><p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
-            <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>
+            <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>${seriesLink(c)}
             <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${!!t.st[c.n]}">${t.st[c.n] ? 'Stretch done. Tap to undo' : `Stretch done, ${c.stretch_points} points`}</button>`);
         });
       });
@@ -620,7 +624,7 @@
           <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start the first lesson'}</a></section>`
       : '<section class="next"><h2>All lessons done</h2><p>Open any chapter below to go again. Cards keep the facts fresh.</p></section>';
     learnShell('hub', `<p class="scores">${scoreLine()}</p>
-      <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.</p>
+      <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.${done || points() ? ' <a href="#/journey">Your journey, day by day</a>' : ''}</p>
       ${nextCard}
       ${storyRows()}
       ${COURSE.chapters.map((c, i, all) => levelHead(c, i, all) + chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
@@ -631,6 +635,40 @@
         <li><a href="#/learn/quiz"><span>Quiz<br><small class="mute">Three minutes before you land</small></span></a></li>
       </ul>
       <p class="mt"><a class="btn full" href="#/learn/lessons">All lessons as one list</a></p>`);
+  }
+  // Your journey: one dated line for each thing done, from pocket-progress.js
+  function deed(id) {
+    const i = id.indexOf(':'), kind = id.slice(0, i), ref = id.slice(i + 1), M = D.missions;
+    const m = (kind === 'ch' || kind === 'st') && M.missions.find((x) => String(x.n) === ref);
+    if (m) return { kind: kind === 'ch' ? 'Mission' : 'Stretch goal', many: kind === 'ch' ? 'missions' : 'stretch goals', title: m.title, sub: m.place_name, href: `#/trip/ch-${m.n}` };
+    if (kind === 'ls' && COURSE.byId[ref]) return { kind: 'Lesson', many: 'lessons', title: COURSE.byId[ref].title, sub: COURSE.byId[ref].chapterTitle || '', href: `#/lesson/${ref}` };
+    if (kind === 'dr') { const d = M.eye_drills.find((x) => x.id === ref); if (d) return { kind: 'Eye drill', many: 'eye drills', title: d.title, sub: '', href: `#/trip/dr-${ref}` }; }
+    if (kind === 'bingo' && M.bingo[ref]) return { kind: 'Bingo square', many: 'bingo squares', title: M.bingo[ref].text, sub: '', href: '#/trip' };
+    if (kind === 'dv') return { kind: 'Derive walk', many: 'derive walks', title: 'A walk with no destination', sub: '', href: '#/derive' };
+    if (kind === 'story') { const s = STORIES.find((x) => x.id === ref); if (s) return { kind: 'Story', many: 'stories', title: s.title, sub: '', href: `#/story/${ref}` }; }
+    return null;
+  }
+  function renderJourney() {
+    view.innerHTML = `${back('#/learn', 'Learn')}<h1>Your journey</h1><p class="mute">What you learned and did, day by day. Kept on this phone.</p><p class="scores">${scoreLine()}</p><div id="jy"></div>
+      ${D.meta.journal ? '<ul class="links mt"><li><a href="#/journal"><span>Journal<br><small class="mute">Your photos, sounds and words of the same days</small></span></a></li></ul>' : ''}`;
+    const host = $('#jy'), none = () => { host.innerHTML = `<section class="card"><h2>Nothing yet</h2><p>Finish a lesson or a mission and it is written here, with its date.</p>${nextLesson() ? `<a class="btn primary full" href="#/lesson/${esc(nextLesson().id)}">Start with a lesson</a>` : ''}</section>`; };
+    if (!window.PocketProgress) { none(); return; }
+    window.PocketProgress.journey().then((all) => {
+      if (!host.isConnected) return;
+      const days = [];
+      all.forEach((x) => {
+        const d = deed(x.id); if (!d) return;
+        const key = x.at ? dayKey(new Date(x.at)) : '';
+        let g = days.find((y) => y.key === key); if (!g) days.push(g = { key, at: x.at, rows: [] });
+        g.rows.push(d);
+      });
+      if (!days.length) { none(); return; }
+      host.innerHTML = days.map((g) => {
+        const n = {}; g.rows.forEach((d) => { (n[d.many] = n[d.many] || { one: d.kind.toLowerCase(), k: 0 }).k++; });
+        return `<h2>${g.key ? esc(new Date(g.at).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) : 'Earlier'}</h2><p class="mute">${Object.keys(n).map((k) => `${n[k].k} ${n[k].k === 1 ? n[k].one : k}`).join(', ')}</p>
+          <ul class="links">${g.rows.map((d) => `<li><a href="${esc(d.href)}"><span>${esc(d.title)}<br><small class="mute">${esc(d.kind)}${d.sub ? `. ${esc(d.sub)}` : ''}</small></span></a></li>`).join('')}</ul>`;
+      }).join('');
+    }).catch(() => { if (host.isConnected) none(); });
   }
   function renderLessons() {
     const n = COURSE.order.filter((l) => isDone(l.id)).length;
@@ -847,6 +885,7 @@
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
+      <li><a href="#/journey">Your journey: what you learned and did, day by day</a></li>
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
       <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
       <li><a href="#/travel">Flight and battery</a></li>
@@ -868,7 +907,7 @@
   function renderFix() {
     view.innerHTML = `${back('#/more', 'More')}<h1>Fix it</h1>
       <section class="card"><p class="key">${esc(D.fixes.key)}</p></section>
-      ${D.fixes.rows.map((t, i) => `<section class="card fix" data-at="fix-${i}"><h3>${esc(t.see)}</h3><p>${esc(t.do)}</p>${/SHUTTER TYPE/.test(t.do) ? `<p class="note">Menu: ${esc(shutterLine())}.</p>` : ''}</section>`).join('')}
+      ${D.fixes.rows.map((t, i) => `<section class="card fix" data-at="fix-${i}"><h2>${esc(t.see)}</h2><p>${esc(t.do)}</p>${/SHUTTER TYPE/.test(t.do) ? `<p class="note">Menu: ${esc(shutterLine())}.</p>` : ''}</section>`).join('')}
       <h2>Buttons do not do what they should?</h2><p>${esc(D.settings.button_test)}</p>`;
   }
   function renderPocket() {
@@ -996,6 +1035,8 @@
   function renderJournal() {
     const go = () => window.PocketJournal.mount(view, { path: location.hash.replace(/^#\/journal\/?/, ''), base: '#/journal', missions: D.missions.missions, looks: D.looks.looks });
     if (window.PocketJournal) go(); else openModule('journal/pocket-journal.js', '', 'Journal', go);
+    const n = (location.hash.match(/^#\/journal\/projects\/(\d+)$/) || [])[1]; // from a mission: land on its series
+    if (n) { let k = 0; const at = location.hash, find = () => { const e = view.querySelector(`[data-series="${n}"]`); if (location.hash !== at) return; if (e) { e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } else if (k++ < 50) setTimeout(find, 100); }; setTimeout(find, 60); }
   }
   function renderStory(id) {
     const x = STORIES.find((s) => s.id === id) || STORIES[0], b = backTo('#/learn', 'Learn');
@@ -1068,8 +1109,8 @@
   const plainText = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const SCREENS = [
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
-    ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Twelve missions, drills and bingo', '#/trip', 'ideas challenge'],
-    ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+    ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Missions in every place, drills and bingo', '#/trip', 'ideas challenge'],
+    ['Your journey', 'What you learned and did, day by day', '#/journey', 'progress history diary done badges points'], ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
   ];
   let index = null, indexFull = false;
   function buildIndex() {
@@ -1077,7 +1118,7 @@
     const add = (kind, title, line, href, text, w) => out.push({ kind, title, line, href, w: w || 0, a: plainText(title), b: plainText(line), c: plainText(text) });
     D.fixes.rows.forEach((f, i) => add('Fix it', f.see, f.do, `#/fix/fix-${i}`, 'problem wrong', 5));
     D.starts.rows.forEach((s, i) => add('Starting point', s.situation, LETTERS.map((L) => s[L]).join(', '), `#/pick/row-${i}`, 'settings', 4));
-    COURSE.order.forEach((l) => add('Lesson', l.title, lessonIdea(l), `#/lesson/${l.id}`, [l.chapterTitle, (l.raw.body || []).join(' '), l.raw.success, l.raw.mistake].join(' '), 3));
+    COURSE.order.forEach((l) => add('Lesson', l.title, lessonIdea(l), `#/lesson/${l.id}`, [l.chapterTitle, (l.raw.body || []).join(' '), l.raw.success, l.raw.mistake].join(' '), GET_READY.indexOf(l.id) >= 0 ? 4.5 : 3)); // the first-day lessons lead among equals
     D.looks.looks.forEach((l) => add('Look', `${l.slot} ${l.name}`, l.best_for, `#/looks/${l.slot.toLowerCase()}`, l.values.map((v) => v.join(' ')).join(' '), 3));
     D.missions.missions.forEach((m) => add('Mission', `${m.n} ${m.title}`, cap(m.goal), `#/trip/ch-${m.n}`, [m.city, m.place_name, m.rules].join(' '), 1));
     D.missions.eye_drills.forEach((d) => add('Drill', d.title, d.text, `#/trip/dr-${d.id}`, '', 0));
@@ -1094,6 +1135,7 @@
     const hit = (s, whole, part) => { const i = (' ' + s.replace(/[^a-z0-9/+.-]+/g, ' ') + ' ').indexOf(' ' + w); return i < 0 ? 0 : (' ' + s.replace(/[^a-z0-9/+.-]+/g, ' ') + ' ').charAt(i + 1 + w.length) === ' ' ? whole : part; };
     return Math.max(hit(x.a, 14, 10), hit(x.b, 7, 5), hit(x.c, 3, 2));
   }
+  const near = (title, w) => { const i = title.indexOf(w); return i < 0 ? 0 : 1 / (1 + i / 10); };
   function search(q) {
     if (!index) buildIndex();
     const all = plainText(q).split(/[^a-z0-9/+.-]+/).filter(Boolean), some = all.filter((w) => !SKIP.test(w)), words = some.length ? some : all;
@@ -1103,7 +1145,7 @@
       return [[w, 1]].concat(stem !== w ? [[stem, 0.8]] : [], (SAY[w] || '').split(' ').filter(Boolean).map((s, i) => [s.replace(/_/g, ' '), i ? 0.5 : 0.7]));
     });
     const phrase = all.length > 1 ? all.join(' ') : ''; // "black and white" as it stands beats the three words apart
-    const scored = index.map((x) => { const each = ways.map((v) => Math.max(...v.map(([w, k]) => wordScore(x, w) * k))); return { x, n: each.filter(Boolean).length, s: each.reduce((a, b) => a + b, 0) + x.w + (phrase ? wordScore(x, phrase) * 2 : 0) }; }).filter((r) => r.n);
+    const scored = index.map((x) => { const each = ways.map((v) => Math.max(...v.map(([w, k]) => wordScore(x, w) * k))); return { x, n: each.filter(Boolean).length, s: each.reduce((a, b) => a + b, 0) + x.w + (phrase ? wordScore(x, phrase) * 2 : 0) + near(x.a, words[0]) }; }).filter((r) => r.n);
     const most = Math.max(0, ...scored.map((r) => r.n));
     return scored.filter((r) => r.n === most).sort((a, b) => b.s - a.s).map((r) => r.x);
   }
@@ -1176,9 +1218,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    recipes: renderRecipes, tour: renderCameraHome, journal: renderJournal, story: renderStory,
+    recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
-  const TAB_OF = { story: 'learn', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { story: 'learn', journey: 'learn', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function doRoute() {
     unmountDo();
     if (story) { try { story.destroy(); } catch (e) { /* gone */ } story = null; }
@@ -1261,7 +1303,8 @@
       }).then((recipes) => { D.learn = { recipes: recipes && Array.isArray(recipes.sets) ? recipes : null }; });
     });
   }
-  Promise.all(FILES.map(getJSON)).then((arr) => {
+  const kept = window.PocketProgress ? window.PocketProgress.ready : null; // progress put back from IndexedDB before the first screen
+  Promise.all(FILES.map(getJSON).concat(kept)).then((arr) => {
     D = {};
     FILES.forEach((f, i) => { D[f === 'starting-points' ? 'starts' : f] = arr[i]; });
     D.places = null; return loadLearn();

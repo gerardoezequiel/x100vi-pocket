@@ -791,12 +791,12 @@
     var projOpts = '<option value="">No project</option>' + S.projects.filter(function (p) { return !p.deletedAt; }).map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === e.project ? ' selected' : '') + '>' + esc(p.title) + '</option>'; }).join('');
     var ph = { photo: 'What did you see? Why this frame?', sound: 'Where were you? What is in the sound?', words: 'Write what is in front of you: one sentence is enough.' }[e.kind];
     M.root.innerHTML = '<a class="back pj-back" href="' + back[0] + '">' + esc(back[1]) + '</a>' +
-      '<div class="pj-head pj-head-entry"><span class="pj-kind">' + KIND[e.kind] + ' ' + pad(n) + '</span><span class="pj-status" id="pj-status">Kept on this phone</span></div>' +
+      '<div class="pj-head pj-head-entry"><h1 class="pj-kind">' + KIND[e.kind] + ' ' + pad(n) + '</h1><span class="pj-status" id="pj-status">Kept on this phone</span></div>' +
       media +
       '<input class="pj-title" id="pj-title" value="' + esc(e.title) + '" placeholder="Title" aria-label="Title" autocomplete="off">' +
       '<p class="pj-meta" id="pj-when">' + esc(dayShort(e.day) + ', ' + hm(e.at)) + (cityOf(e.place) ? ' · ' + esc(cityOf(e.place).name) : '') + '</p>' +
       '<textarea class="pj-text" id="pj-text" rows="' + (e.kind === 'words' ? 7 : 3) + '" placeholder="' + esc(ph) + '" aria-label="Note">' + esc(e.text) + '</textarea>' +
-      '<span class="pj-lbl">Tags</span><input class="pj-input" id="pj-tags" value="' + esc((e.tags || []).join(', ')) + '" placeholder="light, doors, wind" autocomplete="off" autocapitalize="none">' +
+      '<label class="pj-lbl" for="pj-tags">Tags</label><input class="pj-input" id="pj-tags" value="' + esc((e.tags || []).join(', ')) + '" placeholder="light, doors, wind" autocomplete="off" autocapitalize="none">' +
       '<div class="pj-chips pj-tagchips">' + TAGS.map(function (t) { return '<button type="button" class="pj-chip pj-small" data-tag="' + t + '" aria-pressed="' + ((e.tags || []).indexOf(t) >= 0) + '">' + t + '</button>'; }).join('') + '</div>' +
       '<span class="pj-lbl">Place</span><p class="pj-place" id="pj-place">' + esc(placeLine(e.place)) + '</p>' +
       '<div class="pj-row3"><button type="button" class="pj-btn" id="pj-here">Where I am</button><a class="pj-btn" href="' + href('place/' + e.id) + '">On the map</a><button type="button" class="pj-btn pj-ghost" id="pj-noplace"' + (e.place ? '' : ' disabled') + '>Clear</button></div>' +
@@ -804,8 +804,8 @@
       '<span class="pj-lbl">Settings used</span>' + plate +
       (mis ? '<button type="button" class="pj-btn pj-ghost pj-full" id="pj-usemission">Use mission ' + mis.n + ' settings</button>' : '') +
       (!mis && proj && proj.life ? '<button type="button" class="pj-btn pj-ghost pj-full" id="pj-useproj">Use the series settings (' + esc([proj.life.L, proj.life.A].filter(Boolean).join(', ')) + ')</button>' : '') +
-      '<span class="pj-lbl">Project</span><select class="pj-input" id="pj-proj">' + projOpts + '</select>' +
-      '<span class="pj-lbl">Time</span><input class="pj-input pj-num" id="pj-time" type="datetime-local" value="' + localIso(e.at) + '">' +
+      '<label class="pj-lbl" for="pj-proj">Project</label><select class="pj-input" id="pj-proj">' + projOpts + '</select>' +
+      '<label class="pj-lbl" for="pj-time">Time</label><input class="pj-input pj-num" id="pj-time" type="datetime-local" value="' + localIso(e.at) + '">' +
       '<div class="pj-row2 pj-endrow"><a class="pj-btn" href="' + href('map/' + e.day) + '">See the day on the map</a><button type="button" class="pj-btn pj-danger" id="pj-del">Delete</button></div>';
     statusEl = q('#pj-status');
     if (e.kind === 'photo') {

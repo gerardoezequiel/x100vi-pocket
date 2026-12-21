@@ -2,13 +2,13 @@
  "intro": {
   "title": "One mission a day, one theme, ten minutes at night",
   "steps": [
-   "Morning. Pick the mission for where you are: Essaouira 1 to 3, Marrakesh 4 to 9, Toubkal 10 to 12. Set its five letters.",
+   "Morning. Pick one mission for the city you are in; the app lists them by city. Set its five letters.",
    "Walk. Follow the one rule; ignore other photos.",
    "Evening. Ten minutes: tick the tracker, keep three photos, pick one for your series."
   ],
   "key": "One rule, one walk, three keepers.",
   "line": "One theme for the whole trip: add a photo whenever a mission allows, up to nine or twelve. Bingo runs all trip: tick a square when you spot it.",
-  "try": "One eye drill before each mission (a to e first). Short trip: missions 1, 4, 7 and 10 only."
+  "try": "One eye drill before each mission (a to e first). Short trip: one mission a day, the next one not yet ticked."
  },
  "missions": [
   {
@@ -334,6 +334,315 @@
    "stretch_ref": {
     "bingo": [
      12
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 13,
+   "title": "Boats from above",
+   "city": "Essaouira",
+   "chapter": "Essaouira: more missions, 13 to 16",
+   "place": "essaouira-skala-port",
+   "place_name": "Skala du Port",
+   "life": {
+    "A": "f/8",
+    "L": "C5",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "+2/3 to +1"
+   },
+   "goal": "the harbour in layers: rail, boats, sea.",
+   "rules": "stand on the bastion and look down. Keep something near, something in the middle, something far.",
+   "pass": "three frames with all three layers.",
+   "stretch": "Bingo 9 (Layers: near, middle, far) and 10 (A gull) in one frame.",
+   "stretch_ref": {
+    "bingo": [
+     9,
+     10
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 14,
+   "title": "Wait in the light",
+   "city": "Essaouira",
+   "chapter": "Essaouira: more missions, 13 to 16",
+   "place": "essaouira-moulay-hassan",
+   "place_name": "Place Moulay Hassan",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "one patch of low sun, and people crossing it.",
+   "rules": "pick the patch, sit or stand to the side and let the square come to you. Adults only, never children as the subject; ask before any close portrait.",
+   "pass": "five frames, each with a person inside the light.",
+   "stretch": "Bingo 6 (A shadow on a wall): a long shadow with a person in it.",
+   "stretch_ref": {
+    "bingo": [
+     6
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 15,
+   "title": "Everyday medina",
+   "city": "Essaouira",
+   "chapter": "Essaouira: more missions, 13 to 16",
+   "place": "essaouira-medina",
+   "place_name": "Essaouira medina",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "ordinary life: bread, tea, a barber, a cobbler, a washing line, a shutter going up.",
+   "rules": "shops are workplaces: smile, ask, wait for a yes. No yes yet? Photograph the things, not the person.",
+   "pass": "five different everyday scenes, two with a yes.",
+   "stretch": "Bingo 3 (Hands pouring tea), after a yes.",
+   "stretch_ref": {
+    "bingo": [
+     3
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 16,
+   "title": "Morning on the stone",
+   "city": "Essaouira",
+   "chapter": "Essaouira: more missions, 13 to 16",
+   "place": "essaouira-ramparts",
+   "place_name": "Essaouira ramparts",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "low morning sun on the old walls.",
+   "rules": "go early, face the sea with the sun behind you, and let one wall glow while its neighbour stays in shade. Keep clear of the cannons' edge and the stairs.",
+   "pass": "three frames with one lit wall and one shaded wall.",
+   "stretch": "Open the lesson \"Where is the sun? Flat, shape or outline\" first, then take one frame where the shade is the frame.",
+   "stretch_ref": {
+    "lesson": "st-tt-light-first"
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 17,
+   "title": "Minaret at low sun",
+   "city": "Marrakesh",
+   "chapter": "Marrakesh: more missions, 17 to 20",
+   "place": "marrakesh-koutoubia",
+   "place_name": "Koutoubia Mosque",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "the minaret in late light, with one small person below.",
+   "rules": "shoot from the gardens, never go in. If the call to prayer starts, camera down.",
+   "pass": "three frames: minaret, sky and a person under a tenth of the frame.",
+   "stretch": "Bingo 15 (One person in a huge space).",
+   "stretch_ref": {
+    "bingo": [
+     15
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 18,
+   "title": "Stripes of light",
+   "city": "Marrakesh",
+   "chapter": "Marrakesh: more missions, 17 to 20",
+   "place": "marrakesh-rahba-kedima",
+   "place_name": "Rahba Kedima",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "bars of sun and shade falling on spices and baskets.",
+   "rules": "stand in the shade and watch where the stripes land. Buy something small first; ask before you point at a stallholder.",
+   "pass": "four frames with a stripe of light on goods or hands.",
+   "stretch": "Bingo 13 (A pile of spices).",
+   "stretch_ref": {
+    "bingo": [
+     13
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 19,
+   "title": "Wool and colour",
+   "city": "Marrakesh",
+   "chapter": "Marrakesh: more missions, 17 to 20",
+   "place": "marrakesh-dyers",
+   "place_name": "Souk des Teinturiers",
+   "life": {
+    "A": "f/2",
+    "L": "C3",
+    "I": "AUTO2",
+    "F": "S",
+    "E": "0"
+   },
+   "goal": "skeins of coloured wool, hung up in the shade.",
+   "rules": "this is a workplace: ask before the camera comes up. C1 if it is very dark.",
+   "pass": "three frames of colour, one with a worker after a yes.",
+   "stretch": "Bingo 19 (Same colour twice).",
+   "stretch_ref": {
+    "bingo": [
+     19
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 20,
+   "title": "Doors around the madrasa",
+   "city": "Marrakesh",
+   "chapter": "Marrakesh: more missions, 17 to 20",
+   "place": "marrakesh-ben-youssef",
+   "place_name": "Ben Youssef Madrasa",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "doors, shutters and cats in the lanes outside.",
+   "rules": "stay in the lanes and keep to the side; never block a doorway. No children as the subject.",
+   "pass": "five frames, five different doors.",
+   "stretch": "Bingo 17 (A door knocker).",
+   "stretch_ref": {
+    "bingo": [
+     17
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 21,
+   "title": "First light at the refuges",
+   "city": "Toubkal",
+   "chapter": "Toubkal and Imlil: more missions, 21 to 24",
+   "place": "toubkal-refuges",
+   "place_name": "Toubkal refuges",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3.5 m",
+    "E": "+2/3"
+   },
+   "goal": "sun on the peaks while the refuge is still in shade.",
+   "rules": "only with your licensed guide; stay with the group. Shoot when the group stops, never lag behind for a photo.",
+   "pass": "three frames: lit peak, shaded refuge, tracks leading away.",
+   "stretch": "Bingo 16 (Tracks in snow).",
+   "stretch_ref": {
+    "bingo": [
+     16
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 22,
+   "title": "Tea on the trail",
+   "city": "Toubkal",
+   "chapter": "Toubkal and Imlil: more missions, 21 to 24",
+   "place": "toubkal-trail",
+   "place_name": "Trail at Sidi Chamharouch",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3.5 m",
+    "E": "+2/3"
+   },
+   "goal": "a rest on the way: tea, a load, a path.",
+   "rules": "Ask at the cafés. Keep the camera for the trail and the tea stops; the shrine is not a photo stop. Stay with your group.",
+   "pass": "three frames: a tea stop, a loaded mule or porter, the path.",
+   "stretch": "Bingo 8 (A mule or donkey cart).",
+   "stretch_ref": {
+    "bingo": [
+     8
+    ]
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 23,
+   "title": "The marker and the sky",
+   "city": "Toubkal",
+   "chapter": "Toubkal and Imlil: more missions, 21 to 24",
+   "place": "toubkal-summit",
+   "place_name": "Jbel Toubkal summit",
+   "life": {
+    "A": "f/8",
+    "L": "C2",
+    "I": "AUTO1",
+    "F": "M, 3.5 m",
+    "E": "+2/3"
+   },
+   "goal": "the metal marker, and the group small beside it.",
+   "rules": "stay with the guide and the group; shoot when you stop, not while you climb. Snow glare: trust the blinking, go back one click.",
+   "pass": "two frames: the marker, and the group small against the sky.",
+   "stretch": "Take the snow lesson into the frame: one view at 0 and the same view at +2/3, and keep the whiter.",
+   "stretch_ref": {
+    "lesson": "st-read-snow"
+   },
+   "points": 10,
+   "stretch_points": 5
+  },
+  {
+   "n": 24,
+   "title": "Village morning",
+   "city": "Toubkal",
+   "chapter": "Toubkal and Imlil: more missions, 21 to 24",
+   "place": "imlil",
+   "place_name": "Imlil",
+   "life": {
+    "A": "f/8",
+    "L": "C1",
+    "I": "AUTO1",
+    "F": "M, 3 m",
+    "E": "0"
+   },
+   "goal": "the ordinary start of a village day: bread, mules, doorways, washing.",
+   "rules": "Ask the person yourself: \"Ya tsouira?\" (one photo?), adults only. A guide may ask for you, but make sure the person really says yes. Keep to the path edge when mules pass.",
+   "pass": "five frames, three of things and two of people who said yes.",
+   "stretch": "Bingo 14 (Writing on a wall).",
+   "stretch_ref": {
+    "bingo": [
+     14
     ]
    },
    "points": 10,
@@ -1020,6 +1329,14 @@
   "marrakesh-souks": "Marrakesh souks",
   "jemaa-el-fnaa": "Jemaa el-Fnaa",
   "imlil": "Imlil",
-  "toubkal-trail": "Imlil to Toubkal"
+  "toubkal-trail": "Trail at Sidi Chamharouch",
+  "essaouira-skala-port": "Skala du Port",
+  "essaouira-moulay-hassan": "Place Moulay Hassan",
+  "marrakesh-koutoubia": "Koutoubia Mosque",
+  "marrakesh-rahba-kedima": "Rahba Kedima",
+  "marrakesh-dyers": "Souk des Teinturiers",
+  "marrakesh-ben-youssef": "Ben Youssef Madrasa",
+  "toubkal-refuges": "Toubkal refuges",
+  "toubkal-summit": "Jbel Toubkal summit"
  }
 }

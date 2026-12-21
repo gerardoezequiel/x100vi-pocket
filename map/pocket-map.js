@@ -181,10 +181,10 @@
   // ------------------------------------------------------------------ style
 
   var C = {
-    sea: '#0C2A3E', land: '#111B2B', park: '#13281E', wood: '#122219', sand: '#2A2617', square: '#1D2738',
-    rock: '#1B2232', snow: '#46536A', building: '#1C2739', buildingLine: '#273449',
-    minor: '#313D51', major: '#46546B', highway: '#5B6982', path: '#A07F55', lane: '#7D6A4F',
-    label: '#B9C2CE', strong: '#EEF1F5', halo: '#0B1220', poi: '#E2CD9E', service: '#98A3B3', water: '#1E4A64'
+    sea: '#1A1917', land: '#100F0E', park: '#1C2A21', wood: '#1C2A21', sand: '#24221F', square: '#24221F',
+    rock: '#1A1917', snow: '#4A453F', building: '#1A1917', buildingLine: '#2F2C28',
+    minor: '#2F2C28', major: '#4A453F', highway: '#746D62', path: '#746D62', lane: '#746D62',
+    label: '#B5AEA2', strong: '#F3EFE6', halo: '#100F0E', poi: '#B5AEA2', service: '#B5AEA2', water: '#2F2C28'
   };
   var NAME = ['case',
     ['has', 'name:en'], ['get', 'name:en'],
@@ -212,7 +212,7 @@
         layer({ id: 'earth', type: 'fill', 'source-layer': 'earth', paint: { 'fill-color': C.land } }),
         layer({ id: 'landcover', type: 'fill', 'source-layer': 'landcover', maxzoom: 9, paint: {
           'fill-color': ['match', ['get', 'kind'], ['forest', 'scrub', 'grassland', 'farmland'], C.wood, 'barren', C.rock,
-            'glacier', C.snow, 'urban_area', '#1A2436', C.land], 'fill-opacity': 0.8 } }),
+            'glacier', C.snow, 'urban_area', '#1A1917', C.land], 'fill-opacity': 0.8 } }),
         layer({ id: 'landuse', type: 'fill', 'source-layer': 'landuse',
           filter: ['match', ['get', 'kind'], ['national_park', 'protected_area', 'nature_reserve', 'residential', 'military', 'commercial', 'retail', 'industrial'], false, true],
           paint: {
@@ -223,7 +223,7 @@
               ['pedestrian', 'platform'], C.square,
               ['bare_rock', 'scree'], C.rock,
               'glacier', C.snow,
-              ['school', 'university', 'college', 'hospital'], '#161F30',
+              ['school', 'university', 'college', 'hospital'], '#1A1917',
               C.land],
             'fill-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 13, 1] } }),
         layer({ id: 'water', type: 'fill', 'source-layer': 'water', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': C.sea } }),
@@ -232,7 +232,7 @@
         layer({ id: 'buildings', type: 'fill', 'source-layer': 'buildings', minzoom: 13,
           paint: { 'fill-color': C.building, 'fill-outline-color': C.buildingLine, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.3, 15, 1] } }),
         layer({ id: 'rail', type: 'line', 'source-layer': 'roads', minzoom: 11, filter: ['==', ['get', 'kind'], 'rail'],
-          paint: { 'line-color': '#55607A', 'line-width': 1, 'line-dasharray': [3, 2] } }),
+          paint: { 'line-color': '#4A453F', 'line-width': 1, 'line-dasharray': [3, 2] } }),
         layer({ id: 'paths', type: 'line', 'source-layer': 'roads', minzoom: 11,
           filter: ['all', ['==', ['get', 'kind'], 'path'], ['!=', ['get', 'kind_detail'], 'pedestrian']],
           layout: { 'line-cap': 'butt' },
@@ -255,7 +255,7 @@
           filter: ['all', ['match', ['get', 'kind'], ['major_road', 'minor_road', 'path', 'other'], true, false], ['!=', NAME, '']],
           layout: { 'symbol-placement': 'line', 'text-field': NAME, 'text-font': ['Noto Sans Regular'],
             'text-size': ['interpolate', ['linear'], ['zoom'], 15, 11, 18, 14], 'text-max-angle': 30, 'symbol-spacing': 260 },
-          paint: { 'text-color': '#A9B4C3', 'text-halo-color': C.halo, 'text-halo-width': 1.6 } }),
+          paint: { 'text-color': '#B5AEA2', 'text-halo-color': C.halo, 'text-halo-width': 1.6 } }),
         layer({ id: 'poi-dots', type: 'circle', 'source-layer': 'pois', minzoom: 13,
           filter: ['all', ['match', ['get', 'kind'], LANDMARKS.concat(SERVICES), true, false], poiShown],
           paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 13, 1.8, 17, 3.2],
@@ -789,9 +789,9 @@
     var self = this, map = this.map;
     map.addSource('pm-trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'pm-trail-case', type: 'line', source: 'pm-trail', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#0B1220', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 7, 17, 10] } });
+      paint: { 'line-color': '#100F0E', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 7, 17, 10] } });
     map.addLayer({ id: 'pm-trail', type: 'line', source: 'pm-trail', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#FBBF24', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3.5, 17, 5], 'line-dasharray': [2, 1.2] } });
+      paint: { 'line-color': '#F3EFE6', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3.5, 17, 5], 'line-dasharray': [2, 1.2] } });
     map.addLayer({ id: 'pm-trail-hit', type: 'line', source: 'pm-trail', paint: { 'line-width': 24, 'line-opacity': 0 } });
     map.on('click', 'pm-trail-hit', function () {
       if (self.placing || self.justPlaced || self.spotClicked) return;
@@ -820,11 +820,11 @@
       if (f) map.setFilter(id, ['all', f, ['!', ['in', NAME, ['literal', hide]]]]);
     });
     map.addLayer({ id: 'pm-spots-dot', type: 'circle', source: 'pm-spots', minzoom: FAR_ZOOM,
-      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 6], 'circle-color': '#F3F4F6', 'circle-stroke-color': '#0B1220', 'circle-stroke-width': 2 } });
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 6], 'circle-color': '#F3EFE6', 'circle-stroke-color': '#100F0E', 'circle-stroke-width': 2 } });
     map.addLayer({ id: 'pm-spots-label', type: 'symbol', source: 'pm-spots', minzoom: 11.5,
       layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 0.9], 'text-anchor': 'top',
         'text-max-width': 9, 'text-optional': true },
-      paint: { 'text-color': '#F3F4F6', 'text-halo-color': '#0B1220', 'text-halo-width': 2 } });
+      paint: { 'text-color': '#F3EFE6', 'text-halo-color': '#100F0E', 'text-halo-width': 2 } });
     map.addLayer({ id: 'pm-spots-hit', type: 'circle', source: 'pm-spots', minzoom: FAR_ZOOM, paint: { 'circle-radius': 22, 'circle-opacity': 0 } });
     map.on('click', 'pm-spots-hit', function (e) {
       if (self.placing || self.justPlaced || !e.features || !e.features.length) return;

@@ -1546,25 +1546,20 @@
     },
     {
      "id": "st-mo-self-test",
-     "title": "Quick check: tell look-alike places apart",
+     "title": "Quick check: name the place from the settings",
      "level": 2,
      "minutes": 2,
-     "idea": "Same dial, different look: snow C2 at +2/3, coast C5. Walkers AUTO1, still people AUTO2.",
+     "idea": "Read the five letters, then say where you are. The reverse of A LIFE in ten seconds.",
      "body": [
-      "Some places look alike but need different settings. Coast and snow both need plus, but not the same look. A walker and a seller sitting still are both in the dark, but they need different ISO modes.",
-      "Answer out loud before you look at the card."
+      "A LIFE in ten seconds goes from the place to the settings. This check goes the other way: read the settings and name the place. Places that look alike, like the coast and snow, become easy to tell apart."
      ],
      "do": {
-      "type": "steps",
-      "steps": [
-       "Say your answers out loud before you check them. Coast or snow: say the look and the dial for each.",
-       "A souk with people walking, then a seller sitting still: say the ISO mode for each.",
-       "Night square with people still, then dark with people moving: say the look and ISO mode for each.",
-       "Check each answer: snow C2 at +2/3, coast C5; walkers AUTO1, still people AUTO2; night square, still people C1 with AUTO2; dark, people moving C1 with AUTO1. You pass when all three pairs are right."
-      ]
+      "type": "reveal",
+      "prompt": "Name the place for each, out loud, then tap. One: f/8, C5, AUTO1, M, +2/3 to +1. Two: f/2, C3, AUTO2, S, 0. Three: f/8, C2, AUTO1, M, +2/3.",
+      "answer": "One: the coast, such as Essaouira. Two: a souk with people still. Three: snow, such as Toubkal."
      },
-     "success": "You tell all three pairs apart without looking, each in under five seconds.",
-     "mistake": "Mixing coast and snow: both need plus, but different looks (C5 or C2 on the coast, C2 on snow).",
+     "success": "You named all three places before you opened the answer.",
+     "mistake": "Mixing the coast and snow: both need plus, but the coast uses C5 (C2 for stronger colour) and snow C2.",
      "check": [
       {
        "q": "Coast or snow: which look and dial?",
@@ -1604,7 +1599,7 @@
      "minutes": 3,
      "idea": "Pick the lane, then wait for one person.",
      "body": [
-      "Read a finished photo in four steps: the stage, the light, the moment, and why it works.",
+      "A lane between tall walls leads to an arch. The sun touches only the top and far end of the left wall, so the lane is in soft shade, and one woman in a dark red coat walks through it.",
       "Try it: five frames of one sunlit lane, a different person each time. You pass when: two frames where nobody touches a wall or pole.",
       "Photo: Draceane, CC BY-SA 4.0."
      ],
@@ -1647,8 +1642,8 @@
        "doneText": "Found all four. You read the photo."
       }
      },
-     "success": "All four points found.",
-     "mistake": "Looking only at the person. Go back and find the stage and the light first.",
+     "success": "You found the lane and the arch, the sun high on the left wall, the woman mid-step, and her red coat against the orange walls.",
+     "mistake": "Looking only at the woman. Without the lane and the arch she is just a passer-by: find the stage first.",
      "check": [
       {
        "q": "What gives the stage?",
@@ -1675,7 +1670,7 @@
      "minutes": 3,
      "idea": "Let the stalls be the light.",
      "body": [
-      "Read a finished photo in four steps: the stage, the light, the moment, and why it works.",
+      "Food stalls under red awnings are the only light; the sky and the ground are nearly black. A man crosses the bright counter, and his outline reads because he is dark against bright food.",
       "Try it: ten frames of people crossing a lit stall. You pass when: three with a whole figure against the bright part. Ask before any close portrait.",
       "Photo: Benh LIEU SONG from Torcy, France, CC BY-SA 2.0."
      ],
@@ -1718,8 +1713,8 @@
        "doneText": "Found all four. You read the photo."
       }
      },
-     "success": "All four points found.",
-     "mistake": "Looking only at the person. Go back and find the stage and the light first.",
+     "success": "You found the stalls as the light, the man crossing the bright counter, and the dark figure at the right edge.",
+     "mistake": "Waiting for a lit face in the dark. Here the lit stall is the stage: let people cross it as dark shapes.",
      "check": [
       {
        "q": "What is the light?",
@@ -1746,7 +1741,7 @@
      "minutes": 3,
      "idea": "Two small walkers show how big the mountain is.",
      "body": [
-      "Read a finished photo in four steps: the stage, the light, the moment, and why it works.",
+      "A huge snow slope, dark rocks above and low walls at its foot. The light is soft and grey, and two small walkers in coloured jackets, one step apart, show how big it all is.",
       "Try it: one snow scene at 0 and at +2/3. You pass when: the snow looks white and the rocks keep detail.",
       "Photo: Anass ERRIHANI, CC BY-SA 4.0."
      ],
@@ -1789,8 +1784,8 @@
        "doneText": "Found all four. You read the photo."
       }
      },
-     "success": "All four points found.",
-     "mistake": "Looking only at the person. Go back and find the stage and the light first.",
+     "success": "You found the slope and the walls, the soft grey light, the two walkers between wall and boulder, and how small they are.",
+     "mistake": "Walking closer to make the people bigger. Here small is the point: keep them small and let the snow fill the frame.",
      "check": [
       {
        "q": "Snow looks grey. Move?",
@@ -2078,7 +2073,7 @@
       ]
      },
      "success": "Your frames look like one set: same colours, same height, a level horizon.",
-     "mistake": "Mixing f/8 day frames with f/2 night frames in one series: night lamps and hands are f/2 sets, keep them apart.",
+     "mistake": "Mixing day and night frames in one series. The Night lamps and Hands at work series are shot at f/2: keep them apart from f/8 day frames.",
      "check": [
       {
        "q": "What do you keep the same in a series?",
@@ -2105,7 +2100,7 @@
      "minutes": 3,
      "idea": "One photo per square. Swap what you cannot get.",
      "body": [
-      "One photo per square. Five in a line wins a mint tea (opinion). The card is a list of 25 squares, five to a row. A line is five squares in a row down the list, five in the same place down each row, or the two diagonals.",
+      "One photo per square. Five in a line wins a mint tea (opinion). The 25 squares come in five rows of five. A line is one whole row, the same square in all five rows (a column), or one of the two diagonals.",
       "People squares need a yes first, and none is about children. Mosques, police, military sites and palaces are never a square. Swap any square your trip cannot give."
      ],
      "do": {

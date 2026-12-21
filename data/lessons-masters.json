@@ -1,13 +1,17 @@
 {
  "area": "masters",
- "version": 1,
+ "version": 2,
  "chapters": [
   {
    "id": "ms-see-1",
-   "step": 8.1,
+   "step": 11.1,
    "title": "The language of seeing: one clear subject",
    "level": 2,
    "intro": "How to move, where to stand, and five ideas that make one person stand out.",
+   "badge": {
+    "name": "One subject",
+    "line": "You can pick a place, wait, and make one person stand out."
+   },
    "lessons": [
     {
      "id": "ms-move",
@@ -573,18 +577,18 @@
      ],
      "letter": "E"
     }
-   ],
-   "badge": {
-    "name": "One clear subject",
-    "line": "You can make one person stand out with light, a plain background or a frame."
-   }
+   ]
   },
   {
    "id": "ms-see-2",
-   "step": 10.1,
+   "step": 11.2,
    "title": "The language of seeing: colour, space and time",
    "level": 2,
    "intro": "Five ideas that give a picture a mood and a moment.",
+   "badge": {
+    "name": "Colour and time",
+    "line": "You can build a photo on one colour, empty space, a gesture or a moment."
+   },
    "lessons": [
     {
      "id": "ms-colour",
@@ -960,18 +964,990 @@
       "st-gesture"
      ]
     }
-   ],
+   ]
+  },
+  {
+   "id": "ms-m1",
+   "step": 11.3,
+   "title": "Street masters: patience",
+   "level": 2,
+   "intro": "Three photographers who waited: for geometry, for light, for a face.",
    "badge": {
-    "name": "Colour and moment",
-    "line": "You can use colour, empty space, a reflection or a gesture on purpose."
-   }
+    "name": "Patience",
+    "line": "You can build the frame first and wait for one person to finish it."
+   },
+   "lessons": [
+    {
+     "id": "ms-hcb",
+     "title": "Henri Cartier-Bresson: build the stage, then wait",
+     "level": 2,
+     "minutes": 5,
+     "idea": "Find the geometry first. Then wait for one person to complete it.",
+     "body": [
+      "He helped to found Magnum Photos in 1947. His book Images à la sauvette came out in 1952; the American publisher called it The Decisive Moment.",
+      "He covered the shiny parts of the camera with black tape, used no flash, composed in the viewfinder and printed the whole negative."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-hcb",
+       "scene": "hcb",
+       "who": [
+        [
+         "Lived",
+         "1908 to 2004, France"
+        ],
+        [
+         "Style",
+         "Humanist, candid, geometric"
+        ],
+        [
+         "Camera",
+         "A small Leica from 1932, mostly a 50 mm lens"
+        ],
+        [
+         "The move",
+         "Build the frame, wait, press once"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Behind the Gare Saint-Lazare, Paris",
+         "year": "1932",
+         "where": "International Center of Photography",
+         "url": "https://www.icp.org/browse/archive/objects/behind-the-gare-saint-lazare-pont-de-leurope-paris",
+         "see": "A man leaps across a flooded yard, one heel just above the water. A leaping dancer on a poster behind him repeats the shape, and his reflection repeats it again."
+        },
+        {
+         "title": "Hyères, France",
+         "year": "1932",
+         "where": "MoMA",
+         "url": "https://www.moma.org/collection/works/44586",
+         "see": "Stairs and railings curl like a spring, seen from above. A cyclist blurs through the gap at the top. Everything curves, and the one moving thing is in the one free place."
+        },
+        {
+         "title": "Rue Mouffetard, Paris",
+         "year": "1954",
+         "where": "International Center of Photography",
+         "url": "https://www.icp.org/browse/archive/objects/rue-mouffetard-paris-0",
+         "see": "A boy carries two big bottles home, very proud. Behind him, slightly soft, a girl is delighted. The joy is in the walk. Today you would ask a parent first."
+        }
+       ],
+       "quote": {
+        "text": "I prowled the streets all day, feeling very strung-up and ready to pounce, determined to «trap» life",
+        "source": "Cartier-Bresson, The Decisive Moment, 1952, quoted by his foundation"
+       },
+       "tryit": [
+        "f/8, C4, AUTO1, M at 3 m, dial 0.",
+        "Your lens sees wider than his 50 mm. Take one step closer than feels natural.",
+        "Compose all four edges in the finder. No cropping later: that is the game for today.",
+        "Stay for fifteen minutes at one frame. Take ten photos at most."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "A café terrace above Rahba Kedima, or the ramparts of Essaouira",
+         "text": "Look down. Find a circle, a stair or a hard shadow, and frame it with one empty place. Wait for someone to fill it.",
+         "pass": "one frame you would not crop"
+        },
+        "London": {
+         "where": "The balconies of Tate Modern, or the terrace above Trafalgar Square",
+         "text": "Look down on the paving. Build the frame with a line and a shadow, then wait for one umbrella, one bicycle, one red bag.",
+         "pass": "one frame you would not crop"
+        }
+       },
+       "care": "The hunting mood. You do not need to trap anyone. If a person looks unhappy to be seen, let the frame go. He also photographed children freely; you ask."
+      }
+     },
+     "success": "One frame in which nothing could move without spoiling it.",
+     "mistake": "Waiting with a messy stage. If the background does not work empty, no person will save it.",
+     "check": [
+      {
+       "q": "What comes first, the person or the frame?",
+       "a": "The frame. The person completes it."
+      },
+      {
+       "q": "What did he do with his negatives?",
+       "a": "He printed them whole, without cropping."
+      }
+     ],
+     "source": [
+      "https://www.henricartierbresson.org/wp-content/uploads/2016/12/Press-Kit-Images-a%CC%80-la-Sauvette-FHCB-GB.pdf",
+      "https://www.icp.org/browse/archive/objects/behind-the-gare-saint-lazare-pont-de-leurope-paris",
+      "https://en.wikipedia.org/wiki/Henri_Cartier-Bresson (camera and tape)",
+      "FACTS 5, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-moment",
+      "ms-geometry"
+     ]
+    },
+    {
+     "id": "ms-fanho",
+     "title": "Fan Ho: the light is the subject",
+     "level": 2,
+     "minutes": 5,
+     "idea": "Wait for one small person in one big beam. Crop the rest away.",
+     "body": [
+      "He taught himself, walking the lanes of Hong Kong with one camera, and later became a film director. M+ in Hong Kong holds 28 of his photographs.",
+      "He was not a purist. The museum says he loved to stage some pictures and to crop hard. That is a style, not a trick, as long as you do not call it candid."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-fanho",
+       "scene": "fanho",
+       "who": [
+        [
+         "Lived",
+         "1931 to 2016, Shanghai and Hong Kong"
+        ],
+        [
+         "Style",
+         "Light and shadow, pictorial"
+        ],
+        [
+         "Camera",
+         "A twin-lens Rolleiflex"
+        ],
+        [
+         "The move",
+         "Find the beam, wait, crop hard"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Approaching Shadow",
+         "year": "1954",
+         "where": "M+, Hong Kong",
+         "url": "https://www.mplus.org.hk/en/collection/objects/approaching-shadow-2015446/",
+         "see": "A woman stands at a sunlit wall. A huge diagonal shadow is about to reach her. Two shapes and one feeling: time is running out."
+        },
+        {
+         "title": "Market Stairway",
+         "year": "1959",
+         "where": "M+, Hong Kong",
+         "url": "https://www.mplus.org.hk/en/collection/objects/market-stairway-201535/",
+         "see": "A long, thin strip. Dark figures stand against lit posters, and one climbs the stairs on the right. The crop does as much as the camera."
+        },
+        {
+         "title": "Hong Kong Yesterday, selected works",
+         "year": "1950s and 1960s",
+         "where": "Fan Ho, official site",
+         "url": "https://fanho-forgetmenot.com/work-2",
+         "see": "Look for the small dark figure under tall shafts of light. Compare how much of each frame is black."
+        }
+       ],
+       "quote": {
+        "text": "I always pay attention to the light.",
+        "source": "Fan Ho, in a video for M+ Magazine, 2017"
+       },
+       "tryit": [
+        "f/8, C4, AUTO1, M at 3 m, dial 0. If the beam blinks, go to -1/3, then -2/3.",
+        "Point at the beam before the person arrives, and check the brightness then.",
+        "Crop on the phone in the evening: try a tall strip, then a square. The camera has 40 megapixels, so a third of the frame is still a good photo."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Covered souks of Marrakesh, 11:00 to 14:00",
+         "text": "Sun falls through the roof in narrow beams, and dust or smoke makes them visible. Stand back 6 m or more, so the person stays small.",
+         "pass": "one tall crop with one person in the beam"
+        },
+        "London": {
+         "where": "Leadenhall Market, or a City lane on a clear winter morning",
+         "text": "Low sun comes down the lanes between towers. Find one beam and one office worker. Steam from a coffee stall helps.",
+         "pass": "one tall crop with one person in the beam"
+        }
+       },
+       "care": "Staging without saying so. If you ask someone to walk through the light, that is fine; call it a portrait, not a lucky moment."
+      }
+     },
+     "success": "You remember the light first and the person second.",
+     "mistake": "The person is too big. Go back until they are smaller than the beam.",
+     "check": [
+      {
+       "q": "What is the subject of a Fan Ho picture?",
+       "a": "The light. The person gives it size."
+      },
+      {
+       "q": "Is cropping allowed?",
+       "a": "Yes. He cropped hard, and said he enjoyed it."
+      }
+     ],
+     "source": [
+      "https://www.mplus.org.hk/en/magazine/10-facts-about-the-photographer-who-documented-1950s-and-60s-hong-kong/",
+      "https://fanho-forgetmenot.com/",
+      "FACTS 1, 5, 9"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-light",
+      "ms-silhouette"
+     ],
+     "letter": "L"
+    },
+    {
+     "id": "ms-maier",
+     "title": "Vivian Maier: from the waist",
+     "level": 2,
+     "minutes": 5,
+     "idea": "Lower the camera, keep your face free, and people grow tall.",
+     "body": [
+      "She worked as a nanny for about forty years and left more than 100,000 negatives. Almost nobody saw them until 2007, when boxes of them were sold at an auction in Chicago.",
+      "A waist-level finder changes the picture and the meeting. The view is low, and your face is not hidden behind a machine."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-maier",
+       "scene": "maier",
+       "who": [
+        [
+         "Lived",
+         "1926 to 2009, New York and Chicago"
+        ],
+        [
+         "Style",
+         "Street portraits and self-portraits"
+        ],
+        [
+         "Camera",
+         "A Rolleiflex from 1952, looked down into at the waist"
+        ],
+        [
+         "The move",
+         "Low camera, close, open face"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Self-portraits",
+         "year": "1950s to 1970s",
+         "where": "vivianmaier.com",
+         "url": "https://www.vivianmaier.com/gallery/self-portraits/",
+         "see": "Shop windows, mirrors, her own shadow on the ground. In the first one, two women on a bench sit inside her dark reflection."
+        },
+        {
+         "title": "Street 1",
+         "year": "1950s and 1960s",
+         "where": "vivianmaier.com",
+         "url": "https://www.vivianmaier.com/gallery/street-1/",
+         "see": "The first picture: a woman with a white stole crosses in front of a grand building with columns. The city is large, and she is larger."
+        },
+        {
+         "title": "Street 2",
+         "year": "1950s and 1960s",
+         "where": "vivianmaier.com",
+         "url": "https://www.vivianmaier.com/gallery/street-2/",
+         "see": "Look at the height of the camera in each picture. Whose eyes are level with it?"
+        }
+       ],
+       "quote": {
+        "text": "Women are supposed to be opinionated, I hope.",
+        "source": "Maier, on a tape from 1974, quoted in The Nation, 2017"
+       },
+       "tryit": [
+        "f/8, C4, AUTO1, M. Focus once at 1.5 m: sharp from 1.1 to 2.6 m.",
+        "Tilt the screen up and hold the camera at your belt, strap tight for steadiness.",
+        "Look down, compose, then look up and smile. Press while you look at the person, not at the screen.",
+        "Try a square crop afterwards: her camera was square."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Any market street, with adults, after a greeting",
+         "text": "At the waist you look like someone who checks a photo, so say hello first. Ask, then shoot low, 1.5 m away.",
+         "pass": "two low portraits, both people smiling or proud"
+        },
+        "London": {
+         "where": "Oxford Street or Portobello Road on a Saturday",
+         "text": "Shoot low so that heads stand on the sky between the roofs. Then find your own shadow or reflection and make one self-portrait.",
+         "pass": "one low street frame and one self-portrait"
+        }
+       },
+       "care": "Hiding. A low camera can be used to photograph people who do not know. Keep your face up and let them see you. She never chose to publish, so also ask yourself who your photos are for."
+      }
+     },
+     "success": "The head is on the sky, and the person looks important.",
+     "mistake": "The horizon tilts because you look down. Turn the framing grid or the level on.",
+     "check": [
+      {
+       "q": "Why does the person look tall?",
+       "a": "The camera is below their eyes, so the head rises above the background."
+      },
+      {
+       "q": "What stays free?",
+       "a": "Your face. People can see who you are."
+      }
+     ],
+     "source": [
+      "https://www.vivianmaier.com/frequently-asked-questions/",
+      "https://www.thenation.com/article/archive/pieces-of-vivian-maier/",
+      "FACTS 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-reflection",
+      "st-mo-portraits"
+     ],
+     "letter": "F"
+    }
+   ]
+  },
+  {
+   "id": "ms-m2",
+   "step": 11.4,
+   "title": "Street masters: closeness and feeling",
+   "level": 2,
+   "intro": "Five photographers, five ways to be near people.",
+   "badge": {
+    "name": "Closeness",
+    "line": "You can work near people in five ways and keep your manners."
+   },
+   "lessons": [
+    {
+     "id": "ms-levitt",
+     "title": "Helen Levitt: the street is a theatre",
+     "level": 2,
+     "minutes": 5,
+     "idea": "Stay on one street until people forget you. Then the play begins.",
+     "body": [
+      "She photographed the neighbourhoods of New York from the 1930s to the 1980s: steps, pavements, empty lots, and the people who used them as a living room.",
+      "She kept her focus at about twelve feet, which is 3.7 m. Your 3 m habit is the same idea, ninety years later. She said her pictures were not meant as statements."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-levitt",
+       "scene": "levitt",
+       "who": [
+        [
+         "Lived",
+         "1913 to 2009, New York"
+        ],
+        [
+         "Style",
+         "Lyrical street photography, black and white, later colour"
+        ],
+        [
+         "Camera",
+         "A Leica, focus left at about twelve feet"
+        ],
+        [
+         "The move",
+         "Same block, again and again"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Old Woman with Dog, New York City",
+         "year": "1972",
+         "where": "The Met",
+         "url": "https://www.metmuseum.org/art/collection/search/264883",
+         "see": "A woman sits in a doorway with her dog. Another woman stands beside her, head outside the frame, one arm stretched out. All the acting is in the arms."
+        },
+        {
+         "title": "Chalk drawing of a figure, New York City",
+         "year": "about 1940",
+         "where": "The Met",
+         "url": "https://www.metmuseum.org/art/collection/search/265109",
+         "see": "A chalk figure on a dark wall, with a crown floating above its head. Nobody is there, and you still feel who made it. A photo of a trace is also a photo of people."
+        },
+        {
+         "title": "Works in the collection",
+         "year": "1938 onwards",
+         "where": "MoMA",
+         "url": "https://www.moma.org/collection/artists/3520",
+         "see": "Scroll through and look only at hands. Then again, only at who looks at whom."
+        }
+       ],
+       "quote": {
+        "text": "These days, you couldn't use it. They'd think you were from the I.N.S.",
+        "source": "Levitt on her sideways viewfinder, to Adam Gopnik, The New Yorker, 2001. The I.N.S. was the immigration service."
+       },
+       "tryit": [
+        "f/8, C4, AUTO1, M. Focus once at 3.5 m: sharp from about 1.8 m to the horizon.",
+        "Choose one block. Walk it three times in an hour instead of three blocks once.",
+        "Watch for the moment when three hands do three things."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "A square in Essaouira in the late afternoon",
+         "text": "Men on a bench, card players, shopkeepers at their doors. Greet them, sit nearby for ten minutes, then ask. Adults only.",
+         "pass": "one frame with two or more people busy with each other"
+        },
+        "London": {
+         "where": "Brick Lane, Brixton or a market café with tables outside",
+         "text": "Have a tea at the next table. Be a regular for an hour. Shoot when the talk gets good, and show them the photo.",
+         "pass": "one frame with two or more people busy with each other"
+        }
+       },
+       "care": "The sideways viewfinder. She pointed one way and looked another so people would not know, and she said herself that it would look suspicious today. She also photographed children all her life; you do not make them your subject."
+      }
+     },
+     "success": "The photo looks like a scene from a play, and nobody is posing.",
+     "mistake": "Leaving after two minutes. People act for the camera first; they forget it after ten.",
+     "check": [
+      {
+       "q": "Where did she leave her focus?",
+       "a": "At about twelve feet, 3.7 m."
+      },
+      {
+       "q": "What do you watch?",
+       "a": "Hands, and who looks at whom."
+      }
+     ],
+     "source": [
+      "https://www.newyorker.com/magazine/2001/11/19/improvised-city",
+      "https://www.metmuseum.org/art/collection/search/264883",
+      "https://www.metmuseum.org/art/collection/search/265109",
+      "FACTS 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-gesture",
+      "st-pe-phrases"
+     ],
+     "letter": "F"
+    },
+    {
+     "id": "ms-leiter",
+     "title": "Saul Leiter: through things",
+     "level": 2,
+     "minutes": 5,
+     "idea": "Put something in the way. Let one colour come through.",
+     "body": [
+      "He came to New York in 1946 to paint. From about 1948 he used colour slide film on daily walks close to home. His first book of this work, Early Color, came only in 2006.",
+      "He walked the same few blocks for decades. Rain, snow and steam were not bad weather; they were curtains."
+     ],
+     "life": {
+      "A": "f/2",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-leiter",
+       "scene": "leiter",
+       "who": [
+        [
+         "Lived",
+         "1923 to 2013, Pittsburgh and New York"
+        ],
+        [
+         "Style",
+         "Early colour, painterly"
+        ],
+        [
+         "Camera",
+         "Several; mainly a Leica M3 from 1954, with colour slide film"
+        ],
+        [
+         "The move",
+         "Shoot through glass, rain, snow, gaps"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Taxi",
+         "year": "1957",
+         "where": "Saul Leiter Foundation",
+         "url": "https://www.saulleiterfoundation.org/color",
+         "see": "On the colour page: a red and yellow cab seen so close that it is almost only colour, with a hand at the window."
+        },
+        {
+         "title": "Canopy",
+         "year": "1958",
+         "where": "Saul Leiter Foundation",
+         "url": "https://www.saulleiterfoundation.org/color",
+         "see": "A black canopy covers about two thirds of the frame. Under it runs one bright strip of snow with small people."
+        },
+        {
+         "title": "Through Boards",
+         "year": "1957",
+         "where": "National Gallery of Art, Washington",
+         "url": "https://www.nga.gov/artworks/134759-through-boards",
+         "see": "Dark boards above and below. A street scene lives in one narrow slit. He gives you a tenth of the street, and it is enough."
+        }
+       ],
+       "quote": {
+        "text": "I like things that are lost in a fuzz or in a mist, photographs taken through glass.",
+        "source": "Leiter, quoted in his foundation's biography"
+       },
+       "tryit": [
+        "f/2, C2, AUTO1, S. Put the focus frame on the person, not on the glass.",
+        "If focus keeps finding the raindrops, use M and AEL/AFL on something at the same distance as the person.",
+        "f/2 in full sun needs the ND filter. This style likes grey days and dusk, so you will rarely need it.",
+        "Fill at least half the frame with what is in the way."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Between hanging carpets, scarves or lamps in the Marrakesh souks",
+         "text": "Let a carpet cover half the frame, very close and soft. Wait for one colour to cross the gap. Ask the shopkeeper first.",
+         "pass": "two frames that are half covered and still clear"
+        },
+        "London": {
+         "where": "Any café window or bus shelter in the rain",
+         "text": "Stay warm inside. The wet glass is the style. Wait for a red bus, a yellow coat, an umbrella.",
+         "pass": "two frames that are half covered and still clear"
+        }
+       },
+       "care": "Looking into private windows. Shoot out of cafés, not into homes, and not at someone who believes they are alone."
+      }
+     },
+     "success": "Someone asks what is in the picture, and keeps looking.",
+     "mistake": "Everything is soft, so nothing is the subject. One thing must be sharp.",
+     "check": [
+      {
+       "q": "Where do you focus?",
+       "a": "On the person, not on the glass."
+      },
+      {
+       "q": "How much do you cover?",
+       "a": "At least half the frame."
+      }
+     ],
+     "source": [
+      "https://www.saulleiterfoundation.org/chronology",
+      "https://www.saulleiterfoundation.org/biography",
+      "https://www.nga.gov/artworks/134759-through-boards",
+      "FACTS 3, 5, 9, 12"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-colour",
+      "ms-space"
+     ],
+     "letter": "A"
+    },
+    {
+     "id": "ms-frank",
+     "title": "Robert Frank: feeling before polish",
+     "level": 2,
+     "minutes": 5,
+     "idea": "A true picture may be dark, crooked and grainy. Take it anyway.",
+     "body": [
+      "In 1955 and 1956 he drove across the United States and took more than 27,000 pictures. The Americans, published in 1958 and 1959, uses 83 of them.",
+      "The order matters as much as the pictures. One photo is a word; his book is a sentence."
+     ],
+     "life": {
+      "A": "f/2",
+      "L": "C7",
+      "I": "AUTO1",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-frank",
+       "scene": "frank",
+       "who": [
+        [
+         "Lived",
+         "1924 to 2019, Zurich, New York, Nova Scotia"
+        ],
+        [
+         "Style",
+         "Subjective documentary"
+        ],
+        [
+         "Camera",
+         "A hand-held 35 mm Leica"
+        ],
+        [
+         "The move",
+         "React once, then edit for a year"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Trolley, New Orleans",
+         "year": "1955",
+         "where": "The Met",
+         "url": "https://www.metmuseum.org/art/collection/search/285923",
+         "see": "Passengers look out of the windows of a tram, each in a separate frame. White people sit in front, Black people behind. Segregation, shown by a row of windows.",
+         "settings": "not recorded. MoMA writes that he turned round and clicked once."
+        },
+        {
+         "title": "Parade, Hoboken, New Jersey",
+         "year": "1955",
+         "where": "The Met",
+         "url": "https://www.metmuseum.org/exhibitions/listings/2009/robert-frank/photo-gallery",
+         "see": "The first picture of the book. Two women stand at two windows. One is in shadow, and a big flag hides the face of the other."
+        },
+        {
+         "title": "U.S. 90, En Route to Del Rio, Texas",
+         "year": "1955",
+         "where": "The Met",
+         "url": "https://www.metmuseum.org/art/collection/search/301914",
+         "see": "The last picture of the book: half of his own car at the roadside, one headlight on, his family inside. After a whole country, he ends with them."
+        }
+       ],
+       "quote": {
+        "text": "It is only partly documentary in nature: one of its aims is more artistic than the word documentary implies.",
+        "source": "Frank, application for his Guggenheim Fellowship, 1955, quoted by MoMA"
+       },
+       "tryit": [
+        "f/2, C7, AUTO1, S, dial 0. Grain is welcome.",
+        "One press per scene, for one whole evening. No checking the screen.",
+        "Next morning choose ten, then five, and put the five in an order. Read them aloud like a sentence."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Taxis, buses and cafés in Marrakesh after sunset",
+         "text": "Light comes from inside, people look out. Photograph from across the street. Not police, not the station.",
+         "pass": "five photos in an order that says one thing"
+        },
+        "London": {
+         "where": "A night bus, a chip shop, the last train home",
+         "text": "Lit windows, tired faces, wet streets. Stay across the road and let the windows do the framing.",
+         "pass": "five photos in an order that says one thing"
+        }
+       },
+       "care": "Shooting from the hip to avoid a conversation. He was often stopped and questioned on his trip. If someone asks, you answer and you show the photo."
+      }
+     },
+     "success": "Five photos that say more together than each does alone.",
+     "mistake": "Deleting the rough ones on the spot. Wait a day; one of them is usually the best.",
+     "check": [
+      {
+       "q": "How many pictures are in The Americans?",
+       "a": "83, out of more than 27,000."
+      },
+      {
+       "q": "What do you do the next morning?",
+       "a": "Choose five and put them in an order."
+      }
+     ],
+     "source": [
+      "https://www.metmuseum.org/art/collection/search/285923",
+      "https://www.metmuseum.org/exhibitions/listings/2009/robert-frank/photo-gallery",
+      "MoMA, Robert Frank: Trolley, New Orleans (Lucy Gallun, 2021)",
+      "FACTS 5, 9"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-frame",
+      "st-ch-series-rules"
+     ]
+    },
+    {
+     "id": "ms-meyerowitz",
+     "title": "Joel Meyerowitz: the whole street",
+     "level": 2,
+     "minutes": 5,
+     "idea": "No hero. Let four small things happen in one sunny frame.",
+     "body": [
+      "He left his job in advertising after watching Robert Frank at work. In 1967 he was in Europe and photographed every day; he says he shot 700 rolls that year.",
+      "He carried two cameras to compare: the same scene in colour and in black and white. Colour won. It let small things far away still matter."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-meyerowitz",
+       "scene": "meyerowitz",
+       "who": [
+        [
+         "Born",
+         "1938, New York; still working"
+        ],
+        [
+         "Style",
+         "Colour street photography"
+        ],
+        [
+         "Camera",
+         "Two Leicas in the 1960s, one for colour, one for black and white"
+        ],
+        [
+         "The move",
+         "Step back, fill the edges"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Street photography, selected works in colour",
+         "year": "1960s and 1970s",
+         "where": "joelmeyerowitz.com",
+         "url": "https://www.joelmeyerowitz.com/street-photography",
+         "see": "The first picture: low autumn sun, a man with a black dog and a woman in a patterned fur coat, both with long shadows. Then keep going, and count the separate events in each frame."
+        },
+        {
+         "title": "Man on the Champs-Elysées, Paris",
+         "year": "1967",
+         "where": "Art Institute of Chicago",
+         "url": "https://www.artic.edu/artworks/101777/man-on-the-champs-elysees-paris-france",
+         "see": "One man met fast and close. The museum says colour adds humour. Ask what would be lost in black and white."
+        },
+        {
+         "title": "Paris, France",
+         "year": "1967",
+         "where": "Tate",
+         "url": "https://www.tate.org.uk/art/artworks/meyerowitz-paris-france-l04789",
+         "see": "From the same year, in black and white. Compare the two: that was his experiment."
+        }
+       ],
+       "quote": {
+        "text": "I learned as a street photographer how to become invisible.",
+        "source": "Meyerowitz, AnOther magazine, 2021"
+       },
+       "tryit": [
+        "f/8, C2, AUTO1, M at 3 m, dial 0. Everything from about 1.6 m on is sharp, so the edges count.",
+        "Stand at a sunny corner, not in the middle of a street.",
+        "His experiment on your camera: C2 at the first corner, C4 at the next. FINE+RAW keeps the colour file anyway."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Place Moulay Hassan, Essaouira, in the late afternoon",
+         "text": "Stand 8 m or more from the middle. Wait until the left, the middle and the right all have something going on.",
+         "pass": "one frame with three separate events"
+        },
+        "London": {
+         "where": "Oxford Circus or the steps of St Paul's in winter sun",
+         "text": "Low sun, long shadows, bright coats. Stay on one corner for half an hour. Do not follow anyone.",
+         "pass": "one frame with three separate events"
+        }
+       },
+       "care": "Becoming invisible at someone else's cost. The museum in Chicago calls his way of working a quick stalking of street prey. Step back, as in the scene above, and nobody is prey."
+      }
+     },
+     "success": "You find something new in the photo the third time you look.",
+     "mistake": "It looks empty and far away. Wait longer: the frame is right, the events are missing.",
+     "check": [
+      {
+       "q": "What is the subject?",
+       "a": "The whole street, not one person."
+      },
+      {
+       "q": "Why colour?",
+       "a": "It lets small, distant things still count."
+      }
+     ],
+     "source": [
+      "https://www.anothermag.com/art-photography/13109/joel-meyerowitz-photographer-wild-flowers-book-interview-2021",
+      "https://www.artic.edu/artworks/101777/man-on-the-champs-elysees-paris-france",
+      "https://leica-camera.com/en-AE/blog/joel-meyerowitz-drama-world-deserves-witnesses",
+      "FACTS 5, 6, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-layers",
+      "ms-colour"
+     ],
+     "letter": "L"
+    },
+    {
+     "id": "ms-winogrand",
+     "title": "Garry Winogrand: closer, wide, tilted",
+     "level": 2,
+     "minutes": 5,
+     "idea": "Get close with a wide lens. Straighten the people, not the buildings.",
+     "body": [
+      "He photographed crowds, parties, zoos and airports, all day, every day. When he died he left thousands of rolls he had never looked at.",
+      "The tilt is not carelessness. If the people stand straight in the frame, the street may lean. A student's account of a 1976 workshop says he pushed Tri-X to 1200 so that he could shoot at 1/1000 s."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO3",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersMaster",
+      "script": "widgets/masters/masters.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-winogrand",
+       "scene": "winogrand",
+       "who": [
+        [
+         "Lived",
+         "1928 to 1984, New York"
+        ],
+        [
+         "Style",
+         "New York street, snapshot energy"
+        ],
+        [
+         "Camera",
+         "A Leica with a 28 mm lens, Tri-X film"
+        ],
+        [
+         "The move",
+         "Into the crowd, tilt, keep moving"
+        ]
+       ],
+       "works": [
+        {
+         "title": "Works on his gallery page",
+         "year": "1960s and 1970s",
+         "where": "Fraenkel Gallery",
+         "url": "https://fraenkelgallery.com/artists/garry-winogrand",
+         "see": "It opens with a pack of dogs on the grass, each doing something else. Further down, one man sits alone at a small table with cables all over the floor. Look for the edges: what is cut, and why does it still work?"
+        },
+        {
+         "title": "World's Fair, New York City",
+         "year": "1964",
+         "where": "Fraenkel Gallery",
+         "url": "https://fraenkelgallery.com/portfolios/garry-winogrand-women-are-beautiful",
+         "see": "From his book on women, in the section In the Street. Read the gallery's text first: it places the book in its time."
+        }
+       ],
+       "quote": {
+        "text": "I photograph to find out what something will look like photographed.",
+        "source": "Winogrand, interview in Rochester, 1970"
+       },
+       "tryit": [
+        "f/8, C4, AUTO3, M. Focus once at 2 m: sharp from 1.3 to 4.6 m. AUTO3 aims for 1/500, so walkers are frozen.",
+        "Your lens is a little narrower than his 28 mm. Two metres away is right.",
+        "Walk against the flow. Take one photo, nod, keep walking.",
+        "Tilt until a person stands parallel to the edge of the frame."
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The main lane of the Essaouira medina",
+         "text": "Walk slowly in the middle and let the crowd part around you. Friendly face, camera in plain sight. If anyone turns away, lower it.",
+         "pass": "three frames where one person is upright and the street leans"
+        },
+        "London": {
+         "where": "Oxford Street or London Bridge at rush hour",
+         "text": "Thousands of people walk towards you between 17:00 and 18:30. For the dark hours use f/2, C7, AUTO1, S.",
+         "pass": "three frames where one person is upright and the street leans"
+        }
+       },
+       "care": "Photographing women because of how they look. He did a whole book of it in 1975, at the height of the feminist movement, as his own gallery notes. Look for energy and gesture in anyone."
+      }
+     },
+     "success": "You feel that you could be bumped into.",
+     "mistake": "A tilt with no reason. If nobody stands straight in the frame, keep the camera level.",
+     "check": [
+      {
+       "q": "What do you line up with the frame?",
+       "a": "A person, not a building."
+      },
+      {
+       "q": "Which ISO mode, and why?",
+       "a": "AUTO3: it aims for 1/500, which freezes walkers."
+      }
+     ],
+     "source": [
+      "https://www.iloveblackandwhitephotography.com/coffee-and-workprints-my-street-photography-workshop-with-garry-winogrand/",
+      "https://erickimphotography.com/blog/wp-content/uploads/2018/06/monkeys-make-the-problem-more-difficult-collective-interview-with-garry-winogrand.pdf",
+      "https://fraenkelgallery.com/portfolios/garry-winogrand-women-are-beautiful",
+      "FACTS 1, 4, 5, 9, 10"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-discreet",
+      "ms-gesture"
+     ],
+     "letter": "I"
+    }
+   ]
   },
   {
    "id": "ms-see-3",
-   "step": 17.1,
+   "step": 11.5,
    "title": "The language of seeing: several things at once",
    "level": 3,
-   "intro": "The hard ones: layers, contrast and shape. Then name all thirteen.",
+   "intro": "The hard ones: layers, contrast and shape. Then name all thirteen ideas.",
+   "badge": {
+    "name": "Name it",
+    "line": "You can name thirteen ideas in a picture and use one on purpose."
+   },
    "lessons": [
     {
      "id": "ms-layers",
@@ -1253,11 +2229,7 @@
       "London"
      ]
     }
-   ],
-   "badge": {
-    "name": "Thirteen ideas",
-    "line": "You can look at any street photo and name the idea that makes it work."
-   }
+   ]
   }
  ]
 }
