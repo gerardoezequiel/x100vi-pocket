@@ -7,6 +7,10 @@
    "title": "Street: your first hour",
    "level": 1,
    "intro": "Before your first walk: what not to photograph, and the 3 m zone that keeps people sharp. Then where to stand, what to wait for, and how to read the light.",
+   "badge": {
+    "name": "Zone focus",
+    "line": "You can set 3 m once and spend a whole street hour looking, not fiddling."
+   },
    "lessons": [
     {
      "id": "st-mo-not-photograph",
@@ -95,7 +99,7 @@
        "distance": 3
       }
      },
-     "success": "The widget shows the blue bar from about 1.6 m to 18 m or more. On the camera the white line sits on 3 and the blue bar is long.",
+     "success": "The widget shows the blue bar (what is sharp) from about 1.6 m to 18 m or more. On the camera the white line sits on 3 and the blue bar is long.",
      "mistake": "Pressing AEL/AFL before every photo. Set 3 m once and just shoot. After the camera sleeps or is switched off, press it again and check the ISO mode.",
      "check": [
       {
@@ -389,6 +393,54 @@
       "FACTS 9"
      ],
      "manual_page": 67
+    },
+    {
+     "id": "st-day-one",
+     "title": "Day one checks: sleep, night dial, crowd focus",
+     "level": 1,
+     "minutes": 10,
+     "idea": "Four short tests on day one: mute, sleep, night dial and, in a crowd, AF-C.",
+     "body": [
+      "These are tests, not rules. A photographer who writes about Fujifilm cameras says some cameras may forget a choice when they sleep. Nobody has checked yours yet, so look for yourself."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Mute the shutter sound: MENU/OK > SET UP > SOUND SETTING > ELECTRONIC SHUTTER VOLUME, the line with the mechanical shutter icon. Choose mute."
+       },
+       {
+        "text": "Sleep test: pick C1, press the rear dial and turn to AUTO2. Leave the camera on until it sleeps, then half-press. Does it still say AUTO2, and is the focus still at 3 m? If it went back to AUTO1, check the ISO mode, ND and focus after every wake."
+       },
+       {
+        "text": "Night dial test: at one lit stall, with C1, f/2 and AUTO2, take three frames: exposure dial at 0, at -2/3 and at -1 1/3. Keep the one where the lamps have colour and the faces still read."
+       },
+       {
+        "text": "Only if you use C in a crowd: MENU/OK > AF/MF SETTING > AF-C CUSTOM SETTINGS. Try SET 1, then SET 2, on people crossing. Once the plan is set, Quick Menu tile 7 gets you there faster."
+       }
+      ]
+     },
+     "success": "The shutter sound is muted. You know if the camera keeps AUTO2 and 3 m after sleep, which night frame you keep, and (for C in a crowd) which AF-C set works.",
+     "mistake": "Taking the answer for granted. Nobody has tested sleep on this camera yet: look first, then decide.",
+     "check": [
+      {
+       "q": "After sleep the camera says AUTO1. What now?",
+       "a": "Check the ISO mode, ND and focus after every wake."
+      },
+      {
+       "q": "Which night frame do you keep?",
+       "a": "The one where the lamps have colour and the faces still read."
+      }
+     ],
+     "source": [
+      "settings-verdict.md",
+      "FACTS 4",
+      "FACTS 9",
+      "FACTS 10"
+     ],
+     "see_also": [
+      "cam-six"
+     ]
     }
    ],
    "step": 3
@@ -396,13 +448,17 @@
   {
    "id": "st-shapes",
    "title": "Street: shapes and moments",
-   "level": 1,
+   "level": 2,
    "intro": "Seven ways to make a frame hold together, from layers and arches to a raised hand.",
+   "badge": {
+    "name": "Street shapes",
+    "line": "You can build a photo from layers, an arch, lines, a reflection or a pair."
+   },
    "lessons": [
     {
      "id": "st-layers",
      "title": "Layers: near, middle and far, all sharp",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Near, middle and far. At f/8 all three can be sharp.",
      "body": [
@@ -463,7 +519,7 @@
     {
      "id": "st-frame",
      "title": "A door or an arch is a ready-made frame",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Put the person inside a door or an arch, then wait.",
      "body": [
@@ -517,7 +573,7 @@
     {
      "id": "st-gesture",
      "title": "Wait for the hand or the look",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Press a little early: you react more slowly than the camera.",
      "body": [
@@ -572,7 +628,7 @@
     {
      "id": "st-lines",
      "title": "Lines should end at a person",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Let the lines end on a person.",
      "body": [
@@ -678,7 +734,7 @@
     {
      "id": "st-reflection",
      "title": "Reflections: two worlds in one photo",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Hold the camera low to show more of the reflection.",
      "body": [
@@ -739,7 +795,7 @@
     {
      "id": "st-contrast",
      "title": "Two things that do not belong together",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "One thing is a record. Two things ask a question.",
      "body": [
@@ -799,13 +855,17 @@
   {
    "id": "st-people",
    "title": "People: ask, show, accept a no",
-   "level": 1,
+   "level": 2,
    "intro": "How to ask, what to do after a yes, and what to do when someone minds.",
+   "badge": {
+    "name": "Ask first",
+    "line": "You can ask for a photo in Darija or French, and accept a no."
+   },
    "lessons": [
     {
      "id": "st-pe-phrases",
      "title": "Ask first: phrases and consent",
-     "level": 1,
+     "level": 2,
      "minutes": 3,
      "idea": "Greet, then ask, in Darija or French. A no is final.",
      "body": [
@@ -889,7 +949,7 @@
     {
      "id": "st-mo-portraits",
      "title": "Portraits: after the yes",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "After a yes: one photo close, then one at 3 m with the place.",
      "body": [
@@ -947,7 +1007,7 @@
     {
      "id": "st-discreet",
      "title": "If someone minds: smile, show, delete",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Stay open. If someone minds, delete the photo in front of them and say sorry.",
      "body": [
@@ -991,7 +1051,7 @@
     {
      "id": "st-pe-delete",
      "title": "Delete in four presses",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "PLAY, DRIVE/DELETE, FRAME, MENU/OK. Learn the four presses before you need them.",
      "body": [
@@ -1035,7 +1095,7 @@
     {
      "id": "st-pe-performers",
      "title": "Performers and money: agree first",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Agree the price before you shoot. Refuse henna and animals put on you.",
      "body": [
@@ -1090,13 +1150,17 @@
   {
    "id": "st-morocco",
    "title": "Morocco: places and etiquette",
-   "level": 1,
+   "level": 2,
    "intro": "What to expect and what to set in the medina, the souk, the square, the coast and the mountain.",
+   "badge": {
+    "name": "Morocco ready",
+    "line": "You can pick the look and dial for a souk, the coast or snow."
+   },
    "lessons": [
     {
      "id": "st-mo-medina-sun",
      "title": "Medina in the sun: stand in shade, wait for light",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Stand in the shade and photograph people as they step into the light.",
      "body": [
@@ -1156,7 +1220,7 @@
     {
      "id": "st-mo-souk",
      "title": "Souks: warm, dark and close",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Make the focus frame small and put it on the face.",
      "body": [
@@ -1218,7 +1282,7 @@
     {
      "id": "st-mo-jemaa",
      "title": "Jemaa el-Fnaa at night: find the lamp first",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Lamp first, face second. Agree before you shoot.",
      "body": [
@@ -1279,7 +1343,7 @@
     {
      "id": "st-mo-essaouira",
      "title": "Essaouira: white walls fool the camera",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "White walls fool the camera: start the dial at +2/3.",
      "body": [
@@ -1340,7 +1404,7 @@
     {
      "id": "st-mo-toubkal",
      "title": "Toubkal: snow that stays white",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Snow: C2 at +2/3. Grey? More plus. Blinking? One click back.",
      "body": [
@@ -1405,7 +1469,7 @@
     {
      "id": "st-mo-camera-care",
      "title": "Keep the camera alive: sand, sea, cold",
-     "level": 1,
+     "level": 2,
      "minutes": 3,
      "idea": "Ring and filter against sand and spray, a warm spare battery, copy the photos each night.",
      "body": [
@@ -1469,7 +1533,7 @@
     {
      "id": "st-mo-self-test",
      "title": "Quick check: tell look-alike places apart",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "Same dial, different look: snow C2 at +2/3, coast C5. Walkers AUTO1, still people AUTO2.",
      "body": [
@@ -1479,10 +1543,10 @@
      "do": {
       "type": "steps",
       "steps": [
-       "Cover the answers. Coast or snow: say the look and the dial for each.",
+       "Say your answers out loud before you check them. Coast or snow: say the look and the dial for each.",
        "A souk with people walking, then a seller sitting still: say the ISO mode for each.",
        "Night square with people still, then dark with people moving: say the look and ISO mode for each.",
-       "Check each answer on the card. You pass when all three pairs are right."
+       "Check each answer: snow C2 at +2/3, coast C5; walkers AUTO1, still people AUTO2; night square, still people C1 with AUTO2; dark, people moving C1 with AUTO1. You pass when all three pairs are right."
       ]
      },
      "success": "You tell all three pairs apart without looking, each in under five seconds.",
@@ -1512,13 +1576,17 @@
   {
    "id": "st-read",
    "title": "Read a photo",
-   "level": 1,
+   "level": 2,
    "intro": "Look at finished photos, name what makes them work, then say the five A LIFE values fast.",
+   "badge": {
+    "name": "Photo reading",
+    "line": "You can read a photo by its stage, its light and its moment."
+   },
    "lessons": [
     {
      "id": "st-read-medina",
      "title": "Read a photo: a lane in the medina sun",
-     "level": 1,
+     "level": 2,
      "minutes": 3,
      "idea": "Pick the lane, then wait for one person.",
      "body": [
@@ -1589,7 +1657,7 @@
     {
      "id": "st-read-night",
      "title": "Read a photo: the square at night",
-     "level": 1,
+     "level": 2,
      "minutes": 3,
      "idea": "Let the stalls be the light.",
      "body": [
@@ -1660,7 +1728,7 @@
     {
      "id": "st-read-snow",
      "title": "Read a photo: two people on snow",
-     "level": 1,
+     "level": 2,
      "minutes": 3,
      "idea": "Two small walkers show how big the mountain is.",
      "body": [
@@ -1877,13 +1945,17 @@
   {
    "id": "st-habit",
    "title": "Practice: five days and the evening edit",
-   "level": 1,
+   "level": 2,
    "intro": "Five days of practice, a calm evening edit, a series and a bingo card.",
+   "badge": {
+    "name": "Daily habit",
+    "line": "You can practise one skill a day and choose your best photo each evening."
+   },
    "lessons": [
     {
      "id": "st-practice",
      "title": "Five days, one skill a day",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "One skill a day is enough. Repeat the best one.",
      "body": [
@@ -1910,7 +1982,7 @@
        }
       ]
      },
-     "success": "Each night, PLAY shows photos that meet the win line.",
+     "success": "Each night, PLAY shows photos that did that day's skill. Three of five days won is a pass.",
      "mistake": "Trying all five in one day. One lesson a day. Repeat the best.",
      "check": [
       {
@@ -1930,7 +2002,7 @@
     {
      "id": "st-evening-edit",
      "title": "Each evening: choose, do not delete",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "In the evening, choose your best photo. Do not delete the rest.",
      "body": [
@@ -1971,7 +2043,7 @@
     {
      "id": "st-ch-series-rules",
      "title": "A photo series: three rules",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "idea": "One look, one aperture, one habit.",
      "body": [
@@ -1991,7 +2063,7 @@
        }
       ]
      },
-     "success": "Nine photos on one screen look like one set.",
+     "success": "Your frames look like one set: same colours, same height, a level horizon.",
      "mistake": "Mixing f/8 day frames with f/2 night frames in one series: night lamps and hands are f/2 sets, keep them apart.",
      "check": [
       {
@@ -2015,7 +2087,7 @@
     {
      "id": "st-ch-bingo",
      "title": "Street bingo: tick a square when you see it",
-     "level": 1,
+     "level": 2,
      "minutes": 3,
      "idea": "One photo per square. Swap what you cannot get.",
      "body": [

@@ -7,6 +7,10 @@
       "title": "Start here: meet your camera",
       "level": 1,
       "intro": "Set your five letters first, then meet the controls that hold them. Tap each control on the drawing, then find it on your own camera.",
+      "badge": {
+        "name": "Five letters",
+        "line": "You can set f/8, C1, AUTO1, M and 0 on your camera before you walk out."
+      },
       "lessons": [
         {
           "id": "cam-before-leaving",
@@ -45,7 +49,7 @@
               }
             ]
           },
-          "success": "Every step is ticked. The screen shows f/8, C1 and AUTO1, and the white line sits near 3 m.",
+          "success": "Every step is ticked. The screen shows f/8, C1 and AUTO1, and the white line (the focus distance) sits near 3 m.",
           "mistake": "Going out with last night's settings, such as f/2 and AUTO2 in full sun. Set all five again before you leave.",
           "source": [
             "FACTS 2",
@@ -243,7 +247,7 @@
               }
             }
           },
-          "success": "The white line and the blue bar are back on the screen.",
+          "success": "The distance scale is back: the white line is where you focused, the blue bar is what is sharp.",
           "mistake": "No distance scale on the screen. Press DISP/BACK until it returns: each finder remembers its own view.",
           "check": [
             {
@@ -302,6 +306,10 @@
       "title": "Your buttons and your looks",
       "level": 1,
       "intro": "What you change most sits under one finger and one thumb. Learn what each button does, see your seven looks, then prove it all with six presses.",
+      "badge": {
+        "name": "Your looks",
+        "line": "You can swap looks with Fn1 and pick AUTO1, AUTO2 or AUTO3 with the rear dial."
+      },
       "lessons": [
         {
           "id": "cam-fn1",
@@ -375,7 +383,7 @@
               "look": "C1"
             }
           },
-          "success": "The line moves between the chosen look and C1 (or C4 if you chose C1). C4 and C7 are black and white. C3 is warm and C5 is cool.",
+          "success": "The comparison line on the photo splits your chosen look from C1 (or from C4 if you chose C1). C4 and C7 are black and white. C3 is warm and C5 is cool.",
           "mistake": "Changing one value by hand and forgetting. Pick the look again with Fn1 to bring back everything.",
           "check": [
             {
@@ -551,13 +559,17 @@
     {
       "id": "cam-tour",
       "title": "The whole camera, to look things up",
-      "level": 1,
+      "level": 3,
       "intro": "Every control, every sign on the screen and every menu row in one place. Come back whenever you meet something you do not know.",
+      "badge": {
+        "name": "Camera map",
+        "line": "You can find any control without looking, and look up any sign or setting."
+      },
       "lessons": [
         {
           "id": "cam-tour-controls",
           "title": "Every control, one tap each",
-          "level": 1,
+          "level": 3,
           "minutes": 5,
           "idea": "29 controls on six sides. Tap each one, then find it on your camera.",
           "body": [
@@ -589,7 +601,7 @@
         {
           "id": "cam-tour-screen",
           "title": "Every sign on the screen",
-          "level": 1,
+          "level": 3,
           "minutes": 4,
           "idea": "Your five letters are all on the screen. The rest tells you what the camera chose.",
           "body": [
@@ -622,7 +634,7 @@
         {
           "id": "cam-tour-settings",
           "title": "Every setting, and when to change it",
-          "level": 2,
+          "level": 3,
           "minutes": 6,
           "idea": "Search any setting: yours, why, and when you would change it.",
           "body": [
@@ -653,7 +665,7 @@
         {
           "id": "cam-finders",
           "title": "Two finders: optical and electronic",
-          "level": 1,
+          "level": 3,
           "minutes": 2,
           "idea": "Optical shows people before they enter the frame. Electronic shows the finished photo.",
           "body": [
@@ -703,7 +715,7 @@
         {
           "id": "cam-drill",
           "title": "Practice: find each control without looking",
-          "level": 1,
+          "level": 3,
           "minutes": 2,
           "idea": "Touch each control without looking. Eight questions a round; your best score is kept.",
           "do": {
@@ -732,13 +744,17 @@
     {
       "id": "cam-quick",
       "title": "Quick Menu: sixteen shortcuts",
-      "level": 2,
+      "level": 3,
       "intro": "Your buttons cover the five letters. Q opens sixteen tiles for the exceptions: a burnt sky, an odd colour, a quiet courtyard. This is a plan: your camera shows the factory tiles until you set them in the last lesson here.",
+      "badge": {
+        "name": "Quick Menu",
+        "line": "You can open the Quick Menu with Q and change a tile with the rear dial."
+      },
       "lessons": [
         {
           "id": "cam-q-open",
           "title": "How the Quick Menu works: open, move, change",
-          "level": 2,
+          "level": 3,
           "minutes": 1,
           "idea": "Q to open, focus stick to move, rear dial to change, Q to close.",
           "body": [
@@ -783,7 +799,7 @@
         {
           "id": "cam-q-look",
           "title": "Row 1, the look: tiles 1 to 4",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "letter": "L",
           "idea": "Sky burning out: DR400. An odd colour under lamps: WHITE BALANCE.",
@@ -834,7 +850,7 @@
         {
           "id": "cam-q-faces",
           "title": "Row 2, faces and focus: tiles 5 to 8",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "letter": "F",
           "idea": "Face and subject detection switch each other off. People crossing in front: AF-C SET 2.",
@@ -880,7 +896,7 @@
         {
           "id": "cam-q-light",
           "title": "Row 3, the light: tiles 9 to 12",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "idea": "Harsh sun: lower HIGHLIGHT TONE. A lit face in the dark: SPOT.",
           "body": [
@@ -930,11 +946,12 @@
         {
           "id": "cam-q-quiet",
           "title": "Row 4, speed and quiet: tiles 13 to 16",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "idea": "For quiet: ELECTRONIC shutter and SOUND & FLASH OFF. Keep CLARITY at 0.",
           "body": [
-            "ELECTRONIC SHUTTER is silent but can bend fast movement. SOUND & FLASH OFF quiets the camera. To undo everything: Fn1 and your look, then check flash, metering and sound."
+            "ELECTRONIC SHUTTER is silent but can bend fast movement. SOUND & FLASH OFF quiets the camera. To undo everything: Fn1 and your look, then check flash, metering and sound.",
+            "To silence the shutter sound itself, set ELECTRONIC SHUTTER VOLUME to mute: MENU/OK > SET UP > SOUND SETTING > ELECTRONIC SHUTTER VOLUME, the line with the mechanical shutter icon. The real shutter still makes its own faint click."
           ],
           "do": {
             "type": "widget",
@@ -974,14 +991,15 @@
           "source": [
             "FACTS 5",
             "FACTS 8",
-            "pages/08-quick.html#q-tiles-2"
+            "pages/08-quick.html#q-tiles-2",
+            "settings-verdict.md"
           ],
           "manual_page": 52
         },
         {
           "id": "cam-q-set",
           "title": "Put the plan on your camera",
-          "level": 2,
+          "level": 3,
           "minutes": 10,
           "idea": "Hold Q, pick a tile, press MENU/OK, choose the item. Eight tiles change.",
           "body": [
@@ -1018,11 +1036,11 @@
                 "text": "Tile 16: CLARITY."
               },
               {
-                "text": "Press Q and check all sixteen against the plan."
+                "text": "Press Q and check all sixteen tiles, in four rows."
               }
             ]
           },
-          "success": "Q shows the plan: the look, faces and focus, the light, speed and quiet.",
+          "success": "Q shows all sixteen tiles in four rows: the look, faces and focus, the light, speed and quiet.",
           "mistake": "Worrying a tile change will alter C1 to C7. It does not: tiles are shortcuts, the looks stay as they are.",
           "check": [
             {
@@ -1047,13 +1065,17 @@
     {
       "id": "cam-menus",
       "title": "Menus: what is set, and why",
-      "level": 2,
+      "level": 3,
       "intro": "Every path has three steps: tab, row, value. Most of it is already set on your camera. Here is what each setting does, and which ones to check by hand.",
+      "badge": {
+        "name": "Flight check",
+        "line": "You can tick every menu tab in twenty minutes and run the six-press test."
+      },
       "lessons": [
         {
           "id": "cam-menu-map",
           "title": "Find your way in the menus: tab, row, value",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "idea": "MENU/OK, then tab, row, value. Half-press the shutter button to leave.",
           "body": [
@@ -1096,7 +1118,7 @@
         {
           "id": "cam-menu-shoot",
           "title": "Shutter and ISO settings: freeze people first",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "letter": "I",
           "idea": "Grain is normal at night. Blur is a lost photo.",
@@ -1146,7 +1168,7 @@
         {
           "id": "cam-menu-focus",
           "title": "Focus settings: no waiting, no surprises",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "letter": "F",
           "idea": "On the street, you choose what is sharp.",
@@ -1225,7 +1247,7 @@
         {
           "id": "cam-menu-files",
           "title": "Picture files: share now, change later",
-          "level": 2,
+          "level": 3,
           "minutes": 2,
           "idea": "FINE+RAW: one file to share, one to rescue. Nothing here makes you wait.",
           "body": [
@@ -1271,7 +1293,7 @@
         {
           "id": "cam-menu-body",
           "title": "Camera-wide settings: see the street, not the last photo",
-          "level": 2,
+          "level": 3,
           "minutes": 3,
           "idea": "IMAGE DISP. OFF: the street goes on while you look at the screen.",
           "body": [
@@ -1320,7 +1342,7 @@
         {
           "id": "cam-off",
           "title": "Switched off on purpose: ring, touch screen and lamp",
-          "level": 2,
+          "level": 3,
           "minutes": 1,
           "idea": "A control that is off cannot spoil a photo.",
           "body": [
@@ -1390,7 +1412,7 @@
         {
           "id": "cam-flight-check",
           "title": "Flight check: twenty minutes, tab by tab",
-          "level": 2,
+          "level": 3,
           "minutes": 20,
           "idea": "Twenty minutes on the plane: tick every tab, then do the six-press test.",
           "body": [
@@ -1413,7 +1435,7 @@
                 "text": "SET UP > SCREEN SETTING: IMAGE DISP. OFF; FOCUS SCALE UNITS METERS; ticks on AF DISTANCE INDICATOR, MF DISTANCE INDICATOR, LIVE VIEW HIGHLIGHT ALERT."
               },
               {
-                "text": "SET UP > BUTTON/DIAL SETTING: Fn1 SELECT CUSTOM SETTING; Fn2 FACE DETECTION ON/OFF; centre of rear dial ISO AUTO SETTING; AEL/AFL AF-ON. Then run the six-press test."
+                "text": "SET UP > BUTTON/DIAL SETTING: Fn1 SELECT CUSTOM SETTING; Fn2 FACE DETECTION ON/OFF; centre of rear dial ISO AUTO SETTING; AEL/AFL AF-ON. Then run the six-press test (the lesson Six presses)."
               },
               {
                 "text": "SET UP > BUTTON/DIAL SETTING: SHUTTER AF > AF-S ON; SHOOT WITHOUT CARD OFF; CONTROL RING SETTING OFF; TOUCH SCREEN SETTING OFF."

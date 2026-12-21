@@ -399,3 +399,4 @@ h1:focus { outline: none; }
 /* stories: rows with a 3:2 still */
 .looklist.stories img { height: 75px; }
 .looklist.stories { margin: 0 0 16px; }
+#l-story { margin: 0 0 16px; }

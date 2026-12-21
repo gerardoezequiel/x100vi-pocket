@@ -357,3 +357,120 @@ details.chap progress.segs { width: 72px; height: 6px; }
 /* ---------------------------------------------------------------- the Camera tab: the tour sits on the black body (part c) */
 .tourhost { margin: 0 0 8px; }
 html[data-theme="day"] .tourhost { padding: 8px; border-radius: var(--r-2); }
+
+/* ================================================================ step 3 (fuji-x100vi-18, 21 Dec) ================================================================
+   QUALITY fix 9: no monospace, Today's first screen, 16 px labels in the drawn camera screens, then the course look, the "More detail" disclosure and the light line.
+   Widget CSS loads after this file, so the overrides below use a higher specificity (html body .root) on the element that declares the variable. */
+
+/* ---- 1a. the engraving face replaces the monospace in widgets */
+:root { --mono: var(--f-num); }  /* widgets/settings/settings.css reads var(--mono, ui-monospace...) and never declares it */
+html body :is(.w-buttonTest-root, .w-cameraTop-root, .w-cameraBody-root, .w-cameraScreen-root, .w-cameraTour-root, .w-menuMap-root, .w-quickMenu-root, .w-set) {
+  --w-mono: var(--f-num); --mono: var(--f-num);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html body .w-set-table td, html body .w-set-wtag { font-family: var(--f-num); font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---- 1c. drawn camera screens: HTML labels from 13 px to 16 px (engraving face is narrow, so five values still fit in 300 px) */
+html body .w-cameraBody-scr { font-size: 16px; line-height: 1.2; }
+html body .w-cameraBody-line { font-size: 16px; padding: 4px 2px; }
+html body .w-cameraBody-grid i { font-size: 16px; }
+html body .w-cameraScreen-pi, html body .w-cameraScreen-pginfo { font-size: 16px; }
+
+/* ---- 1b. Today, first screen: Goal and Rules end above the sticky bar at 390 x 844 (once "Get ready" is done; with it, the card leads) */
+main:has(> #another) .top h1 { margin-bottom: 8px; }
+main:has(> #another) .scores { margin-bottom: 8px; }
+main:has(> #another) .seg { margin-bottom: 16px; }
+main:has(> #another) #light { margin-bottom: 12px; }
+main:has(> #another) > figure > .ph.wide { aspect-ratio: 3 / 1; }
+main:has(> #another) > figure + .card > h2:first-child { margin-top: 16px; }
+main:has(> #another) .card .eyebrow { margin-bottom: 8px; }
+main:has(> #another) .card > .strip { margin: 12px 0 16px; }
+
+/* ---- 3. "Light today": a readout row under the city control (app.js renders <p id="light"><b>Golden light.</b> Low sun ...</p>); p.light is the same look */
+#light, p.light {
+  font-family: var(--f-eng); font-weight: 600; font-size: 18px; line-height: 1.3; letter-spacing: 0.005em;
+  font-variant-numeric: lining-nums tabular-nums; color: var(--ink); text-wrap: balance;
+}
+#light b, p.light b, p.light .w { color: var(--mute); font-weight: 600; }
+#light time, p.light time, p.light .v { color: var(--ink); font-weight: 700; }
+
+/* ---- 2a. Learn hub: a heading per level (Start, Confident, Expert) with a meta line and a frame counter of its chapters */
+h2.lvl { margin: 40px 0 4px; }
+p.lvl-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 12px; min-height: 28px; color: var(--mute); font-size: 16px; font-variant-numeric: lining-nums tabular-nums; }
+p.lvl-meta progress.segs { flex: none; width: 96px; height: 6px; }
+p.lvl-meta + details.chap { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+
+/* ---- 2b. chapter badge, small: earned = 28 px inverted plate (ink ground, body-black line mark); not yet = 1 px --line outline. No colour. */
+.bdg {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--r-1);
+  color: var(--bg); background: var(--ink); box-sizing: border-box; /* earned: inverted, like a chosen value */
+}
+.bdg svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }
+.bdg.off { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.bdg.off svg { opacity: 0.35; }
+details.chap > summary > .bdg { margin-right: -4px; }   /* the 16 px gap plus this sits 12 px from the title */
+.bdg-row { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 12px; padding: 12px 0 0; }
+.bdg-row .bdg { margin-top: 2px; }
+.bdg-row p { margin: 0; min-width: 0; font-size: 16px; line-height: 1.35; color: var(--mute); }
+.bdg-row b { display: block; font-family: var(--f-eng); font-size: 19px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.bdg-row .st { font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---- 2c. lesson player: "More detail" (DESIGN.md 12.3). The chevron turns 90 degrees in 160 ms, the content fades in with a 4 px rise in 240 ms; height is not animated. */
+details.more { margin: 24px 0 0; box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+details.more > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 2px;
+  font-family: var(--f-eng); font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--ink);
+}
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: rotate(-45deg);
+  transition: transform var(--t-snap) var(--ease-out);
+}
+details.more[open] > summary::after { transform: rotate(45deg); }
+details.more > :not(summary) { animation: more-in var(--t-base) var(--ease-out) both; }
+details.more[open] { padding-bottom: 16px; }
+details.more > h2:first-of-type { margin-top: 24px; }
+details.more > h2 { font-size: 24px; margin: 32px 0 12px; }
+details.more > p:first-of-type { margin-top: 8px; }
+@keyframes more-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  details.more > summary::after { transition: none; }
+  details.more > :not(summary) { animation: none; }
+}
+
+/* ---- 4. Map and simulator to the tokens (QUALITY fix 9). The CSS parts only; MapLibre paint colours and the simulator's JS are in the contract.
+   .maphost and .camhost keep the Night tokens on either ground, so these resolve to ink #F3EFE6, body #100F0E, ok #7FC79A, mute #B5AEA2, line #4A453F. */
+/* map: pins and pills in ink on body, no yellow */
+html body .pm-root { --pm-pin: var(--ink); }
+html body .pm-stage { background: var(--bg); }
+html body .pm-pin::before { border-color: var(--bg); }
+html body .pm-pin span { color: var(--bg); }
+html body .pm-pin.pm-done::before { background: var(--ok); }
+html body .pm-pin:focus-visible { outline-color: var(--focus); }
+html body .pm-place { color: var(--bg); border-color: var(--bg); }
+html body .pm-photo { border-color: var(--ink); }
+html body .pm-count { background: var(--ink); color: var(--bg); font-size: 16px; line-height: 24px; height: 24px; min-width: 24px; border-radius: 12px; font-family: var(--f-num); font-variant-numeric: lining-nums tabular-nums; }
+html body .pm-me { background: var(--ink); border-color: var(--bg); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ink) 28%, transparent); }
+html body .pm-fab { background: color-mix(in srgb, var(--s1) 94%, transparent); }
+html body .pm-fab[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+html body .pm-banner { background: var(--s2); border: 1px solid var(--edge); color: var(--ink); }
+html body .pm-toast { background: color-mix(in srgb, var(--s1) 96%, transparent); }
+html body .pm-foot-btn.pm-ok { color: var(--ok-ink); background: var(--okbg); border-color: var(--ok-line); }
+html body .pm-root .maplibregl-ctrl-attrib { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+html body .pm-root .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+html body .pm-life-item b { font-family: var(--f-num); }
+/* simulator: no navy, no yellow, ok and not-ok in the two status tokens */
+html body .pc-modes button[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--edge); }
+html body .pc-hit:focus-visible { outline-color: var(--focus); }
+html body .pc-check { border-left-color: var(--ink); }
+html body .pc-hls .pc-ok { stroke: var(--ok); }
+html body .pc-hls .pc-no { stroke: var(--warn); }
+html body .pc-chip.pc-sel { border-color: var(--ink); }
+html body .pc-chip.pc-right { border-color: var(--ok); box-shadow: inset 0 -3px 0 var(--ok); }
+html body .pc-chip.pc-wrong { border-color: var(--warn); box-shadow: inset 0 -3px 0 var(--warn); }
+html body .pc-lcd { background: var(--bg); border-color: var(--line); }
+html body .pc-lcd-title, html body .pc-row span { color: var(--mute); }
+html body .pc-row { color: var(--ink); }
+html body .pc-row.pc-sel { background: var(--s2); box-shadow: inset 4px 0 0 var(--ink); }
+html body .pc-steps li.pc-now { background: var(--ink); color: var(--bg); }
+html body .pc-tag { background: color-mix(in srgb, var(--bg) 95%, transparent); border-color: var(--edge); }

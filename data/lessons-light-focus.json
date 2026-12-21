@@ -5,13 +5,17 @@
   {
    "id": "lf-light",
    "title": "Light: aperture, shutter and ISO",
-   "level": 1,
+   "level": 2,
    "intro": "Three things share the job of getting the right amount of light. You choose the aperture. Your ISO mode steers the rest.",
+   "badge": {
+    "name": "Light basics",
+    "line": "You can pick the ISO mode by who is moving: AUTO1, AUTO2 or AUTO3."
+   },
    "lessons": [
     {
      "id": "lf-aperture",
      "title": "Aperture: a small number is a big hole",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "letter": "A",
      "idea": "f/2 lets in 16 times more light than f/8. f/8 keeps more of the street sharp.",
@@ -47,7 +51,7 @@
     {
      "id": "lf-shutter",
      "title": "Shutter speed: how far people move while you shoot",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "letter": "I",
      "idea": "People standing: 1/125. Walking: 1/250. Fast: 1/500.",
@@ -83,7 +87,7 @@
     {
      "id": "lf-iso-fall",
      "title": "As the light falls: shutter first, then ISO",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "letter": "I",
      "idea": "As light falls: the shutter slows to its limit, then ISO rises, and last the shutter slows more.",
@@ -118,7 +122,7 @@
     {
      "id": "lf-iso-pick",
      "title": "Which ISO mode? Ask who is moving",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "letter": "I",
      "idea": "AUTO1 for most things. AUTO2 in the dark if people stand still. AUTO3 for fast action by day.",
@@ -160,13 +164,17 @@
   {
    "id": "lf-exposure",
    "title": "Brightness: the exposure dial and its warnings",
-   "level": 1,
+   "level": 2,
    "intro": "The camera guesses the brightness. You correct the guess with one dial, and the screen tells you when you went too far.",
+   "badge": {
+    "name": "Exposure dial",
+    "line": "You can go plus on white scenes, minus on black ones, and one click down on a blink."
+   },
    "lessons": [
     {
      "id": "lf-dial",
      "title": "Exposure dial: brighter or darker than the camera's guess",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "letter": "E",
      "idea": "Mostly white scene: plus. Mostly black scene: minus. One click is a third of a stop.",
@@ -241,13 +249,17 @@
   {
    "id": "lf-focus",
    "title": "Focus: set it once, then shoot",
-   "level": 1,
+   "level": 2,
    "intro": "Most street photos are won before the shutter. Pick the switch, set the distance once, and let the sharp zone do the work.",
+   "badge": {
+    "name": "Thumb focus",
+    "line": "You can choose S, C or M and focus with AEL/AFL, with Fn2 for faces."
+   },
    "lessons": [
     {
      "id": "lf-scm",
      "title": "S, C or M: who focuses, and when",
-     "level": 1,
+     "level": 2,
      "minutes": 2,
      "letter": "F",
      "idea": "M by day. S in the dark. C for one moving person.",
@@ -268,7 +280,7 @@
        },
        {
         "b": "F",
-        "text": "Press AEL/AFL with your thumb. The white line on the screen moves."
+        "text": "Press AEL/AFL with your thumb. The white line on the screen (the focus distance) moves."
        }
       ]
      },
@@ -294,7 +306,7 @@
     {
      "id": "cam-fn2",
      "title": "Fn2: faces on or off",
-     "level": 1,
+     "level": 2,
      "minutes": 1,
      "idea": "Fn2 turns faces off in a crowd and on for one person. Not in the optical finder.",
      "body": [
@@ -340,7 +352,7 @@
     {
      "id": "lf-see-3m",
      "title": "Learn to see 3 metres, and how wide the photo is",
-     "level": 1,
+     "level": 2,
      "minutes": 3,
      "letter": "F",
      "idea": "At 3 m a standing adult just fits in a horizontal photo, head to toe.",
@@ -357,7 +369,7 @@
        },
        {
         "b": "F",
-        "text": "Point at each one and press AEL/AFL. Read the white line on the screen."
+        "text": "Point at each one and press AEL/AFL. Read the white line (the focus distance) on the screen."
        },
        {
         "text": "Count how many guesses were within half a metre of the line."
@@ -404,7 +416,7 @@
        "distance": 1.5
       }
      },
-     "success": "The blue bar runs from 1.1 m to 2.6 m. The person at 1.5 m is sharp and the one at 3 m turns soft.",
+     "success": "The blue bar, what is sharp, runs from 1.1 m to 2.6 m. The person at 1.5 m is sharp and the one at 3 m turns soft.",
      "mistake": "Keeping the focus at 3 m in a tight crowd. At f/8 that zone starts at 1.6 m, so people closer than that are soft.",
      "check": [
       {
@@ -470,6 +482,10 @@
    "title": "Expert: hyperfocal, sun, spot and panning",
    "level": 3,
    "intro": "Four tools for when the plain setup is not enough. Learn them at home, use them when the light asks.",
+   "badge": {
+    "name": "Expert light",
+    "line": "You can use hyperfocal focus, ND in sun, SPOT metering and panning."
+   },
    "lessons": [
     {
      "id": "lf-hyperfocal",

@@ -5,13 +5,17 @@
   {
    "id": "set-light",
    "title": "Behind the settings: range, shutter and focus frames",
-   "level": 2,
+   "level": 3,
    "intro": "Three settings that work in the background. Move each one in the drawing and watch the picture respond.",
+   "badge": {
+    "name": "Range and shutter",
+    "line": "You can say why DR400 needs ISO 500 and when the shutter turns electronic."
+   },
    "lessons": [
     {
      "id": "set-dr",
      "title": "Dynamic range: save the sky, raise the floor",
-     "level": 2,
+     "level": 3,
      "minutes": 3,
      "letter": "L",
      "idea": "DR400 keeps more of a bright sky but cannot go below ISO 500. DR200 starts at ISO 250.",
@@ -53,7 +57,7 @@
     {
      "id": "set-shutter-types",
      "title": "Mechanical or electronic shutter: a click or silence",
-     "level": 2,
+     "level": 3,
      "minutes": 3,
      "letter": "E",
      "idea": "Mechanical clicks and stays straight. Electronic is silent and can bend fast things.",
@@ -96,7 +100,7 @@
     {
      "id": "set-af-frames",
      "title": "Focus frames: small and exact, or big and quick",
-     "level": 2,
+     "level": 3,
      "minutes": 3,
      "letter": "F",
      "idea": "A small frame is exact. A big zone is quick. Face detection finds one face.",
@@ -142,13 +146,17 @@
   {
    "id": "set-look",
    "title": "Inside a look: tone, grain and RAW",
-   "level": 2,
+   "level": 3,
    "intro": "A look is a bundle of settings. See what tone and grain add, then how the RAW file lets you change your mind.",
+   "badge": {
+    "name": "Look tuning",
+    "line": "You can lower Highlight for sun, lower Shadow for shade and convert a RAW later."
+   },
    "lessons": [
     {
      "id": "set-tone",
      "title": "Highlight and shadow tone: soften the sun, open the shade",
-     "level": 2,
+     "level": 3,
      "minutes": 3,
      "letter": "L",
      "idea": "Lower Highlight to soften the sun. Lower Shadow to open the dark.",

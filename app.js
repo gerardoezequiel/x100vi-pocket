@@ -12,7 +12,8 @@
   const LETTERS = ['A', 'L', 'I', 'F', 'E'];
   const CITIES = ['Essaouira', 'Marrakesh', 'Toubkal'];
   const DECKS = [['all', 'All'], ['2', 'Codes'], ['3', 'Buttons'], ['4', 'ISO modes'], ['5', 'Zone focus'], ['6', 'Exposure'], ['7', 'Pictures'], ['8', 'Light'], ['9', 'People'], ['10', 'Fixes']];
-  const POINTS = { bingo: 2, line: 10, drill: 5, lesson: 2 };
+  const POINTS = { bingo: 2, line: 10, drill: 5 };
+  const lessonPoints = (id) => 1 + (((COURSE.byId[id] || {}).level) || 1); // 2, 3 or 4 by level: a mission outside (10) always counts more than reading
   const FILES = ['settings', 'starting-points', 'looks', 'missions', 'drills', 'tips', 'lessons', 'fixes', 'photos', 'meta', 'derive'];
   let D = null;
   let timer = null; // one running interval at most (quiz, find it)
@@ -78,7 +79,7 @@
     p += Object.keys(t.dr).length * POINTS.drill;
     p += Object.keys(t.bingo).filter((k) => D.missions.bingo[k] && !D.missions.bingo[k].free).length * POINTS.bingo;
     p += bingoLines(t.bingo) * POINTS.line;
-    p += Object.keys(t.ls).length * POINTS.lesson;
+    Object.keys(t.ls).forEach((id) => { p += lessonPoints(id); });
     p += Object.keys(t.dv).length * (D.derive ? D.derive.points : 0);
     return p;
   }
@@ -554,7 +555,7 @@
     let seen = {}; try { seen = JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { /* none yet */ }
     return storyList().length ? `<h2>Stories</h2><p class="mute">Scroll with your thumb and the picture moves.</p>
       <ul class="looklist stories">${STORIES.map((x) => `<li><a href="#/story/${x.id}"><img src="stories/img/still-${x.id}.webp" alt="" width="112" height="75" loading="lazy">
-        <span>${seen[x.id] ? '<span class="donemark">Done</span> ' : ''}<b>${esc(x.title)}</b><br><span class="mute">${esc(x.line)} ${x.minutes} min.</span></span></a></li>`).join('')}</ul>` : '';
+        <span>${seen[x.id] ? '<span class="donemark">Done</span> ' : ''}<b>${esc(x.title)}</b><br><span class="mute">${esc(x.line)} ${x.minutes}\u00a0min.</span></span></a></li>`).join('')}</ul>` : '';
   }
   function buildCourse(idx, files) {
     const hidden = new Set();
@@ -568,7 +569,7 @@
     });
     const groups = files.map((f, i) => ({ replaces: (idx.files[i] || {}).replaces || [], chapters: (f.chapters || []).map((ch) => {
       const ls = (ch.lessons || []).map((l) => ({ id: l.id, title: l.title, level: l.level, minutes: l.minutes, raw: l, chapter: ch.title }));
-      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls, step: Number(ch.step) || 0 };
+      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls, step: Number(ch.step) || 0, badge: ch.badge || null };
     }), done: false }));
     const out = [];
     const emit = (g) => { // a file that replaces nothing follows the file listed before it
@@ -592,10 +593,19 @@
   const isDone = (id) => !!ticks().ls[id];
   const nextLesson = () => COURSE.order.find((l) => !isDone(l.id));
   const lessonIdea = (l) => (l.legacy ? (l.raw.key || l.raw.quick || '') : (l.raw.idea || ''));
-  function chapterBlock(c, open) {
-    const n = c.lessons.filter((l) => isDone(l.id)).length;
-    const lv = c.lo === c.hi ? levelName(c.lo) : `${levelName(c.lo)} to ${c.hi}`;
-    return `<details class="chap"${open ? ' open' : ''}><summary><span class="ct"><b>${esc(c.title)}</b><span class="mute">${esc(lv)}. ${n} of ${c.lessons.length} done</span></span><progress class="segs n${c.lessons.length}" max="${c.lessons.length}" value="${n}" aria-label="${n} of ${c.lessons.length} lessons done"></progress></summary>
+  const chapterDone = (c) => c.lessons.every((l) => isDone(l.id));
+  const BMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>';
+  // A heading where the level changes, with how many of its chapters are done
+  function levelHead(c, i, all) {
+    if (i && all[i - 1].lo === c.lo) return '';
+    const mine = all.filter((x) => x.lo === c.lo), n = mine.filter(chapterDone).length, t = `${n} of ${mine.length} chapters done`;
+    return `<h2 class="lvl">${esc(levelName(c.lo))}</h2><p class="lvl-meta"><span>${t}</span><progress class="segs n${mine.length}" max="${mine.length}" value="${n}" aria-label="${t}"></progress></p>`;
+  }
+  function chapterBlock(c, open) { // the badge is worked out from the ticks each time, so undoing a lesson takes it back
+    const n = c.lessons.filter((l) => isDone(l.id)).length, on = n === c.lessons.length, b = c.badge;
+    const lv = c.lo === c.hi ? '' : `${esc(levelName(c.lo))} to ${c.hi}. `; // one level: the heading above says it
+    return `<details class="chap"${open ? ' open' : ''}><summary>${b ? `<span class="bdg${on ? '' : ' off'}" role="img" aria-label="${on ? 'Badge earned' : 'Badge not yet earned'}: ${esc(b.name)}">${BMARK}</span>` : ''}<span class="ct"><b>${esc(c.title)}</b><span class="mute">${lv}${n} of ${c.lessons.length} done${b && on ? '. Badge earned' : ''}</span></span><progress class="segs n${c.lessons.length}" max="${c.lessons.length}" value="${n}" aria-label="${n} of ${c.lessons.length} lessons done"></progress></summary>
+      ${b ? `<div class="bdg-row"><span class="bdg${on ? '' : ' off'}" aria-hidden="true">${BMARK}</span><p><b>${esc(b.name)}</b>${on ? `Earned. ${esc(b.line)}` : `Finish all ${c.lessons.length} lessons to earn it. ${esc(b.line)}`}</p></div>` : ''}
       ${c.intro ? `<p class="mute">${esc(c.intro)}</p>` : ''}
       <ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul></details>`;
   }
@@ -613,7 +623,7 @@
       <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.</p>
       ${nextCard}
       ${storyRows()}
-      ${COURSE.chapters.map((c, i, all) => (i && all[i - 1].lo === c.lo ? '' : `<h2>${esc(levelName(c.lo))}</h2>`) + chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
+      ${COURSE.chapters.map((c, i, all) => levelHead(c, i, all) + chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
       <h2>Practise</h2>
       <ul class="links">
         <li><a href="#/learn/cards"><span>Cards<br><small class="mute">${dueCards().length ? `${dueCards().length} due today` : 'Questions that come back until you know them'}</small></span></a></li>
@@ -638,11 +648,11 @@
     const paint = () => {
       const on = isDone(id);
       btn.hidden = !on; skip.hidden = on;
-      btn.setAttribute('aria-pressed', on); btn.textContent = 'Done'; btn.setAttribute('aria-label', `Done, ${POINTS.lesson} points. Tap to undo`);
+      btn.setAttribute('aria-pressed', on); btn.textContent = 'Done'; btn.setAttribute('aria-label', `Done, ${lessonPoints(id)} points. Tap to undo`);
       skip.setAttribute('aria-label', title ? `Skip to the next lesson: ${title}` : 'Skip, back to the course');
       const to = title ? 'next lesson' : 'back to the course';
       go.textContent = on ? cap(to) : `Done, ${to}`;
-      go.setAttribute('aria-label', `${on ? cap(to) : `Mark as done, ${POINTS.lesson} points, ${to}`}${title ? `: ${title}` : ''}`);
+      go.setAttribute('aria-label', `${on ? cap(to) : `Mark as done, ${lessonPoints(id)} points, ${to}`}${title ? `: ${title}` : ''}`);
     };
     const markDone = () => { if (!isDone(id)) { setTick('ls', id, true); paint(); pop('#l-done'); } };
     btn.addEventListener('click', () => { setTick('ls', id, false); paint(); go.focus({ preventScroll: true }); });
@@ -709,16 +719,18 @@
       <p class="meta">${esc(meta.join('. '))}</p>
       <p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
       ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}
-      ${(l.body || []).map((b) => `<p>${esc(b)}</p>`).join('')}
       ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
       ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
       ${l.life ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
       <section class="card action" id="l-do"><h2>${esc(heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
       <p class="pass"><span class="lbl">You should see:</span> ${esc(l.success)}</p>
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
-      ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
-      ${related(l)}
-      ${l.manual_page ? `<p class="note">Manual page ${esc(l.manual_page)}</p>` : ''}
+      <details class="more"><summary>More detail</summary>
+        ${(l.body || []).map((b) => `<p>${esc(b)}</p>`).join('')}
+        ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
+        ${related(l)}
+        ${l.manual_page ? `<p class="note">Manual page ${esc(l.manual_page)}</p>` : ''}
+      </details>
       ${lessonBar(item)}`;
     const fig = $('#l-fig img');
     if (fig) fig.addEventListener('error', () => { const f = $('#l-fig'); if (f) f.remove(); });
