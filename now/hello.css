@@ -1,5 +1,5 @@
 /* The first run: one card at a time, the whole screen in the colour of the hour, no tab bar. */
-.w-hello-on .tabs { display: none; }
+.w-hello-on .tabs, .w-hello-wait .tabs, .w-hello-wait .loading { display: none; } /* wait: nothing saved, the app has not decided yet */
 .w-hello { display: flex; flex-direction: column; margin-top: -20px; margin-bottom: calc(-1 * (var(--tabh, 60px) + 56px + env(safe-area-inset-bottom))); min-height: calc(100vh - env(safe-area-inset-top)); min-height: calc(100dvh - env(safe-area-inset-top)); box-sizing: border-box; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 .w-hello-top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
 .w-hello .back { color: var(--k); margin: 0; }

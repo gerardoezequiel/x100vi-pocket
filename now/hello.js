@@ -24,7 +24,7 @@
   }
 
   function mount(el, o) {
-    var step = Math.min(4, Math.max(1, Number(o.step) || 1)), hand = (read() || {}).hand, go = function (n) { root.location.hash = o.base + '/' + n; };
+    var step = Math.min(4, Math.max(1, Number(o.step) || 1)), hand = (read() || {}).hand, leave = function (h) { root.location.replace(h); }, go = function (n) { leave(o.base + '/' + n); }; // one step in the phone's history for all four cards
     if (step === 4 && !hand) step = 3; // a direct link to the last card: ask first
     var lt = root.PocketNow ? root.PocketNow.light(Date.now()) : 'day';
     var row = function (v, t) { return '<button type="button" class="w-hello-pick" data-v="' + esc(v) + '">' + esc(t) + '</button>'; };
@@ -47,9 +47,10 @@
         if (step === 1) go(2);
         else if (step === 2) { if (o.onPlace) o.onPlace(v); go(3); }
         else if (step === 3) { try { root.localStorage.setItem('now:hello', JSON.stringify({ hand: v, at: Date.now() })); } catch (e) { /* not saved: the app works the same */ } go(4); }
-        else root.location.hash = '#/today';
+        else leave('#/today');
       });
     });
+    el.querySelectorAll('.back, .w-hello-skip').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); leave(a.getAttribute('href')); }); });
     return { destroy: function () { root.document.documentElement.classList.remove('w-hello-on'); } };
   }
   root.PocketHello = { ok: true, fresh: fresh, hand: function () { return (read() || {}).hand || null; }, mount: mount };

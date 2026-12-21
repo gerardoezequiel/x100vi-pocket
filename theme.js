@@ -19,6 +19,7 @@
     if (scheme) scheme.setAttribute('content', ground === 'day' ? 'light' : 'dark');
   }
   apply(read());
+  try { if (!localStorage.length && /^(#\/?(today)?)?$/.test(location.hash)) root.classList.add('w-hello-wait'); } catch (e) { /* no storage: no first run */ } // app.js takes it off before the first screen
   if (mq) {
     var onChange = function () { if (read() === 'auto') apply('auto'); };
     if (mq.addEventListener) mq.addEventListener('change', onChange);

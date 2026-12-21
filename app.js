@@ -1366,6 +1366,6 @@
   }).then(() => {
     window.addEventListener('hashchange', route);
     const start = /^(#\/?(today)?)?$/.test(location.hash) && window.PocketHello ? Promise.race([window.PocketHello.fresh(), new Promise((r) => setTimeout(r, 800, false))]) : Promise.resolve(false); // a slow database never holds the app back
-    return start.then((first) => { if (first) { history.replaceState(history.state, '', '#/hello'); } route(); }); // only a phone with nothing saved
-  }).catch(() => { view.innerHTML = '<h1>Could not load</h1><p>Open the page once while online. The PDF manual is the master copy.</p>'; });
+    return start.then((first) => { document.documentElement.classList.remove('w-hello-wait'); if (first) { history.replaceState(history.state, '', '#/hello'); } route(); }); // only a phone with nothing saved
+  }).catch(() => { document.documentElement.classList.remove('w-hello-wait'); view.innerHTML = '<h1>Could not load</h1><p>Open the page once while online. The PDF manual is the master copy.</p>'; });
 })();
