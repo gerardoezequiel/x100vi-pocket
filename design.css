@@ -1,0 +1,280 @@
+/* X100VI Pocket: visual layer v3, "the top plate". Owner: fuji-x100vi-15. Spec: /tmp/x100vi-app/DESIGN.md.
+   Loaded after app.css. Engraving (Plex Condensed) for titles, controls and numerals (tabular lining figures, like the dials),
+   the iPhone's own face for reading. Night by default; Day is the printed manual's paper. Instruments (widgets, the camera,
+   the map) always sit on the black body. Text at least 16 px, targets at least 44 px, transform and opacity motion only. */
+
+@font-face { font-family: "Plex Cond"; src: url("fonts/plex-cond-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Cond"; src: url("fonts/plex-cond-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Cond"; src: url("fonts/plex-cond-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ---------------------------------------------------------------- tokens: Night (default) */
+:root {
+  --bg: #100F0E; --s1: #1A1917; --s2: #24221F; --s3: #2F2C28;
+  --line: #4A453F; --edge: #746D62; --hair: rgba(243, 239, 230, 0.13);
+  --ink: #F3EFE6; --mute: #B5AEA2; --faint: #8F887C;
+  --ok: #7FC79A; --okbg: #1C2A21; --ok-ink: #DDF2E3; --ok-deep: #0F2418; --ok-line: #3E7D57;
+  --bad-bg: #36211E; --bad-ink: #F4C7BF; --warn: #F2A99C;
+  --gold: #F0D78C; --focus: #E9C46A; --tabbar: #0A0908; --on-badge: #FFFDFA;
+  --img-edge: oklch(1 0 0 / 0.1);
+  --r: 8px; --r-1: 4px; --r-2: 8px; --gut: 20px; --tabh: 60px;
+  --f-eng: "Plex Cond", "Arial Narrow", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-read: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --f-num: "Plex Cond", "Arial Narrow", -apple-system, sans-serif;
+  --font: var(--f-read);
+  --t-snap: 160ms; --t-base: 240ms; --t-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --ease: var(--ease-out);
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- tokens: Day (sun, snow, harbour at noon) */
+html[data-theme="day"] {
+  --bg: #F4F1EA; --s1: #EAE6DD; --s2: #DFDACF; --s3: #D3CDC1;
+  --line: #A39C8F; --edge: #8E877B; --hair: rgba(18, 17, 16, 0.16);
+  --ink: #121110; --mute: #4C473F; --faint: #6B655B;
+  --ok: #1C6B3D; --okbg: #DCEADF; --ok-ink: #0E3A20; --ok-deep: #F4F1EA; --ok-line: #1C6B3D;
+  --bad-bg: #F3DDD8; --bad-ink: #7E1A10; --warn: #8A1C12;
+  --gold: #6E5200; --focus: #9A3412;
+  --img-edge: oklch(0 0 0 / 0.1);
+  color-scheme: light;
+}
+/* The black body: instruments and the frame of the app keep Night on either ground. */
+html[data-theme="day"] :is(.instrument, .tabs, #l-do, .camhost, .maphost) {
+  --bg: #100F0E; --s1: #1A1917; --s2: #24221F; --s3: #2F2C28;
+  --line: #4A453F; --edge: #746D62; --hair: rgba(243, 239, 230, 0.13);
+  --ink: #F3EFE6; --mute: #B5AEA2; --faint: #8F887C;
+  --ok: #7FC79A; --okbg: #1C2A21; --ok-ink: #DDF2E3; --ok-deep: #0F2418; --ok-line: #3E7D57;
+  --bad-bg: #36211E; --bad-ink: #F4C7BF; --warn: #F2A99C;
+  --gold: #F0D78C; --focus: #E9C46A; --img-edge: oklch(1 0 0 / 0.1);
+  color-scheme: dark; color: var(--ink);
+}
+html[data-theme="day"] :is(.instrument, #l-do, .camhost, .maphost) { background: var(--bg); }
+html[data-theme="day"] :is(.camhost, .maphost) { padding: 8px; border-radius: var(--r-2); }
+/* status bar text is white in the installed app: keep a strip of camera black under it on paper */
+html[data-theme="day"] body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px);
+  background: #100F0E; z-index: 20; pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- reading and engraving */
+body { font-family: var(--f-read); font-size: 17px; line-height: 1.5; text-rendering: optimizeLegibility; }
+h1, h2, h3 { font-family: var(--f-eng); text-wrap: balance; }
+h1 { font-size: 40px; line-height: 1.02; font-weight: 700; letter-spacing: -0.005em; margin: 8px 0 16px; }
+h2 { font-size: 30px; line-height: 1.08; font-weight: 600; letter-spacing: 0; margin: 48px 0 16px; }
+h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: 0; margin: 0 0 8px; }
+.back + h1 { font-size: 36px; margin-top: 8px; }
+h1 + h2, .top + h2 { margin-top: 32px; }
+p { text-wrap: pretty; }
+.lead { font-size: 19px; line-height: 1.4; }
+.key { font-family: var(--f-eng); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: 0; }
+.note, small, .mute { font-size: 16px; }
+.meta { color: var(--mute); font-size: 16px; margin: -4px 0 24px; }
+.eyebrow { color: var(--mute); font-size: 16px; font-weight: 400; margin: -8px 0 16px; }
+.opinion { font-style: italic; }
+
+/* engraved labels: short, capitals, a little open */
+/* capitals are engraved on controls only, as on the camera */
+.tabs a, .seg button, .seg a.btn, .chips button {
+  font-family: var(--f-eng); font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+}
+/* labels inside content: the engraving face, sentence case */
+span.lbl, label.lbl, summary.lbl, .back, .next > h2, .action > h2, .action > h3, .prog p > span:first-child, th {
+  font-family: var(--f-eng); font-size: 17px; font-weight: 600; letter-spacing: 0.01em;
+}
+span.lbl { margin-right: 4px; }
+p.lbl { font-weight: 700; }
+/* status words stay in sentence case (they are read as sentences, and tests read them) */
+.pill, .tag.main { font-family: var(--f-eng); font-size: 17px; font-weight: 600; letter-spacing: 0.01em; }
+.pill { color: var(--mute); }
+.pill.ok { color: var(--ok); }
+
+/* numerals: engraved like the dials, tabular so counts never shift */
+.scores, .scores .pill, .prog p > span:last-child, .open .n, .bingo button .bn {
+  font-family: var(--f-num); font-variant-numeric: lining-nums tabular-nums; text-transform: none; letter-spacing: 0.01em;
+}
+.scores { margin: 0 0 24px; gap: 4px 24px; font-size: 18px; font-weight: 600; }
+.scores .pill { color: var(--ink); font-size: 18px; font-weight: 600; }
+
+/* ---------------------------------------------------------------- photos */
+.ph, .looklist img, .lookimg, .rcimg { border-radius: var(--r-1); outline: 1px solid var(--img-edge); outline-offset: -1px; }
+main > figure > .ph.wide { aspect-ratio: 2 / 1; border-radius: 0; outline: 0; }
+main > figure + .card > h2:first-child { margin-top: 24px; }
+figcaption { font-size: 16px; }
+
+/* ---------------------------------------------------------------- buttons */
+button, .btn { border-radius: var(--r-2); transition-property: transform, background-color, color, box-shadow; transition-duration: var(--t-snap); transition-timing-function: var(--ease-out); }
+button:active, .btn:active { transform: scale(0.96); }
+:is(.btn, button.primary, button.full, .drillbar button, #l-done) {
+  font-family: var(--f-eng); font-size: 19px; font-weight: 600; letter-spacing: 0.01em; min-height: 56px;
+}
+:is(.btn, button.full):not(.primary) { background: var(--s2); box-shadow: none; }
+button.primary, .btn.primary { background: var(--ink); color: var(--bg); box-shadow: none; font-weight: 700; }
+button[data-tick][aria-pressed="true"], #l-done[aria-pressed="true"] { background: var(--okbg); color: var(--ok-ink); box-shadow: inset 0 0 0 1.5px var(--ok-line); }
+.full + .full, .full + .btn.full, .btn.full + .full { margin-top: 8px; }
+
+/* ---------------------------------------------------------------- tab bar: the index tick marks where you are */
+.tabs { background: var(--tabbar); box-shadow: inset 0 1px 0 var(--hair); }
+.tabs a { color: var(--mute); font-size: 16px; letter-spacing: 0.05em; transition-property: color; transition-duration: var(--t-snap); }
+.tabs a::before {
+  top: 0; left: 50%; right: auto; width: 3px; height: 10px; margin-left: -1.5px; border-radius: 0 0 1px 1px;
+  background: var(--ink); opacity: 0; transform: translateY(-10px); transform-origin: top;
+  transition-property: transform, opacity; transition-duration: var(--t-snap); transition-timing-function: var(--ease-out);
+}
+.tabs a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.tabs a[aria-current="page"]::before { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- segmented control: the chosen value is inverted */
+.seg { gap: 0; padding: 4px; margin: 0 0 32px; border-radius: var(--r-2); background: var(--s1); }
+.seg button, .seg a.btn {
+  min-height: 48px; padding: 8px 4px; border-radius: var(--r-1); background: transparent; color: var(--mute); box-shadow: none; font-size: 16px;
+}
+.seg button[aria-pressed="true"], .seg a.btn[aria-current="true"] { background: var(--ink); color: var(--bg); box-shadow: none; font-weight: 700; }
+.seg button:active, .seg a.btn:active { transform: none; }
+
+.chips { gap: 8px; padding-bottom: 4px; }
+.chips button { min-height: 44px; padding: 8px 14px; border-radius: var(--r-1); color: var(--mute); background: var(--s1); box-shadow: none; font-size: 16px; }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; font-weight: 700; }
+
+/* ---------------------------------------------------------------- ruled lists */
+.choices { gap: 0; margin: 0 0 8px; }
+.choices button, .choices button:first-child, .choices button:last-child {
+  min-height: 56px; padding: 12px 12px; border-radius: var(--r-1); background: transparent; font-size: 18px; font-weight: 500;
+  box-shadow: inset 0 -1px 0 var(--hair);
+}
+.choices button:first-child { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+.choices button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; box-shadow: none; }
+.choices button:active { transform: none; background: var(--s1); }
+.choices button[aria-pressed="true"]:active { background: var(--ink); }
+
+.links { margin: 0 0 16px; }
+.links a, .links li:first-child a, .links li:last-child a, .links li:only-child a {
+  min-height: 64px; padding: 14px 2px; margin: 0; border-radius: 0; background: transparent; gap: 16px;
+  font-family: var(--f-eng); font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: 0.005em;
+  box-shadow: inset 0 -1px 0 var(--hair); transition-property: background-color; transition-duration: var(--t-snap);
+}
+.links li:first-child a { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+.links a:active { transform: none; background: var(--s1); }
+.links a small, .links a .mute { font-family: var(--f-read); font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+.links a::after { width: 8px; height: 8px; border-width: 2px 2px 0 0; margin-right: 4px; }
+.donemark { font-family: var(--f-eng); font-size: 17px; margin-right: 6px; }
+
+details.chap, details.qa, details.rc { background: transparent; border-radius: 0; margin: 0; padding: 0 2px; box-shadow: inset 0 -1px 0 var(--hair); }
+:is(h2, p, .seg) + details.chap, :is(h2, p) + details.qa, :is(h2, p) + details.rc { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+details.chap[open], details.rc[open] { padding-bottom: 16px; }
+details.chap > summary, details.rc > summary { min-height: 72px; }
+details.qa > summary { font-weight: 600; font-size: 18px; }
+.ct b { font-family: var(--f-eng); font-size: 21px; font-weight: 600; line-height: 1.2; }
+.ct .mute { font-size: 16px; }
+details.chap .links { margin: 0 0 8px; }
+details.chap .links a, details.chap .links li:first-child a, details.chap .links li:last-child a, details.chap .links li:only-child a {
+  background: transparent; font-size: 19px; padding-left: 16px; min-height: 56px;
+}
+details.chap .links li:first-child a { box-shadow: inset 0 -1px 0 var(--hair); }
+details.chap .links li:last-child a { box-shadow: none; }
+details.chap progress { width: 56px; }
+details.card { background: var(--s1); border-radius: var(--r-2); padding: 4px 16px 16px; }
+details summary.lbl { min-height: 52px; }
+
+table { font-size: 16px; }
+th, td { padding: 12px 12px 12px 0; box-shadow: inset 0 -1px 0 var(--hair); }
+tbody tr:nth-child(odd) > * { background: transparent; }
+tbody tr > :first-child { padding-left: 0; }
+th { color: var(--mute); }
+
+/* ---------------------------------------------------------------- the A LIFE plate */
+.b { border-radius: var(--r-2); font-family: var(--f-eng); font-weight: 700; font-size: 23px; }
+.b.sm { width: 32px; height: 32px; border-radius: 6px; font-size: 18px; }
+.strip {
+  gap: 0; margin: 16px 0 24px; padding: 14px 0 12px; border-radius: var(--r-2); background: var(--s1);
+}
+.strip div { align-items: center; text-align: center; gap: 10px; padding: 0 2px; min-width: 0; }
+.strip div + div { box-shadow: inset 1px 0 0 var(--hair); }
+.strip .b { width: 38px; height: 38px; font-size: 21px; border-radius: 7px; }
+/* values are engraved like the dial numerals: condensed, lining, tabular */
+.strip span.v { font-family: var(--f-eng); font-variant-numeric: lining-nums tabular-nums; font-size: 17px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; word-spacing: -0.08em; overflow-wrap: break-word; max-width: 100%; }
+.alist .val { font-family: var(--f-eng); font-variant-numeric: lining-nums tabular-nums; font-size: 22px; font-weight: 700; letter-spacing: 0; }
+
+/* ---------------------------------------------------------------- looks */
+.looklist a, .card .looklist a {
+  grid-template-columns: 112px 1fr; gap: 16px; align-items: center; margin: 0; padding: 14px 0;
+  box-shadow: inset 0 -1px 0 var(--hair);
+}
+.looklist li:first-child a { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+.looklist a:active { transform: none; background: var(--s1); }
+.looklist img { width: 112px; height: 84px; }
+.looklist b { font-family: var(--f-eng); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.15; }
+.tag { font-size: 16px; }
+.tag.main { color: var(--ink); }
+.lookimg { border-radius: var(--r-1); }
+
+/* ---------------------------------------------------------------- trip */
+.prog { margin: 0 0 20px; }
+.prog p { align-items: baseline; margin: 0 0 8px; color: var(--mute); }
+.prog p > span:last-child { color: var(--ink); font-weight: 600; font-size: 16px; }
+progress { height: 4px; border-radius: 0; background: var(--s3); }
+progress::-webkit-progress-bar { background: var(--s3); border-radius: 0; }
+progress::-webkit-progress-value { background: var(--ok); border-radius: 0; }
+.item, .item.done { background: transparent; border-radius: 0; margin: 0; box-shadow: inset 0 -1px 0 var(--hair); }
+h2 + .item, p + .item { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+.tick { width: 56px; min-height: 64px; border-radius: 0; }
+.tick:active { transform: none; }
+.tick .box, .stepbtn .box { border-radius: 6px; border-color: var(--edge); }
+.open { font-family: var(--f-eng); font-size: 20px; font-weight: 600; padding: 12px 4px; border-radius: 0; line-height: 1.2; }
+.open:active { transform: none; }
+.open .n { font-size: 16px; font-weight: 500; color: var(--mute); margin-right: 12px; }
+.ibody { padding: 0 0 24px; }
+.ibody .pass, .ibody .stretch { background: var(--s1); }
+.ibody .strip { background: var(--s1); }
+textarea { background: var(--s1); border-radius: var(--r-1); }
+.bingo button { border-radius: var(--r-1); }
+.star { font-family: var(--f-eng); font-size: 17px; color: var(--gold); }
+
+/* ---------------------------------------------------------------- plates that matter: notes, the idea, next lesson, the do block */
+.pass, .stretch { background: var(--s1); border-radius: var(--r-2); padding: 16px; }
+.pass .lbl { color: var(--ok); }
+#l-do ~ .stretch .lbl { color: var(--warn); }
+.idea {
+  background: var(--s1); border-radius: var(--r-2); padding: 20px; gap: 16px; margin: 0 0 24px;
+  font-family: var(--f-eng); font-size: 26px; line-height: 1.18; font-weight: 600; letter-spacing: 0;
+}
+.idea .b { margin-top: 1px; }
+.next { background: var(--s1); border-radius: var(--r-2); padding: 20px; }
+.next > h2 { color: var(--mute); margin: 0 0 12px; font-size: 16px; }
+.next > h3 { font-size: 30px; line-height: 1.08; margin-bottom: 12px; }
+.idea-sm { font-family: var(--f-eng); font-size: 21px; font-weight: 500; line-height: 1.25; }
+.action { background: var(--s1); border-radius: var(--r-2); padding: 20px 16px; margin: 32px 0 24px; }
+.action > h2, .action > h3 { color: var(--mute); margin: 0 0 16px; font-size: 16px; line-height: 1.2; }
+.opts { gap: 8px; }
+.opts button, .stepbtn { border-radius: var(--r-1); min-height: 56px; font-size: 18px; }
+.flash { border-radius: var(--r-2); }
+.flash .q { font-family: var(--f-eng); font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: 0; }
+.flash .a { font-family: var(--f-eng); font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: 0; }
+.boxes span { border-radius: 1px; height: 4px; }
+.drillbar { padding: 12px 0 12px; }
+.drillbar button { font-size: 19px; min-height: 60px; }
+.back { color: var(--mute); }
+.update { border-radius: var(--r-2); background: var(--s3); }
+.fix { border-radius: var(--r-2); }
+.fix h3 { font-size: 21px; }
+hr { margin: 48px 0 8px; }
+
+/* ---------------------------------------------------------------- motion: one authored moment, the shutter */
+.pop { animation: shutter 0.32s var(--ease-out); }
+button.pop::after, .bingo button.pop::after { display: none; }
+.tick.pop { animation: none; }
+.tick.pop .box { animation: press var(--t-base) var(--ease-out); }
+@keyframes shutter { 0% { opacity: 1; } 20% { opacity: 0.32; } 100% { opacity: 1; } }
+@keyframes press { from { transform: scale(0.92); } to { transform: none; } }
+#view.enter { animation: arrive var(--t-base) var(--ease-out) both; }
+::view-transition-new(root) { animation: var(--t-base) var(--ease-out) both arrive; }
+@keyframes arrive { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* drawings come from the printed manual: they always sit on its paper, on either ground */
+#l-fig .ph, figure img[src$=".svg"] { background: #F4F1EA; padding: 8px; outline: 0; }
+
+/* the Do plate's label sits at the top of the plate (app.css gives a first h2 in a .card 48 px above) */
+section.action > h2:first-child, section.action > h3:first-child { margin-top: 0; }
