@@ -554,6 +554,12 @@
     learnShell('hub', `<p class="scores">${scoreLine()}</p>
       <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.</p>
       ${nextCard}
+      ${D.meta.tour ? `<h2>Your camera</h2>
+      <ul class="links" id="hub-camera">
+        <li><a href="#/tour/controls"><span>Every control<br><small class="mute">Tap a button or dial: what it does and your setting</small></span></a></li>
+        <li><a href="#/tour/screen"><span>Everything on the screen<br><small class="mute">What each icon means, while you shoot and after</small></span></a></li>
+        <li><a href="#/tour/settings"><span>Every setting<br><small class="mute">Yours, why, and when to change it. With search</small></span></a></li>
+      </ul>` : ''}
       <h2>Practise</h2>
       <ul class="links">
         <li><a href="#/learn/cards"><span>Cards<br><small class="mute">Questions that come back until you know them</small></span></a></li>
@@ -658,7 +664,7 @@
     else if (d.type === 'reveal') doReveal(host, d, markDone);
     else if (d.type === 'steps') doSteps(host, d, markDone);
     else if (d.type === 'camera') doCamera(host, d, markDone, calm);
-    else if (d.type === 'widget') doWidget(host, d, markDone, calm);
+    else if (d.type === 'widget') doWidget(host, d, markDone, CALM);
     else calm();
   }
   function doQuiz(host, d, markDone) {
@@ -695,7 +701,7 @@
       cam = window.PocketCamera.mount(ch, { mode: d.mode || 'explore', switcher: false, onAnswer: (a) => { if (a && a.correct) markDone(); } });
     }).catch(() => { if (ch.isConnected) ch.innerHTML = `<p class="mute">${CALM}</p>`; });
   }
-  function doWidget(host, d, markDone, calm) {
+  function doWidget(host, d, markDone, sorry) {
     host.innerHTML = '<div id="w-host" class="whost"><p class="mute">Loading…</p></div>';
     const wh = $('#w-host', host);
     Promise.all([d.css ? loadOnce('css', d.css).catch(() => null) : null, loadOnce('js', d.script)]).then(() => {
@@ -704,7 +710,7 @@
       if (!w || !w.mount) throw new Error('widget');
       wh.innerHTML = '';
       widget = w.mount(wh, Object.assign({}, d.options || {}, { onDone: (r) => { if (!r || r.correct !== false) markDone(); } })) || null;
-    }).catch(() => { unmountDo(); if (wh.isConnected) wh.innerHTML = `<p class="mute">${CALM}</p>`; });
+    }).catch(() => { unmountDo(); if (wh.isConnected) wh.innerHTML = `<p class="mute">${esc(sorry)}</p>`; });
   }
 
   // recipes (only when learn-index names a file)
@@ -747,6 +753,7 @@
     view.innerHTML = `<h1>More</h1><ul class="links">
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
+      ${D.meta.tour ? '<li><a href="#/tour">Camera tour: controls, screen, settings</a></li>' : ''}
       ${D.meta.camera ? '<li><a href="#/camera">Your camera: explore, drill, simulator</a></li>' : ''}
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
       <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
@@ -850,6 +857,16 @@
     }).catch(() => { host.innerHTML = '<p>The camera could not start. Everything else works without it.</p>'; });
   }
 
+  // Camera tour (widgets/camera/camera-tour.js): controls, the screen, every setting; progress is kept by the widget
+  const TOUR = ['controls', 'screen', 'settings'];
+  function renderTour(layer) {
+    view.innerHTML = `<a class="back" href="#/learn">Learn</a><h1>Camera tour</h1>
+      <div id="tour-host" class="instrument"></div>
+      <p class="mt"><a class="btn full" href="#/camera">Turn the dials on the virtual camera</a></p>`;
+    doWidget($('#tour-host'), { widget: 'cameraTour', script: 'widgets/camera/camera-tour.js', css: 'widgets/camera/camera-tour.css', options: { layer: TOUR.indexOf(layer) >= 0 ? layer : 'controls' } }, activity,
+      'The tour could not start. Close the app and open it again; the lessons below still work.');
+  }
+
   // ------------------------------------------------------------ Derive: a random walk
   function newWalk(len) {
     const V = D.derive;
@@ -919,9 +936,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    recipes: renderRecipes,
+    recipes: renderRecipes, tour: renderTour,
   };
-  const TAB_OF = { camera: 'more', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn', recipes: 'looks' };
+  const TAB_OF = { camera: 'more', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn', tour: 'learn', recipes: 'looks' };
   function doRoute() {
     unmountDo();
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
@@ -934,7 +951,7 @@
     if (name === 'lesson') { renderLesson(parts[1]); }
     else if (name === 'recipes' && !(D.learn && D.learn.recipes)) { location.hash = '#/looks'; return; }
     else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
-    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera)) name = 'today'; ROUTES[name](parts[1]); }
+    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour)) name = 'today'; ROUTES[name](parts[1]); }
     const tab = TAB_OF[name] || name;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const h = $('h1', view);

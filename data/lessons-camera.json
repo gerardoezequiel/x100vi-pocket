@@ -3,6 +3,110 @@
   "version": 1,
   "chapters": [
     {
+      "id": "cam-tour",
+      "title": "Camera tour",
+      "level": 1,
+      "intro": "Meet the whole camera in three layers: the controls, the screen and the settings. One line first, tap for more. Your progress is kept on the phone.",
+      "lessons": [
+        {
+          "id": "cam-tour-controls",
+          "title": "Every control, one tap each",
+          "level": 1,
+          "minutes": 5,
+          "idea": "29 controls on six sides. Tap each one, then find it on your camera.",
+          "body": [
+            "Each control shows one line first and your setting. Tap More for where it is, what it does and what else it can be set to. Find it tests you: eight controls, one at a time."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraTour",
+            "script": "widgets/camera/camera-tour.js",
+            "css": "widgets/camera/camera-tour.css",
+            "options": {
+              "layer": "controls"
+            }
+          },
+          "success": "The Controls count rises and each control you have opened gets a green dot.",
+          "mistake": "Trying to learn all 29 at once. Eight at a time is plenty (opinion); Find it shows what stuck.",
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "FACTS 13",
+            "FACTS 14",
+            "FACTS 15",
+            "pages/02-camera.html",
+            "pages/07-buttons.html",
+            "manual about_this_camera__parts.txt"
+          ],
+          "manual_page": 15
+        },
+        {
+          "id": "cam-tour-screen",
+          "title": "Everything on the screen",
+          "level": 1,
+          "minutes": 4,
+          "idea": "Your five letters are all on the screen. The rest tells you what the camera chose.",
+          "body": [
+            "The shooting screen in your daytime setup, mark by mark, then the signs you may meet now and then. Playback shows what each photo was taken with: DISP/BACK and the focus stick change how much you see."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraTour",
+            "script": "widgets/camera/camera-tour.js",
+            "css": "widgets/camera/camera-tour.css",
+            "options": {
+              "layer": "screen"
+            }
+          },
+          "success": "Each item you open gets a green dot and the Screen count rises.",
+          "mistake": "Shooting on with a burst sign on the screen. Press DRIVE/DELETE and pick STILL IMAGE.",
+          "source": [
+            "FACTS 2",
+            "FACTS 4",
+            "FACTS 5",
+            "FACTS 8",
+            "FACTS 13",
+            "FACTS 14",
+            "art/ui/ui-shooting.svg",
+            "manual about_this_camera__display.txt",
+            "manual playback__display.txt"
+          ],
+          "manual_page": 20
+        },
+        {
+          "id": "cam-tour-settings",
+          "title": "Every setting, and when to change it",
+          "level": 2,
+          "minutes": 6,
+          "idea": "Search any setting: yours, why, and when you would change it.",
+          "body": [
+            "All the photo menus, tab by tab. MUST marks the 27 settings to check before the trip. Rows to leave alone are hidden until you ask for them."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraTour",
+            "script": "widgets/camera/camera-tour.js",
+            "css": "widgets/camera/camera-tour.css",
+            "options": {
+              "layer": "settings"
+            }
+          },
+          "success": "The Must count shows how many of the 27 you have opened.",
+          "mistake": "Changing rows marked leave it. They are right as they are.",
+          "source": [
+            "FACTS 5",
+            "FACTS 6",
+            "FACTS 7",
+            "FACTS 8",
+            "extra/settings.json",
+            "pages/09-settings.html",
+            "pages/12b-every-setting.html"
+          ],
+          "manual_page": 116
+        }
+      ]
+    },
+    {
       "id": "cam-know",
       "title": "Know your camera",
       "level": 1,
@@ -25,19 +129,37 @@
             "css": "widgets/camera/camera-top.css",
             "options": {
               "steps": [
-                { "say": "Tap the aperture ring, the ring nearest the body.", "control": "aperture" },
-                { "say": "Tap Fn1, the small button beside the shutter button.", "control": "fn1" },
-                { "say": "Tap the exposure dial in the right corner.", "control": "exp-dial" }
+                {
+                  "say": "Tap the aperture ring, the ring nearest the body.",
+                  "control": "aperture"
+                },
+                {
+                  "say": "Tap Fn1, the small button beside the shutter button.",
+                  "control": "fn1"
+                },
+                {
+                  "say": "Tap the exposure dial in the right corner.",
+                  "control": "exp-dial"
+                }
               ]
             }
           },
           "success": "Each control lights up as you tap it and its card explains it. The goal line turns green after the third.",
           "mistake": "Turning the shutter speed or ISO dial off A. Leave both on A: the ISO mode does that job.",
           "check": [
-            { "q": "Which two dials stay on A?", "a": "The shutter speed dial and the ISO dial inside it." },
-            { "q": "Eyes shut: where is Fn1?", "a": "On top, beside the shutter button, in front of the exposure dial." }
+            {
+              "q": "Which two dials stay on A?",
+              "a": "The shutter speed dial and the ISO dial inside it."
+            },
+            {
+              "q": "Eyes shut: where is Fn1?",
+              "a": "On top, beside the shutter button, in front of the exposure dial."
+            }
           ],
-          "source": ["FACTS 2", "pages/02-camera.html#cam-top"],
+          "source": [
+            "FACTS 2",
+            "pages/02-camera.html#cam-top"
+          ],
           "manual_page": 15
         },
         {
@@ -58,18 +180,36 @@
             "css": "widgets/camera/camera-body.css",
             "options": {
               "view": "back",
-              "views": ["back"],
+              "views": [
+                "back"
+              ],
               "prompt": "Find the four controls your thumb uses most: the rear dial, AEL/AFL, Q and MENU/OK.",
-              "goal": { "controls": ["rear-dial", "ael-afl", "q", "menu-ok"] }
+              "goal": {
+                "controls": [
+                  "rear-dial",
+                  "ael-afl",
+                  "q",
+                  "menu-ok"
+                ]
+              }
             }
           },
           "success": "All four are outlined in green, and the drawn screen shows what each one opens.",
           "mistake": "Getting lost in a menu while the moment passes. Half-press the shutter button: you are back to shooting at once.",
           "check": [
-            { "q": "Which button shows your photos?", "a": "PLAY, below MENU/OK." },
-            { "q": "A burst or timer sign is on the screen. What do you press?", "a": "DRIVE/DELETE, then pick STILL IMAGE." }
+            {
+              "q": "Which button shows your photos?",
+              "a": "PLAY, below MENU/OK."
+            },
+            {
+              "q": "A burst sign is on the screen. What do you press?",
+              "a": "DRIVE/DELETE, then pick STILL IMAGE."
+            }
           ],
-          "source": ["FACTS 3", "pages/02-camera.html#cam-back"],
+          "source": [
+            "FACTS 3",
+            "pages/02-camera.html#cam-back"
+          ],
           "manual_page": 16
         },
         {
@@ -89,17 +229,33 @@
             "css": "widgets/camera/camera-body.css",
             "options": {
               "view": "front",
-              "views": ["front", "side"],
+              "views": [
+                "front",
+                "side"
+              ],
               "prompt": "Find Fn2, the viewfinder selector and the focus switch. Try the Side view too.",
-              "goal": { "controls": ["fn2", "vf-selector", "focus-switch"] }
+              "goal": {
+                "controls": [
+                  "fn2",
+                  "vf-selector",
+                  "focus-switch"
+                ]
+              }
             }
           },
           "success": "The three controls are outlined in green. Fn2 shows the face frame on the drawn screen.",
           "mistake": "Pressing Fn2 with the optical finder up: faces cannot switch on there. Pull the selector for the electronic finder, or use the screen.",
           "check": [
-            { "q": "Which focus switch position goes with your thumb?", "a": "M: AEL/AFL focuses, once the six-press test confirms it." }
+            {
+              "q": "Which focus switch position goes with your thumb?",
+              "a": "M: AEL/AFL focuses, once the six-press test confirms it."
+            }
           ],
-          "source": ["FACTS 2", "FACTS 3", "pages/02-camera.html#cam-side"],
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "pages/02-camera.html#cam-side"
+          ],
           "manual_page": 17
         },
         {
@@ -119,15 +275,27 @@
             "css": "widgets/camera/camera-body.css",
             "options": {
               "view": "back",
-              "views": ["back", "front"],
+              "views": [
+                "back",
+                "front"
+              ],
               "control": "viewfinder",
               "prompt": "Tap the viewfinder again to switch finders. Then find the diopter control, and the selector on the Front view.",
-              "goal": { "controls": ["viewfinder", "diopter", "vf-selector"] }
+              "goal": {
+                "controls": [
+                  "viewfinder",
+                  "diopter",
+                  "vf-selector"
+                ]
+              }
             }
           },
           "success": "The drawn screen flips between ELECTRONIC FINDER and OPTICAL FINDER, and all three controls are outlined in green.",
           "mistake": "Turning the focus when the finder itself is blurred. Turn the diopter control instead.",
-          "source": ["FACTS 3", "pages/02-camera.html#finder"],
+          "source": [
+            "FACTS 3",
+            "pages/02-camera.html#finder"
+          ],
           "manual_page": 19
         },
         {
@@ -135,9 +303,9 @@
           "title": "The screen shows your five letters",
           "level": 1,
           "minutes": 1,
-          "idea": "Before you shoot, glance at the bottom line: your five letters.",
+          "idea": "Before you shoot, glance at the screen: your five letters.",
           "body": [
-            "The bottom of the screen shows what you set: aperture, look, ISO mode, focus and the exposure dial. On M you also see the white line (where you focused) and the blue bar (what is sharp)."
+            "The screen shows what you set: aperture and ISO along the bottom, the look at the top right, the exposure scale on the left and the focus scale above the bottom line. On M you also see the white line (where you focused) and the blue bar (what is sharp)."
           ],
           "do": {
             "type": "widget",
@@ -146,14 +314,24 @@
             "css": "widgets/camera/camera-body.css",
             "options": {
               "view": "back",
-              "views": ["back"],
+              "views": [
+                "back"
+              ],
               "prompt": "Tap DISP/BACK a few times and watch the screen change. Stop when the distance scale is back, then tap the screen.",
-              "goal": { "controls": ["disp-back", "lcd"] }
+              "goal": {
+                "controls": [
+                  "disp-back",
+                  "lcd"
+                ]
+              }
             }
           },
-          "success": "The white line and the blue bar are back above f/8, C1, AUTO1, M, 0.",
+          "success": "The white line and the blue bar are back on the screen.",
           "mistake": "No distance scale on the screen. Press DISP/BACK until it returns: each finder remembers its own view.",
-          "source": ["FACTS 2", "pages/02-camera.html#screen"],
+          "source": [
+            "FACTS 2",
+            "pages/02-camera.html#screen"
+          ],
           "manual_page": 20
         },
         {
@@ -168,13 +346,19 @@
           "do": {
             "type": "quiz",
             "q": "Focus switch on M. What does a half-press of the shutter button do?",
-            "choices": ["It locks the brightness, and does not focus", "It focuses on the centre", "It takes the photo"],
+            "choices": [
+              "It locks the brightness, and does not focus",
+              "It focuses on the centre",
+              "It takes the photo"
+            ],
             "answer": 0,
             "why": "On M the half-press only locks the brightness; AEL/AFL focuses. On S the half-press also focuses, on C it keeps following."
           },
           "success": "You picked the brightness lock: on M only your thumb focuses.",
           "mistake": "Waiting with a half-press for focus on M. Press straight through.",
-          "source": ["pages/02-camera.html#press"],
+          "source": [
+            "pages/02-camera.html#press"
+          ],
           "manual_page": 21
         },
         {
@@ -190,7 +374,10 @@
           },
           "success": "A green outline and a Yes. A red dashed outline shows your pick, the green one the right control.",
           "mistake": "Mixing up the exposure dial and the shutter speed dial. The exposure dial is the smaller one, in the right corner.",
-          "source": ["FACTS 2", "FACTS 3"],
+          "source": [
+            "FACTS 2",
+            "FACTS 3"
+          ],
           "manual_page": 15
         },
         {
@@ -202,17 +389,37 @@
           "do": {
             "type": "steps",
             "steps": [
-              { "b": "A", "text": "Aperture ring on f/8." },
-              { "b": "L", "text": "Fn1, then C1." },
-              { "b": "I", "text": "Press the rear dial, turn to AUTO1, press again." },
-              { "b": "F", "text": "Focus switch on M." },
-              { "b": "E", "text": "Exposure dial on 0." },
-              { "text": "Battery full. Shutter speed dial and ISO dial still on A." }
+              {
+                "b": "A",
+                "text": "Aperture ring on f/8."
+              },
+              {
+                "b": "L",
+                "text": "Fn1, then C1."
+              },
+              {
+                "b": "I",
+                "text": "Press the rear dial, turn to AUTO1, press again."
+              },
+              {
+                "b": "F",
+                "text": "Focus switch on M."
+              },
+              {
+                "b": "E",
+                "text": "Exposure dial on 0."
+              },
+              {
+                "text": "Battery full. Shutter speed dial and ISO dial still on A."
+              }
             ]
           },
           "success": "All six ticked: the camera is ready for a day in the street.",
           "mistake": "Going out with last night's settings, such as f/2 and AUTO2 in full sun. Reset before you leave.",
-          "source": ["FACTS 2", "FACTS 9"],
+          "source": [
+            "FACTS 2",
+            "FACTS 9"
+          ],
           "manual_page": 15
         }
       ]
@@ -240,18 +447,38 @@
             "css": "widgets/camera/camera-top.css",
             "options": {
               "steps": [
-                { "say": "Tap Fn1 on the camera.", "control": "fn1" },
-                { "say": "Press Fn1 in the card and pick C4: black and white.", "state": { "look": "C4" } },
-                { "say": "Now back to C1, your everyday look.", "state": { "look": "C1" } }
+                {
+                  "say": "Tap Fn1 on the camera.",
+                  "control": "fn1"
+                },
+                {
+                  "say": "Press Fn1 in the card and pick C4: black and white.",
+                  "state": {
+                    "look": "C4"
+                  }
+                },
+                {
+                  "say": "Now back to C1, your everyday look.",
+                  "state": {
+                    "look": "C1"
+                  }
+                }
               ]
             }
           },
           "success": "The L letter shows C4, then C1 again, and the goal line turns green.",
           "mistake": "Changing things in the menus and forgetting how to get back. Pick the look again with Fn1: its stored settings return.",
           "check": [
-            { "q": "Which look for black and white in any light?", "a": "C4, TRI-X 400." }
+            {
+              "q": "Which look for black and white in any light?",
+              "a": "C4, TRI-X 400."
+            }
           ],
-          "source": ["FACTS 3", "FACTS 5", "pages/07-buttons.html#btn-fn"],
+          "source": [
+            "FACTS 3",
+            "FACTS 5",
+            "pages/07-buttons.html#btn-fn"
+          ],
           "manual_page": 47
         },
         {
@@ -270,14 +497,24 @@
             "css": "widgets/camera/camera-body.css",
             "options": {
               "view": "front",
-              "views": ["front"],
+              "views": [
+                "front"
+              ],
               "prompt": "Find Fn2. Tap it again to switch faces off.",
-              "goal": { "controls": ["fn2"] }
+              "goal": {
+                "controls": [
+                  "fn2"
+                ]
+              }
             }
           },
           "success": "The drawn screen shows FACE DETECTION ON with a green face frame, then OFF.",
           "mistake": "Leaving faces on in a crowd: the camera chooses a face for you. One press of Fn2 turns them off.",
-          "source": ["FACTS 2", "FACTS 3", "pages/07-buttons.html#btn-fn"],
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "pages/07-buttons.html#btn-fn"
+          ],
           "manual_page": 47
         },
         {
@@ -298,18 +535,38 @@
             "css": "widgets/camera/camera-top.css",
             "options": {
               "steps": [
-                { "say": "Tap the rear dial.", "control": "rear-dial" },
-                { "say": "A dark souk, people still: press, turn to AUTO2, press.", "state": { "iso": "AUTO2" } },
-                { "say": "People moving again: back to AUTO1.", "state": { "iso": "AUTO1" } }
+                {
+                  "say": "Tap the rear dial.",
+                  "control": "rear-dial"
+                },
+                {
+                  "say": "A dark souk, people still: press, turn to AUTO2, press.",
+                  "state": {
+                    "iso": "AUTO2"
+                  }
+                },
+                {
+                  "say": "People moving again: back to AUTO1.",
+                  "state": {
+                    "iso": "AUTO1"
+                  }
+                }
               ]
             }
           },
           "success": "The I letter shows AUTO2, then AUTO1 again.",
           "mistake": "Turning the shutter speed dial to get a faster shutter. Leave it on A and change the ISO mode.",
           "check": [
-            { "q": "Fast action in daylight: which mode?", "a": "AUTO3, slowest 1/500." }
+            {
+              "q": "Fast action in daylight: which mode?",
+              "a": "AUTO3, slowest 1/500."
+            }
           ],
-          "source": ["FACTS 3", "FACTS 4", "pages/07-buttons.html#btn-thumb"],
+          "source": [
+            "FACTS 3",
+            "FACTS 4",
+            "pages/07-buttons.html#btn-thumb"
+          ],
           "manual_page": 48
         },
         {
@@ -330,15 +587,32 @@
             "css": "widgets/camera/camera-top.css",
             "options": {
               "steps": [
-                { "say": "It is getting dark. Slide the focus switch to S.", "state": { "focus": "S" } },
-                { "say": "Morning again: back to M.", "state": { "focus": "M" } },
-                { "say": "Now tap AEL/AFL, the button your thumb presses once.", "control": "ael-afl" }
+                {
+                  "say": "It is getting dark. Slide the focus switch to S.",
+                  "state": {
+                    "focus": "S"
+                  }
+                },
+                {
+                  "say": "Morning again: back to M.",
+                  "state": {
+                    "focus": "M"
+                  }
+                },
+                {
+                  "say": "Now tap AEL/AFL, the button your thumb presses once.",
+                  "control": "ael-afl"
+                }
               ]
             }
           },
           "success": "The F letter shows S, then M, and AEL/AFL is selected.",
           "mistake": "The camera slept or was switched off: press AEL/AFL again and check the ISO mode.",
-          "source": ["FACTS 2", "FACTS 3", "pages/07-buttons.html#btn-thumb"],
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "pages/07-buttons.html#btn-thumb"
+          ],
           "manual_page": 48
         },
         {
@@ -357,14 +631,25 @@
             "css": "widgets/camera/camera-body.css",
             "options": {
               "view": "front",
-              "views": ["front"],
+              "views": [
+                "front"
+              ],
               "prompt": "Find the viewfinder selector. Tap it to turn and hold: watch for the ND sign. Tap again to remove it.",
-              "goal": { "controls": ["vf-selector"] }
+              "goal": {
+                "controls": [
+                  "vf-selector"
+                ]
+              }
             }
           },
           "success": "The ND sign appears on the drawn screen, and goes when you tap again.",
           "mistake": "Forgetting ND is on when the sun goes. Look for the ND sign; turn and hold the selector again.",
-          "source": ["FACTS 3", "FACTS 6", "pages/02-camera.html#btn-test", "pages/09-settings.html#set-shooting"],
+          "source": [
+            "FACTS 3",
+            "FACTS 6",
+            "pages/02-camera.html#btn-test",
+            "pages/09-settings.html#set-shooting"
+          ],
           "manual_page": 18
         },
         {
@@ -380,13 +665,22 @@
           "do": {
             "type": "quiz",
             "q": "Your nose touches the screen while you look through the finder. Why does the focus frame stay put?",
-            "choices": ["TOUCH SCREEN SETTING is OFF", "Face detection is off", "The control ring is OFF"],
+            "choices": [
+              "TOUCH SCREEN SETTING is OFF",
+              "Face detection is off",
+              "The control ring is OFF"
+            ],
             "answer": 0,
             "why": "TOUCH SCREEN SETTING is OFF, so a nose or thumb cannot move the frame. Only the focus stick moves it."
           },
           "success": "You picked TOUCH SCREEN SETTING: the focus stick is the only thing that moves the frame.",
           "mistake": "Turning the control ring and expecting a change on S or C. It is OFF; only on M does it focus by hand.",
-          "source": ["FACTS 3", "FACTS 6", "FACTS 7", "pages/07-buttons.html#btn-rest"],
+          "source": [
+            "FACTS 3",
+            "FACTS 6",
+            "FACTS 7",
+            "pages/07-buttons.html#btn-rest"
+          ],
           "manual_page": 49
         },
         {
@@ -407,7 +701,10 @@
           },
           "success": "A green square for each press that worked. A red one shows the row to fix and what it does from the factory.",
           "mistake": "Trusting the rear dial or AEL/AFL without testing. A zoomed picture or no focus means the factory role is still there.",
-          "source": ["FACTS 3", "pages/02-camera.html#btn-test"],
+          "source": [
+            "FACTS 3",
+            "pages/02-camera.html#btn-test"
+          ],
           "manual_page": 18
         }
       ]
@@ -434,18 +731,33 @@
             "css": "widgets/camera/quick-menu.css",
             "options": {
               "tasks": [
-                { "say": "Open the Quick Menu.", "open": true },
-                { "say": "Move to tile 7, AF-C CUSTOM SETTINGS, with the stick.", "tile": 7 },
-                { "say": "Close it with Q.", "closeOnly": true }
+                {
+                  "say": "Open the Quick Menu.",
+                  "open": true
+                },
+                {
+                  "say": "Move to tile 7, AF-C CUSTOM SETTINGS, with the stick.",
+                  "tile": 7
+                },
+                {
+                  "say": "Close it with Q.",
+                  "closeOnly": true
+                }
               ]
             }
           },
           "success": "The menu closes and the screen is back to live view.",
           "mistake": "Looking for your five letters here. The buttons and dials cover those; Q is for the exceptions.",
           "check": [
-            { "q": "How do you close the Quick Menu?", "a": "Press Q again." }
+            {
+              "q": "How do you close the Quick Menu?",
+              "a": "Press Q again."
+            }
           ],
-          "source": ["FACTS 8", "pages/08-quick.html#q-map"],
+          "source": [
+            "FACTS 8",
+            "pages/08-quick.html#q-map"
+          ],
           "manual_page": 50
         },
         {
@@ -466,14 +778,27 @@
             "options": {
               "look": "C2",
               "tasks": [
-                { "say": "Strong sun on C2, and the sky burns out. Open Q, set DYNAMIC RANGE to DR400, then close.", "tile": 3, "value": "DR400", "close": true },
-                { "say": "Evening lamps give an odd colour. Open Q again and go to WHITE BALANCE.", "tile": 4 }
+                {
+                  "say": "Strong sun on C2, and the sky burns out. Open Q, set DYNAMIC RANGE to DR400, then close.",
+                  "tile": 3,
+                  "value": "DR400",
+                  "close": true
+                },
+                {
+                  "say": "Evening lamps give an odd colour. Open Q again and go to WHITE BALANCE.",
+                  "tile": 4
+                }
               ]
             }
           },
           "success": "Tile 3 reads DR400 with a line under it: changed from the look.",
           "mistake": "Thinking the change is now part of C2. Pick the look again with Fn1 and it is undone.",
-          "source": ["FACTS 5", "FACTS 8", "FACTS 12", "pages/08-quick.html#q-tiles-1"],
+          "source": [
+            "FACTS 5",
+            "FACTS 8",
+            "FACTS 12",
+            "pages/08-quick.html#q-tiles-1"
+          ],
           "manual_page": 51
         },
         {
@@ -495,17 +820,31 @@
               "open": true,
               "tile": 5,
               "tasks": [
-                { "say": "One person, a portrait. Set FACE/EYE DETECTION to EYE AUTO.", "tile": 5, "value": "EYE AUTO" },
-                { "say": "Now a cat on a wall. Set SUBJECT DETECTION to ANIMAL, then look at tile 5.", "tile": 6, "value": "ANIMAL" }
+                {
+                  "say": "One person, a portrait. Set FACE/EYE DETECTION to EYE AUTO.",
+                  "tile": 5,
+                  "value": "EYE AUTO"
+                },
+                {
+                  "say": "Now a cat on a wall. Set SUBJECT DETECTION to ANIMAL, then look at tile 5.",
+                  "tile": 6,
+                  "value": "ANIMAL"
+                }
               ]
             }
           },
           "success": "Tile 5 went back to OFF by itself when you chose ANIMAL.",
           "mistake": "Choosing SPOT metering with faces or subjects on: PHOTOMETRY has no effect while either is on.",
           "check": [
-            { "q": "First a dog, then a portrait: what do you change?", "a": "Faces on. Subjects go off by themselves." }
+            {
+              "q": "First a dog, then a portrait: what do you change?",
+              "a": "Faces on. Subjects go off by themselves."
+            }
           ],
-          "source": ["FACTS 8", "pages/08-quick.html#q-tiles-1"],
+          "source": [
+            "FACTS 8",
+            "pages/08-quick.html#q-tiles-1"
+          ],
           "manual_page": 51
         },
         {
@@ -526,14 +865,26 @@
               "open": true,
               "tile": 9,
               "tasks": [
-                { "say": "Harsh midday sun on C1. Lower HIGHLIGHT TONE one step, from -1 to -1.5.", "tile": 9, "value": "-1.5" },
-                { "say": "A lit face in a dark doorway. Set PHOTOMETRY to SPOT.", "tile": 12, "value": "SPOT" }
+                {
+                  "say": "Harsh midday sun on C1. Lower HIGHLIGHT TONE one step, from -1 to -1.5.",
+                  "tile": 9,
+                  "value": "-1.5"
+                },
+                {
+                  "say": "A lit face in a dark doorway. Set PHOTOMETRY to SPOT.",
+                  "tile": 12,
+                  "value": "SPOT"
+                }
               ]
             }
           },
           "success": "Tile 9 reads -1.5 and tile 12 reads SPOT, both underlined as changed.",
           "mistake": "Setting the flash to TTL with SOUND & FLASH OFF: the flash needs SOUND & FLASH ON.",
-          "source": ["FACTS 5", "FACTS 8", "pages/08-quick.html#q-tiles-2"],
+          "source": [
+            "FACTS 5",
+            "FACTS 8",
+            "pages/08-quick.html#q-tiles-2"
+          ],
           "manual_page": 52
         },
         {
@@ -554,14 +905,27 @@
               "open": true,
               "tile": 14,
               "tasks": [
-                { "say": "A quiet courtyard. Make the shutter silent.", "tile": 14, "value": "ELECTRONIC SHUTTER" },
-                { "say": "And no beeps: SOUND & FLASH OFF, then close with Q.", "tile": 15, "value": "OFF", "close": true }
+                {
+                  "say": "A quiet courtyard. Make the shutter silent.",
+                  "tile": 14,
+                  "value": "ELECTRONIC SHUTTER"
+                },
+                {
+                  "say": "And no beeps: SOUND & FLASH OFF, then close with Q.",
+                  "tile": 15,
+                  "value": "OFF",
+                  "close": true
+                }
               ]
             }
           },
           "success": "Tiles 14 and 15 are underlined as changed, and the menu is closed.",
           "mistake": "Touching CLARITY for more punch: any value but 0 makes the camera pause after each photo.",
-          "source": ["FACTS 5", "FACTS 8", "pages/08-quick.html#q-tiles-2"],
+          "source": [
+            "FACTS 5",
+            "FACTS 8",
+            "pages/08-quick.html#q-tiles-2"
+          ],
           "manual_page": 52
         },
         {
@@ -576,21 +940,45 @@
           "do": {
             "type": "steps",
             "steps": [
-              { "text": "Hold Q while shooting: the tiles open for editing." },
-              { "text": "Tile 2: pick it, MENU/OK, choose FILM SIMULATION." },
-              { "text": "Tile 5: FACE/EYE DETECTION SETTING." },
-              { "text": "Tile 6: SUBJECT DETECTION SETTING." },
-              { "text": "Tile 7: AF-C CUSTOM SETTINGS." },
-              { "text": "Tile 8: MF ASSIST." },
-              { "text": "Tile 14: SHUTTER TYPE." },
-              { "text": "Tile 15: SOUND & FLASH." },
-              { "text": "Tile 16: CLARITY." },
-              { "text": "Press Q and check all sixteen against the plan." }
+              {
+                "text": "Hold Q while shooting: the tiles open for editing."
+              },
+              {
+                "text": "Tile 2: pick it, MENU/OK, choose FILM SIMULATION."
+              },
+              {
+                "text": "Tile 5: FACE/EYE DETECTION SETTING."
+              },
+              {
+                "text": "Tile 6: SUBJECT DETECTION SETTING."
+              },
+              {
+                "text": "Tile 7: AF-C CUSTOM SETTINGS."
+              },
+              {
+                "text": "Tile 8: MF ASSIST."
+              },
+              {
+                "text": "Tile 14: SHUTTER TYPE."
+              },
+              {
+                "text": "Tile 15: SOUND & FLASH."
+              },
+              {
+                "text": "Tile 16: CLARITY."
+              },
+              {
+                "text": "Press Q and check all sixteen against the plan."
+              }
             ]
           },
           "success": "Q shows the plan: the look, faces and focus, the light, speed and quiet.",
           "mistake": "Worrying a tile change will alter C1 to C7. It does not: tiles are shortcuts, the looks stay as they are.",
-          "source": ["FACTS 8", "pages/08-quick.html#q-set", "pages/08-quick.html#q-change"],
+          "source": [
+            "FACTS 8",
+            "pages/08-quick.html#q-set",
+            "pages/08-quick.html#q-change"
+          ],
           "manual_page": 53
         }
       ]
@@ -618,13 +1006,20 @@
             "options": {
               "tab": "iq",
               "tasks": [
-                { "say": "Every distance in this app is in metres. Find FOCUS SCALE UNITS and pick yours.", "id": "sc-units", "value": "METERS" }
+                {
+                  "say": "Every distance in this app is in metres. Find FOCUS SCALE UNITS and pick yours.",
+                  "id": "sc-units",
+                  "value": "METERS"
+                }
               ]
             }
           },
           "success": "The task line turns green: SET UP > SCREEN SETTING > FOCUS SCALE UNITS, METERS.",
           "mistake": "Getting lost three levels deep. Half-press the shutter button: you are back to shooting.",
-          "source": ["FACTS 7", "pages/09-settings.html#menus"],
+          "source": [
+            "FACTS 7",
+            "pages/09-settings.html#menus"
+          ],
           "manual_page": 55
         },
         {
@@ -645,14 +1040,26 @@
             "options": {
               "tab": "sh",
               "tasks": [
-                { "say": "Check the shutter: find SHUTTER TYPE and pick yours.", "id": "sh-shutter", "value": "MECHANICAL + ELECTRONIC" },
-                { "say": "The sun has gone. Make sure the ND FILTER is OFF.", "id": "sh-nd", "value": "OFF" }
+                {
+                  "say": "Check the shutter: find SHUTTER TYPE and pick yours.",
+                  "id": "sh-shutter",
+                  "value": "MECHANICAL + ELECTRONIC"
+                },
+                {
+                  "say": "The sun has gone. Make sure the ND FILTER is OFF.",
+                  "id": "sh-nd",
+                  "value": "OFF"
+                }
               ]
             }
           },
           "success": "Both tasks turn green, and each row shows why it is set that way.",
           "mistake": "Stripes under lamps and reaching for FLICKER REDUCTION first. Set SHUTTER TYPE to MECHANICAL first, then ALL FRAMES.",
-          "source": ["FACTS 4", "FACTS 6", "pages/09-settings.html#set-shooting"],
+          "source": [
+            "FACTS 4",
+            "FACTS 6",
+            "pages/09-settings.html#set-shooting"
+          ],
           "manual_page": 56
         },
         {
@@ -673,14 +1080,25 @@
             "options": {
               "tab": "af",
               "tasks": [
-                { "say": "Find the setting that makes AEL/AFL focus once on M, and pick yours.", "id": "af-instant", "value": "AF-S" },
-                { "say": "In a crowd the camera jumps between faces. Find the setting and pick yours.", "id": "af-face", "value": "OFF" }
+                {
+                  "say": "Find the setting that makes AEL/AFL focus once on M, and pick yours.",
+                  "id": "af-instant",
+                  "value": "AF-S"
+                },
+                {
+                  "say": "In a crowd the camera jumps between faces. Find the setting and pick yours.",
+                  "id": "af-face",
+                  "value": "OFF"
+                }
               ]
             }
           },
           "success": "INSTANT AF SETTING reads AF-S and FACE/EYE DETECTION SETTING reads OFF.",
           "mistake": "Leaving face detection on in a crowd. Keep it OFF here and use Fn2 for one person.",
-          "source": ["FACTS 6", "pages/09-settings.html#set-af1"],
+          "source": [
+            "FACTS 6",
+            "pages/09-settings.html#set-af1"
+          ],
           "manual_page": 57
         },
         {
@@ -695,13 +1113,20 @@
           "do": {
             "type": "quiz",
             "q": "Why is DEPTH-OF-FIELD SCALE set to FILM FORMAT BASIS?",
-            "choices": ["It suits prints and normal viewing", "It makes the camera focus faster", "It adds focus points"],
+            "choices": [
+              "It suits prints and normal viewing",
+              "It makes the camera focus faster",
+              "It adds focus points"
+            ],
             "answer": 0,
             "why": "FILM FORMAT BASIS is right for prints and normal viewing. PIXEL BASIS is stricter: for close inspection on a computer or a heavy crop."
           },
           "success": "You picked prints and normal viewing: that is what the blue bar promises.",
           "mistake": "Trusting the blue bar for a heavy crop. For that, PIXEL BASIS is the stricter scale.",
-          "source": ["FACTS 6", "pages/09-settings.html#set-af2"],
+          "source": [
+            "FACTS 6",
+            "pages/09-settings.html#set-af2"
+          ],
           "manual_page": 58
         },
         {
@@ -721,17 +1146,33 @@
             "options": {
               "tab": "iq",
               "tasks": [
-                { "say": "One file to share, one to rescue. Find IMAGE QUALITY and pick yours.", "id": "iq-quality", "value": "FINE+RAW" },
-                { "say": "Make sure experiments cannot overwrite your looks.", "id": "iq-auto", "value": "DISABLE" }
+                {
+                  "say": "One file to share, one to rescue. Find IMAGE QUALITY and pick yours.",
+                  "id": "iq-quality",
+                  "value": "FINE+RAW"
+                },
+                {
+                  "say": "Make sure experiments cannot overwrite your looks.",
+                  "id": "iq-auto",
+                  "value": "DISABLE"
+                }
               ]
             }
           },
           "success": "IMAGE QUALITY reads FINE+RAW and AUTO UPDATE CUSTOM SETTING reads DISABLE.",
           "mistake": "Setting CLARITY above 0 for punch: the camera then pauses after every photo.",
           "check": [
-            { "q": "The card is nearly full. What do you change?", "a": "IMAGE QUALITY to FINE." }
+            {
+              "q": "The card is nearly full. What do you change?",
+              "a": "IMAGE QUALITY to FINE."
+            }
           ],
-          "source": ["FACTS 5", "FACTS 6", "FACTS 7", "pages/09-settings.html#set-picture"],
+          "source": [
+            "FACTS 5",
+            "FACTS 6",
+            "FACTS 7",
+            "pages/09-settings.html#set-picture"
+          ],
           "manual_page": 59
         },
         {
@@ -751,15 +1192,30 @@
             "options": {
               "tab": "su",
               "tasks": [
-                { "say": "Photos pop up after each shot. Switch that off.", "id": "sc-disp", "value": "OFF" },
-                { "say": "No card, no click: make sure the camera will not shoot without a card.", "id": "bd-nocard", "value": "OFF" },
-                { "say": "Your nose must not move the focus frame.", "id": "bd-ts", "value": "OFF" }
+                {
+                  "say": "Photos pop up after each shot. Switch that off.",
+                  "id": "sc-disp",
+                  "value": "OFF"
+                },
+                {
+                  "say": "No card, no click: make sure the camera will not shoot without a card.",
+                  "id": "bd-nocard",
+                  "value": "OFF"
+                },
+                {
+                  "say": "Your nose must not move the focus frame.",
+                  "id": "bd-ts",
+                  "value": "OFF"
+                }
               ]
             }
           },
           "success": "All three tasks turn green: IMAGE DISP., SHOOT WITHOUT CARD and TOUCH SCREEN SETTING are OFF.",
           "mistake": "Assuming these are in the looks. They are camera-wide: check them once on the real camera.",
-          "source": ["FACTS 7", "pages/09-settings.html#set-body"],
+          "source": [
+            "FACTS 7",
+            "pages/09-settings.html#set-body"
+          ],
           "manual_page": 60
         },
         {
@@ -778,7 +1234,11 @@
           },
           "success": "You named at least three, and you know they all stay off.",
           "mistake": "Turning on AF RANGE LIMITER: it blocks near or far distances, so the camera may not focus where you point.",
-          "source": ["FACTS 6", "FACTS 7", "pages/09-settings.html#set-forget"],
+          "source": [
+            "FACTS 6",
+            "FACTS 7",
+            "pages/09-settings.html#set-forget"
+          ],
           "manual_page": 61
         },
         {
@@ -793,41 +1253,41 @@
           "do": {
             "type": "steps",
             "steps": [
-              { "text": "IMAGE QUALITY SETTING: IMAGE QUALITY FINE+RAW; SELECT CUSTOM SETTING C1; AUTO UPDATE CUSTOM SETTING DISABLE." },
-              { "text": "AF/MF SETTING: AF MODE ALL; FACE/EYE DETECTION SETTING OFF; INSTANT AF SETTING AF-S; AF RANGE LIMITER OFF." },
-              { "b": "I", "text": "SHOOTING SETTING > ISO AUTO SETTING: AUTO1 125/12800, 1/250; AUTO2 1/125; AUTO3 1/500." },
-              { "text": "SET UP > SCREEN SETTING: IMAGE DISP. OFF; FOCUS SCALE UNITS METERS; ticks on AF DISTANCE INDICATOR, MF DISTANCE INDICATOR, LIVE VIEW HIGHLIGHT ALERT." },
-              { "text": "SET UP > BUTTON/DIAL SETTING: Fn1 SELECT CUSTOM SETTING; Fn2 FACE DETECTION ON/OFF; centre of rear dial ISO AUTO SETTING; AEL/AFL AF-ON. Then run the six-press test." },
-              { "text": "SET UP > BUTTON/DIAL SETTING: SHUTTER AF > AF-S ON; SHOOT WITHOUT CARD OFF; CONTROL RING SETTING OFF; TOUCH SCREEN SETTING OFF." },
-              { "text": "SET UP > SAVE DATA SETTING: GEOTAGGING ON." },
-              { "text": "NETWORK/USB SETTING: Bluetooth ON; SMARTPHONE LOCATION SYNC. ON; AIRPLANE MODE ON if asked on the plane, OFF after landing." }
+              {
+                "text": "IMAGE QUALITY SETTING: IMAGE QUALITY FINE+RAW; SELECT CUSTOM SETTING C1; AUTO UPDATE CUSTOM SETTING DISABLE."
+              },
+              {
+                "text": "AF/MF SETTING: AF MODE ALL; FACE/EYE DETECTION SETTING OFF; INSTANT AF SETTING AF-S; AF RANGE LIMITER OFF."
+              },
+              {
+                "b": "I",
+                "text": "SHOOTING SETTING > ISO AUTO SETTING: AUTO1 125/12800, 1/250; AUTO2 1/125; AUTO3 1/500."
+              },
+              {
+                "text": "SET UP > SCREEN SETTING: IMAGE DISP. OFF; FOCUS SCALE UNITS METERS; ticks on AF DISTANCE INDICATOR, MF DISTANCE INDICATOR, LIVE VIEW HIGHLIGHT ALERT."
+              },
+              {
+                "text": "SET UP > BUTTON/DIAL SETTING: Fn1 SELECT CUSTOM SETTING; Fn2 FACE DETECTION ON/OFF; centre of rear dial ISO AUTO SETTING; AEL/AFL AF-ON. Then run the six-press test."
+              },
+              {
+                "text": "SET UP > BUTTON/DIAL SETTING: SHUTTER AF > AF-S ON; SHOOT WITHOUT CARD OFF; CONTROL RING SETTING OFF; TOUCH SCREEN SETTING OFF."
+              },
+              {
+                "text": "SET UP > SAVE DATA SETTING: GEOTAGGING ON."
+              },
+              {
+                "text": "NETWORK/USB SETTING: Bluetooth ON; SMARTPHONE LOCATION SYNC. ON; AIRPLANE MODE ON if asked on the plane, OFF after landing."
+              }
             ]
           },
           "success": "Every tab ticked. Anything that was different is now fixed.",
           "mistake": "Leaving AIRPLANE MODE ON after landing: it switches off Bluetooth, so your photos get no location.",
-          "source": ["FACTS 7", "pages/12b-every-setting.html#set-all-flight-1", "pages/12b-every-setting.html#set-all-flight-2"],
-          "manual_page": 114
-        },
-        {
-          "id": "cam-menu-every",
-          "title": "Every setting, one tap away",
-          "level": 3,
-          "minutes": 5,
-          "idea": "Green dot: set and checked. Ring: check it once. Dash: leave it as it is.",
-          "body": [
-            "The whole photo menu, tab by tab. Open any row to see your value, why, and whether every look stores it or the camera keeps it. Switch on the rows to leave alone to see them too. Movie and playback menus are not listed."
+          "source": [
+            "FACTS 7",
+            "pages/12b-every-setting.html#set-all-flight-1",
+            "pages/12b-every-setting.html#set-all-flight-2"
           ],
-          "do": {
-            "type": "widget",
-            "widget": "menuMap",
-            "script": "widgets/camera/menu-map.js",
-            "css": "widgets/camera/menu-map.css",
-            "options": { "tab": "iq", "hideLeave": true }
-          },
-          "success": "You can find any setting and say whether a look stores it.",
-          "mistake": "Changing the rows marked with a dash on the trip. They are right as they are.",
-          "source": ["FACTS 5", "FACTS 6", "FACTS 7", "pages/12b-every-setting.html"],
-          "manual_page": 116
+          "manual_page": 114
         }
       ]
     }

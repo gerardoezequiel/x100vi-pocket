@@ -1,0 +1,58 @@
+/* X100VI Pocket widget: cameraScreen. The shooting and playback screens, every item tappable (DESIGN.md v3).
+   Motion: transform and opacity only; off under reduced motion. */
+.w-cameraScreen-root {
+  --w-eng: "IBM Plex Sans Condensed", var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif);
+  --w-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: flex; flex-direction: column; gap: 12px; color: var(--ink, #F3EFE6);
+  font: 17px/1.45 var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif); -webkit-tap-highlight-color: transparent;
+}
+.w-cameraScreen-root p { margin: 0; }
+.w-cameraScreen-root button { font-family: inherit; touch-action: manipulation; cursor: pointer; color: inherit; }
+.w-cameraScreen-lbl { font: 600 16px/1.1 var(--w-eng); letter-spacing: .06em; text-transform: uppercase; color: var(--mute, #B5AEA2); }
+.w-cameraScreen-bar { display: flex; align-items: center; justify-content: space-between; }
+.w-cameraScreen-readout { display: flex; flex-direction: column; gap: 2px; }
+.w-cameraScreen-count { font: 700 19px/1.15 var(--w-mono); font-variant-numeric: tabular-nums; }
+.w-cameraScreen-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line, #4A453F); border-radius: 8px; }
+.w-cameraScreen-tabs button { min-height: 44px; border: 0; border-radius: 4px; background: transparent; color: var(--mute, #B5AEA2); font: 600 16px/1 var(--w-eng); letter-spacing: .06em; text-transform: uppercase; }
+.w-cameraScreen-tabs button[aria-selected="true"] { background: var(--ink, #F3EFE6); color: var(--bg, #100F0E); }
+
+.w-cameraScreen-stage { position: relative; cursor: pointer; touch-action: manipulation; }
+.w-cameraScreen-svg { display: block; width: 100%; height: auto; }
+.w-cameraScreen-mark { fill: none; stroke: #F3EFE6; stroke-width: 6; opacity: 0; transition: opacity var(--t-snap, 160ms) ease; }
+.w-cameraScreen-mark.w-cameraScreen-on { opacity: 1; }
+
+/* playback: the photo with labels drawn on it (part of the drawing, so smaller text is allowed) */
+.w-cameraScreen-pbscr { position: relative; overflow: hidden; aspect-ratio: 3 / 2; border: 6px solid #050505; border-radius: 8px; background: #050505; }
+.w-cameraScreen-photo { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-base, 240ms) cubic-bezier(.2, 0, 0, 1); }
+.w-cameraScreen-photo.w-cameraScreen-zoom { transform: scale(2.2); }
+.w-cameraScreen-pi { position: absolute; min-height: 28px; padding: 3px 6px; border: 0; border-radius: 4px; background: rgba(5, 5, 5, .72); color: #F5F2EC; font: 700 13px/1.2 var(--w-mono); white-space: nowrap; }
+.w-cameraScreen-pi[aria-pressed="true"] { background: #F3EFE6; color: #100F0E; }
+.w-cameraScreen-pginfo { position: absolute; right: 3%; bottom: 3%; padding: 2px 6px; border-radius: 4px; background: rgba(5, 5, 5, .72); color: #B5AEA2; font: 600 13px/1.2 var(--w-eng); }
+.w-cameraScreen-pbctl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.w-cameraScreen-pbctl button { min-height: 44px; border: 1px solid var(--line, #4A453F); border-radius: 8px; background: transparent; font: 600 16px/1.1 var(--w-eng); }
+.w-cameraScreen-pbctl button:active, .w-cameraScreen-more:active { transform: scale(.98); }
+.w-cameraScreen-state { margin-top: 6px !important; color: var(--mute, #B5AEA2); font-size: 16px; }
+
+.w-cameraScreen-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; background: var(--s1, #1A1917); }
+.w-cameraScreen-card.w-cameraScreen-in { animation: w-cameraScreen-rise var(--t-base, 240ms) cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes w-cameraScreen-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.w-cameraScreen-head { display: flex; gap: 10px; align-items: center; }
+.w-cameraScreen-head h3 { margin: 0; font: 600 21px/1.2 var(--w-eng); }
+.w-cameraScreen-one { font: 600 19px/1.3 var(--w-eng); }
+.w-cameraScreen-detail { padding: 10px 12px; border-radius: 8px; background: var(--s2, #24221F); font-size: 16px; }
+.w-cameraScreen-hint, .w-cameraScreen-note { color: var(--mute, #B5AEA2); font-size: 16px; }
+.w-cameraScreen-more { align-self: flex-start; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line, #4A453F); border-radius: 8px; background: transparent; font: 600 16px/1 var(--w-eng); }
+.w-cameraScreen-or, .w-cameraScreen-h { margin: 0; color: var(--mute, #B5AEA2); font: 600 16px/1.1 var(--w-eng); letter-spacing: .06em; text-transform: uppercase; }
+.w-cameraScreen-extra { display: flex; flex-direction: column; gap: 10px; }
+.w-cameraScreen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.w-cameraScreen-chips button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line, #4A453F); border-radius: 8px; background: transparent; font: 600 16px/1.1 var(--w-eng); text-align: left; }
+.w-cameraScreen-chips button[aria-pressed="true"] { background: var(--ink, #F3EFE6); color: var(--bg, #100F0E); border-color: var(--ink, #F3EFE6); }
+.w-cameraScreen-chips button.w-cameraScreen-seen { border-color: #3E6B52; }
+.w-cameraScreen-chips button.w-cameraScreen-seen::after { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok, #7FC79A); }
+.w-cameraScreen-b { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #2F2C28; box-shadow: inset 0 0 0 1px #6A645B; color: #F3EFE6; font: 800 16px/1 var(--w-eng); }
+.w-cameraScreen-b-A { background: var(--A, #B45309); box-shadow: none; } .w-cameraScreen-b-L { background: var(--L, #7E22CE); box-shadow: none; }
+.w-cameraScreen-b-I { background: var(--I, #1D4ED8); box-shadow: none; } .w-cameraScreen-b-F { background: var(--F, #047857); box-shadow: none; }
+.w-cameraScreen-b-E { background: var(--E, #BE123C); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .w-cameraScreen-root *, .w-cameraScreen-root *::before, .w-cameraScreen-root *::after { animation: none !important; transition: none !important; }
+}

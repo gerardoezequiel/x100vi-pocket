@@ -1,0 +1,18 @@
+/* X100VI Pocket widget: cameraTour. Three layers as a segmented control with a count each (DESIGN.md v3). */
+.w-cameraTour-root {
+  --w-eng: "IBM Plex Sans Condensed", var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif);
+  --w-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: flex; flex-direction: column; gap: 12px; color: var(--ink, #F3EFE6);
+  font: 17px/1.45 var(--font, -apple-system, "Helvetica Neue", Arial, sans-serif);
+}
+.w-cameraTour-root p { margin: 0; }
+.w-cameraTour-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--line, #4A453F); border-radius: 8px; }
+.w-cameraTour-seg button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; min-width: 0; padding: 4px 2px; border: 0; border-radius: 4px; background: transparent; color: var(--mute, #B5AEA2); font-family: inherit; cursor: pointer; touch-action: manipulation; }
+.w-cameraTour-seg span { font: 600 16px/1.1 var(--w-eng); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; text-align: center; }
+.w-cameraTour-seg b { font: 700 16px/1 var(--w-mono); font-variant-numeric: tabular-nums; }
+.w-cameraTour-seg button[aria-selected="true"] { background: var(--ink, #F3EFE6); color: var(--bg, #100F0E); }
+.w-cameraTour-intro { font: 600 19px/1.3 var(--w-eng); }
+.w-cameraTour-wait { padding: 24px 0; color: var(--mute, #B5AEA2); }
+/* inside the tour the shell shows the explored count, so the layers' own count is hidden (the Find it button stays) */
+.w-cameraTour-host .w-cameraBody-readout, .w-cameraTour-host .w-cameraScreen-bar { display: none; }
+.w-cameraTour-host .w-cameraBody-bar { justify-content: flex-end; }

@@ -42,16 +42,16 @@
 .w-quickMenu-tile.w-quickMenu-cur i { color: #4C473F; }
 
 /* Q, the stick and the rear dial */
-.w-quickMenu-pad { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--s1, #1A1917); }
-.w-quickMenu-q { width: 56px; height: 56px; border: 2px solid #6A645B; border-radius: 50%; background: #2B2926; font: 800 21px/1 var(--w-eng); }
+.w-quickMenu-pad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border-radius: 8px; background: var(--s1, #1A1917); box-sizing: border-box; max-width: 100%; }
+.w-quickMenu-q { flex: none; width: 52px; height: 52px; border: 2px solid #6A645B; border-radius: 50%; background: #2B2926; font: 800 21px/1 var(--w-eng); }
 .w-quickMenu-q:active, .w-quickMenu-stick button:active, .w-quickMenu-dial button:active { transform: scale(.94); }
-.w-quickMenu-stick { justify-self: center; display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); }
+.w-quickMenu-stick { flex: none; display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); }
 .w-quickMenu-stick button { border: 0; border-radius: 8px; background: #2B2926; font-size: 16px; transition: transform var(--t-snap, 160ms) ease; }
 .w-quickMenu-up { grid-column: 2; grid-row: 1; } .w-quickMenu-lt { grid-column: 1; grid-row: 2; }
 .w-quickMenu-rt { grid-column: 3; grid-row: 2; } .w-quickMenu-dn { grid-column: 2; grid-row: 3; }
-.w-quickMenu-dial { display: grid; grid-template-columns: 52px 52px; grid-template-rows: auto auto; gap: 4px; }
+.w-quickMenu-dial { flex: none; display: grid; grid-template-columns: 46px 46px; grid-template-rows: auto auto; gap: 4px; }
 .w-quickMenu-dial span { grid-column: 1 / 3; grid-row: 2; text-align: center; color: var(--mute, #B5AEA2); font: 600 16px/1.1 var(--w-eng); letter-spacing: .04em; }
-.w-quickMenu-dial button { width: 52px; height: 44px; border: 0; border-radius: 8px; background: #2B2926; font-size: 22px; transition: transform var(--t-snap, 160ms) ease; }
+.w-quickMenu-dial button { width: 46px; height: 44px; border: 0; border-radius: 8px; background: #2B2926; font-size: 22px; transition: transform var(--t-snap, 160ms) ease; }
 
 /* explanation: heading first, meta line under it */
 .w-quickMenu-card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 8px; background: var(--s1, #1A1917); }

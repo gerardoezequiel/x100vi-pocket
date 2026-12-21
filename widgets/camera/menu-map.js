@@ -6,6 +6,9 @@
  *     open: 'sc-disp',                 open this row (an item id from extra/settings.json)
  *     hideLeave: true,                 hide "leave as it is" rows (a switch lets the reader show them)
  *     tasks: [{ say: 'Photos pop up after each shot. Switch that off.', id: 'sc-disp', value: 'OFF' }],
+ *     tour: true,                      tour mode: search, MUST marks, "when to change", explored X of Y (kept on the phone);
+ *                                      onDone after 8 settings opened
+ *     onProgress: fn(seen, total),     tour mode: called when the explored count changes
  *     onDone: fn                       called once when every task is done: { correct: true }
  *   }) -> { destroy() }
  *
@@ -23,6 +26,44 @@
   /* GEN:END */
 
   var P = 'w-menuMap-';
+  var KEY = 'pocket-tour-settings';
+  // When to change it: pages 08 and 09, FACTS 3, 5, 7, 8, 13, 14 (only where the sources say when).
+  var WHEN = {
+    'iq-quality': 'FINE if the card is nearly full.',
+    'iq-film': 'Try another film from Quick Menu tile 2. Each look sets its own.',
+    'iq-wb': 'Lamps give an odd colour: Quick Menu tile 4.',
+    'iq-dr': 'The sky burns out: DR400, Quick Menu tile 3. It needs ISO 500 or more.',
+    'iq-drp': 'Leave OFF: each look sets its own DYNAMIC RANGE.',
+    'iq-hl': 'Harsh sun: lower it, Quick Menu tile 9.',
+    'iq-sh': 'Dark areas too black: lower it, Quick Menu tile 10.',
+    'iq-clarity': 'Keep 0. Other values add a pause after each photo.',
+    'iq-select': 'Pick C1 before you leave. Fn1 does the same in one press.',
+    'iq-auto': 'Keep DISABLE, so experiments cannot overwrite C1 to C7.',
+    'af-mode': 'Leave ALL: every frame size is one turn of the rear dial away.',
+    'af-afc': 'SET 2 in crowds, when people cross in front: Quick Menu tile 7.',
+    'af-face': 'EYE AUTO for one person: Quick Menu tile 5, or Fn2 for on and off.',
+    'af-subj': 'Cats, dogs, motorbikes: Quick Menu tile 6. Faces then switch off.',
+    'af-mfa': 'FOCUS PEAK HIGHLIGHT when you focus by hand: Quick Menu tile 8.',
+    'af-dof': 'PIXEL BASIS for close inspection on a computer or a heavy crop.',
+    'af-npts': '425 points gives finer steps; 117 keeps the stick fast.',
+    'af-limit': 'Leave OFF: it would block near or far distances.',
+    'sh-shutter': 'ELECTRONIC for silence (Quick Menu tile 14); it can bend fast movement. Stripes under lamps: MECHANICAL.',
+    'sh-flicker': 'Stripes under lamps: set SHUTTER TYPE to MECHANICAL first, then ALL FRAMES.',
+    'sh-nd': 'ON for f/2 in strong sun: turn and hold the viewfinder selector (test it once).',
+    'sh-photometry': 'SPOT for a lit face in the dark: Quick Menu tile 12. No effect while face or subject detection is on.',
+    'sh-self': '2 or 10 seconds when you want to be in the photo: Quick Menu tile 13.',
+    'sh-auto1': 'Change the mode, not this row: press the rear dial (test it once). AUTO1 is for moving people.',
+    'sh-auto2': 'Pick it with the rear dial (test it once) in dark places with people still.',
+    'sh-auto3': 'Pick it with the rear dial (test it once) for fast action in daylight.',
+    'us-sound': 'OFF in quiet places (Quick Menu tile 15). The flash needs ON.',
+    'us-sensor': 'Optional: WHEN SWITCHED OFF, so the camera starts slightly faster.',
+    'pw-perf': 'Optional: NORMAL. BOOST is faster and drains the battery.',
+    'sc-disp': 'Leave OFF: PLAY shows your photos when you want them.',
+    'bd-fn1': 'Expert: SPOT METERING LOCK, if you pick looks from Quick Menu tile 1 instead.',
+    'bd-ctlring': 'Expert: DIGITAL TELE-CONV. for 35, 50 or 70 mm framing on S or C. The JPEG is cropped, the RAW is not.',
+    'nw-air': 'ON on the plane if asked, OFF after landing: it switches off Bluetooth, so no location.',
+    'nw-conn': 'USB RAW CONV./BACKUP RESTORE to save or load settings with the Mac; USB CARD READER to copy photos.'
+  };
   var STATUS = {
     mac: ['Set from the Mac and checked', P + 's-mac'],
     hand: ['Set by hand: check it once', P + 's-hand'],
@@ -53,6 +94,21 @@
       return null;
     }
   }
+  var ITEMS = [];
+  (function collect() {
+    function walk(rows, path, t) {
+      rows.forEach(function (r) {
+        if (r.id) ITEMS.push({ id: r.id, row: r, path: path.concat([r.name]).join(' > '), tab: t });
+        if (r.rows) walk(r.rows, path.concat([r.name]), t);
+      });
+    }
+    TABS.forEach(function (t, i) { walk(t.rows, [t.title], i); });
+  })();
+  var MUSTS = ITEMS.filter(function (x) { return x.row.pri === 'must'; }).map(function (x) { return x.id; });
+  function loadSeen() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function saveSeen(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { /* private mode */ } }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
   function hasVisible(r, hide) {
     if (!hide) return true;
     if (r.id && r.status !== 'leave') return true;
@@ -62,6 +118,8 @@
   function mount(root, opts) {
     opts = opts || {};
     var tasks = (opts.tasks || []).filter(function (t) { return locate(t.id); });
+    var tour = !!opts.tour, query = '', tourDone = false;
+    var seen = tour ? loadSeen().filter(function (id) { return locate(id); }) : [];
     var ti = 0, done = false, misses = 0;
     var hide = opts.hideLeave !== false;
     var tab = 0, trail = [], item = null;
@@ -74,22 +132,44 @@
     root.classList.add(P + 'root');
     root.innerHTML =
       (tasks.length ? '<div class="' + P + 'task" aria-live="polite"></div>' : '') +
+      (tour ? '<div class="' + P + 'bar"><div class="' + P + 'readout"><span class="' + P + 'lbl">Explored</span><b class="' + P + 'c-all"></b></div>' +
+        '<div class="' + P + 'readout"><span class="' + P + 'lbl">Must</span><b class="' + P + 'c-must"></b></div></div>' +
+        '<label class="' + P + 'search"><span class="' + P + 'lbl">Search every setting</span><input type="search" autocomplete="off" spellcheck="false" placeholder="for example ISO, flash, screen"></label>' : '') +
       '<div class="' + P + 'cam">' +
         '<div class="' + P + 'tabs" role="tablist" aria-label="Menu tabs">' +
           TABS.map(function (t, i) { return '<button type="button" role="tab" data-tab="' + i + '">' + esc(t.short) + '</button>'; }).join('') + '</div>' +
         '<div class="' + P + 'crumb"></div>' +
         '<div class="' + P + 'list"></div>' +
       '</div>' +
-      '<p class="' + P + 'legend"><span><i class="' + P + 'dot ' + P + 's-mac"></i>set and checked</span><span><i class="' + P + 'dot ' + P + 's-hand"></i>check it once</span><span><i class="' + P + 'dot ' + P + 's-leave"></i>leave it</span></p>' +
+      '<p class="' + P + 'legend"><span><i class="' + P + 'dot ' + P + 's-mac"></i>set and checked</span><span><i class="' + P + 'dot ' + P + 's-hand"></i>check it once</span><span><i class="' + P + 'dot ' + P + 's-leave"></i>leave it</span>' + (tour ? '<span><b class="' + P + 'must">Must</b>check before the trip</span>' : '') + '</p>' +
       '<label class="' + P + 'switch"><input type="checkbox"' + (hide ? '' : ' checked') + '> Show the rows to leave alone</label>' +
       '<p class="' + P + 'how">On the camera: MENU/OK opens. Stick left for the tabs, up or down to pick, right to go in. DISP/BACK steps back. Half-press the shutter button to leave.</p>';
     var taskEl = root.querySelector('.' + P + 'task');
     var list = root.querySelector('.' + P + 'list');
     var crumb = root.querySelector('.' + P + 'crumb');
+    function count() {
+      if (!tour) return;
+      root.querySelector('.' + P + 'c-all').textContent = pad(seen.length) + '/' + ITEMS.length;
+      root.querySelector('.' + P + 'c-must').textContent = pad(MUSTS.filter(function (id) { return seen.indexOf(id) >= 0; }).length) + '/' + MUSTS.length;
+      if (typeof opts.onProgress === 'function') opts.onProgress(seen.length, ITEMS.length);
+    }
+    function mustTag(r) { return r.pri === 'must' ? '<b class="' + P + 'must">Must</b>' : ''; }
+    function results() {
+      var q = query.toLowerCase();
+      var hits = ITEMS.filter(function (x) { return (x.path + ' ' + (x.row.why || '') + ' ' + (x.row.set || '')).toLowerCase().indexOf(q) >= 0 && (!hide || x.row.status !== 'leave' || x.row.name.toLowerCase().indexOf(q) >= 0); });
+      crumb.innerHTML = '<span>' + hits.length + ' found for \u201c' + esc(query) + '\u201d</span>';
+      list.innerHTML = hits.length ? hits.slice(0, 40).map(function (x) {
+        var s = STATUS[x.row.status] || STATUS.leave;
+        return '<button type="button" class="' + P + 'row" data-id="' + x.id + '"><span class="' + P + 'dot ' + s[1] + '" aria-hidden="true"></span>' +
+          '<span class="' + P + 'name">' + esc(x.row.name) + mustTag(x.row) + '<small class="' + P + 'path">' + esc(x.path.split(' > ').slice(0, -1).join(' > ')) + '</small></span>' +
+          '<span class="' + P + 'val">' + esc(shortSet(x.row)) + '</span></button>';
+      }).join('') : '<p class="' + P + 'intro">Nothing found. Try one word, such as ISO, focus or sound.</p>';
+    }
 
     function folder() { return trail.length ? trail[trail.length - 1] : TABS[tab]; }
 
     function render(anim) {
+      if (query && !item) { root.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', 'false'); }); results(); return; }
       root.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.tab === tab)); });
       var names = [TABS[tab].title].concat(trail.map(function (f) { return f.name; })).concat(item ? [item.name] : []);
       var depth = trail.length + (item ? 1 : 0);
@@ -106,7 +186,7 @@
             var s = STATUS[r.status] || STATUS.leave;
             return '<button type="button" class="' + P + 'row' + (r.status === 'leave' ? ' ' + P + 'dim' : '') + '" data-i="' + real + '">' +
               '<span class="' + P + 'dot ' + s[1] + '" aria-hidden="true"></span>' +
-              '<span class="' + P + 'name">' + esc(r.name) + '</span>' +
+              '<span class="' + P + 'name">' + esc(r.name) + (tour ? mustTag(r) : '') + '</span>' +
               '<span class="' + P + 'val">' + esc(shortSet(r)) + '</span></button>';
           }).join('') : '<p class="' + P + 'intro">Nothing to change here. Switch on "Show the rows to leave alone" to see them.</p>');
       }
@@ -127,6 +207,8 @@
       return '<div class="' + P + 'item">' +
         '<p class="' + P + 'lbl">Yours</p><p class="' + P + 'set">' + esc(r.set || 'Leave as it is') + '</p>' +
         (r.why ? '<p class="' + P + 'why">' + esc(r.why) + '</p>' : '') +
+        (tour && r.pri === 'must' ? '<p class="' + P + 'musttxt"><b class="' + P + 'must">Must</b> One of the ' + MUSTS.length + ' to check before the trip.</p>' : '') +
+        (tour && WHEN[r.id] ? '<div class="' + P + 'when"><p class="' + P + 'lbl">When to change it</p><p>' + esc(WHEN[r.id]) + '</p></div>' : '') +
         '<p class="' + P + 'meta"><span class="' + P + 'dot ' + s[1] + '" aria-hidden="true"></span>' + esc(s[0]) + (where ? '. ' + esc(where) : '') + '</p>' +
         (opts2.length ? '<div class="' + P + 'opts" role="listbox" aria-label="Values">' + opts2.map(function (o, i) {
           var pick = isPicked(o, r.set);
@@ -170,21 +252,30 @@
 
     on(root, 'click', function (e) {
       var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
-      if (b.dataset.tab != null) { tab = +b.dataset.tab; trail = []; item = null; render(true); return; }
+      if (b.dataset.tab != null) { tab = +b.dataset.tab; trail = []; item = null; query = ''; if (sIn) sIn.value = ''; render(true); return; }
       if (b.dataset.act === 'back') { if (item) item = null; else trail.pop(); render(true); return; }
+      if (b.dataset.id) { var L2 = locate(b.dataset.id); if (L2) { tab = L2.tab; trail = L2.trail; item = L2.row; explored(item); render(true); } return; }
       if (b.dataset.act === 'hint') { var t = tasks[ti]; if (t) showTask('Path: ' + pathOf(t.id)); return; }
       if (b.dataset.i != null) {
         var r = folder().rows[+b.dataset.i];
         if (r.rows && !r.id) { trail.push(r); render(true); return; }
         if (r.rows && r.id) { trail.push(r); render(true); return; }
-        item = r; render(true);
+        item = r; explored(r); render(true);
         return;
       }
       if (b.dataset.o != null && item) pickOption(+b.dataset.o);
     });
     on(root.querySelector('.' + P + 'switch input'), 'change', function (e) { hide = !e.target.checked; render(true); });
+    function explored(r) {
+      if (!tour || !r.id || seen.indexOf(r.id) >= 0) return;
+      seen.push(r.id); saveSeen(seen); count();
+      if (!tourDone && seen.length >= 8) { tourDone = true; if (typeof opts.onDone === 'function') opts.onDone({ correct: true }); }
+    }
+    var sIn = root.querySelector('.' + P + 'search input');
+    if (sIn) on(sIn, 'input', function () { query = sIn.value.trim(); item = null; if (!query) trail = []; render(false); });
 
     render(false);
+    count();
     if (tasks.length) showTask();
 
     return {
@@ -196,5 +287,5 @@
   }
 
   window.PocketWidgets = window.PocketWidgets || {};
-  window.PocketWidgets.menuMap = { mount: mount };
+  window.PocketWidgets.menuMap = { mount: mount, total: function () { return ITEMS.length; }, key: KEY };
 })();
