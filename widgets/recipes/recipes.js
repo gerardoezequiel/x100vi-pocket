@@ -478,16 +478,20 @@
       var best = closest(to.id, now);
       var tipLine = h('p', { class: 'w-recipes-why' }, [h('b', { text: F.tip + ' ' })]);
       if (best && best.slot !== fast.slot && best.n < n) {
-        tipLine.appendChild(document.createTextNode('For ' + to.title + ' that is ' + best.slot + ' (' + byId[now.slots[best.slot].rid].title + '): ' + best.n + ' changes instead of ' + n + '. ' + F.replaces));
+        tipLine.appendChild(document.createTextNode('For ' + to.title + ' that is ' + best.slot + ' (' + byId[now.slots[best.slot].rid].title + '): ' + best.n + ' changes instead of ' + n + '.'));
         el.fastTip.appendChild(tipLine);
         var use = h('button', { type: 'button', class: 'w-recipes-tab w-recipes-usebtn', text: 'Use ' + best.slot });
         on(use, 'click', function () { setFast(best.slot, null); });
         el.fastTip.appendChild(use);
       } else if (n) {
-        tipLine.appendChild(document.createTextNode(fast.slot + ' is already the closest slot for ' + to.title + '. ' + F.replaces));
+        tipLine.appendChild(document.createTextNode(fast.slot + ' is already the closest slot for ' + to.title + '.'));
         el.fastTip.appendChild(tipLine);
       }
 
+      if (n) { // what the reader is about to lose, and the way back
+        var home = byId[data.sets[0].slots.filter(function (x) { return x.slot === fast.slot; })[0].recipe];
+        el.fastTip.appendChild(h('p', { class: 'w-recipes-off', text: fmt(from.id === home.id ? F.replaces : F.replaces_other, { slot: fast.slot, title: home.title }) }));
+      }
       el.fastSum.textContent = '';
       el.fastList.textContent = '';
       if (!list.length) {

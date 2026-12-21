@@ -308,7 +308,8 @@
     "tif": "ⵢⴰⵜ ⵜⵚⵡⵉⵔⴰ?",
     "ircam": "yat tṣwira?",
     "say": "yat t-swee-ra",
-    "note": "The Kasbah du Toubkal guide writes it ya tsouira. Ask the person yourself: a guide's \"it's okay, take a picture\" is not a yes."
+    "note": "The Kasbah du Toubkal guide writes it ya tsouira. Ask the person yourself: a guide's \"it's okay, take a picture\" is not a yes.",
+    "check": true
    },
    "dar": {
     "latin": "Mumkin tswira?",
@@ -886,7 +887,7 @@
    "rule": "Walk through the souk with every phrase marked Got it."
   }
  },
- "spelling_note": "Tashelhit is mostly spoken, and spellings vary between books and villages. The Latin spelling here is the easy one. The Tifinagh line is the Amazigh script you will see on Moroccan public signs; we wrote it from the standard spelling, so treat it as a guide. \"Check with a local\" marks a phrase built from checked words that no source prints whole.",
+ "spelling_note": "These words come from printed books and websites, not from a native speaker's voice. Before you rely on a phrase, say it to a local and ask if it sounds right. Tashelhit is mostly spoken, and spellings vary between books and villages. The Latin spelling here is the easy one. The Tifinagh line is the Amazigh script you will see on Moroccan public signs; we wrote it from the standard spelling, so treat it as a guide. \"Check with a local\" marks a phrase built from checked words that no source prints whole.",
  "sources": [
   {
    "id": "pc-tsh",
@@ -900,7 +901,7 @@
   },
   {
    "id": "kasbah",
-   "title": "Kasbah du Toubkal: Imlil Valley guide, photo etiquette and Berber words; newsletter, January 2026",
+   "title": "Kasbah du Toubkal: Imlil Valley guide, photo etiquette and Berber words (PDF, 2016)",
    "url": "https://www.kasbahdutoubkal.com/downloads/pdf/ImlilValley.pdf"
   },
   {

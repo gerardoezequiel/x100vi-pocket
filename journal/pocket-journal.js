@@ -720,7 +720,7 @@
         return '<a class="pj-rowlink" href="' + href('day/' + k) + '"><span class="pj-rt">' + esc(dayLong(k)) + '</span><span class="pj-rs">' + (pl ? esc(pl) + ' · ' : '') + counts(l) + '</span></a>';
       }).join('') + '</div>' : '') +
       footer() + captureBar(null);
-    bindCapture(); bindFooter();
+    paintAll(M.root); bindCapture(); bindFooter();
     on(q('#pj-spark-new'), 'click', function () { var s = sparkFor(); if (s) { var t = q('#pj-spark-text'); t.textContent = s.text; q('.pj-spark .pj-lbl').textContent = 'Try this · ' + (KIND[s.media] || 'Any'); pulse(t); } });
   }
   function projRow(p) {

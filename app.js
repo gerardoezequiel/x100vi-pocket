@@ -166,13 +166,14 @@
     view.innerHTML = `
       <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
       ${points() || streak() ? `<p class="scores">${scoreLine()}</p>` : ''}
-      ${firstDay()}${evening()}
+      ${firstDay()}
       <div class="seg" role="group" aria-label="Where are you today?">
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
       </div>
       <p id="light">${lightLine()}</p>
       <figure>${photo(D.photos.city_photo[city], 'wide')}</figure>
       <section class="card" aria-labelledby="m-title">${missionCard(c, 'm-title')}</section>
+      ${evening()}
       ${look ? `<section class="card">
         <h2>The look to use</h2>
         <ul class="looklist"><li><a href="#/looks/${look.slot.toLowerCase()}">

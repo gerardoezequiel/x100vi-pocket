@@ -344,6 +344,7 @@
         return h('li', null, [h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, [h('b', { text: l.by }), h('span', { text: l.title + (l.year ? ', ' + l.year : '') }), h('small', { text: l.where + '. Opens their page, needs internet.' })]), l.note ? h('p', { class: 'w-ms-note', text: l.note }) : null]);
       }))]);
   }
+  var MANNERS = 'In Morocco: ask before any close photo of a person, never children, a no is final, no police, military sites or palaces, camera down at prayer.';
   function field(f, id, off) {
     if (!f) return null;
     var places = Object.keys(f), cur = store('place'); if (places.indexOf(cur) < 0) cur = places[0];
@@ -353,7 +354,7 @@
       var d = f[p], key = 'field.' + id + '.' + p, got = store(key) === '1';
       var t = h('button', { type: 'button', class: 'w-ms-got', 'aria-pressed': got ? 'true' : 'false' }, [h('span', { class: 'w-ms-box', 'aria-hidden': 'true' }), h('span', { text: 'Got it: ' + d.pass })]);
       t.addEventListener('click', function () { got = !got; store(key, got ? '1' : '0'); t.setAttribute('aria-pressed', got ? 'true' : 'false'); });
-      body.textContent = ''; fill(body, null, [h('p', { class: 'w-ms-where', text: d.where }), h('p', { text: d.text }), t]);
+      body.textContent = ''; fill(body, null, [h('p', { class: 'w-ms-where', text: d.where }), h('p', { text: d.text })].concat(p === 'Morocco' ? [h('p', { class: 'w-ms-manners', text: MANNERS })] : [], t));
     }
     places.forEach(function (p) { var b = btns[p] = h('button', { type: 'button', text: p }); b.addEventListener('click', function () { show(p); }); seg.appendChild(b); });
     show(cur);

@@ -93,7 +93,7 @@
 .w-recipes-sec { margin: 40px 0 0; }
 .w-recipes-gate { background: var(--rc-s2); border-radius: var(--rc-r); padding: 16px 18px 6px; margin: 0 0 12px; box-shadow: inset 5px 0 0 var(--rc-warn); }
 .w-recipes-gate p { font-weight: 650; font-size: 19px; line-height: 1.35; }
-.w-recipes-gate-k { display: block; font-size: 16px; font-weight: 700; color: var(--rc-warn); margin: 0 0 4px; }
+.w-recipes-gate-k { display: block; font-size: 16px; font-weight: 700; color: var(--rc-ink); margin: 0 0 4px; }
 .w-recipes-more { width: 100%; min-height: 56px; justify-content: space-between; background: var(--rc-s1); font-size: 18px; }
 .w-recipes-more .w-recipes-chev { margin: 0 6px 4px 0; }
 .w-recipes-body { padding: 4px 4px 8px; }

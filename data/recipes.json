@@ -2,7 +2,7 @@
  "version": 1,
  "note": "How to read a recipe card: type the values top to bottom into FUJISTYLE, in this order. CLARITY is 0 in every recipe so the camera never pauses; values marked tweak differ from the author's page, with the reason. Dial is where to start the exposure dial. The why and when lines are opinion unless they quote the author.",
  "send_with_fujistyle": {
-  "warning": "Only after the one-slot test passes.",
+  "warning": "Only after the one-slot test passes. The test: send one slot, then look in EDIT/CHECK for CLARITY 0 and IMAGE QUALITY FINE+RAW. Sending overwrites the slot. Set 1 holds the seven looks your lessons and missions use, and there is no undo. To go back, enter the Set 1 recipe again with Fast entry.",
   "steps": [
    "Save tonight's seven: Camera: MENU/OK > NETWORK/USB SETTING > CONNECTION MODE > USB RAW CONV./BACKUP RESTORE (cable unplugged). Open FUJISTYLE first, then plug in the cable. Allow access if asked. Open Camera Recipes and save the slots as a set called 1 TONIGHT (App Store notes: you can save the slots already on your camera as a new set).",
    "Add the other recipes: Home screen > Create Recipe. Type the card's values top to bottom and its name. Save to My Recipes. 18 recipes are new after Set 1. Type each one once.",
@@ -6917,7 +6917,7 @@
   }
  ],
  "send": {
-  "gate": "Only after the one-slot test passes. No app says whether a write keeps the slot's ISO AUTO, focus and FINE+RAW.",
+  "gate": "Only after the one-slot test passes. The test: send one slot, then look in EDIT/CHECK for CLARITY 0 and IMAGE QUALITY FINE+RAW. No app says whether a write keeps the slot's ISO AUTO, focus and FINE+RAW. Sending overwrites the slot. Set 1 holds the seven looks your lessons and missions use, and there is no undo. To go back, enter the Set 1 recipe again with Fast entry.",
   "needs": [
    "FUJISTYLE Pro to write to the camera (FAQ: importing over Bluetooth or USB is part of Pro). UK: GBP 2.99 a month, 8.49 a quarter, 9.99 a year, 24.99 lifetime. Browsing is free.",
    "FUJISTYLE 1.6.8 or later (it fixes the camera resetting the White Balance Shift after a USB write).",
@@ -7011,7 +7011,7 @@
   }
  ],
  "load": {
-  "gate": "Only after the one-slot test passes.",
+  "gate": "Only after the one-slot test passes. The test: send one slot, then look in EDIT/CHECK for CLARITY 0 and IMAGE QUALITY FINE+RAW. Sending overwrites the slot. Set 1 holds the seven looks your lessons and missions use, and there is no undo. To go back, enter the Set 1 recipe again with Fast entry.",
   "fujistyle_title": "With FUJISTYLE (phone)",
   "camera_title": "By hand on the camera",
   "camera_steps": [
@@ -7040,7 +7040,7 @@
    ],
    "name_hint": "On the same screen as SAVE THE CHANGES. Type the name, select SET.",
    "tip": "Tip: start from the slot whose look is closest.",
-   "replaces": "This replaces the look in that slot.",
+   "replaces": "This overwrites {slot}, one of the seven looks your lessons and missions use. There is no undo. To go back, choose {slot} here again, pick {title} and enter the lines.",
    "now_set1": "from Set 1, the looks on the camera now",
    "now_set": "from {set}, sent with FUJISTYLE",
    "now_saved": "saved here by you",
@@ -7062,7 +7062,8 @@
    "same": "This recipe is already in {slot}. Nothing to change.",
    "saved_btn": "I saved it: {slot} now holds {title}",
    "base_label": "On the camera now",
-   "warn": "The app only knows what you tell it here. After sending a set with FUJISTYLE, choose that set under On the camera now."
+   "warn": "The app only knows what you tell it here. After sending a set with FUJISTYLE, choose that set under On the camera now.",
+   "replaces_other": "This overwrites {slot}. There is no undo."
   }
  },
  "samples": {
