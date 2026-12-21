@@ -511,7 +511,7 @@
     });
     const groups = files.map((f, i) => ({ replaces: (idx.files[i] || {}).replaces || [], chapters: (f.chapters || []).map((ch) => {
       const ls = (ch.lessons || []).map((l) => ({ id: l.id, title: l.title, level: l.level, minutes: l.minutes, raw: l, chapter: ch.title }));
-      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls };
+      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls, step: Number(ch.step) || 0 };
     }), done: false }));
     const out = [];
     const emit = (g) => { // a file that replaces nothing follows the file listed before it
@@ -526,6 +526,7 @@
       if (g) emit(g);
     });
     groups.forEach(emit);
+    if (out.some((c) => c.step)) out.sort((x, y) => (x.step || 1e3) - (y.step || 1e3)); // chapter "step": one learning path across the lesson files
     const order = [], byId = {};
     out.forEach((c) => c.lessons.forEach((l) => { if (!byId[l.id]) { l.chapterTitle = c.title; byId[l.id] = l; order.push(l); } }));
     legacy.forEach((c) => c.lessons.forEach((l) => { if (!byId[l.id]) { l.chapterTitle = c.title; byId[l.id] = l; } })); // hidden from the hub, still reachable by link

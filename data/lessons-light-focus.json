@@ -50,7 +50,7 @@
      "level": 1,
      "minutes": 2,
      "letter": "I",
-     "idea": "Standing 1/125. Walking 1/250. Fast 1/500.",
+     "idea": "People standing: 1/125. Walking: 1/250. Fast: 1/500.",
      "body": [
       "Shutter speed is how long light comes in. 1/250 is a 250th of a second. While the shutter is open, a walker keeps walking.",
       "Pick a speed in the drawing. It shows how far a walker (1.4 m a second) and a scooter (8 m a second, about 29 km/h) move during one photo, with you 3 m away.",
@@ -82,7 +82,7 @@
     },
     {
      "id": "lf-iso-fall",
-     "title": "What the camera does as the light falls",
+     "title": "As the light falls: shutter first, then ISO",
      "level": 1,
      "minutes": 2,
      "letter": "I",
@@ -151,17 +151,18 @@
      ],
      "manual_page": 37
     }
-   ]
+   ],
+   "step": 4
   },
   {
    "id": "lf-exposure",
-   "title": "Exposure: the dial and the warnings",
+   "title": "Brightness: the exposure dial and its warnings",
    "level": 1,
    "intro": "The camera guesses the brightness. You correct the guess with one dial, and the screen tells you when you went too far.",
    "lessons": [
     {
      "id": "lf-dial",
-     "title": "Exposure dial: correct the camera's guess",
+     "title": "Exposure dial: brighter or darker than the camera's guess",
      "level": 1,
      "minutes": 2,
      "letter": "E",
@@ -200,11 +201,11 @@
     },
     {
      "id": "lf-histogram",
-     "title": "Two warnings: the hill and the blinking",
+     "title": "Too bright? The blinking warning and the histogram",
      "level": 2,
      "minutes": 3,
      "letter": "E",
-     "idea": "Something important blinks? One click to minus.",
+     "idea": "Something important blinks? Turn the exposure dial one click to minus.",
      "body": [
       "The histogram is a hill. Black is on the left, white on the right. A hill pressed against the right edge means bright parts are lost.",
       "The highlight alert is quicker: lost areas blink. It needs LIVE VIEW HIGHLIGHT ALERT ticked in SET UP > SCREEN SETTING > DISP. CUSTOM SETTING.",
@@ -231,7 +232,8 @@
      ],
      "manual_page": 27
     }
-   ]
+   ],
+   "step": 5
   },
   {
    "id": "lf-focus",
@@ -273,6 +275,10 @@
       {
        "q": "On M, which button focuses?",
        "a": "AEL/AFL."
+      },
+      {
+       "q": "Which mode follows a moving person?",
+       "a": "C, while you hold the half-press."
       }
      ],
      "source": [
@@ -306,7 +312,7 @@
       }
      },
      "success": "The widget shows the blue bar from 1.6 m to 20.7 m. On the camera the white line sits on 3 and the blue bar is long.",
-     "mistake": "The camera slept or was switched off. Press AEL/AFL again and check the ISO mode.",
+     "mistake": "Pressing AEL/AFL before every photo. Set 3 m once and just shoot. After the camera sleeps or is switched off, press it again and check the ISO mode.",
      "check": [
       {
        "q": "f/2 at 3 m: sharp from where to where?",
@@ -448,7 +454,8 @@
       "Marrakesh"
      ]
     }
-   ]
+   ],
+   "step": 6
   },
   {
    "id": "lf-expert",
@@ -499,7 +506,7 @@
      "letter": "A",
      "idea": "Sun and f/2? Turn the ND filter on: about 1/16000 becomes about 1/1000.",
      "body": [
-      "Want a soft background in the sun? Use f/2 with the ND filter on. It works like sunglasses for the lens and takes away 4 stops.",
+      "Want a soft background in the sun? Use f/2 with the ND filter on. It works like sunglasses for the lens and takes away 4 stops: 16 times less light.",
       "The metal shutter reaches 1/2000 at f/2 and 1/4000 from f/4.5. Faster than that, the camera switches to the electronic shutter. It is silent, but fast things can lean, some lamps make stripes and the flash does not fire.",
       "Turn the viewfinder selector and hold it until the ND sign appears. Indoors, switch it off the same way. Check this on your camera: the turn and hold is not confirmed yet."
      ],
@@ -526,6 +533,10 @@
      ],
      "places": [
       "Essaouira"
+     ],
+     "see_also": [
+      "set-shutter-types",
+      "cam-six"
      ]
     },
     {
@@ -598,7 +609,8 @@
       "Marrakesh"
      ]
     }
-   ]
+   ],
+   "step": 17
   }
  ]
 }

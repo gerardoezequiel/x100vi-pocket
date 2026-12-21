@@ -4,59 +4,10 @@
  "chapters": [
   {
    "id": "set-light",
-   "title": "What the light settings do",
-   "level": 1,
-   "intro": "Four settings decide how bright, how clean and how sharp the picture is. Move each one and watch the picture respond.",
+   "title": "Behind the settings: range, shutter and focus frames",
+   "level": 2,
+   "intro": "Three settings that work in the background. Move each one in the drawing and watch the picture respond.",
    "lessons": [
-    {
-     "id": "set-iso-modes",
-     "title": "AUTO1, AUTO2, AUTO3: what the camera does as the light falls",
-     "level": 1,
-     "minutes": 3,
-     "letter": "I",
-     "idea": "As light falls, the shutter slows to its aim, then ISO climbs, then the shutter slows more.",
-     "body": [
-      "The three modes differ only in the slowest shutter speed they aim for: AUTO1 1/250, AUTO2 1/125, AUTO3 1/500. All three start at ISO 125 and stop at 12800.",
-      "The graph shows both lines for all three modes. Slide the light down. First the shutter line climbs to the mode's aim. Then it stays flat while the ISO line climbs. Only at ISO 12800 does the shutter line rise again.",
-      "The lowest ISO can be higher than 125. Dynamic range sets it: 250 with DR200 and 500 with DR400. All your looks use one of these. See the next lesson, and for who is moving see 'Which ISO mode? Ask who is moving'."
-     ],
-     "do": {
-      "type": "widget",
-      "widget": "setIso",
-      "script": "widgets/settings/iso.js",
-      "css": "widgets/settings/settings.css",
-      "options": {
-       "mode": "AUTO1",
-       "dr": "DR400"
-      }
-     },
-     "success": "At the darkest end the ISO line is flat at 12800 and the shutter line climbs again. The grain tile has dots and the blur tile shows ghosts.",
-     "mistake": "Thinking AUTO3 is the best in the dark. It aims for 1/500, so ISO climbs sooner and grain comes sooner. In the dark with people moving use AUTO1; with people still use AUTO2.",
-     "check": [
-      {
-       "q": "Which mode keeps the fastest shutter before ISO climbs?",
-       "a": "AUTO3, which aims for 1/500."
-      },
-      {
-       "q": "With DR400, what is the lowest ISO?",
-       "a": "500."
-      }
-     ],
-     "source": [
-      "FACTS 4",
-      "FACTS 12",
-      "manual: Sensitivity (taking_photo__iso)"
-     ],
-     "see_also": [
-      "lf-iso-fall",
-      "lf-iso-pick",
-      "cam-rear-iso",
-      "cam-menu-shoot"
-     ],
-     "places": [
-      "Marrakesh"
-     ]
-    },
     {
      "id": "set-dr",
      "title": "Dynamic range: save the sky, raise the floor",
@@ -94,14 +45,14 @@
       "manual: DYNAMIC RANGE (menu_shooting__image_quality_setting)"
      ],
      "see_also": [
-      "set-iso-modes",
+      "lf-iso-fall",
       "cam-q-light",
       "lf-histogram"
      ]
     },
     {
      "id": "set-shutter-types",
-     "title": "Mechanical or electronic shutter",
+     "title": "Mechanical or electronic shutter: a click or silence",
      "level": 2,
      "minutes": 3,
      "letter": "E",
@@ -143,99 +94,8 @@
      ]
     },
     {
-     "id": "set-nd",
-     "title": "The ND filter: sunglasses for f/2",
-     "level": 2,
-     "minutes": 2,
-     "letter": "E",
-     "idea": "The ND filter cuts four stops, so f/2 works in full sun with the mechanical shutter.",
-     "body": [
-      "The built-in ND filter reduces exposure by 4 stops: 16 times less light. It lets you use a wide aperture, or a slow shutter, in bright light without over-exposing.",
-      "Full sun at f/8 and ISO 250 needs about 1/1000. The same sun at f/2 needs about 1/16000. With ND on, f/2 needs about 1/1000 again.",
-      "At f/2 the background melts into blur. At f/8 it stays sharp. The ND filter is how you keep f/2 by day."
-     ],
-     "do": {
-      "type": "widget",
-      "widget": "setNd",
-      "script": "widgets/settings/nd.js",
-      "css": "widgets/settings/settings.css",
-      "options": {}
-     },
-     "success": "At f/2 with ND off and MECHANICAL ONLY, the photo goes white and the marker slides to too bright. Switch ND on and it returns to right. At f/8 you need no filter.",
-     "mistake": "Leaving ND on when you walk into shade. The picture gets dark. ND is OFF in all your looks; switch it on only when you want it.",
-     "check": [
-      {
-       "q": "How many stops does the ND filter cut?",
-       "a": "Four, which is 16 times less light."
-      }
-     ],
-     "source": [
-      "FACTS 3",
-      "FACTS 6",
-      "FACTS 12",
-      "manual: ND FILTER (menu_shooting__shooting_setting)"
-     ],
-     "see_also": [
-      "lf-sun-nd",
-      "cam-nd"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "set-focus",
-   "title": "What the focus settings do",
-   "level": 1,
-   "intro": "Two switches decide where the camera looks for focus and how long it keeps it.",
-   "lessons": [
-    {
-     "id": "set-focus-scm",
-     "title": "S, C and M: lock, follow or stay",
-     "level": 1,
-     "minutes": 3,
-     "letter": "F",
-     "idea": "S locks, C follows, M stays put. Pick the one that matches who is moving.",
-     "body": [
-      "S (single) locks focus while you half-press. If the person walks, the focus stays behind. C (continuous) keeps adjusting while you half-press, so it follows a person who moves. M (manual) never moves by itself.",
-      "On M your plan is: press AEL/AFL once with your thumb and focus is set. Then just shoot. S is for the dark and C is for one moving person, with face detection on Fn2.",
-      "The photo tile shows what you would get: sharp when the focus line meets the person, soft when it does not."
-     ],
-     "do": {
-      "type": "widget",
-      "widget": "setFocus",
-      "script": "widgets/settings/focus.js",
-      "css": "widgets/settings/settings.css",
-      "options": {
-       "mode": "S"
-      }
-     },
-     "success": "On S, the focus line stays at 5 m while the person walks to 2 m and the photo goes soft. On C, the line follows and stays sharp.",
-     "mistake": "Using S for a person who is walking towards you. Release the button and half-press again, or use C.",
-     "check": [
-      {
-       "q": "Which mode follows a moving person?",
-       "a": "C, while you hold the half-press."
-      },
-      {
-       "q": "On M, what makes the camera focus?",
-       "a": "Press AEL/AFL once."
-      }
-     ],
-     "source": [
-      "FACTS 2",
-      "FACTS 3",
-      "manual: Focus Mode (taking_photo__autofocus)"
-     ],
-     "see_also": [
-      "lf-scm",
-      "lf-zone",
-      "cam-ael",
-      "cam-menu-focus"
-     ]
-    },
-    {
      "id": "set-af-frames",
-     "title": "AF frames and face detection",
+     "title": "Focus frames: small and exact, or big and quick",
      "level": 2,
      "minutes": 3,
      "letter": "F",
@@ -276,62 +136,18 @@
       "lf-crowd"
      ]
     }
-   ]
+   ],
+   "step": 15
   },
   {
    "id": "set-look",
-   "title": "What the look settings do",
-   "level": 1,
-   "intro": "A look is a bundle of settings. See what each part adds, then how the RAW file lets you change your mind.",
+   "title": "Inside a look: tone, grain and RAW",
+   "level": 2,
+   "intro": "A look is a bundle of settings. See what tone and grain add, then how the RAW file lets you change your mind.",
    "lessons": [
     {
-     "id": "set-looks-c1-c7",
-     "title": "The seven looks, C1 to C7",
-     "level": 1,
-     "minutes": 3,
-     "letter": "L",
-     "idea": "A look is a bundle: film, range, tone, colour, grain. Fn1 swaps the whole bundle.",
-     "body": [
-      "Each of your looks stores a film simulation, dynamic range, highlight and shadow tone, colour, white balance, grain, sharpness and Color Chrome. Fn1 picks one and brings all its settings back.",
-      "The photos are real: one RAW file developed in the camera with each look. Drag the line to compare. Tap a row to read what that setting does.",
-      "Use C1, C2 and C4 for most photos (opinion). C3, C5, C6 and C7 when the light suits them."
-     ],
-     "do": {
-      "type": "widget",
-      "widget": "setLook",
-      "script": "widgets/settings/look.js",
-      "css": "widgets/settings/settings.css",
-      "options": {
-       "look": "C1"
-      }
-     },
-     "success": "The line moves between the chosen look and C1 (or C4 if you chose C1). C4 and C7 are black and white. C3 is warm and C5 is cool.",
-     "mistake": "Changing one value by hand and forgetting. Pick the look again with Fn1 to bring back everything.",
-     "check": [
-      {
-       "q": "What does Fn1 change?",
-       "a": "The whole look: film, range, tone, colour, grain and more."
-      },
-      {
-       "q": "Which looks are black and white?",
-       "a": "C4 and C7."
-      }
-     ],
-     "source": [
-      "FACTS 5",
-      "FACTS 3",
-      "manual: FILM SIMULATION (menu_shooting__image_quality_setting)"
-     ],
-     "see_also": [
-      "cam-fn1",
-      "cam-q-look",
-      "set-tone",
-      "set-grain-chrome"
-     ]
-    },
-    {
      "id": "set-tone",
-     "title": "Highlight tone and shadow tone",
+     "title": "Highlight and shadow tone: soften the sun, open the shade",
      "level": 2,
      "minutes": 3,
      "letter": "L",
@@ -413,7 +229,7 @@
     },
     {
      "id": "set-raw",
-     "title": "FINE+RAW and converting in the camera",
+     "title": "Change your mind later: RAW conversion in the camera",
      "level": 3,
      "minutes": 3,
      "idea": "FINE+RAW keeps a finished JPEG and a RAW. The RAW can become a new JPEG later.",
@@ -451,7 +267,8 @@
       "set-dr"
      ]
     }
-   ]
+   ],
+   "step": 16
   }
  ]
 }

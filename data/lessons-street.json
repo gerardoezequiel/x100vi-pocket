@@ -6,18 +6,17 @@
    "id": "st-start",
    "title": "Street: your first hour",
    "level": 1,
-   "intro": "Set the camera once, then learn to choose a stage, a clean background and the right light.",
+   "intro": "Your first street lessons: where to stand, what to wait for, and how to read the light.",
    "lessons": [
     {
      "id": "st-first-hour",
      "title": "Your first hour: one setting, one street",
      "level": 1,
      "minutes": 2,
-     "idea": "Close beats sharp: fill half the frame with the person.",
+     "idea": "Close beats sharp: let the person fill at least half the frame.",
      "body": [
-      "Put the first hour in order, then tick each step as you do it, in this order.",
-      "Set A LIFE once. Spend the hour looking, not fiddling. Stand close.",
-      "Try it: One hour, one street. Photograph from 2 to 5 m. You pass when: Ten photos with a sharp person, from 2 to 5 m."
+      "Set your five letters once, then spend the hour looking, not fiddling. Stand close.",
+      "Try it: one hour, one street, people 2 to 5 m away. You pass when: ten photos with a sharp person."
      ],
      "figure": "widgets/street/img/con-approach.svg",
      "figure_alt": "Drawing: walking up to a person to take a photo.",
@@ -38,34 +37,37 @@
        }
       ]
      },
-     "success": "The four blocks run in time order, and you can say what each minute is for without looking.",
+     "success": "After an hour you have ten photos with a sharp person, and one thing to do better next time.",
      "mistake": "Standing too far away. It is not focus. Walk closer. People should fill at least half the frame height.",
      "check": [
       {
        "q": "What is the usual first-hour mistake?",
-       "a": "Standing too far away"
+       "a": "Standing too far away."
       },
       {
        "q": "Which block comes first?",
-       "a": "Walk without shooting"
+       "a": "Walk without shooting."
       }
      ],
      "source": [
       "pages/10-street.html",
       "FACTS 9"
      ],
-     "manual_page": 64
+     "manual_page": 64,
+     "see_also": [
+      "cam-before-leaving",
+      "lf-zone"
+     ]
     },
     {
      "id": "st-stage",
      "title": "Find the stage, then wait for the actor",
      "level": 1,
      "minutes": 2,
-     "idea": "Choose the stage first. Then wait.",
+     "idea": "Choose the stage first. Then wait for someone to walk into it.",
      "body": [
-      "Put the three moves in order, then tick each step as you do it, in this order.",
       "A stage is a patch of sun, a coloured wall, a doorway or some steps. Pick it first, then wait for a person to walk in.",
-      "Try it: Wait at one stage, such as a doorway or a sunlit lane, for ten minutes. You pass when: Three people in ten minutes (eye drill g)."
+      "Try it: wait at one stage, such as a doorway or a sunlit lane, for ten minutes. You pass when: three people in ten minutes."
      ],
      "figure": "widgets/street/img/con-comp-01.svg",
      "figure_alt": "Drawing: a person standing in a marked spot in front of a chosen background.",
@@ -73,13 +75,13 @@
       "type": "steps",
       "steps": [
        {
-        "text": "Choose the background."
+        "text": "Choose the stage: a patch of sun, a coloured wall, a doorway or some steps."
        },
        {
         "text": "Decide where the person should be."
        },
        {
-        "text": "Wait."
+        "text": "Wait, and press when they are mid-step."
        }
       ]
      },
@@ -88,11 +90,11 @@
      "check": [
       {
        "q": "What comes first, the stage or the person?",
-       "a": "The stage"
+       "a": "The stage."
       },
       {
        "q": "When do you press?",
-       "a": "When the person is mid-step"
+       "a": "When the person is mid-step."
       }
      ],
      "source": [
@@ -106,34 +108,34 @@
      "title": "One step to the side cleans the background",
      "level": 1,
      "minutes": 2,
-     "idea": "Look behind the head first.",
+     "idea": "Look behind the head before you press.",
      "body": [
       "At f/8 the background is sharp too, so poles, bins and cars show. Step aside or bend your knees.",
-      "Try it: Eye round the four edges before you press. You pass when: Five clean frames (eye drill c)."
+      "Try it: before you press, run your eye round the four edges. You pass when: five clean frames."
      ],
      "figure": "widgets/street/img/con-comp-09.svg",
      "figure_alt": "Drawing: a person with a pole growing from the head, and the same person after one step to the side.",
      "do": {
       "type": "quiz",
-      "q": "A pole seems to grow out of the person's head. What ruins this photo?",
+      "q": "A pole grows out of the person's head. What do you do?",
       "choices": [
-       "The plain wall one step to the side",
-       "The light on the face",
-       "The pole behind the head"
+       "Take one step to the side",
+       "Turn the exposure dial to minus",
+       "Press Fn1 and pick C4"
       ],
-      "answer": 2,
-      "why": "Move one step to the side so the pole leaves the head and the plain wall is behind the person."
+      "answer": 0,
+      "why": "At f/8 the background is sharp too. One step to the side moves the pole away from the head."
      },
      "success": "No pole, bin or car touches the head. The four edges are clean.",
      "mistake": "A pole grows out of a head. One more step to the side. Or come closer at f/4 so the background softens.",
      "check": [
       {
        "q": "Why does the pole show at f/8?",
-       "a": "The background is sharp too"
+       "a": "The background is sharp too."
       },
       {
-       "q": "Pole still in a head. What now?",
-       "a": "One more step"
+       "q": "The pole is still in the head. What now?",
+       "a": "One more step to the side."
       }
      ],
      "source": [
@@ -143,40 +145,77 @@
      "manual_page": 66
     },
     {
+     "id": "st-tt-light-first",
+     "title": "Where is the sun? Flat, shape or outline",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Sun behind you: flat. Beside you: shape. In front of you: outline.",
+     "body": [
+      "Look for light before you look for people. Sun behind you is flat, beside gives shape, in front gives outline.",
+      "Try it: name the sun direction for five places. You pass when: five of five named."
+     ],
+     "do": {
+      "type": "quiz",
+      "q": "Sun in front of you gives what?",
+      "choices": [
+       "Outline",
+       "Flat light",
+       "Shape"
+      ],
+      "answer": 0,
+      "why": "Sun in front gives outline: the person becomes a shape against the light."
+     },
+     "success": "You can name where the sun is and what it gives, for five places.",
+     "mistake": "Looking for people first. Find the light, then wait for people to walk into it.",
+     "check": [
+      {
+       "q": "Long shadows come when?",
+       "a": "Early and late."
+      },
+      {
+       "q": "Softest portrait light?",
+       "a": "Open shade by a sunny street."
+      }
+     ],
+     "source": [
+      "pages/12c-cheatsheets.html"
+     ]
+    },
+    {
      "id": "st-light-patch",
      "title": "Photograph the light, not the thing",
      "level": 1,
      "minutes": 2,
      "letter": "E",
-     "idea": "Photograph the light. Face too bright? Dial minus.",
+     "idea": "Photograph the light. If the lit face blinks, turn the dial to minus.",
      "body": [
       "Light picks the subject for you. A plain wall with a shadow on it is already a photo.",
-      "Try it: Five frames of a light patch. You pass when: Three with a clean lit face."
+      "Try it: five frames of a light patch. You pass when: three with a clean lit face."
      ],
      "photo": "ph-shadow",
      "figure": "widgets/street/img/con-comp-02.svg",
      "figure_alt": "Drawing: a face with a bright patch of sun, and the exposure dial turned down.",
      "do": {
       "type": "quiz",
-      "q": "The lit face blinks white. Turn the dial.",
+      "q": "Which is the better stage to wait at?",
       "choices": [
-       "Turn it down: -1/3, then -2/3",
-       "Turn it up: +1",
-       "Leave it at 0 and take another photo"
+       "A patch of sun on a wall, with shadow around it",
+       "A wall in even shade",
+       "A busy street in flat, cloudy light"
       ],
       "answer": 0,
-      "why": "A blinking face means the bright part is too bright, so turn the dial down. FACTS 9: strong sun, dial 0 to start."
+      "why": "Light picks the subject for you. A patch of sun with shadow around it is already a photo: wait for someone to step into it."
      },
      "success": "The lit part is not white, and no part of the face blinks.",
      "mistake": "The lit face blinks white. Turn the exposure dial to -1/3, then -2/3.",
      "check": [
       {
        "q": "The lit face blinks white. First move?",
-       "a": "Dial -1/3"
+       "a": "Turn the dial to -1/3, then -2/3."
       },
       {
        "q": "What is the subject?",
-       "a": "The light"
+       "a": "The light."
       }
      ],
      "source": [
@@ -185,24 +224,185 @@
      ],
      "manual_page": 67
     }
-   ]
+   ],
+   "step": 3
   },
   {
    "id": "st-shapes",
    "title": "Street: shapes and moments",
    "level": 1,
-   "intro": "Seven ways to make a frame hold together, from silhouettes to a raised hand.",
+   "intro": "Seven ways to make a frame hold together, from layers and arches to a raised hand.",
    "lessons": [
+    {
+     "id": "st-layers",
+     "title": "Layers: near, middle and far, all sharp",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Near, middle and far. At f/8 all three can be sharp.",
+     "body": [
+      "Three separate shapes give depth. At f/8 and 3 m, about 1.6 m to 18 m or more is sharp.",
+      "Try it: five frames with three layers. You pass when: three with all layers sharp."
+     ],
+     "photo": "ph-layers",
+     "figure": "widgets/street/img/con-comp-05.svg",
+     "figure_alt": "Drawing: a near, a middle and a far layer in one street scene.",
+     "do": {
+      "type": "reveal",
+      "prompt": "Look at the drawing. Say the three layers in order, from the nearest to the farthest, then tap.",
+      "answer": "Near, middle, far. Why the near one can fail: closer than 1.6 m goes soft."
+     },
+     "success": "Near, middle and far are all sharp, and none touches another.",
+     "mistake": "The near layer is closer than 1.6 m, so it goes soft. Step back first, then shoot.",
+     "check": [
+      {
+       "q": "Why f/8 for layers?",
+       "a": "Near and far are both sharp."
+      },
+      {
+       "q": "The near shape is at 1 m. What now?",
+       "a": "Step back."
+      }
+     ],
+     "source": [
+      "pages/10-street.html",
+      "FACTS 9"
+     ],
+     "manual_page": 70,
+     "see_also": [
+      "lf-zone"
+     ]
+    },
+    {
+     "id": "st-frame",
+     "title": "A door or an arch is a ready-made frame",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Put the person inside a door or an arch, then wait.",
+     "body": [
+      "A frame inside the frame tells the eye where to look.",
+      "Try it: ten frames at doors and arches. You pass when: three with the person inside the arch."
+     ],
+     "photo": "ph-frame",
+     "figure": "widgets/street/img/con-comp-04.svg",
+     "figure_alt": "Drawing: a person framed inside an arch with four clean edges.",
+     "do": {
+      "type": "quiz",
+      "q": "Which frame is right?",
+      "choices": [
+       "Person touching the edge of the arch",
+       "Person hidden behind the arch",
+       "Person inside the arch, four clean edges"
+      ],
+      "answer": 2,
+      "why": "Four clean edges with the person inside: the arch tells the eye where to look."
+     },
+     "success": "The arch has four clean edges and the person sits inside it.",
+     "mistake": "The person touches the edge or hides behind it. Step back, then wait for the next one.",
+     "check": [
+      {
+       "q": "Where should the person be?",
+       "a": "Inside the arch."
+      },
+      {
+       "q": "They touch the edge. Do what?",
+       "a": "Step back and wait."
+      }
+     ],
+     "source": [
+      "pages/10-street.html",
+      "FACTS 9"
+     ],
+     "manual_page": 69
+    },
+    {
+     "id": "st-gesture",
+     "title": "Wait for the hand or the look",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Press a little early: you react more slowly than the camera.",
+     "body": [
+      "A hand at its peak says more than a face. Watch hands pouring tea or counting coins.",
+      "Try it: five frames of hands at work. You pass when: two at the peak.",
+      "A seller at work: ask first."
+     ],
+     "photo": "ph-gesture",
+     "figure": "widgets/street/img/con-comp-10.svg",
+     "figure_alt": "Drawing: a hand caught at the peak of a movement.",
+     "do": {
+      "type": "quiz",
+      "q": "When do you press for a hand?",
+      "choices": [
+       "Only when they look at you",
+       "A little early, before the peak",
+       "After the hand has gone"
+      ],
+      "answer": 1,
+      "why": "You react more slowly than the camera, so press just before the peak."
+     },
+     "success": "The hand is mid-move.",
+     "mistake": "The hand has gone before you press. Press a little early.",
+     "check": [
+      {
+       "q": "Why press early?",
+       "a": "You are slower than the camera."
+      },
+      {
+       "q": "A seller at work. First?",
+       "a": "Ask."
+      }
+     ],
+     "source": [
+      "pages/10-street.html",
+      "FACTS 9"
+     ],
+     "manual_page": 74
+    },
+    {
+     "id": "st-lines",
+     "title": "Lines should end at a person",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Let the lines end on a person.",
+     "body": [
+      "The eye follows any line to its end, so end it on something alive. C4 makes this black and white.",
+      "Try it: ten frames with converging lines. You pass when: three with a person at the meeting point."
+     ],
+     "photo": "ph-lines",
+     "figure": "widgets/street/img/con-comp-06.svg",
+     "figure_alt": "Drawing: lines that meet where a person stands.",
+     "do": {
+      "type": "reveal",
+      "prompt": "Look at the drawing and the photo. Where should a person stand? Say it, then tap.",
+      "answer": "Where the lines meet. The lines lead the eye there."
+     },
+     "success": "Your eye runs along the lines and the person sits where they meet.",
+     "mistake": "The lines end in empty space or a bin. Step until a person fills the end.",
+     "check": [
+      {
+       "q": "Where does the eye go?",
+       "a": "To the end of the line."
+      },
+      {
+       "q": "Which look makes lines black and white?",
+       "a": "C4."
+      }
+     ],
+     "source": [
+      "pages/10-street.html",
+      "FACTS 9"
+     ],
+     "manual_page": 71
+    },
     {
      "id": "st-silhouette",
      "title": "Silhouette: let the person go black",
      "level": 2,
      "minutes": 2,
      "letter": "E",
-     "idea": "Bright behind, dial down, legs apart.",
+     "idea": "Bright sky behind, dial down to -1 or lower, arms and legs apart.",
      "body": [
       "The camera reads the bright sky, so a lower dial keeps the sky's colour and the person falls to black. On a plain day E is 0; for a silhouette you turn it down to -1 or lower.",
-      "Try it: Five frames against a window or bright sky. You pass when: Two clean outlines."
+      "Try it: five frames against a window or bright sky. You pass when: two clean outlines."
      ],
      "photo": "ph-silhouette-alt",
      "figure": "widgets/street/img/con-comp-03.svg",
@@ -227,7 +427,7 @@
       },
       {
        "q": "Person grey. What now?",
-       "a": "Lower the dial"
+       "a": "Lower the dial."
       }
      ],
      "source": [
@@ -240,152 +440,39 @@
      ]
     },
     {
-     "id": "st-frame",
-     "title": "A door or an arch is a ready-made frame",
-     "level": 1,
-     "minutes": 2,
-     "idea": "A frame inside the frame. Then wait.",
-     "body": [
-      "A frame inside the frame tells the eye where to look.",
-      "Try it: Ten frames at doors and arches. You pass when: Three with the person inside the arch."
-     ],
-     "photo": "ph-frame",
-     "figure": "widgets/street/img/con-comp-04.svg",
-     "figure_alt": "Drawing: a person framed inside an arch with four clean edges.",
-     "do": {
-      "type": "quiz",
-      "q": "Which frame is right?",
-      "choices": [
-       "Person touching the edge of the arch",
-       "Person hidden behind the arch",
-       "Person inside the arch, four clean edges"
-      ],
-      "answer": 2,
-      "why": "Yes. The arch has four clean edges and the person sits inside it."
-     },
-     "success": "The arch has four clean edges and the person sits inside it.",
-     "mistake": "The person touches the edge or hides behind it. Step back, then wait for the next one.",
-     "check": [
-      {
-       "q": "Where should the person be?",
-       "a": "Inside the arch"
-      },
-      {
-       "q": "They touch the edge. Do what?",
-       "a": "Step back and wait"
-      }
-     ],
-     "source": [
-      "pages/10-street.html",
-      "FACTS 9"
-     ],
-     "manual_page": 69
-    },
-    {
-     "id": "st-layers",
-     "title": "Layers: near, middle and far, all sharp",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Near, middle, far. f/8 keeps all sharp.",
-     "body": [
-      "Three separate shapes give depth. At f/8 and 3 m, about 1.6 m to 18 m or more is sharp.",
-      "Try it: Five frames with three layers. You pass when: Three with all layers sharp."
-     ],
-     "photo": "ph-layers",
-     "figure": "widgets/street/img/con-comp-05.svg",
-     "figure_alt": "Drawing: a near, a middle and a far layer in one street scene.",
-     "do": {
-      "type": "reveal",
-      "prompt": "Look at the drawing. Say the three layers in order, from the nearest to the farthest, then tap.",
-      "answer": "Near, middle, far. Why the near one can fail: closer than 1.6 m goes soft."
-     },
-     "success": "Near, middle and far are all sharp, and none touches another.",
-     "mistake": "The near layer is closer than 1.6 m, so it goes soft. Step back first, then shoot.",
-     "check": [
-      {
-       "q": "Why f/8 for layers?",
-       "a": "Near and far are both sharp"
-      },
-      {
-       "q": "The near shape is at 1 m. What now?",
-       "a": "Step back"
-      }
-     ],
-     "source": [
-      "pages/10-street.html",
-      "FACTS 9"
-     ],
-     "manual_page": 70
-    },
-    {
-     "id": "st-lines",
-     "title": "Lines should end at a person",
-     "level": 1,
-     "minutes": 2,
-     "idea": "End the lines on a person.",
-     "body": [
-      "The eye follows any line to its end, so end it on something alive. C4 makes this black and white.",
-      "Try it: Ten frames with converging lines. You pass when: Three with a person at the meeting point."
-     ],
-     "photo": "ph-lines",
-     "figure": "widgets/street/img/con-comp-06.svg",
-     "figure_alt": "Drawing: lines that meet where a person stands.",
-     "do": {
-      "type": "reveal",
-      "prompt": "Look at the drawing and the photo. Where should a person stand? Say it, then tap.",
-      "answer": "Where the lines meet. The lines lead the eye there."
-     },
-     "success": "Your eye runs along the lines and the person sits where they meet.",
-     "mistake": "The lines end in empty space or a bin. Step until a person fills the end.",
-     "check": [
-      {
-       "q": "Where does the eye go?",
-       "a": "To the end of the line"
-      },
-      {
-       "q": "Which look makes lines black and white?",
-       "a": "C4"
-      }
-     ],
-     "source": [
-      "pages/10-street.html",
-      "FACTS 9"
-     ],
-     "manual_page": 71
-    },
-    {
      "id": "st-reflection",
      "title": "Reflections: two worlds in one photo",
      "level": 1,
      "minutes": 2,
-     "idea": "Low camera, two worlds.",
+     "idea": "Hold the camera low to show more of the reflection.",
      "body": [
       "A reflection adds a second scene, and a low camera shows more of it.",
-      "Try it: Five frames of puddles or windows. You pass when: Two with a person and a reflection."
+      "Try it: five frames of puddles or windows. You pass when: two with a person and a reflection."
      ],
      "photo": "ph-reflection",
      "figure": "widgets/street/img/con-comp-07.svg",
      "figure_alt": "Drawing: a scene and its reflection in a puddle.",
      "do": {
       "type": "quiz",
-      "q": "At f/8 with focus at 3 m, is a reflection in a puddle or window usually inside the sharp zone?",
+      "q": "Where do you hold the camera for a reflection in a puddle?",
       "choices": [
-       "True",
-       "False"
+       "Low, close to the puddle",
+       "At eye level, as usual",
+       "High, above your head"
       ],
       "answer": 0,
-      "why": "The page's rule of thumb is yes: at f/8 with focus at 3 m the zone runs from 1.6 m to 18 m or more (FACTS 10). A reflection of something far away may sit past that, so check it on the screen."
+      "why": "A low camera shows more of the second world in the puddle."
      },
      "success": "The person and their reflection are both on the screen and sharp.",
      "mistake": "Your own shadow or reflection sneaks in. Step aside and look at the four edges again.",
      "check": [
       {
-       "q": "Where do you hold the camera?",
-       "a": "Low"
+       "q": "At f/8 focused at 3 m, is the reflection sharp?",
+       "a": "Usually: the zone runs from about 1.6 m to 18 m or more. Check a far reflection on the screen."
       },
       {
        "q": "Your shadow is in the frame. Fix?",
-       "a": "Step aside"
+       "a": "Step aside."
       }
      ],
      "source": [
@@ -405,7 +492,7 @@
      "idea": "One thing is a record. Two things ask a question.",
      "body": [
       "A photo of one thing is a record. A photo of two things asks a question. When you see the first, look for its partner.",
-      "Try it: Three pairs in one day. You pass when: Both things sharp (bingo square 18)."
+      "Try it: three pairs in one day. You pass when: both things are sharp."
      ],
      "figure": "widgets/street/img/con-comp-08.svg",
      "figure_alt": "Drawing: two different things side by side.",
@@ -415,131 +502,47 @@
       "choices": [
        "A blue door next to an orange sack",
        "One blue door",
-       "A wall"
+       "A plain wall"
       ],
       "answer": 0,
-      "why": "Yes: two things, one question."
+      "why": "Two things side by side make the viewer ask why."
      },
      "success": "Both things are in the frame and sharp.",
      "mistake": "Stopping at the first thing. Look around for its partner and pick the angle that holds both.",
      "check": [
       {
        "q": "What is a photo of one thing?",
-       "a": "A record"
+       "a": "A record."
       },
       {
        "q": "What do you look for after the first thing?",
-       "a": "Its partner"
+       "a": "Its partner."
       }
      ],
      "source": [
       "pages/10-street.html"
      ],
      "manual_page": 73
-    },
-    {
-     "id": "st-gesture",
-     "title": "Wait for the hand or the look",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Press a little early.",
-     "body": [
-      "A hand at its peak says more than a face. Watch hands pouring tea or counting coins.",
-      "Try it: Five frames of hands at work. You pass when: Two at the peak.",
-      "A seller at work: ask first."
-     ],
-     "photo": "ph-gesture",
-     "figure": "widgets/street/img/con-comp-10.svg",
-     "figure_alt": "Drawing: a hand caught at the peak of a movement.",
-     "do": {
-      "type": "quiz",
-      "q": "When do you press for a hand?",
-      "choices": [
-       "Only when they look at you",
-       "A little early, before the peak",
-       "After the hand has gone"
-      ],
-      "answer": 1,
-      "why": "Yes. You react more slowly than the camera."
-     },
-     "success": "The hand is mid-move.",
-     "mistake": "The hand has gone before you press. Press a little early.",
-     "check": [
-      {
-       "q": "Why press early?",
-       "a": "You are slower than the camera"
-      },
-      {
-       "q": "A seller at work. First?",
-       "a": "Ask"
-      }
-     ],
-     "source": [
-      "pages/10-street.html",
-      "FACTS 9"
-     ],
-     "manual_page": 74
     }
-   ]
+   ],
+   "step": 8
   },
   {
    "id": "st-people",
-   "title": "People and asking",
+   "title": "People: ask, show, accept a no",
    "level": 1,
-   "intro": "How to ask, what to say, and what to do when the answer is no.",
+   "intro": "How to ask, what to do after a yes, and what to do when someone minds.",
    "lessons": [
     {
-     "id": "st-discreet",
-     "title": "Be calm and open, not hidden",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Be open. Delete in front of them and say sorry.",
-     "body": [
-      "Someone minds. Put the steps in order, then tick each step as you do it, in this order.",
-      "Lift the camera once and keep it up. If someone sees you: smile, nod, show the photo.",
-      "Try it: Lift the camera once and keep it up for ten minutes. You pass when: Nobody objected, or you deleted in front of them."
-     ],
-     "do": {
-      "type": "steps",
-      "steps": [
-       {
-        "text": "Smile, nod, show the photo."
-       },
-       {
-        "text": "If they still mind: delete it in front of them."
-       },
-       {
-        "text": "Say sorry."
-       }
-      ]
-     },
-     "success": "They relax or they walk on. You have lost nothing.",
-     "mistake": "Hiding the camera or shooting sneakily. Stay open. Quiet place: SOUND & FLASH to OFF and SHUTTER TYPE to ELECTRONIC. Silent does not mean allowed. Put both back after: SHUTTER TYPE MECHANICAL + ELECTRONIC, SOUND & FLASH ON. Electronic can bend fast movement.",
-     "check": [
-      {
-       "q": "Someone minds. What do you do?",
-       "a": "Delete it in front of them and say sorry"
-      },
-      {
-       "q": "Does silent mean allowed?",
-       "a": "No"
-      }
-     ],
-     "source": [
-      "pages/10-street.html"
-     ],
-     "manual_page": 75
-    },
-    {
      "id": "st-pe-phrases",
-     "title": "Asking: phrases and consent",
+     "title": "Ask first: phrases and consent",
      "level": 1,
      "minutes": 3,
-     "idea": "Ask first, in Darija or French. A no is final.",
+     "idea": "Greet, then ask, in Darija or French. A no is final.",
      "body": [
       "Greet or buy first, then ask. Learn the sound of each phrase, then check it with a local. Consent before portraits. Children are never the subject. A no is a full answer: accept it.",
       "The Darija lines are from the manual. The French lines are ours: check them with a local.",
-      "Try it: Ask three people today, then show each the photo. You pass when: One yes of three."
+      "Try it: ask three people today, then show each the photo. You pass when: one yes of three."
      ],
      "do": {
       "type": "widget",
@@ -597,7 +600,7 @@
      "check": [
       {
        "q": "Who is never the subject?",
-       "a": "Children"
+       "a": "Children."
       },
       {
        "q": "They say no. What next?",
@@ -615,120 +618,32 @@
      "manual_page": 76
     },
     {
-     "id": "st-pe-delete",
-     "title": "Delete in front of them: the four buttons",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Play, drive, frame, OK.",
-     "body": [
-      "Put the delete steps in order, then tick each step as you do it, in this order.",
-      "If someone minds, delete the photo while they watch. There is no confirmation, so know the four presses.",
-      "Try it: At home, take a test photo and delete it with your eyes shut. You pass when: Four presses, no looking, twice."
-     ],
-     "do": {
-      "type": "steps",
-      "steps": [
-       {
-        "text": "PLAY"
-       },
-       {
-        "text": "DRIVE/DELETE"
-       },
-       {
-        "text": "FRAME"
-       },
-       {
-        "text": "MENU/OK"
-       }
-      ]
-     },
-     "success": "The photo goes at once. Check both files went if you shoot two files.",
-     "mistake": "Hunting through menus while they wait. Learn the four presses before you need them.",
-     "check": [
-      {
-       "q": "Is there a confirmation when you delete?",
-       "a": "No. It goes at once."
-      },
-      {
-       "q": "Quiet place: which two settings?",
-       "a": "SOUND & FLASH to OFF; SHUTTER TYPE to ELECTRONIC."
-      }
-     ],
-     "source": [
-      "pages/10-street.html",
-      "pages/12c-cheatsheets.html"
-     ]
-    },
-    {
-     "id": "st-pe-performers",
-     "title": "Performers and money: agree first",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Agree first. Refuse henna and animals.",
-     "body": [
-      "On Jemaa el-Fnaa, performers expect money. Agree before you shoot, or lower the camera.",
-      "Try it: Before one performer photo, agree the price with a nod and a number. You pass when: One agreed shot, no argument."
-     ],
-     "photo": "ph-jemaa-night",
-     "do": {
-      "type": "quiz",
-      "q": "You may photograph a performer first and settle the money later.",
-      "choices": [
-       "True",
-       "False"
-      ],
-      "answer": 1,
-      "why": "A clear yes and a small tip (opinion). No argument afterwards."
-     },
-     "success": "A clear yes and a small tip (opinion). No argument afterwards.",
-     "mistake": "Taking the photo first. Accepting henna or an animal put on you: refuse.",
-     "check": [
-      {
-       "q": "Can you accept an animal put on you?",
-       "a": "No. Refuse it."
-      },
-      {
-       "q": "What do you carry in front?",
-       "a": "Phone and wallet zipped, bag in front, wrist strap on."
-      }
-     ],
-     "source": [
-      "pages/11-morocco.html",
-      "pages/12c-cheatsheets.html",
-      "missions.json series 8"
-     ],
-     "places": [
-      "Marrakesh"
-     ]
-    },
-    {
      "id": "st-mo-portraits",
      "title": "Portraits: after the yes",
      "level": 1,
      "minutes": 2,
-     "idea": "Close one, then far one.",
+     "idea": "After a yes: one photo close, then one at 3 m with the place.",
      "body": [
-      "Put the portrait steps in order, then tick each step as you do it, in this order.",
       "Once they say yes, step to about 1.5 m, turn them to the light and keep talking. Then step back to 3 m and let the place tell half the story.",
-      "Try it: Ask three adults. Take one close and one at 3 m each. You pass when: Three yeses; each person saw the photo."
+      "Try it: ask three adults. Take one close and one at 3 m each. You pass when: three yeses; each person saw the photo."
      ],
      "do": {
       "type": "steps",
       "steps": [
        {
-        "text": "Greet and ask; get a yes"
+        "text": "Greet and ask; wait for a yes."
        },
        {
-        "text": "Step to about 1.5 m, turn them to the light"
+        "text": "Step to about 1.5 m and turn them to the light."
        },
        {
-        "text": "Keep talking and take one close"
+        "text": "Keep talking and take one close."
        },
        {
-        "text": "Step back to 3 m and take one with the place"
+        "text": "Step back to 3 m and take one with the place."
        },
        {
-        "text": "Show them the photo"
+        "text": "Show them the photo."
        }
       ]
      },
@@ -752,8 +667,139 @@
      "places": [
       "Marrakesh"
      ]
+    },
+    {
+     "id": "st-discreet",
+     "title": "If someone minds: smile, show, delete",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Stay open. If someone minds, delete the photo in front of them and say sorry.",
+     "body": [
+      "Lift the camera once and keep it up. If someone sees you: smile, nod, show the photo.",
+      "Try it: lift the camera once and keep it up for ten minutes. You pass when: nobody objected, or you deleted in front of them."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Smile, nod, show the photo."
+       },
+       {
+        "text": "If they still mind: delete it in front of them."
+       },
+       {
+        "text": "Say sorry."
+       }
+      ]
+     },
+     "success": "They relax or they walk on. You have lost nothing.",
+     "mistake": "Hiding the camera or shooting sneakily. Stay open. Silent settings are for quiet places, not for hiding: silent does not mean allowed.",
+     "check": [
+      {
+       "q": "Someone minds. What do you do?",
+       "a": "Delete it in front of them and say sorry."
+      },
+      {
+       "q": "Does silent mean allowed?",
+       "a": "No."
+      }
+     ],
+     "source": [
+      "pages/10-street.html"
+     ],
+     "manual_page": 75,
+     "see_also": [
+      "st-pe-delete"
+     ]
+    },
+    {
+     "id": "st-pe-delete",
+     "title": "Delete in four presses",
+     "level": 1,
+     "minutes": 2,
+     "idea": "PLAY, DRIVE/DELETE, FRAME, MENU/OK. Learn the four presses before you need them.",
+     "body": [
+      "If someone minds, delete the photo while they watch. There is no confirmation, so know the four presses.",
+      "Try it: at home, take a test photo and delete it with your eyes shut. You pass when: four presses, no looking, twice."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "PLAY: your last photo shows."
+       },
+       {
+        "text": "DRIVE/DELETE."
+       },
+       {
+        "text": "FRAME."
+       },
+       {
+        "text": "MENU/OK: the photo goes at once."
+       }
+      ]
+     },
+     "success": "The photo goes at once. Check both files went if you shoot two files.",
+     "mistake": "Hunting through menus while they wait. Learn the four presses before you need them.",
+     "check": [
+      {
+       "q": "Is there a confirmation when you delete?",
+       "a": "No. It goes at once."
+      },
+      {
+       "q": "You shoot FINE+RAW. What do you check after deleting?",
+       "a": "That both files went."
+      }
+     ],
+     "source": [
+      "pages/10-street.html",
+      "pages/12c-cheatsheets.html"
+     ]
+    },
+    {
+     "id": "st-pe-performers",
+     "title": "Performers and money: agree first",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Agree the price before you shoot. Refuse henna and animals put on you.",
+     "body": [
+      "On Jemaa el-Fnaa, performers expect money. Agree before you shoot, or lower the camera.",
+      "Try it: before one performer photo, agree the price with a nod and a number. You pass when: one agreed shot, no argument."
+     ],
+     "photo": "ph-jemaa-night",
+     "do": {
+      "type": "quiz",
+      "q": "You may photograph a performer first and settle the money later.",
+      "choices": [
+       "True",
+       "False"
+      ],
+      "answer": 1,
+      "why": "Agree first, then shoot. A clear yes and a small tip (opinion) means no argument afterwards."
+     },
+     "success": "A clear yes and a small tip (opinion). No argument afterwards.",
+     "mistake": "Taking the photo first. Accepting henna or an animal put on you: refuse.",
+     "check": [
+      {
+       "q": "Can you accept an animal put on you?",
+       "a": "No. Refuse it."
+      },
+      {
+       "q": "What do you carry in front?",
+       "a": "Phone and wallet zipped, bag in front, wrist strap on."
+      }
+     ],
+     "source": [
+      "pages/11-morocco.html",
+      "pages/12c-cheatsheets.html",
+      "missions.json series 8"
+     ],
+     "places": [
+      "Marrakesh"
+     ]
     }
-   ]
+   ],
+   "step": 7
   },
   {
    "id": "st-morocco",
@@ -762,246 +808,14 @@
    "intro": "What to expect and what to set in the medina, the souk, the square, the coast and the mountain.",
    "lessons": [
     {
-     "id": "st-mo-medina-sun",
-     "title": "Medina in the sun: stand in shade, wait for light",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Shade you, light them.",
-     "body": [
-      "Hard sun and deep shade fight in a medina lane. Stand in the shade and photograph people as they step into the light.",
-      "Try it: In a lane with sun strips, stand in shade and take five people stepping into light. You pass when: Three of five with a face that does not blink."
-     ],
-     "photo": "ph-medina-sun",
-     "do": {
-      "type": "quiz",
-      "q": "A lit face blinks white on the screen. What do you do first?",
-      "choices": [
-       "Turn the dial to +1",
-       "Switch to f/2",
-       "Walk into the sun",
-       "Turn the exposure dial to -1/3, then -2/3"
-      ],
-      "answer": 3,
-      "why": "Blinking means the lit part is too bright, so turn the dial down: -1/3, then -2/3. Going up makes it worse."
-     },
-     "success": "The lit face stops blinking and the shade stays dark but readable. For softer contrast, press Fn1 and take C1.",
-     "mistake": "Standing in the sun yourself, so the person is in your shadow. Or leaving the dial at minus after you leave the lane.",
-     "check": [
-      {
-       "q": "Where do you stand in a lane of sun and shade?",
-       "a": "In the shade, looking at the sun."
-      },
-      {
-       "q": "A lit face blinks. First dial move?",
-       "a": "-1/3, then -2/3."
-      }
-     ],
-     "source": [
-      "pages/11-morocco.html",
-      "pages/10-street.html",
-      "FACTS 5, 12",
-      "FACTS 9"
-     ],
-     "places": [
-      "Marrakesh"
-     ]
-    },
-    {
-     "id": "st-mo-souk",
-     "title": "Souks: warm, dark and close",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Small frame, on the face.",
-     "body": [
-      "A souk is dark with a few bright lamps. Pick the ISO mode by how people move, and keep the focus frame on the face.",
-      "Try it: In a souk (or a dark shop at home), take five frames with the focus frame small on the face. You pass when: Three of five with a sharp face."
-     ],
-     "do": {
-      "type": "quiz",
-      "q": "People are walking past in a dark souk lane. Which ISO mode?",
-      "choices": [
-       "AUTO1",
-       "AUTO2",
-       "AUTO3",
-       "Leave it on whatever it was"
-      ],
-      "answer": 0,
-      "why": "People walking in the dark: AUTO1 keeps the shutter faster (1/250). AUTO2 (1/125) is for still people."
-     },
-     "success": "The face is sharp and the goods in front of it are not. Warm colours come from C3.",
-     "mistake": "A big focus frame lets the goods in front win, so the pile is sharp and the face is not.",
-     "check": [
-      {
-       "q": "Seller sits still under one lamp. Which mode?",
-       "a": "AUTO2 (1/125, people still)."
-      },
-      {
-       "q": "Very dark: which look is the safer start, and what dial?",
-       "a": "C3 for warm light, dial 0 as in the starting-points row. C1 where very dark."
-      }
-     ],
-     "source": [
-      "pages/11-morocco.html",
-      "pages/12c-cheatsheets.html",
-      "FACTS 4, 5",
-      "FACTS 9"
-     ],
-     "places": [
-      "Marrakesh"
-     ]
-    },
-    {
-     "id": "st-mo-jemaa",
-     "title": "Jemaa el-Fnaa at night: find the lamp first",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Lamp first, face second. Agree before you shoot.",
-     "body": [
-      "Put the night routine in order, then tick each step as you do it, in this order.",
-      "At night the square is a stage lit by lamps. Find the lamp, wait for a face to turn to it, then press.",
-      "Try it: On the square: one lamp, one face, five frames. Wrist strap on, phone and wallet zipped. You pass when: Three frames with the eyes sharp, not the wall."
-     ],
-     "photo": "ph-jemaa-night",
-     "do": {
-      "type": "steps",
-      "steps": [
-       {
-        "text": "Find the lamp"
-       },
-       {
-        "text": "Press the rear dial: AUTO2"
-       },
-       {
-        "text": "Wait until a face turns to the lamp"
-       },
-       {
-        "text": "Press the shutter"
-       },
-       {
-        "text": "Agree with a performer before you shoot"
-       }
-      ]
-     },
-     "success": "Smoke lit from behind, a cook under a bulb, a dark figure against a bright stall. C6 gives a green film effect; with C6 turn the dial to -1/3 or -2/3.",
-     "mistake": "Shooting a performer without agreeing money first. Or taking a henna or animal offer. Refuse both.",
-     "check": [
-      {
-       "q": "Performers expect...",
-       "a": "money; agree before you shoot."
-      },
-      {
-       "q": "With C6 at night, which dial range?",
-       "a": "-1/3 to -2/3."
-      }
-     ],
-     "source": [
-      "pages/11-morocco.html",
-      "pages/12c-cheatsheets.html",
-      "FACTS 9"
-     ],
-     "places": [
-      "Marrakesh"
-     ]
-    },
-    {
-     "id": "st-mo-essaouira",
-     "title": "Essaouira: white walls fool the camera",
-     "level": 1,
-     "minutes": 2,
-     "idea": "White plus.",
-     "body": [
-      "Wind, white walls and blue boats. White walls come out grey unless you add plus on the dial.",
-      "Try it: Three frames of the same white wall at 0, +2/3 and +1. Pick the one that looks white. You pass when: You can say which dial value made it white."
-     ],
-     "photo": "ph-essaouira",
-     "do": {
-      "type": "quiz",
-      "q": "White walls look grey. Where do you start the dial?",
-      "choices": [
-       "0, it is right",
-       "-1",
-       "+2/3, up to +1 if still grey",
-       "-2/3"
-      ],
-      "answer": 2,
-      "why": "White walls fool the meter into grey, so add plus: +2/3, up to +1 (FACTS 9, Coast)."
-     },
-     "success": "The walls look white, the boats stay blue. For stronger colour take C2 with the dial still on plus. If the wall or sea blinks, go one click back.",
-     "mistake": "Leaving the dial at 0 or minus, so white becomes grey. Or taking port workers without asking: the port is a workplace.",
-     "check": [
-      {
-       "q": "Wall blinks after C2 at +1. What now?",
-       "a": "One click back."
-      },
-      {
-       "q": "Why ask first at the port?",
-       "a": "It is a workplace; people are working."
-      }
-     ],
-     "source": [
-      "pages/11-morocco.html",
-      "pages/12c-cheatsheets.html",
-      "FACTS 5, 12",
-      "FACTS 9"
-     ],
-     "places": [
-      "Essaouira"
-     ]
-    },
-    {
-     "id": "st-mo-toubkal",
-     "title": "Toubkal: snow that stays white",
-     "level": 1,
-     "minutes": 2,
-     "idea": "Grey snow? More plus. Blinks? One click back.",
-     "body": [
-      "Snow fools the meter like a white wall. Start at +2/3. Add plus if grey, go back a click if it blinks.",
-      "Try it: On snow or a white wall: shoot at 0 and at +2/3 and compare. You pass when: The +2/3 frame is the whiter one."
-     ],
-     "photo": "ph-toubkal-snow",
-     "do": {
-      "type": "quiz",
-      "q": "Snow looks grey. What do you do?",
-      "choices": [
-       "Minus",
-       "Switch to f/2",
-       "Nothing",
-       "More plus"
-      ],
-      "answer": 3,
-      "why": "Snow fools the meter like a white wall, so add plus."
-     },
-     "success": "Snow looks white and the people are small on a huge slope, which gives the mountain its size. Tracks make lines. For harder contrast take C4 in black and white, dial still at +2/3.",
-     "mistake": "Lagging behind the group for a photo. Or trusting the dial over the blinking: in glare, trust the blinking.",
-     "check": [
-      {
-       "q": "Which look and dial for snow?",
-       "a": "C2 at +2/3."
-      },
-      {
-       "q": "Cold empties the battery. Where is the spare?",
-       "a": "In an inside pocket, kept warm."
-      }
-     ],
-     "source": [
-      "pages/11-morocco.html",
-      "pages/12c-cheatsheets.html",
-      "FACTS 14",
-      "FACTS 9"
-     ],
-     "places": [
-      "Toubkal"
-     ]
-    },
-    {
      "id": "st-mo-not-photograph",
      "title": "What not to photograph",
      "level": 1,
      "minutes": 3,
-     "idea": "Kids, police, palaces. Camera down at prayer.",
+     "idea": "No children as the subject, no police, no palaces. Camera down at prayer.",
      "body": [
       "Some places and people stay out of your frame. Know the list before you fly.",
-      "Try it: Say the six cards aloud once on the flight. You pass when: Six of six."
+      "Try it: say the six cards aloud once on the flight. You pass when: six of six."
      ],
      "do": {
       "type": "widget",
@@ -1056,14 +870,245 @@
      ]
     },
     {
+     "id": "st-mo-medina-sun",
+     "title": "Medina in the sun: stand in shade, wait for light",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Stand in the shade and photograph people as they step into the light.",
+     "body": [
+      "Hard sun and deep shade fight in a medina lane. Stand in the shade and photograph people as they step into the light.",
+      "Try it: in a lane with sun strips, stand in shade and take five people stepping into light. You pass when: three of five with a face that does not blink."
+     ],
+     "photo": "ph-medina-sun",
+     "do": {
+      "type": "quiz",
+      "q": "A lit face blinks white on the screen. What do you do first?",
+      "choices": [
+       "Turn the dial to +1",
+       "Switch to f/2",
+       "Walk into the sun",
+       "Turn the exposure dial to -1/3, then -2/3"
+      ],
+      "answer": 3,
+      "why": "Blinking means the lit part is too bright, so turn the dial down: -1/3, then -2/3. Going up makes it worse."
+     },
+     "success": "The lit face stops blinking and the shade stays dark but readable. For softer contrast, press Fn1 and take C1.",
+     "mistake": "Standing in the sun yourself, so the person is in your shadow. Or leaving the dial at minus after you leave the lane.",
+     "check": [
+      {
+       "q": "Where do you stand in a lane of sun and shade?",
+       "a": "In the shade, looking at the sun."
+      },
+      {
+       "q": "A lit face blinks. First dial move?",
+       "a": "-1/3, then -2/3."
+      }
+     ],
+     "source": [
+      "pages/11-morocco.html",
+      "pages/10-street.html",
+      "FACTS 5, 12",
+      "FACTS 9"
+     ],
+     "places": [
+      "Marrakesh"
+     ]
+    },
+    {
+     "id": "st-mo-souk",
+     "title": "Souks: warm, dark and close",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Make the focus frame small and put it on the face.",
+     "body": [
+      "A souk is dark with a few bright lamps. Pick the ISO mode by how people move, and keep the focus frame on the face.",
+      "Try it: in a souk (or a dark shop at home), take five frames with the focus frame small on the face. You pass when: three of five with a sharp face."
+     ],
+     "do": {
+      "type": "quiz",
+      "q": "People are walking past in a dark souk lane. Which ISO mode?",
+      "choices": [
+       "AUTO1",
+       "AUTO2",
+       "AUTO3",
+       "Leave it on whatever it was"
+      ],
+      "answer": 0,
+      "why": "People walking in the dark: AUTO1 keeps the shutter faster (1/250). AUTO2 (1/125) is for still people."
+     },
+     "success": "The face is sharp and the goods in front of it are not. Warm colours come from C3.",
+     "mistake": "A big focus frame lets the goods in front win, so the pile is sharp and the face is not.",
+     "check": [
+      {
+       "q": "A seller sits still under one lamp. Which mode?",
+       "a": "AUTO2 (1/125, people still)."
+      },
+      {
+       "q": "Dark souk, people still: which look and dial?",
+       "a": "C3 for warm light, dial 0. C1 where it is very dark."
+      }
+     ],
+     "source": [
+      "pages/11-morocco.html",
+      "pages/12c-cheatsheets.html",
+      "FACTS 4, 5",
+      "FACTS 9"
+     ],
+     "places": [
+      "Marrakesh"
+     ]
+    },
+    {
+     "id": "st-mo-jemaa",
+     "title": "Jemaa el-Fnaa at night: find the lamp first",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Lamp first, face second. Agree before you shoot.",
+     "body": [
+      "At night the square is a stage lit by lamps. Find the lamp, wait for a face to turn to it, then press.",
+      "Try it: on the square: one lamp, one face, five frames. Wrist strap on, phone and wallet zipped. You pass when: three frames with the eyes sharp, not the wall."
+     ],
+     "photo": "ph-jemaa-night",
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Find the lamp."
+       },
+       {
+        "text": "Press the rear dial: AUTO2 for people standing still."
+       },
+       {
+        "text": "Wait until a face turns to the lamp."
+       },
+       {
+        "text": "Press the shutter."
+       },
+       {
+        "text": "With a performer, agree before you shoot."
+       }
+      ]
+     },
+     "success": "Smoke lit from behind, a cook under a bulb, a dark figure against a bright stall. C6 gives a green film effect; with C6 turn the dial to -1/3 or -2/3.",
+     "mistake": "Shooting a performer without agreeing money first. Or taking a henna or animal offer. Refuse both.",
+     "check": [
+      {
+       "q": "What do performers expect?",
+       "a": "Money. Agree before you shoot."
+      },
+      {
+       "q": "With C6 at night, which dial range?",
+       "a": "-1/3 to -2/3."
+      }
+     ],
+     "source": [
+      "pages/11-morocco.html",
+      "pages/12c-cheatsheets.html",
+      "FACTS 9"
+     ],
+     "places": [
+      "Marrakesh"
+     ]
+    },
+    {
+     "id": "st-mo-essaouira",
+     "title": "Essaouira: white walls fool the camera",
+     "level": 1,
+     "minutes": 2,
+     "idea": "White walls fool the camera: start the dial at +2/3.",
+     "body": [
+      "Wind, white walls and blue boats. White walls come out grey unless you add plus on the dial.",
+      "Try it: three frames of the same white wall at 0, +2/3 and +1. Pick the one that looks white. You pass when: you can say which dial value made it white."
+     ],
+     "photo": "ph-essaouira",
+     "do": {
+      "type": "quiz",
+      "q": "White walls look grey. Where do you start the dial?",
+      "choices": [
+       "0, it is right",
+       "-1",
+       "+2/3, up to +1 if still grey",
+       "-2/3"
+      ],
+      "answer": 2,
+      "why": "White walls fool the camera into grey, so add plus: +2/3, up to +1 if still grey."
+     },
+     "success": "The walls look white, the boats stay blue. For stronger colour take C2 with the dial still on plus. If the wall or sea blinks, go one click back.",
+     "mistake": "Leaving the dial at 0 or minus, so white becomes grey. Or taking port workers without asking: the port is a workplace.",
+     "check": [
+      {
+       "q": "Wall blinks after C2 at +1. What now?",
+       "a": "One click back."
+      },
+      {
+       "q": "Why ask first at the port?",
+       "a": "It is a workplace; people are working."
+      }
+     ],
+     "source": [
+      "pages/11-morocco.html",
+      "pages/12c-cheatsheets.html",
+      "FACTS 5, 12",
+      "FACTS 9"
+     ],
+     "places": [
+      "Essaouira"
+     ]
+    },
+    {
+     "id": "st-mo-toubkal",
+     "title": "Toubkal: snow that stays white",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Snow: C2 at +2/3. Grey? More plus. Blinking? One click back.",
+     "body": [
+      "Snow fools the meter like a white wall. Start at +2/3. Add plus if grey, go back a click if it blinks.",
+      "Try it: on snow or a white wall: shoot at 0 and at +2/3 and compare. You pass when: the +2/3 frame is the whiter one."
+     ],
+     "photo": "ph-toubkal-snow",
+     "do": {
+      "type": "quiz",
+      "q": "Snow looks grey. What do you do?",
+      "choices": [
+       "Minus",
+       "Switch to f/2",
+       "Nothing",
+       "More plus"
+      ],
+      "answer": 3,
+      "why": "Snow fools the meter like a white wall, so add plus."
+     },
+     "success": "Snow looks white and the people are small on a huge slope, which gives the mountain its size. Tracks make lines. For harder contrast take C4 in black and white, dial still at +2/3.",
+     "mistake": "Lagging behind the group for a photo. Or trusting the dial over the blinking: in glare, trust the blinking.",
+     "check": [
+      {
+       "q": "Which look and dial for snow?",
+       "a": "C2 at +2/3."
+      },
+      {
+       "q": "Cold empties the battery. Where is the spare?",
+       "a": "In an inside pocket, kept warm."
+      }
+     ],
+     "source": [
+      "pages/11-morocco.html",
+      "pages/12c-cheatsheets.html",
+      "FACTS 14",
+      "FACTS 9"
+     ],
+     "places": [
+      "Toubkal"
+     ]
+    },
+    {
      "id": "st-mo-camera-care",
      "title": "Keep the camera alive: sand, sea, cold",
      "level": 1,
      "minutes": 3,
-     "idea": "Ring and filter, warm spare, copy tonight.",
+     "idea": "Ring and filter against sand and spray, a warm spare battery, copy the photos each night.",
      "body": [
       "Sand, spray and cold are the three dangers. Each has one habit.",
-      "Try it: Each evening: copy the photos, charge with the camera off. You pass when: Every evening of the trip."
+      "Try it: each evening: copy the photos, charge with the camera off. You pass when: every evening of the trip."
      ],
      "do": {
       "type": "widget",
@@ -1119,13 +1164,13 @@
     },
     {
      "id": "st-mo-self-test",
-     "title": "Place check: look and dial",
+     "title": "Quick check: which setting for which place?",
      "level": 1,
      "minutes": 2,
-     "idea": "Snow C2 plus. Souk walkers AUTO1.",
+     "idea": "Snow: C2 at +2/3. Souk with people walking: AUTO1.",
      "body": [
-      "Two questions from the Morocco page: the quick test that fixes the place to the setting.",
-      "Try it: Cover the answers; say both aloud. You pass when: Two of two."
+      "Two questions that tie each place to its settings. Answer out loud before you look.",
+      "Try it: cover the answers and say both aloud. You pass when: two of two."
      ],
      "do": {
       "type": "quiz",
@@ -1137,7 +1182,7 @@
        "C1 at 0"
       ],
       "answer": 2,
-      "why": "Snow: C2 with the dial at +2/3 (FACTS 9)."
+      "why": "Snow: C2 with the dial at +2/3."
      },
      "success": "You answer in under five seconds.",
      "mistake": "Mixing coast and snow: both need plus, but different looks (C5 or C2 on the coast, C2 on snow).",
@@ -1155,60 +1200,24 @@
       "pages/11-morocco.html"
      ]
     }
-   ]
+   ],
+   "step": 9
   },
   {
    "id": "st-read",
    "title": "Read a photo",
-   "level": 2,
+   "level": 1,
    "intro": "Look at finished photos, name what makes them work, then say the five A LIFE values fast.",
    "lessons": [
     {
-     "id": "st-tt-light-first",
-     "title": "Light first, people second",
-     "level": 1,
-     "minutes": 2,
-     "idea": "F S O: flat, shape, outline.",
-     "body": [
-      "Look for light before you look for people. Sun behind you is flat, beside gives shape, in front gives outline.",
-      "Try it: Name the sun direction for five places. You pass when: Five of five named."
-     ],
-     "do": {
-      "type": "quiz",
-      "q": "Sun in front of you gives what?",
-      "choices": [
-       "Outline",
-       "Flat light",
-       "Shape"
-      ],
-      "answer": 0,
-      "why": "Sun in front gives outline: the person becomes a shape against the light."
-     },
-     "success": "You can name where the sun is and what it gives, for five places.",
-     "mistake": "Walking in the sun and looking at the shade.",
-     "check": [
-      {
-       "q": "Long shadows come when?",
-       "a": "Early and late."
-      },
-      {
-       "q": "Softest portrait light?",
-       "a": "Open shade by a sunny street."
-      }
-     ],
-     "source": [
-      "pages/12c-cheatsheets.html"
-     ]
-    },
-    {
      "id": "st-read-medina",
-     "title": "Read a photo: medina sun",
+     "title": "Read a photo: a lane in the medina sun",
      "level": 1,
      "minutes": 3,
      "idea": "Pick the lane, then wait for one person.",
      "body": [
-      "Read a photo in four looks before you shoot one.",
-      "Try it: Five frames of one sunlit lane, a different person each time. You pass when: Two frames where nobody touches a wall or pole.",
+      "Read a finished photo in four steps: the stage, the light, the moment, and why it works.",
+      "Try it: five frames of one sunlit lane, a different person each time. You pass when: two frames where nobody touches a wall or pole.",
       "Photo: Draceane, CC BY-SA 4.0."
      ],
      "do": {
@@ -1255,11 +1264,11 @@
      "check": [
       {
        "q": "What gives the stage?",
-       "a": "Lane and arch"
+       "a": "Lane and arch."
       },
       {
        "q": "What makes her stand out?",
-       "a": "Dark red against orange"
+       "a": "Dark red against orange."
       }
      ],
      "source": [
@@ -1273,13 +1282,13 @@
     },
     {
      "id": "st-read-night",
-     "title": "Read a photo: the night square",
+     "title": "Read a photo: the square at night",
      "level": 1,
      "minutes": 3,
      "idea": "Let the stalls be the light.",
      "body": [
-      "Read a photo in four looks before you shoot one.",
-      "Try it: Ten frames of people crossing a lit stall. You pass when: Three with a whole figure against the bright part. Ask before any close portrait.",
+      "Read a finished photo in four steps: the stage, the light, the moment, and why it works.",
+      "Try it: ten frames of people crossing a lit stall. You pass when: three with a whole figure against the bright part. Ask before any close portrait.",
       "Photo: Benh LIEU SONG from Torcy, France, CC BY-SA 2.0."
      ],
      "do": {
@@ -1326,11 +1335,11 @@
      "check": [
       {
        "q": "What is the light?",
-       "a": "The stalls"
+       "a": "The stalls."
       },
       {
        "q": "Why does the walker read?",
-       "a": "Dark shape on bright food"
+       "a": "Dark shape on bright food."
       }
      ],
      "source": [
@@ -1347,10 +1356,10 @@
      "title": "Read a photo: two people on snow",
      "level": 1,
      "minutes": 3,
-     "idea": "Snow: add plus on the dial.",
+     "idea": "Two small walkers show how big the mountain is.",
      "body": [
-      "Read a photo in four looks before you shoot one.",
-      "Try it: One snow scene at 0 and at +2/3. You pass when: The snow looks white and the rocks keep detail.",
+      "Read a finished photo in four steps: the stage, the light, the moment, and why it works.",
+      "Try it: one snow scene at 0 and at +2/3. You pass when: the snow looks white and the rocks keep detail.",
       "Photo: Anass ERRIHANI, CC BY-SA 4.0."
      ],
      "do": {
@@ -1397,11 +1406,11 @@
      "check": [
       {
        "q": "Snow looks grey. Move?",
-       "a": "Dial to +2/3"
+       "a": "Dial to +2/3."
       },
       {
        "q": "What shows the size?",
-       "a": "Two small walkers"
+       "a": "Two small walkers."
       }
      ],
      "source": [
@@ -1421,7 +1430,7 @@
      "idea": "Say A, L, I, F, E in order. The habit is the speed.",
      "body": [
       "Cover the answer. Say A, L, I, F, E, set them, check the screen.",
-      "Try it: Three rows a day. Shuffle, use a timer. You pass when: Eight of ten right, each under ten seconds, twice running.",
+      "Try it: three rows a day. Shuffle, use a timer. You pass when: eight of ten right, each under ten seconds, twice running.",
       "Black and white is C4 in any row, so it is not dealt as a card."
      ],
      "do": {
@@ -1543,11 +1552,11 @@
      "check": [
       {
        "q": "Snow: which value is not 0?",
-       "a": "E, +2/3"
+       "a": "E, +2/3."
       },
       {
        "q": "Black and white: which look?",
-       "a": "C4"
+       "a": "C4."
       }
      ],
      "source": [
@@ -1556,24 +1565,24 @@
      ],
      "manual_page": 82
     }
-   ]
+   ],
+   "step": 10
   },
   {
    "id": "st-habit",
-   "title": "Practice and evening habit",
+   "title": "Practice: five days and the evening edit",
    "level": 1,
    "intro": "Five days of practice, a calm evening edit, a series and a bingo card.",
    "lessons": [
     {
      "id": "st-practice",
-     "title": "Five days, one lesson a day",
+     "title": "Five days, one skill a day",
      "level": 1,
      "minutes": 2,
-     "idea": "One lesson a day is enough.",
+     "idea": "One skill a day is enough. Repeat the best one.",
      "body": [
-      "Put the five days in order, then tick each step as you do it, in this order.",
       "Five days, one thing each. Count your wins on the camera each night.",
-      "Try it: Five days. You pass when: Three of five days won. Days 1 to 3 work in the medina; day 4 is Jemaa el-Fnaa."
+      "Try it: five days. You pass when: three of five days won. Days 1 to 3 work in the medina; day 4 is Jemaa el-Fnaa."
      ],
      "do": {
       "type": "steps",
@@ -1600,11 +1609,11 @@
      "check": [
       {
        "q": "Which day is Night?",
-       "a": "4"
+       "a": "4."
       },
       {
        "q": "How many days must you win?",
-       "a": "Three of five"
+       "a": "Three of five."
       }
      ],
      "source": [
@@ -1617,11 +1626,10 @@
      "title": "Each evening: choose, do not delete",
      "level": 1,
      "minutes": 2,
-     "idea": "Choose, do not delete.",
+     "idea": "In the evening, choose your best photo. Do not delete the rest.",
      "body": [
-      "Order the three passes, then tick each step as you do it, in this order.",
       "Do not judge on the day you shoot: you still feel the moment. Choose in three passes.",
-      "Try it: Ten minutes, one photo, one sentence. You pass when: Done."
+      "Try it: ten minutes, one photo, one sentence. You pass when: the sentence is written."
      ],
      "do": {
       "type": "steps",
@@ -1642,11 +1650,11 @@
      "check": [
       {
        "q": "Which view shows nine photos?",
-       "a": "PLAY then rear dial left"
+       "a": "PLAY then rear dial left."
       },
       {
        "q": "When do you judge?",
-       "a": "In the evening"
+       "a": "In the evening."
       }
      ],
      "source": [
@@ -1656,13 +1664,13 @@
     },
     {
      "id": "st-ch-series-rules",
-     "title": "Photo series: three rules",
+     "title": "A photo series: three rules",
      "level": 1,
      "minutes": 2,
      "idea": "One look, one aperture, one habit.",
      "body": [
       "One look, one aperture, one framing habit. Nine frames that sit together.",
-      "Try it: Choose one look and f/8; take three frames in a row. You pass when: Same colours, same height, level horizon."
+      "Try it: choose one look and f/8; take three frames in a row. You pass when: same colours, same height, level horizon."
      ],
      "do": {
       "type": "quiz",
@@ -1755,7 +1763,8 @@
       "missions.json bingo, bingo_rules"
      ]
     }
-   ]
+   ],
+   "step": 11
   }
  ]
 }

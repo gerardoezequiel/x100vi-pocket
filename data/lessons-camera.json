@@ -3,10 +3,612 @@
   "version": 1,
   "chapters": [
     {
-      "id": "cam-tour",
-      "title": "Camera tour",
+      "id": "cam-know",
+      "title": "Start here: meet your camera",
       "level": 1,
-      "intro": "Meet the whole camera in three layers: the controls, the screen and the settings. One line first, tap for more. Your progress is kept on the phone.",
+      "intro": "Set your five letters first, then meet the controls that hold them. Tap each control on the drawing, then find it on your own camera.",
+      "lessons": [
+        {
+          "id": "cam-before-leaving",
+          "title": "Your five letters: set the camera for the street",
+          "level": 1,
+          "minutes": 2,
+          "idea": "A LIFE: Aperture f/8, Look C1, ISO AUTO1, Focus M, Exposure 0.",
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Battery full and a card in. Slide the ON/OFF switch to ON."
+              },
+              {
+                "b": "A",
+                "text": "Turn the aperture ring on the lens to f/8."
+              },
+              {
+                "b": "L",
+                "text": "Press Fn1, on top beside the shutter button, and pick C1."
+              },
+              {
+                "b": "I",
+                "text": "Press the rear dial, turn to AUTO1, press again."
+              },
+              {
+                "b": "F",
+                "text": "Focus switch, on the side of the body, to M. Point at something about 3 m away and press AEL/AFL once."
+              },
+              {
+                "b": "E",
+                "text": "Exposure dial, in the right corner of the top, on 0."
+              },
+              {
+                "text": "Shutter speed dial and ISO dial both on A."
+              }
+            ]
+          },
+          "success": "Every step is ticked. The screen shows f/8, C1 and AUTO1, and the white line sits near 3 m.",
+          "mistake": "Going out with last night's settings, such as f/2 and AUTO2 in full sun. Set all five again before you leave.",
+          "source": [
+            "FACTS 2",
+            "FACTS 9",
+            "manual first_step__turn_on-off",
+            "FACTS 10"
+          ],
+          "manual_page": 15,
+          "body": [
+            "Every photo in this course starts from five settings, A LIFE: Aperture, Look, ISO mode, Focus and Exposure. Set them once and you are ready for a day in the street.",
+            "The next lessons show where each control is and why it is set this way. If pressing the rear dial or AEL/AFL does nothing, carry on: the lesson Six presses fixes it."
+          ],
+          "check": [
+            {
+              "q": "Daytime street: say your five letters.",
+              "a": "f/8, C1, AUTO1, M, 0."
+            }
+          ],
+          "see_also": [
+            "cam-six",
+            "lf-zone"
+          ]
+        },
+        {
+          "id": "cam-top-three",
+          "title": "The top: aperture, look and exposure",
+          "level": 1,
+          "minutes": 2,
+          "idea": "Aperture ring, Fn1 and the exposure dial change the photo. The two other dials stay on A.",
+          "body": [
+            "From above you see the aperture ring on the lens (A), Fn1 beside the shutter button (L) and the exposure dial in the right corner (E). The shutter speed dial stays on A, and so does the ISO dial inside it (lift and turn)."
+          ],
+          "photo": "ph-camera",
+          "do": {
+            "type": "widget",
+            "widget": "cameraTop",
+            "script": "widgets/camera/camera-top.js",
+            "css": "widgets/camera/camera-top.css",
+            "options": {
+              "steps": [
+                {
+                  "say": "Tap the aperture ring, the ring nearest the body.",
+                  "control": "aperture"
+                },
+                {
+                  "say": "Tap Fn1, the small button beside the shutter button.",
+                  "control": "fn1"
+                },
+                {
+                  "say": "Tap the exposure dial in the right corner.",
+                  "control": "exp-dial"
+                }
+              ]
+            }
+          },
+          "success": "Each control lights up as you tap it and its card explains it. The goal line turns green after the third.",
+          "mistake": "Turning the shutter speed or ISO dial off A. Leave both on A: the ISO mode does that job.",
+          "check": [
+            {
+              "q": "Which two dials stay on A?",
+              "a": "The shutter speed dial and the ISO dial inside it."
+            },
+            {
+              "q": "Eyes shut: where is Fn1?",
+              "a": "On top, beside the shutter button, in front of the exposure dial."
+            }
+          ],
+          "source": [
+            "FACTS 2",
+            "pages/02-camera.html#cam-top"
+          ],
+          "manual_page": 15
+        },
+        {
+          "id": "cam-back-thumb",
+          "title": "The back: what your thumb does",
+          "level": 1,
+          "minutes": 2,
+          "idea": "Rear dial: ISO mode. AEL/AFL: focus. Q: Quick Menu. MENU/OK: menus.",
+          "body": [
+            "Your right thumb rests on the back. The rear dial changes the ISO mode, AEL/AFL focuses, Q opens sixteen shortcuts and MENU/OK opens the menus. DISP/BACK changes how much the screen shows and steps back in a menu.",
+            "The rear dial and AEL/AFL roles are the recommended setup, not yet confirmed on your camera: test them once in the lesson Six presses."
+          ],
+          "photo": "ph-camera-back",
+          "do": {
+            "type": "widget",
+            "widget": "cameraBody",
+            "script": "widgets/camera/camera-body.js",
+            "css": "widgets/camera/camera-body.css",
+            "options": {
+              "view": "back",
+              "views": [
+                "back"
+              ],
+              "prompt": "Find the four controls your thumb uses most: the rear dial, AEL/AFL, Q and MENU/OK.",
+              "goal": {
+                "controls": [
+                  "rear-dial",
+                  "ael-afl",
+                  "q",
+                  "menu-ok"
+                ]
+              }
+            }
+          },
+          "success": "All four are outlined in green, and the drawn screen shows what each one opens.",
+          "mistake": "Getting lost in a menu while the moment passes. Half-press the shutter button: you are back to shooting at once.",
+          "check": [
+            {
+              "q": "Which button shows your photos?",
+              "a": "PLAY, below MENU/OK."
+            },
+            {
+              "q": "A burst sign is on the screen. What do you press?",
+              "a": "DRIVE/DELETE, then pick STILL IMAGE."
+            }
+          ],
+          "source": [
+            "FACTS 3",
+            "pages/02-camera.html#cam-back"
+          ],
+          "manual_page": 16
+        },
+        {
+          "id": "cam-front-side",
+          "title": "Front and side: focus switch, Fn2 and the finder",
+          "level": 1,
+          "minutes": 2,
+          "letter": "F",
+          "idea": "The focus switch is on the side: M at the top, C in the middle, S at the bottom.",
+          "body": [
+            "On the side of the body sits the focus switch: M at the top, C in the middle, S at the bottom. On the front, the viewfinder selector changes the finder, and Fn2 in its centre turns face detection on or off."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraBody",
+            "script": "widgets/camera/camera-body.js",
+            "css": "widgets/camera/camera-body.css",
+            "options": {
+              "view": "front",
+              "views": [
+                "front",
+                "side"
+              ],
+              "prompt": "Find Fn2, the viewfinder selector and the focus switch. Try the Side view too.",
+              "goal": {
+                "controls": [
+                  "fn2",
+                  "vf-selector",
+                  "focus-switch"
+                ]
+              }
+            }
+          },
+          "success": "The three controls are outlined in green. Fn2 shows the face frame on the drawn screen.",
+          "mistake": "Pressing Fn2 with the optical finder up: faces cannot switch on there. Pull the selector for the electronic finder, or use the screen.",
+          "check": [
+            {
+              "q": "Which focus switch position goes with your thumb?",
+              "a": "M: AEL/AFL focuses, once the six-press test confirms it."
+            }
+          ],
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "pages/02-camera.html#cam-side"
+          ],
+          "manual_page": 17
+        },
+        {
+          "id": "cam-finders",
+          "title": "Two finders: optical and electronic",
+          "level": 1,
+          "minutes": 2,
+          "idea": "Optical shows people before they enter the frame. Electronic shows the finished photo.",
+          "body": [
+            "Pull the viewfinder selector to change finder. In the optical one, pull again for the small inset. Start with the electronic one: it shows faces and focus (opinion).",
+            "Blurred view? That is the diopter control beside the finder, not the focus."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraBody",
+            "script": "widgets/camera/camera-body.js",
+            "css": "widgets/camera/camera-body.css",
+            "options": {
+              "view": "back",
+              "views": [
+                "back",
+                "front"
+              ],
+              "control": "viewfinder",
+              "prompt": "Tap the viewfinder again to switch finders. Then find the diopter control, and the selector on the Front view.",
+              "goal": {
+                "controls": [
+                  "viewfinder",
+                  "diopter",
+                  "vf-selector"
+                ]
+              }
+            }
+          },
+          "success": "The drawn screen flips between ELECTRONIC FINDER and OPTICAL FINDER, and all three controls are outlined in green.",
+          "mistake": "Turning the focus when the finder itself is blurred. Turn the diopter control instead.",
+          "source": [
+            "FACTS 3",
+            "pages/02-camera.html#finder"
+          ],
+          "manual_page": 19
+        },
+        {
+          "id": "cam-screen-line",
+          "title": "The screen shows your five letters",
+          "level": 1,
+          "minutes": 1,
+          "idea": "Before you shoot, glance at the screen: are your five letters right?",
+          "body": [
+            "The screen shows what you set: aperture and ISO along the bottom, the look at the top right, the exposure scale on the left and the focus scale above the bottom line. On M you also see the white line (where you focused) and the blue bar (what is sharp)."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraBody",
+            "script": "widgets/camera/camera-body.js",
+            "css": "widgets/camera/camera-body.css",
+            "options": {
+              "view": "back",
+              "views": [
+                "back"
+              ],
+              "prompt": "Tap DISP/BACK a few times and watch the screen change. Stop when the distance scale is back, then tap the screen.",
+              "goal": {
+                "controls": [
+                  "disp-back",
+                  "lcd"
+                ]
+              }
+            }
+          },
+          "success": "The white line and the blue bar are back on the screen.",
+          "mistake": "No distance scale on the screen. Press DISP/BACK until it returns: each finder remembers its own view.",
+          "source": [
+            "FACTS 2",
+            "pages/02-camera.html#screen"
+          ],
+          "manual_page": 20
+        },
+        {
+          "id": "cam-press",
+          "title": "Press in two steps: ready, then shoot",
+          "level": 1,
+          "minutes": 1,
+          "idea": "Half-press to get ready. Press fully to take the photo.",
+          "body": [
+            "Hold the camera with both hands, elbows in. The half-press locks the brightness. On S it also focuses; on C it keeps following. On M it does not focus: press straight through. AEL/AFL focuses (test it once in Six presses)."
+          ],
+          "do": {
+            "type": "quiz",
+            "q": "Focus switch on M. What does a half-press of the shutter button do?",
+            "choices": [
+              "It locks the brightness, and does not focus",
+              "It focuses on the centre",
+              "It takes the photo"
+            ],
+            "answer": 0,
+            "why": "On M the half-press only locks the brightness; AEL/AFL focuses. On S the half-press also focuses, on C it keeps following."
+          },
+          "success": "You picked the brightness lock: on M only your thumb focuses.",
+          "mistake": "Waiting with a half-press for focus on M. Press straight through.",
+          "source": [
+            "pages/02-camera.html#press"
+          ],
+          "manual_page": 21
+        }
+      ],
+      "step": 1
+    },
+    {
+      "id": "cam-buttons",
+      "title": "Your buttons and your looks",
+      "level": 1,
+      "intro": "What you change most sits under one finger and one thumb. Learn what each button does, see your seven looks, then prove it all with six presses.",
+      "lessons": [
+        {
+          "id": "cam-fn1",
+          "title": "Fn1: change the look",
+          "level": 1,
+          "minutes": 2,
+          "letter": "L",
+          "idea": "Fn1 picks a look and brings back all its stored settings. It is your reset button.",
+          "body": [
+            "Fn1 is set to SELECT CUSTOM SETTING, and this is confirmed on your camera. It sits beside the shutter button, so you change the look without lowering the camera. Each look, C1 to C7, brings back all its stored settings."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraTop",
+            "script": "widgets/camera/camera-top.js",
+            "css": "widgets/camera/camera-top.css",
+            "options": {
+              "steps": [
+                {
+                  "say": "Tap Fn1 on the camera.",
+                  "control": "fn1"
+                },
+                {
+                  "say": "Press Fn1 in the card and pick C4: black and white.",
+                  "state": {
+                    "look": "C4"
+                  }
+                },
+                {
+                  "say": "Now back to C1, your everyday look.",
+                  "state": {
+                    "look": "C1"
+                  }
+                }
+              ]
+            }
+          },
+          "success": "The L letter shows C4, then C1 again, and the goal line turns green.",
+          "mistake": "Changing things in the menus and forgetting how to get back. Pick the look again with Fn1: its stored settings return.",
+          "check": [
+            {
+              "q": "Which look for black and white in any light?",
+              "a": "C4, TRI-X 400."
+            }
+          ],
+          "source": [
+            "FACTS 3",
+            "FACTS 5",
+            "pages/07-buttons.html#btn-fn"
+          ],
+          "manual_page": 47
+        },
+        {
+          "id": "set-looks-c1-c7",
+          "title": "Your seven looks, C1 to C7",
+          "level": 1,
+          "minutes": 3,
+          "letter": "L",
+          "idea": "A look is a bundle: film, range, tone, colour, grain. Fn1 swaps the whole bundle.",
+          "body": [
+            "Each look stores a film simulation, dynamic range, highlight and shadow tone, colour, white balance, grain, sharpness and Color Chrome. Fn1 picks one and brings all its settings back.",
+            "The photos are real: one RAW file developed in the camera with each look. Drag the line to compare. Tap a row to read what that setting does.",
+            "Use C1, C2 and C4 for most photos (opinion), and C3, C5, C6 and C7 when the light suits them."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "setLook",
+            "script": "widgets/settings/look.js",
+            "css": "widgets/settings/settings.css",
+            "options": {
+              "look": "C1"
+            }
+          },
+          "success": "The line moves between the chosen look and C1 (or C4 if you chose C1). C4 and C7 are black and white. C3 is warm and C5 is cool.",
+          "mistake": "Changing one value by hand and forgetting. Pick the look again with Fn1 to bring back everything.",
+          "check": [
+            {
+              "q": "What does Fn1 change?",
+              "a": "The whole look: film, range, tone, colour, grain and more."
+            },
+            {
+              "q": "Which looks are black and white?",
+              "a": "C4 and C7."
+            }
+          ],
+          "source": [
+            "FACTS 5",
+            "FACTS 3",
+            "manual: FILM SIMULATION (menu_shooting__image_quality_setting)"
+          ],
+          "see_also": [
+            "cam-fn1",
+            "cam-q-look",
+            "set-tone",
+            "set-grain-chrome"
+          ]
+        },
+        {
+          "id": "cam-fn2",
+          "title": "Fn2: faces on or off",
+          "level": 1,
+          "minutes": 1,
+          "idea": "Fn2 turns faces off in a crowd and on for one person. Not in the optical finder.",
+          "body": [
+            "Fn2 is set to FACE DETECTION ON/OFF, and this is confirmed on your camera. In a crowd the camera would pick a face for you, so you want it off. For a portrait you want it at once. One press does both."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraBody",
+            "script": "widgets/camera/camera-body.js",
+            "css": "widgets/camera/camera-body.css",
+            "options": {
+              "view": "front",
+              "views": [
+                "front"
+              ],
+              "prompt": "Find Fn2. Tap it again to switch faces off.",
+              "goal": {
+                "controls": [
+                  "fn2"
+                ]
+              }
+            }
+          },
+          "success": "The drawn screen shows FACE DETECTION ON with a green face frame, then OFF.",
+          "mistake": "Leaving faces on in a crowd: the camera chooses a face for you. One press of Fn2 turns them off.",
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "pages/07-buttons.html#btn-fn"
+          ],
+          "manual_page": 47
+        },
+        {
+          "id": "cam-rear-iso",
+          "title": "The rear dial: pick your ISO mode",
+          "level": 1,
+          "minutes": 2,
+          "letter": "I",
+          "idea": "Press the rear dial, turn to AUTO1, 2 or 3, press again. AUTO1 is home.",
+          "body": [
+            "Each ISO mode sets the slowest shutter speed: AUTO1 1/250 for normal days and dark places with people moving, AUTO2 1/125 for dark places with people still, AUTO3 1/500 for fast action in daylight.",
+            "This press is the recommended setup and not yet confirmed on your camera: test it once."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraTop",
+            "script": "widgets/camera/camera-top.js",
+            "css": "widgets/camera/camera-top.css",
+            "options": {
+              "steps": [
+                {
+                  "say": "Tap the rear dial.",
+                  "control": "rear-dial"
+                },
+                {
+                  "say": "A dark souk, people still: press, turn to AUTO2, press.",
+                  "state": {
+                    "iso": "AUTO2"
+                  }
+                },
+                {
+                  "say": "People moving again: back to AUTO1.",
+                  "state": {
+                    "iso": "AUTO1"
+                  }
+                }
+              ]
+            }
+          },
+          "success": "The I letter shows AUTO2, then AUTO1 again.",
+          "mistake": "Turning the shutter speed dial to get a faster shutter. Leave it on A and change the ISO mode.",
+          "check": [
+            {
+              "q": "Fast action in daylight: which mode?",
+              "a": "AUTO3, slowest 1/500."
+            }
+          ],
+          "source": [
+            "FACTS 3",
+            "FACTS 4",
+            "pages/07-buttons.html#btn-thumb"
+          ],
+          "manual_page": 48
+        },
+        {
+          "id": "cam-ael",
+          "title": "AEL/AFL: your thumb focuses",
+          "level": 1,
+          "minutes": 2,
+          "letter": "F",
+          "idea": "On M, press AEL/AFL once: the camera focuses and the distance stays. Thumb focuses, finger shoots.",
+          "body": [
+            "AEL/AFL is set to AF-ON: it focuses when you press it. With the switch on M the distance then stays, so no photo waits for focus. Point at something about 3 m away, press once, then just shoot.",
+            "Recommended setup, not yet confirmed on your camera: test it once."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "cameraTop",
+            "script": "widgets/camera/camera-top.js",
+            "css": "widgets/camera/camera-top.css",
+            "options": {
+              "steps": [
+                {
+                  "say": "It is getting dark. Slide the focus switch to S.",
+                  "state": {
+                    "focus": "S"
+                  }
+                },
+                {
+                  "say": "Morning again: back to M.",
+                  "state": {
+                    "focus": "M"
+                  }
+                },
+                {
+                  "say": "Now tap AEL/AFL, the button your thumb presses once.",
+                  "control": "ael-afl"
+                }
+              ]
+            }
+          },
+          "success": "The F letter shows S, then M, and AEL/AFL is selected.",
+          "mistake": "Forgetting that the camera slept. After it sleeps or is switched off, press AEL/AFL again and check the ISO mode.",
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "pages/07-buttons.html#btn-thumb"
+          ],
+          "manual_page": 48
+        },
+        {
+          "id": "cam-six",
+          "title": "Six presses: prove your buttons work",
+          "level": 1,
+          "minutes": 3,
+          "idea": "Only Fn1 and Fn2 are confirmed on your camera. Six presses prove the rest.",
+          "body": [
+            "Take your camera. Press each control in turn and say what you see. If one fails, the fix is one menu away: SET UP > BUTTON/DIAL SETTING > FUNCTION (Fn) SETTING. Then test that press again."
+          ],
+          "do": {
+            "type": "widget",
+            "widget": "buttonTest",
+            "script": "widgets/camera/button-test.js",
+            "css": "widgets/camera/button-test.css",
+            "options": {}
+          },
+          "success": "A green square for each press that worked. A red one shows the row to fix and what it does from the factory.",
+          "mistake": "Trusting the rear dial or AEL/AFL without testing. A zoomed picture or no focus means the factory role is still there.",
+          "source": [
+            "FACTS 3",
+            "pages/02-camera.html#btn-test"
+          ],
+          "manual_page": 18
+        },
+        {
+          "id": "cam-drill",
+          "title": "Practice: find each control without looking",
+          "level": 1,
+          "minutes": 2,
+          "idea": "Touch each control without looking. Eight questions a round; your best score is kept.",
+          "do": {
+            "type": "camera",
+            "mode": "drill",
+            "prompt": "Tap the control on the camera. Eight questions a round."
+          },
+          "success": "A green outline and a Yes. A red dashed outline shows your pick, the green one the right control.",
+          "mistake": "Mixing up the exposure dial and the shutter speed dial. The exposure dial is the smaller one, in the right corner.",
+          "source": [
+            "FACTS 2",
+            "FACTS 3"
+          ],
+          "manual_page": 15,
+          "body": []
+        }
+      ],
+      "step": 2
+    },
+    {
+      "id": "cam-tour",
+      "title": "The whole camera, to look things up",
+      "level": 1,
+      "intro": "Every control, every sign on the screen and every menu row in one place. Come back whenever you meet something you do not know.",
       "lessons": [
         {
           "id": "cam-tour-controls",
@@ -42,7 +644,7 @@
         },
         {
           "id": "cam-tour-screen",
-          "title": "Everything on the screen",
+          "title": "Every sign on the screen",
           "level": 1,
           "minutes": 4,
           "idea": "Your five letters are all on the screen. The rest tells you what the camera chose.",
@@ -104,620 +706,18 @@
           ],
           "manual_page": 116
         }
-      ]
-    },
-    {
-      "id": "cam-know",
-      "title": "Know your camera",
-      "level": 1,
-      "intro": "Every control on your X100VI: where it is and what it does. Tap it on the drawing, then find it on the real camera with your eyes shut.",
-      "lessons": [
-        {
-          "id": "cam-top-three",
-          "title": "The top: three of your five letters live here",
-          "level": 1,
-          "minutes": 2,
-          "idea": "Aperture ring, Fn1 and the exposure dial change the photo. Two dials stay on A.",
-          "body": [
-            "From above you see the aperture ring on the lens (A), Fn1 beside the shutter button (L) and the exposure dial in the right corner (E). The shutter speed dial stays on A, and so does the ISO dial inside it (lift and turn)."
-          ],
-          "photo": "ph-camera",
-          "do": {
-            "type": "widget",
-            "widget": "cameraTop",
-            "script": "widgets/camera/camera-top.js",
-            "css": "widgets/camera/camera-top.css",
-            "options": {
-              "steps": [
-                {
-                  "say": "Tap the aperture ring, the ring nearest the body.",
-                  "control": "aperture"
-                },
-                {
-                  "say": "Tap Fn1, the small button beside the shutter button.",
-                  "control": "fn1"
-                },
-                {
-                  "say": "Tap the exposure dial in the right corner.",
-                  "control": "exp-dial"
-                }
-              ]
-            }
-          },
-          "success": "Each control lights up as you tap it and its card explains it. The goal line turns green after the third.",
-          "mistake": "Turning the shutter speed or ISO dial off A. Leave both on A: the ISO mode does that job.",
-          "check": [
-            {
-              "q": "Which two dials stay on A?",
-              "a": "The shutter speed dial and the ISO dial inside it."
-            },
-            {
-              "q": "Eyes shut: where is Fn1?",
-              "a": "On top, beside the shutter button, in front of the exposure dial."
-            }
-          ],
-          "source": [
-            "FACTS 2",
-            "pages/02-camera.html#cam-top"
-          ],
-          "manual_page": 15
-        },
-        {
-          "id": "cam-back-thumb",
-          "title": "The back: your thumb does the rest",
-          "level": 1,
-          "minutes": 2,
-          "idea": "Rear dial = ISO mode. AEL/AFL = focus. Q = Quick Menu. MENU/OK = menus.",
-          "body": [
-            "Your right thumb rests on the back. The rear dial changes the ISO mode, AEL/AFL focuses, Q opens sixteen shortcuts and MENU/OK opens the menus. DISP/BACK changes how much the screen shows and steps back in a menu.",
-            "The rear dial and AEL/AFL roles are the recommended setup, not yet confirmed on your camera: test them once in the lesson Six presses."
-          ],
-          "photo": "ph-camera-back",
-          "do": {
-            "type": "widget",
-            "widget": "cameraBody",
-            "script": "widgets/camera/camera-body.js",
-            "css": "widgets/camera/camera-body.css",
-            "options": {
-              "view": "back",
-              "views": [
-                "back"
-              ],
-              "prompt": "Find the four controls your thumb uses most: the rear dial, AEL/AFL, Q and MENU/OK.",
-              "goal": {
-                "controls": [
-                  "rear-dial",
-                  "ael-afl",
-                  "q",
-                  "menu-ok"
-                ]
-              }
-            }
-          },
-          "success": "All four are outlined in green, and the drawn screen shows what each one opens.",
-          "mistake": "Getting lost in a menu while the moment passes. Half-press the shutter button: you are back to shooting at once.",
-          "check": [
-            {
-              "q": "Which button shows your photos?",
-              "a": "PLAY, below MENU/OK."
-            },
-            {
-              "q": "A burst sign is on the screen. What do you press?",
-              "a": "DRIVE/DELETE, then pick STILL IMAGE."
-            }
-          ],
-          "source": [
-            "FACTS 3",
-            "pages/02-camera.html#cam-back"
-          ],
-          "manual_page": 16
-        },
-        {
-          "id": "cam-front-side",
-          "title": "Front and side: who focuses, and the finder",
-          "level": 1,
-          "minutes": 2,
-          "letter": "F",
-          "idea": "M by day, S in the dark, C for one moving person. Fn2 turns faces on.",
-          "body": [
-            "On the side of the body sits the focus switch: M at the top, C in the middle, S at the bottom. On the front, the viewfinder selector changes the finder, and Fn2 in its centre turns face detection on or off."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraBody",
-            "script": "widgets/camera/camera-body.js",
-            "css": "widgets/camera/camera-body.css",
-            "options": {
-              "view": "front",
-              "views": [
-                "front",
-                "side"
-              ],
-              "prompt": "Find Fn2, the viewfinder selector and the focus switch. Try the Side view too.",
-              "goal": {
-                "controls": [
-                  "fn2",
-                  "vf-selector",
-                  "focus-switch"
-                ]
-              }
-            }
-          },
-          "success": "The three controls are outlined in green. Fn2 shows the face frame on the drawn screen.",
-          "mistake": "Pressing Fn2 with the optical finder up: faces cannot switch on there. Pull the selector for the electronic finder, or use the screen.",
-          "check": [
-            {
-              "q": "Which focus switch position goes with your thumb?",
-              "a": "M: AEL/AFL focuses, once the six-press test confirms it."
-            }
-          ],
-          "source": [
-            "FACTS 2",
-            "FACTS 3",
-            "pages/02-camera.html#cam-side"
-          ],
-          "manual_page": 17
-        },
-        {
-          "id": "cam-finders",
-          "title": "Two finders in one window",
-          "level": 1,
-          "minutes": 2,
-          "idea": "Optical shows people before they enter the frame. Electronic shows the finished photo.",
-          "body": [
-            "Pull the viewfinder selector to change finder. In the optical one, pull again for the small inset. Start with the electronic one: it shows faces and focus (opinion).",
-            "Blurred view? That is the diopter control beside the finder, not the focus."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraBody",
-            "script": "widgets/camera/camera-body.js",
-            "css": "widgets/camera/camera-body.css",
-            "options": {
-              "view": "back",
-              "views": [
-                "back",
-                "front"
-              ],
-              "control": "viewfinder",
-              "prompt": "Tap the viewfinder again to switch finders. Then find the diopter control, and the selector on the Front view.",
-              "goal": {
-                "controls": [
-                  "viewfinder",
-                  "diopter",
-                  "vf-selector"
-                ]
-              }
-            }
-          },
-          "success": "The drawn screen flips between ELECTRONIC FINDER and OPTICAL FINDER, and all three controls are outlined in green.",
-          "mistake": "Turning the focus when the finder itself is blurred. Turn the diopter control instead.",
-          "source": [
-            "FACTS 3",
-            "pages/02-camera.html#finder"
-          ],
-          "manual_page": 19
-        },
-        {
-          "id": "cam-screen-line",
-          "title": "The screen shows your five letters",
-          "level": 1,
-          "minutes": 1,
-          "idea": "Before you shoot, glance at the screen: your five letters.",
-          "body": [
-            "The screen shows what you set: aperture and ISO along the bottom, the look at the top right, the exposure scale on the left and the focus scale above the bottom line. On M you also see the white line (where you focused) and the blue bar (what is sharp)."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraBody",
-            "script": "widgets/camera/camera-body.js",
-            "css": "widgets/camera/camera-body.css",
-            "options": {
-              "view": "back",
-              "views": [
-                "back"
-              ],
-              "prompt": "Tap DISP/BACK a few times and watch the screen change. Stop when the distance scale is back, then tap the screen.",
-              "goal": {
-                "controls": [
-                  "disp-back",
-                  "lcd"
-                ]
-              }
-            }
-          },
-          "success": "The white line and the blue bar are back on the screen.",
-          "mistake": "No distance scale on the screen. Press DISP/BACK until it returns: each finder remembers its own view.",
-          "source": [
-            "FACTS 2",
-            "pages/02-camera.html#screen"
-          ],
-          "manual_page": 20
-        },
-        {
-          "id": "cam-press",
-          "title": "Press in two steps: ready, then shoot",
-          "level": 1,
-          "minutes": 1,
-          "idea": "Half-press = get ready. Full press = photo.",
-          "body": [
-            "Hold the camera with both hands, elbows in. The half-press locks the brightness. On S it also focuses; on C it keeps following. On M it does not focus: press straight through. AEL/AFL focuses (test it once in Six presses)."
-          ],
-          "do": {
-            "type": "quiz",
-            "q": "Focus switch on M. What does a half-press of the shutter button do?",
-            "choices": [
-              "It locks the brightness, and does not focus",
-              "It focuses on the centre",
-              "It takes the photo"
-            ],
-            "answer": 0,
-            "why": "On M the half-press only locks the brightness; AEL/AFL focuses. On S the half-press also focuses, on C it keeps following."
-          },
-          "success": "You picked the brightness lock: on M only your thumb focuses.",
-          "mistake": "Waiting with a half-press for focus on M. Press straight through.",
-          "source": [
-            "pages/02-camera.html#press"
-          ],
-          "manual_page": 21
-        },
-        {
-          "id": "cam-drill",
-          "title": "Drill: where is it?",
-          "level": 1,
-          "minutes": 2,
-          "idea": "Find every control without looking. Eight questions, best score kept.",
-          "do": {
-            "type": "camera",
-            "mode": "drill",
-            "prompt": "Tap the control on the camera. Eight questions a round."
-          },
-          "success": "A green outline and a Yes. A red dashed outline shows your pick, the green one the right control.",
-          "mistake": "Mixing up the exposure dial and the shutter speed dial. The exposure dial is the smaller one, in the right corner.",
-          "source": [
-            "FACTS 2",
-            "FACTS 3"
-          ],
-          "manual_page": 15
-        },
-        {
-          "id": "cam-before-leaving",
-          "title": "Before you leave: five letters and a battery",
-          "level": 1,
-          "minutes": 1,
-          "idea": "Before leaving: f/8, C1, AUTO1, switch on M, exposure dial 0, battery full.",
-          "do": {
-            "type": "steps",
-            "steps": [
-              {
-                "b": "A",
-                "text": "Aperture ring on f/8."
-              },
-              {
-                "b": "L",
-                "text": "Fn1, then C1."
-              },
-              {
-                "b": "I",
-                "text": "Press the rear dial, turn to AUTO1, press again."
-              },
-              {
-                "b": "F",
-                "text": "Focus switch on M."
-              },
-              {
-                "b": "E",
-                "text": "Exposure dial on 0."
-              },
-              {
-                "text": "Battery full. Shutter speed dial and ISO dial still on A."
-              }
-            ]
-          },
-          "success": "All six ticked: the camera is ready for a day in the street.",
-          "mistake": "Going out with last night's settings, such as f/2 and AUTO2 in full sun. Reset before you leave.",
-          "source": [
-            "FACTS 2",
-            "FACTS 9"
-          ],
-          "manual_page": 15
-        }
-      ]
-    },
-    {
-      "id": "cam-buttons",
-      "title": "Your buttons",
-      "level": 1,
-      "intro": "What you change most sits under one finger and one thumb. What each button does, why it sits there, and a test that proves it on your camera.",
-      "lessons": [
-        {
-          "id": "cam-fn1",
-          "title": "Fn1 changes the look",
-          "level": 1,
-          "minutes": 2,
-          "letter": "L",
-          "idea": "Fn1 picks a look and brings back all its stored settings. It is your reset button.",
-          "body": [
-            "Fn1 is set to SELECT CUSTOM SETTING, and this is confirmed on your camera. It sits beside the shutter button, so you change the look without lowering the camera. Each look, C1 to C7, brings back all its stored settings."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraTop",
-            "script": "widgets/camera/camera-top.js",
-            "css": "widgets/camera/camera-top.css",
-            "options": {
-              "steps": [
-                {
-                  "say": "Tap Fn1 on the camera.",
-                  "control": "fn1"
-                },
-                {
-                  "say": "Press Fn1 in the card and pick C4: black and white.",
-                  "state": {
-                    "look": "C4"
-                  }
-                },
-                {
-                  "say": "Now back to C1, your everyday look.",
-                  "state": {
-                    "look": "C1"
-                  }
-                }
-              ]
-            }
-          },
-          "success": "The L letter shows C4, then C1 again, and the goal line turns green.",
-          "mistake": "Changing things in the menus and forgetting how to get back. Pick the look again with Fn1: its stored settings return.",
-          "check": [
-            {
-              "q": "Which look for black and white in any light?",
-              "a": "C4, TRI-X 400."
-            }
-          ],
-          "source": [
-            "FACTS 3",
-            "FACTS 5",
-            "pages/07-buttons.html#btn-fn"
-          ],
-          "manual_page": 47
-        },
-        {
-          "id": "cam-fn2",
-          "title": "Fn2 finds one face",
-          "level": 1,
-          "minutes": 1,
-          "idea": "Fn2: faces off in a crowd, on for one person. Not in the optical finder.",
-          "body": [
-            "Fn2 is set to FACE DETECTION ON/OFF, and this is confirmed on your camera. In a crowd the camera would pick a face for you, so you want it off. For a portrait you want it at once. One press does both."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraBody",
-            "script": "widgets/camera/camera-body.js",
-            "css": "widgets/camera/camera-body.css",
-            "options": {
-              "view": "front",
-              "views": [
-                "front"
-              ],
-              "prompt": "Find Fn2. Tap it again to switch faces off.",
-              "goal": {
-                "controls": [
-                  "fn2"
-                ]
-              }
-            }
-          },
-          "success": "The drawn screen shows FACE DETECTION ON with a green face frame, then OFF.",
-          "mistake": "Leaving faces on in a crowd: the camera chooses a face for you. One press of Fn2 turns them off.",
-          "source": [
-            "FACTS 2",
-            "FACTS 3",
-            "pages/07-buttons.html#btn-fn"
-          ],
-          "manual_page": 47
-        },
-        {
-          "id": "cam-rear-iso",
-          "title": "The rear dial: press, turn, press",
-          "level": 1,
-          "minutes": 2,
-          "letter": "I",
-          "idea": "Press the rear dial, turn to AUTO1, 2 or 3, press again. AUTO1 is home.",
-          "body": [
-            "Each ISO mode sets the slowest shutter speed: AUTO1 1/250 for normal days and dark places with people moving, AUTO2 1/125 for dark places with people still, AUTO3 1/500 for fast action in daylight.",
-            "This press is the recommended setup and not yet confirmed on your camera: test it once."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraTop",
-            "script": "widgets/camera/camera-top.js",
-            "css": "widgets/camera/camera-top.css",
-            "options": {
-              "steps": [
-                {
-                  "say": "Tap the rear dial.",
-                  "control": "rear-dial"
-                },
-                {
-                  "say": "A dark souk, people still: press, turn to AUTO2, press.",
-                  "state": {
-                    "iso": "AUTO2"
-                  }
-                },
-                {
-                  "say": "People moving again: back to AUTO1.",
-                  "state": {
-                    "iso": "AUTO1"
-                  }
-                }
-              ]
-            }
-          },
-          "success": "The I letter shows AUTO2, then AUTO1 again.",
-          "mistake": "Turning the shutter speed dial to get a faster shutter. Leave it on A and change the ISO mode.",
-          "check": [
-            {
-              "q": "Fast action in daylight: which mode?",
-              "a": "AUTO3, slowest 1/500."
-            }
-          ],
-          "source": [
-            "FACTS 3",
-            "FACTS 4",
-            "pages/07-buttons.html#btn-thumb"
-          ],
-          "manual_page": 48
-        },
-        {
-          "id": "cam-ael",
-          "title": "AEL/AFL: thumb focuses, finger shoots",
-          "level": 1,
-          "minutes": 2,
-          "letter": "F",
-          "idea": "On M, AEL/AFL focuses once and the distance stays. Thumb focuses, finger shoots.",
-          "body": [
-            "AEL/AFL is set to AF-ON: it focuses when you press it. With the switch on M the distance then stays, so no photo waits for focus. Point at something about 3 m away, press once, then just shoot.",
-            "Recommended setup, not yet confirmed on your camera: test it once."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraTop",
-            "script": "widgets/camera/camera-top.js",
-            "css": "widgets/camera/camera-top.css",
-            "options": {
-              "steps": [
-                {
-                  "say": "It is getting dark. Slide the focus switch to S.",
-                  "state": {
-                    "focus": "S"
-                  }
-                },
-                {
-                  "say": "Morning again: back to M.",
-                  "state": {
-                    "focus": "M"
-                  }
-                },
-                {
-                  "say": "Now tap AEL/AFL, the button your thumb presses once.",
-                  "control": "ael-afl"
-                }
-              ]
-            }
-          },
-          "success": "The F letter shows S, then M, and AEL/AFL is selected.",
-          "mistake": "The camera slept or was switched off: press AEL/AFL again and check the ISO mode.",
-          "source": [
-            "FACTS 2",
-            "FACTS 3",
-            "pages/07-buttons.html#btn-thumb"
-          ],
-          "manual_page": 48
-        },
-        {
-          "id": "cam-nd",
-          "title": "Sunglasses for f/2: the ND filter",
-          "level": 2,
-          "minutes": 1,
-          "idea": "f/2 in strong sun is too bright: turn and hold the viewfinder selector for ND.",
-          "body": [
-            "The ND filter is dark glass in the lens. Turning and holding the viewfinder selector switches it on or off (the factory role). Do it again to remove it."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "cameraBody",
-            "script": "widgets/camera/camera-body.js",
-            "css": "widgets/camera/camera-body.css",
-            "options": {
-              "view": "front",
-              "views": [
-                "front"
-              ],
-              "prompt": "Find the viewfinder selector. Tap it to turn and hold: watch for the ND sign. Tap again to remove it.",
-              "goal": {
-                "controls": [
-                  "vf-selector"
-                ]
-              }
-            }
-          },
-          "success": "The ND sign appears on the drawn screen, and goes when you tap again.",
-          "mistake": "Forgetting ND is on when the sun goes. Look for the ND sign; turn and hold the selector again.",
-          "source": [
-            "FACTS 3",
-            "FACTS 6",
-            "pages/02-camera.html#btn-test",
-            "pages/09-settings.html#set-shooting"
-          ],
-          "manual_page": 18
-        },
-        {
-          "id": "cam-off",
-          "title": "Off on purpose: ring, touch and lamp",
-          "level": 2,
-          "minutes": 1,
-          "idea": "A control that is off cannot spoil a photo.",
-          "body": [
-            "The control ring is OFF because it is easy to knock; with the switch on M it still focuses by hand. The touch screen is OFF, so a nose or thumb cannot move the focus frame. The AF lamp is OFF: a lamp in someone's eyes ends the moment.",
-            "Expert alternative for the ring: DIGITAL TELE-CONV. gives 35, 50 or 70 mm framing on S or C. The JPEG is cropped, the RAW is not."
-          ],
-          "do": {
-            "type": "quiz",
-            "q": "Your nose touches the screen while you look through the finder. Why does the focus frame stay put?",
-            "choices": [
-              "TOUCH SCREEN SETTING is OFF",
-              "Face detection is off",
-              "The control ring is OFF"
-            ],
-            "answer": 0,
-            "why": "TOUCH SCREEN SETTING is OFF, so a nose or thumb cannot move the frame. Only the focus stick moves it."
-          },
-          "success": "You picked TOUCH SCREEN SETTING: the focus stick is the only thing that moves the frame.",
-          "mistake": "Turning the control ring and expecting a change on S or C. It is OFF; only on M does it focus by hand.",
-          "source": [
-            "FACTS 3",
-            "FACTS 6",
-            "FACTS 7",
-            "pages/07-buttons.html#btn-rest"
-          ],
-          "manual_page": 49
-        },
-        {
-          "id": "cam-six",
-          "title": "Six presses: test your buttons",
-          "level": 1,
-          "minutes": 3,
-          "idea": "Only Fn1 and Fn2 are confirmed. Six presses prove the rest.",
-          "body": [
-            "Take your camera. Press each control in turn and say what you see. If one fails, the fix is one menu away: SET UP > BUTTON/DIAL SETTING > FUNCTION (Fn) SETTING. Then test that press again."
-          ],
-          "do": {
-            "type": "widget",
-            "widget": "buttonTest",
-            "script": "widgets/camera/button-test.js",
-            "css": "widgets/camera/button-test.css",
-            "options": {}
-          },
-          "success": "A green square for each press that worked. A red one shows the row to fix and what it does from the factory.",
-          "mistake": "Trusting the rear dial or AEL/AFL without testing. A zoomed picture or no focus means the factory role is still there.",
-          "source": [
-            "FACTS 3",
-            "pages/02-camera.html#btn-test"
-          ],
-          "manual_page": 18
-        }
-      ]
+      ],
+      "step": 12
     },
     {
       "id": "cam-quick",
       "title": "Quick Menu: sixteen shortcuts",
       "level": 2,
-      "intro": "Your buttons already cover the five letters. Q opens sixteen tiles for the exceptions: a burnt sky, an odd colour, a quiet courtyard. This is the plan: your camera shows the factory tiles until you set these.",
+      "intro": "Your buttons cover the five letters. Q opens sixteen tiles for the exceptions: a burnt sky, an odd colour, a quiet courtyard. This is a plan: your camera shows the factory tiles until you set them in the last lesson here.",
       "lessons": [
         {
           "id": "cam-q-open",
-          "title": "Q to open, stick to move, dial to change",
+          "title": "How the Quick Menu works: open, move, change",
           "level": 2,
           "minutes": 1,
           "idea": "Q to open, focus stick to move, rear dial to change, Q to close.",
@@ -762,11 +762,11 @@
         },
         {
           "id": "cam-q-look",
-          "title": "Tiles 1 to 4: the look",
+          "title": "Row 1, the look: tiles 1 to 4",
           "level": 2,
           "minutes": 2,
           "letter": "L",
-          "idea": "The sky burns out: DR400. Lamps give an odd colour: WHITE BALANCE.",
+          "idea": "Sky burning out: DR400. An odd colour under lamps: WHITE BALANCE.",
           "body": [
             "Tile 1 shows which look is on. Tiles 2, 3 and 4 start from the look: C2, for strong sun, uses CLASSIC CHROME, DR200 and DAYLIGHT. DR400 needs ISO 500 or more."
           ],
@@ -803,11 +803,11 @@
         },
         {
           "id": "cam-q-faces",
-          "title": "Tiles 5 to 8: faces and focus",
+          "title": "Row 2, faces and focus: tiles 5 to 8",
           "level": 2,
           "minutes": 2,
           "letter": "F",
-          "idea": "Faces and subjects switch each other off. People crossing in front: AF-C SET 2.",
+          "idea": "Face and subject detection switch each other off. People crossing in front: AF-C SET 2.",
           "body": [
             "One person: FACE/EYE DETECTION to EYE AUTO. Cats, dogs, motorbikes: SUBJECT DETECTION. Focusing by hand: MF ASSIST to FOCUS PEAK HIGHLIGHT, which outlines what is sharp."
           ],
@@ -849,7 +849,7 @@
         },
         {
           "id": "cam-q-light",
-          "title": "Tiles 9 to 12: the light",
+          "title": "Row 3, the light: tiles 9 to 12",
           "level": 2,
           "minutes": 2,
           "idea": "Harsh sun: lower HIGHLIGHT TONE. A lit face in the dark: SPOT.",
@@ -889,10 +889,10 @@
         },
         {
           "id": "cam-q-quiet",
-          "title": "Tiles 13 to 16: speed and quiet",
+          "title": "Row 4, speed and quiet: tiles 13 to 16",
           "level": 2,
           "minutes": 2,
-          "idea": "Quiet: ELECTRONIC shutter and SOUND & FLASH OFF. CLARITY always 0.",
+          "idea": "For quiet: ELECTRONIC shutter and SOUND & FLASH OFF. Keep CLARITY at 0.",
           "body": [
             "ELECTRONIC SHUTTER is silent but can bend fast movement. SOUND & FLASH OFF quiets the camera. To undo everything: Fn1 and your look, then check flash, metering and sound."
           ],
@@ -933,7 +933,7 @@
           "title": "Put the plan on your camera",
           "level": 2,
           "minutes": 10,
-          "idea": "Hold Q, pick a tile, MENU/OK, choose the item. Eight tiles change.",
+          "idea": "Hold Q, pick a tile, press MENU/OK, choose the item. Eight tiles change.",
           "body": [
             "A good job for the plane. You cannot break anything: your looks stay as they are. The other eight tiles are already right."
           ],
@@ -981,17 +981,18 @@
           ],
           "manual_page": 53
         }
-      ]
+      ],
+      "step": 13
     },
     {
       "id": "cam-menus",
-      "title": "Menus and settings",
+      "title": "Menus: what is set, and why",
       "level": 2,
       "intro": "Every path has three steps: tab, row, value. Most of it is already set on your camera. Here is what each setting does, and which ones to check by hand.",
       "lessons": [
         {
           "id": "cam-menu-map",
-          "title": "The menu map: tab, row, value",
+          "title": "Find your way in the menus: tab, row, value",
           "level": 2,
           "minutes": 2,
           "idea": "MENU/OK, then tab, row, value. Half-press the shutter button to leave.",
@@ -1024,7 +1025,7 @@
         },
         {
           "id": "cam-menu-shoot",
-          "title": "Shutter and ISO: freeze people first",
+          "title": "Shutter and ISO settings: freeze people first",
           "level": 2,
           "minutes": 2,
           "letter": "I",
@@ -1064,7 +1065,7 @@
         },
         {
           "id": "cam-menu-focus",
-          "title": "Focus rules: no waiting, no surprises",
+          "title": "Focus settings: no waiting, no surprises",
           "level": 2,
           "minutes": 2,
           "letter": "F",
@@ -1160,7 +1161,7 @@
             }
           },
           "success": "IMAGE QUALITY reads FINE+RAW and AUTO UPDATE CUSTOM SETTING reads DISABLE.",
-          "mistake": "Setting CLARITY above 0 for punch: the camera then pauses after every photo.",
+          "mistake": "Leaving IMAGE QUALITY on FINE after you change a full card. Set FINE+RAW again, or there is no RAW to rescue a photo later.",
           "check": [
             {
               "q": "The card is nearly full. What do you change?",
@@ -1177,7 +1178,7 @@
         },
         {
           "id": "cam-menu-body",
-          "title": "The camera: see the street, not the last photo",
+          "title": "Camera-wide settings: see the street, not the last photo",
           "level": 2,
           "minutes": 3,
           "idea": "IMAGE DISP. OFF: the street goes on while you look at the screen.",
@@ -1217,6 +1218,37 @@
             "pages/09-settings.html#set-body"
           ],
           "manual_page": 60
+        },
+        {
+          "id": "cam-off",
+          "title": "Switched off on purpose: ring, touch screen and lamp",
+          "level": 2,
+          "minutes": 1,
+          "idea": "A control that is off cannot spoil a photo.",
+          "body": [
+            "The control ring is OFF because it is easy to knock; with the switch on M it still focuses by hand. The touch screen is OFF, so a nose or thumb cannot move the focus frame. The AF lamp is OFF: a lamp in someone's eyes ends the moment.",
+            "Expert alternative for the ring: DIGITAL TELE-CONV. gives 35, 50 or 70 mm framing on S or C. The JPEG is cropped, the RAW is not."
+          ],
+          "do": {
+            "type": "quiz",
+            "q": "Your nose touches the screen while you look through the finder. Why does the focus frame stay put?",
+            "choices": [
+              "TOUCH SCREEN SETTING is OFF",
+              "Face detection is off",
+              "The control ring is OFF"
+            ],
+            "answer": 0,
+            "why": "TOUCH SCREEN SETTING is OFF, so a nose or thumb cannot move the frame. Only the focus stick moves it."
+          },
+          "success": "You picked TOUCH SCREEN SETTING: the focus stick is the only thing that moves the frame.",
+          "mistake": "Turning the control ring and expecting a change on S or C. It is OFF; only on M does it focus by hand.",
+          "source": [
+            "FACTS 3",
+            "FACTS 6",
+            "FACTS 7",
+            "pages/07-buttons.html#btn-rest"
+          ],
+          "manual_page": 49
         },
         {
           "id": "cam-menu-forget",
@@ -1289,7 +1321,8 @@
           ],
           "manual_page": 114
         }
-      ]
+      ],
+      "step": 14
     }
   ]
 }
