@@ -378,3 +378,7 @@ details.chap .links a { background: var(--s2); }
 .rcimg { max-width: 220px; margin: 0 0 12px; }
 
 .src { margin: 12px 0 0; }
+
+/* lesson action bar: only one of Skip and Done shows; the heading takes focus on a new screen without a ring */
+.actionbar > [hidden] { display: none; }
+h1:focus { outline: none; }

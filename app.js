@@ -404,7 +404,7 @@
       card = `<section class="card flash${cardRound.shown ? ' rev' : ''}">
         <p class="q">${c.letter ? badge(c.letter) + ' ' : ''}${esc(c.q)}</p>
         ${cardRound.shown ? `<p class="a">${esc(c.a)}</p>${c.hook ? `<p class="h">${esc(c.hook)}</p>` : ''}` : ''}
-        <p class="boxes" aria-label="Box ${b} of 5">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= b ? 'on' : ''}"></span>`).join('')}</p>
+        <p class="boxes" role="img" aria-label="Box ${b} of 5">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= b ? 'on' : ''}"></span>`).join('')}</p>
         <p class="mute src">${esc(c.sheet_title)}</p>
       </section>
       <p class="mute">${cardRound.queue.length} left in this round. Learnt: ${learnt} of ${all.length}.</p>
@@ -570,16 +570,34 @@
     learnShell('lessons', `<p class="mute">One idea and one action each. ${n} of ${COURSE.order.length} done. The PDF page has the drawings and the detail.</p>
       ${COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
   }
-  function lessonNav(l) {
+  // The lesson's action bar. Not done yet: "Skip" and "Done, next lesson" (marks it, then moves on). Done: "Done" (tap to undo) and "Next lesson".
+  function lessonBar(l) {
     const i = COURSE.order.indexOf(l), next = i >= 0 ? COURSE.order[i + 1] : null;
-    return next ? `<a class="btn primary full" id="l-next" href="#/lesson/${esc(next.id)}" aria-label="Next lesson: ${esc(next.title)}">Next lesson</a>` : '<a class="btn primary full" id="l-next" href="#/learn">Back to the course</a>';
+    const href = next ? `#/lesson/${esc(next.id)}` : '#/learn';
+    return `<div class="actionbar" data-next="${esc(next ? next.title : '')}"><a class="btn full" id="l-skip" href="${href}">Skip</a><button type="button" class="full" id="l-done"></button><a class="btn primary full" id="l-next" href="${href}"></a></div>`;
+  }
+  function bindLessonBar(id) {
+    const btn = $('#l-done'), go = $('#l-next'), skip = $('#l-skip'), title = $('.actionbar').dataset.next;
+    const paint = () => {
+      const on = isDone(id);
+      btn.hidden = !on; skip.hidden = on;
+      btn.setAttribute('aria-pressed', on); btn.textContent = 'Done'; btn.setAttribute('aria-label', `Done, ${POINTS.lesson} points. Tap to undo`);
+      skip.setAttribute('aria-label', title ? `Skip to the next lesson: ${title}` : 'Skip, back to the course');
+      const to = title ? 'next lesson' : 'back to the course';
+      go.textContent = on ? cap(to) : `Done, ${to}`;
+      go.setAttribute('aria-label', `${on ? cap(to) : `Mark as done, ${POINTS.lesson} points, ${to}`}${title ? `: ${title}` : ''}`);
+    };
+    const markDone = () => { if (!isDone(id)) { setTick('ls', id, true); paint(); pop('#l-done'); } };
+    btn.addEventListener('click', () => { setTick('ls', id, false); paint(); go.focus({ preventScroll: true }); });
+    go.addEventListener('click', () => { if (!isDone(id)) setTick('ls', id, true); }); // the link then opens the next lesson
+    paint();
+    return markDone;
   }
   function renderLesson(id) {
     const item = COURSE.byId[id];
     if (!item) { location.hash = '#/learn'; return; }
     if (!item.legacy) { renderNewLesson(item); return; }
     const l = item.raw;
-    const done = isDone(l.id);
     const act = l.do || (l.steps.length ? '' : l.try);
     const ask = l.ask ? l.ask.split(' Answers: ') : null;
     view.innerHTML = `<a class="back" href="#/learn">Learn</a>
@@ -591,15 +609,14 @@
       ${l.read.length ? `<ul class="plain">${l.read.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${l.body.map((b) => `<p>${esc(b)}</p>`).join('')}
       ${l.life ? strip(l.life, 'Settings') : ''}
-      ${l.table.length ? `<div class="scroll"><table class="plain-t">${l.table.map((r, ri) => `<tr>${r.map((c) => ri === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
+      ${l.table.length ? `<div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="plain-t">${l.table.map((r, ri) => `<tr>${r.map((c) => ri === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
       ${l.steps.length ? `<section class="card action"><h3>Do this</h3><ol class="steps">${l.steps.map((s) => `<li>${s.b ? badge(s.b, true) + ' ' : ''}${esc(s.text)}</li>`).join('')}</ol>${l.try ? `<p class="note">${esc(l.try)}</p>` : ''}</section>` : ''}
       ${act ? `<section class="card action"><h3>Do this</h3><p>${esc(act)}</p></section>` : ''}
       ${l.watch ? `<p><span class="lbl">Watch:</span> ${esc(l.watch)}</p>` : ''}
       ${ask ? `<details class="card"><summary class="lbl">Check yourself</summary><p>${esc(ask[0])}</p>${ask[1] ? `<p class="note">Answers: ${esc(ask[1])}</p>` : ''}</details>` : ''}
       <p class="note">More in the PDF manual, page ${esc(l.page)}: "${esc(l.title)}".</p>
-      <div class="actionbar"><button type="button" class="full" data-tick="ls" data-id="${esc(l.id)}" aria-pressed="${done}" aria-label="${done ? `Done, ${POINTS.lesson} points. Tap to undo` : `Mark as done, ${POINTS.lesson} points`}">${done ? 'Done' : 'Mark as done'}</button>
-      ${lessonNav(item)}</div>`;
-    bindTicks(() => renderLesson(id));
+      ${lessonBar(item)}`;
+    bindLessonBar(l.id);
   }
 
   // new-format lessons (LESSON-FORMAT.md)
@@ -627,7 +644,6 @@
   const CALM = 'This practice could not start. The idea and the steps above still work: try it on your camera, then tap Done.';
   function renderNewLesson(item) {
     const l = item.raw, d = l.do || {};
-    const doneNow = isDone(l.id);
     const meta = [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
     const ph = l.photo && D.photos.photos[l.photo];
     const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
@@ -644,15 +660,10 @@
       ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
       ${related(l)}
       ${l.manual_page ? `<p class="note">Manual page ${esc(l.manual_page)}</p>` : ''}
-      <div class="actionbar"><button type="button" class="full" id="l-done" aria-pressed="${doneNow}"></button>
-      ${lessonNav(item)}</div>`;
+      ${lessonBar(item)}`;
     const fig = $('#l-fig img');
     if (fig) fig.addEventListener('error', () => { const f = $('#l-fig'); if (f) f.remove(); });
-    const btn = $('#l-done');
-    const paint = () => { const on = isDone(l.id); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Done' : 'Mark as done'; btn.setAttribute('aria-label', on ? `Done, ${POINTS.lesson} points. Tap to undo` : `Mark as done, ${POINTS.lesson} points`); };
-    const markDone = () => { if (!isDone(l.id)) { setTick('ls', l.id, true); paint(); pop('#l-done'); } };
-    btn.addEventListener('click', () => { if (isDone(l.id)) setTick('ls', l.id, false); else { setTick('ls', l.id, true); pop('#l-done'); } paint(); });
-    paint();
+    const markDone = bindLessonBar(l.id);
     const host = $('#l-do-body');
     const calm = () => { if (host.isConnected) { host.innerHTML = `<p class="mute">${CALM}</p>`; } };
     if (d.type === 'quiz') doQuiz(host, d, markDone);
@@ -782,7 +793,7 @@
       <h2>ISO modes</h2><table><thead><tr><th>Mode</th><th>Use</th><th>Slowest shutter it aims for</th></tr></thead><tbody>${s.iso.map((r) => `<tr><td><b>${esc(r.mode)}</b></td><td>${esc(r.use)}</td><td>${esc(r.slowest)}</td></tr>`).join('')}</tbody></table>
       <p class="note mt">ISO ${esc(s.iso[0].default)} to ${esc(s.iso[0].max)} in all three. ${esc(strip_txt(s.iso_notes.join(' ')))}</p>
       <h2>Sharp zone</h2><p class="note">${esc(s.focus.title)}. Swipe the table sideways for more columns.</p>
-      <div class="scroll"><table><thead><tr>${Object.keys(ft[0]).map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${ft.map((r) => `<tr>${Object.values(r).map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr>${Object.keys(ft[0]).map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${ft.map((r) => `<tr>${Object.values(r).map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${s.focus.notes.map((n) => `<p class="note">${esc(strip_txt(n))}</p>`).join('')}`;
   }
   function renderTravel() {
@@ -990,7 +1001,10 @@
     const h = $('h1', view);
     document.title = (h ? h.textContent + ' | ' : '') + 'X100VI Pocket';
     window.scrollTo(0, 0);
+    if (routed && moved && h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } // a screen reader announces the new screen
+    moved = true;
   }
+  let moved = false;
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let routed = false;
