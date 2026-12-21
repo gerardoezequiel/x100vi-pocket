@@ -138,8 +138,8 @@
   function firstDay() {
     const ls = GET_READY.map((id) => COURSE.byId[id]).filter(Boolean), n = ls.filter((l) => isDone(l.id)).length;
     if (n === ls.length) return '';
-    return `<section class="card" id="get-ready"><h2>Get ready: ${n} of ${ls.length} done</h2><p class="mute">Before your first walk, with the camera in your hand.</p>
-      <ul class="links">${ls.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}<br><small class="mute">${l.minutes ? `${esc(l.minutes)} min. ` : ''}${esc(lessonIdea(l))}</small></span></a></li>`).join('')}</ul></section>`;
+    const l = ls.find((x) => !isDone(x.id)); // one row: the next of the three
+    return `<ul class="links" id="get-ready"><li><a href="#/lesson/${esc(l.id)}"><span>Get ready, ${n + 1} of ${ls.length}: ${esc(l.title)}${l.minutes ? `<br><small class="mute">${esc(l.minutes)} min</small>` : ''}</span></a></li></ul>`;
   }
   function dueToday() {
     const due = dueCards();
@@ -153,13 +153,22 @@
     const city = store.get('city', 'Marrakesh'), l = window.PocketSun && SUN[city] ? window.PocketSun.next(Date.now(), SUN[city][0], SUN[city][1]) : null;
     return l ? `<b>${esc(l.now)}.</b> ${esc(l.line)}${city === 'Toubkal' ? ' Behind a ridge the sun goes earlier.' : ''}` : '';
   }
-  document.addEventListener('visibilitychange', () => { const e = $('#light'); if (e && document.visibilityState === 'visible') e.innerHTML = lightLine(); });
+  document.addEventListener('visibilitychange', () => { const e = $('#light'); if (e && !nowOn && document.visibilityState === 'visible') e.innerHTML = lightLine(); });
   function evening() {
     const h = new Date().getHours();
     return D.meta.journal && (h >= 18 || h < 3) ? '<ul class="links" id="evening"><li><a href="#/journal"><span>This evening: keep one photo, write one sentence<br><small class="mute">In your Journal</small></span></a></li></ul>' : '';
   }
   const noMission = (city) => `<h2 id="m-title">${esc(city)}: no missions here yet</h2><p>Go on a derive instead: a random walk, one instruction at a time. It works in any city.</p><a class="btn primary full" href="#/derive">Start a derive</a>`;
+  // The invitation for this place, day and light (now/pocket-now.js). If it cannot load, Today keeps the city buttons and the light line.
+  let nowOn = null;
+  const hasNow = () => !!(window.PocketNow && window.PocketNow.ok);
+  function nowOff() { if (nowOn) { try { nowOn.destroy(); } catch (e) { /* gone */ } nowOn = null; } }
+  function renderInvite(id) {
+    if (!hasNow()) { location.replace('#/today'); return; }
+    nowOn = window.PocketNow.screen(view, id, { place: store.get('city', 'Marrakesh'), back: back('#/today', 'Today'), journal: !!D.meta.journal });
+  }
   function renderToday() {
+    nowOff();
     const city = store.get('city', 'Marrakesh');
     const st = todayState(city);
     const c = cityMissions(city)[st.ch];
@@ -168,13 +177,14 @@
     view.innerHTML = `
       <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
       ${scoreRow()}
+      ${hasNow() ? '<div id="now-host"></div>' : ''}
       ${firstDay()}
-      <div class="seg" role="group" aria-label="Where are you today?">
+      ${hasNow() ? '' : `<div class="seg" role="group" aria-label="Where are you today?">
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
       </div>
-      <p id="light">${lightLine()}</p>
+      <p id="light">${lightLine()}</p>`}
       ${pic ? `<figure>${photo(pic, 'wide')}</figure>` : ''}
-      <section class="card" aria-labelledby="m-title">${c ? missionCard(c, 'm-title') : noMission(city)}</section>
+      ${c || !hasNow() ? `<section class="card" aria-labelledby="m-title">${c ? missionCard(c, 'm-title') : noMission(city)}</section>` : ''}
       ${evening()}
       ${look ? `<section class="card">
         <h2>The look to use</h2>
@@ -185,12 +195,13 @@
       </section>` : ''}
       ${dueToday()}
       ${renderTip(tip)}
-      <button type="button" class="full" id="another">Another one</button>
+      <button type="button" class="full" id="another">${c ? 'Another mission' : 'Another tip'}</button>
       <a class="btn full mt" href="#/trip">All missions, drills and bingo</a>
       <a class="btn full mt" href="#/derive">Or go on a derive: a random walk</a>
       <p class="note mt">${esc(D.starts.pocket_notes[2] || '')}</p>`;
     $$('[data-city]').forEach((b) => b.addEventListener('click', () => { store.set('city', b.dataset.city); renderToday(); }));
-    $('#another').addEventListener('click', () => { another(city); renderToday(); window.scrollTo(0, 0); });
+    if (hasNow()) nowOn = window.PocketNow.mount($('#now-host'), { place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
+    $('#another').addEventListener('click', () => { another(city); renderToday(); const m = $('#m-title'); if (m) m.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); });
     bindTicks(renderToday);
     checkOffline();
   }
@@ -1226,9 +1237,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
+    invite: renderInvite, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
-  const TAB_OF = { story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { invite: 'today', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1239,7 +1250,7 @@
   window.addEventListener('resize', tabTick);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(tabTick, () => {});
   function doRoute() {
-    unmountDo();
+    unmountDo(); nowOff();
     if (story) { try { story.destroy(); } catch (e) { /* gone */ } story = null; }
     if (window.PocketJournal && !/^#\/journal/.test(location.hash)) { try { window.PocketJournal.unmount(); } catch (e) { /* already gone */ } }
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
@@ -1259,7 +1270,7 @@
     tabTick();
     const h = $('h1', view);
     document.title = (h ? h.textContent + ' | ' : '') + 'X100VI Pocket';
-    if (trail[here]) trail[here].name = (!parts[1] && SHORT[name]) || (h ? h.textContent : '');
+    if (trail[here]) trail[here].name = ((!parts[1] || name === 'invite') && SHORT[name]) || (h ? h.textContent : '');
     const was = returning; returning = null;
     const spot = !was && parts[1] ? view.querySelector(`[data-at="${CSS.escape(parts[1])}"]`) : null;
     if (was) { const ds = $$('details', view); if (was.open && was.open.length === ds.length) ds.forEach((d, i) => { d.open = was.open[i]; }); scrollBack(was.y); }
@@ -1270,7 +1281,7 @@
     moved = true;
   }
   let moved = false;
-  const SHORT = { today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
+  const SHORT = { invite: 'Invitation', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let routed = false;
@@ -1325,7 +1336,7 @@
   Promise.all(FILES.map(getJSON).concat(kept)).then((arr) => {
     D = {};
     FILES.forEach((f, i) => { D[f === 'starting-points' ? 'starts' : f] = arr[i]; });
-    D.places = null; return loadLearn();
+    D.places = null; return Promise.resolve(window.PocketNow && window.PocketNow.ready).then(loadLearn); // ready never fails: without the invitations Today works as before
   }).then(() => {
     window.addEventListener('hashchange', route);
     route();

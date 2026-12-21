@@ -1,0 +1,1102 @@
+{
+ "about": "One thing to do now, chosen on the phone from the place, the date and the light. Written for this app; the idea of a walk with rules comes from the owner’s own Derive project.",
+ "words": {
+  "look": "Look",
+  "listen": "Listen",
+  "lose": "Get lost",
+  "make": "Make"
+ },
+ "places": {
+  "Essaouira": {
+   "tags": [
+    "any",
+    "town",
+    "medina",
+    "coast"
+   ],
+   "at": [
+    31.5142,
+    -9.7724
+   ]
+  },
+  "Marrakesh": {
+   "tags": [
+    "any",
+    "town",
+    "medina"
+   ],
+   "at": [
+    31.62583,
+    -7.98892
+   ]
+  },
+  "Toubkal": {
+   "tags": [
+    "any",
+    "mountain"
+   ],
+   "at": [
+    31.13576,
+    -7.91866
+   ]
+  },
+  "London": {
+   "tags": [
+    "any",
+    "town",
+    "city"
+   ],
+   "at": [
+    51.5074,
+    -0.1278
+   ]
+  },
+  "Elsewhere": {
+   "tags": [
+    "any",
+    "town"
+   ],
+   "at": null
+  }
+ },
+ "invitations": [
+  {
+   "id": "hear-the-sea",
+   "sense": "listen",
+   "line": "Walk towards the sea until you hear it before you see it.",
+   "how": [
+    "Start in the old town, phone in your pocket.",
+    "At each corner, stop. Can you hear it yet?",
+    "Where the sea arrives, stand still and keep one minute."
+   ],
+   "keep": "sound",
+   "minutes": 15,
+   "where": [
+    "coast"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "five-sounds",
+   "sense": "listen",
+   "line": "Stand still. Count five sounds, from the nearest to the furthest.",
+   "how": [
+    "Look at the ground, not at the street.",
+    "Name each one with two words.",
+    "Go back to the furthest and stay with it for one minute."
+   ],
+   "keep": "words",
+   "minutes": 5,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "any"
+   ]
+  },
+  {
+   "id": "quietest-place",
+   "sense": "listen",
+   "line": "Find the quietest place within a hundred steps, and stand in it.",
+   "how": [
+    "Walk slowly and let your ears choose.",
+    "Stand still for two minutes.",
+    "Keep one minute. Write what the quiet is made of."
+   ],
+   "keep": "sound",
+   "minutes": 10,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden",
+    "blue"
+   ],
+   "care": "Public lanes only. If someone says no, or a lane is closed, turn back."
+  },
+  {
+   "id": "two-streets",
+   "sense": "listen",
+   "line": "Stand where two streets meet and listen to both.",
+   "how": [
+    "Turn your head to one street, then the other.",
+    "Find one sound that belongs to only one of them.",
+    "Keep one minute from the corner."
+   ],
+   "keep": "sound",
+   "minutes": 8,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "day",
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "work-rhythm",
+   "sense": "listen",
+   "line": "Find a rhythm made by work: a hammer, a broom, a shutter.",
+   "how": [
+    "Stop at a distance and count along.",
+    "Listen for the moment it changes.",
+    "Keep twenty seconds of it."
+   ],
+   "keep": "sound",
+   "minutes": 10,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ],
+   "care": "Ask before you record close to someone working."
+  },
+  {
+   "id": "what-wind-moves",
+   "sense": "listen",
+   "line": "Record what the wind moves, not the wind.",
+   "how": [
+    "Look for a rope, a flag, a loose shutter, dry leaves.",
+    "Turn your back to the wind and shield the phone with your body.",
+    "Keep one minute, close to the thing that moves."
+   ],
+   "keep": "sound",
+   "minutes": 12,
+   "where": [
+    "coast"
+   ],
+   "light": [
+    "any"
+   ]
+  },
+  {
+   "id": "water-rest",
+   "sense": "listen",
+   "line": "At the next rest stop, listen for water.",
+   "how": [
+    "Stop talking for one minute, all of you.",
+    "Point at where you think it is.",
+    "Keep one minute, then check who was right."
+   ],
+   "keep": "sound",
+   "minutes": 5,
+   "where": [
+    "mountain"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ],
+   "care": "Only at a rest stop, with your guide and your group."
+  },
+  {
+   "id": "steps-change",
+   "sense": "listen",
+   "line": "Hear your own steps change as the ground changes.",
+   "how": [
+    "Walk with your group and say nothing for five minutes.",
+    "Notice dust, stone, snow, wood.",
+    "At the next stop, write the four sounds as words."
+   ],
+   "keep": "words",
+   "minutes": 10,
+   "where": [
+    "mountain"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ],
+   "care": "Stay with your guide and your group. No headphones."
+  },
+  {
+   "id": "last-sound",
+   "sense": "listen",
+   "line": "Open a window. What is the last sound of the day?",
+   "how": [
+    "Turn off anything that hums.",
+    "Listen for three minutes from inside.",
+    "Write the last thing you hear before you close it."
+   ],
+   "keep": "words",
+   "minutes": 5,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "night"
+   ]
+  },
+  {
+   "id": "first-minute",
+   "sense": "listen",
+   "line": "Keep the minute before the day gets loud.",
+   "how": [
+    "Listen from a window or a doorway.",
+    "Hold the phone still for one full minute.",
+    "Say the place and the time at the end."
+   ],
+   "keep": "sound",
+   "minutes": 4,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn"
+   ]
+  },
+  {
+   "id": "opening-closing",
+   "sense": "listen",
+   "line": "What is closing, and what is opening?",
+   "how": [
+    "Walk one street from end to end.",
+    "Shutters, keys, chairs, pans: which belong to the day, which to the night?",
+    "Keep one sound of each."
+   ],
+   "keep": "sound",
+   "minutes": 15,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "blue"
+   ]
+  },
+  {
+   "id": "follow-a-siren",
+   "sense": "listen",
+   "line": "Follow a siren with your ears only, until it is gone.",
+   "how": [
+    "Stay where you are.",
+    "Point at it as it moves.",
+    "Write where it left you: a street, a direction, a guess."
+   ],
+   "keep": "words",
+   "minutes": 5,
+   "where": [
+    "city"
+   ],
+   "light": [
+    "any"
+   ]
+  },
+  {
+   "id": "bridge-ears",
+   "sense": "listen",
+   "line": "Stand on a bridge. Which is louder, the water or the road?",
+   "how": [
+    "Lean on one side for a minute, then the other.",
+    "Find the spot where they are equal.",
+    "Keep one minute there."
+   ],
+   "keep": "sound",
+   "minutes": 12,
+   "where": [
+    "city"
+   ],
+   "light": [
+    "any"
+   ]
+  },
+  {
+   "id": "threshold",
+   "sense": "listen",
+   "line": "Find a doorway where the sound changes. Stand on the line.",
+   "how": [
+    "A gate, an arch, the mouth of a covered street.",
+    "Take one step in, one step out.",
+    "Keep thirty seconds of each side."
+   ],
+   "keep": "sound",
+   "minutes": 8,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "day",
+    "golden",
+    "blue"
+   ],
+   "care": "Public places only. Never a doorway to a home or a mosque."
+  },
+  {
+   "id": "valley-quiet",
+   "sense": "listen",
+   "line": "The valley goes quiet. What is the last to stop?",
+   "how": [
+    "Sit down where you are staying.",
+    "Listen for ten minutes without the phone.",
+    "Write the last sound and the one that comes after it."
+   ],
+   "keep": "words",
+   "minutes": 10,
+   "where": [
+    "mountain"
+   ],
+   "light": [
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "tea-ears",
+   "sense": "listen",
+   "line": "Sit down with something warm and let the street play.",
+   "how": [
+    "Choose a seat with your back to a wall.",
+    "For five minutes, look at your glass and listen.",
+    "Write three sounds you would have missed walking."
+   ],
+   "keep": "words",
+   "minutes": 15,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "blue",
+    "night"
+   ]
+  },
+  {
+   "id": "patch-of-sun",
+   "sense": "look",
+   "line": "Find one patch of low sun and let the street come to it.",
+   "how": [
+    "Choose the patch before any person.",
+    "Stand to the side and wait.",
+    "Take the frame when someone walks into the light."
+   ],
+   "keep": "photo",
+   "minutes": 15,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "golden"
+   ],
+   "care": "Adults only. Ask before a close portrait."
+  },
+  {
+   "id": "own-shadow",
+   "sense": "look",
+   "line": "Follow your own shadow for ten minutes.",
+   "how": [
+    "Go where it points, on open ground or a wide street.",
+    "Watch it bend on steps, walls and people.",
+    "Take one frame of where it ended."
+   ],
+   "keep": "photo",
+   "minutes": 10,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "ten-breaths",
+   "sense": "look",
+   "line": "Take ten breaths before you take one picture.",
+   "how": [
+    "Choose where to stand. Camera down.",
+    "At each breath, notice one new thing.",
+    "Then one frame only."
+   ],
+   "keep": "photo",
+   "minutes": 4,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "half-closed",
+   "sense": "look",
+   "line": "Half close your eyes. What is left when the detail goes?",
+   "how": [
+    "Look for the two or three big shapes.",
+    "Move until they balance.",
+    "Open your eyes and photograph the shapes, not the things."
+   ],
+   "keep": "photo",
+   "minutes": 6,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "one-colour",
+   "sense": "look",
+   "line": "Choose one colour. For ten minutes, see nothing else.",
+   "how": [
+    "Take the first colour that stops you.",
+    "Let it pull you from one thing to the next.",
+    "Keep the frame where it matters most."
+   ],
+   "keep": "photo",
+   "minutes": 10,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "day",
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "square-metre",
+   "sense": "look",
+   "line": "One square metre, ten minutes.",
+   "how": [
+    "Choose it badly: a step, a corner, a table.",
+    "Look until it stops being boring.",
+    "Take one frame, straight down or straight on."
+   ],
+   "keep": "photo",
+   "minutes": 10,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "edge-of-shade",
+   "sense": "look",
+   "line": "Hard sun draws edges. Photograph only the line where light meets shade.",
+   "how": [
+    "Find a wall cut in two by the sun.",
+    "Put the line somewhere on purpose.",
+    "Wait: does anything cross it?"
+   ],
+   "keep": "photo",
+   "minutes": 12,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "day"
+   ]
+  },
+  {
+   "id": "the-gap",
+   "sense": "look",
+   "line": "Photograph the gap, not the thing.",
+   "how": [
+    "Between two boats, two chairs, two walls.",
+    "Draw its outline with your eye, slowly.",
+    "Move until the gap has a good shape."
+   ],
+   "keep": "photo",
+   "minutes": 10,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "day",
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "lamp-and-sky",
+   "sense": "look",
+   "line": "The lamps are on and the sky is still blue. Find both in one frame.",
+   "how": [
+    "You have about twenty minutes.",
+    "Look for one lamp with open sky behind it.",
+    "Take it a little dark."
+   ],
+   "keep": "photo",
+   "minutes": 15,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "blue"
+   ]
+  },
+  {
+   "id": "one-lamp",
+   "sense": "look",
+   "line": "Find one lamp and see what it makes of a wall.",
+   "how": [
+    "Ignore the lamp. Look at the wall.",
+    "Notice where the light gives up.",
+    "Take one frame of the edge."
+   ],
+   "keep": "photo",
+   "minutes": 10,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "night"
+   ]
+  },
+  {
+   "id": "first-touch",
+   "sense": "look",
+   "line": "Watch for the first thing the sun touches.",
+   "how": [
+    "Stay by a window, a terrace or an open place.",
+    "Choose the highest thing you can see from there.",
+    "Take a frame before, and one after."
+   ],
+   "keep": "photo",
+   "minutes": 15,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn"
+   ]
+  },
+  {
+   "id": "small-and-big",
+   "sense": "look",
+   "line": "Put something small in front of something very big.",
+   "how": [
+    "A cup, a boot, a walker who has said yes.",
+    "Get low, so that the big thing stays big.",
+    "Leave most of the frame empty."
+   ],
+   "keep": "photo",
+   "minutes": 6,
+   "where": [
+    "mountain",
+    "coast"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ],
+   "care": "In the mountain, only at a rest stop, away from edges."
+  },
+  {
+   "id": "repaired",
+   "sense": "look",
+   "line": "Find something that has been repaired. Look at how.",
+   "how": [
+    "A door, a net, a chair, a wall.",
+    "Follow the mend with your eye: what did they have to hand?",
+    "Photograph the join."
+   ],
+   "keep": "photo",
+   "minutes": 12,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "nobody-travels",
+   "sense": "look",
+   "line": "Photograph something nobody would travel for.",
+   "how": [
+    "Plain, useful, slightly worn.",
+    "Wait until the light likes it.",
+    "Give it a title worthy of a museum."
+   ],
+   "keep": "photo",
+   "minutes": 10,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "upside-down",
+   "sense": "look",
+   "line": "Find the street upside down: in a puddle, a window, a spoon.",
+   "how": [
+    "Get very close, or very low.",
+    "Leave out the real street.",
+    "Turn the picture round and choose which way is up."
+   ],
+   "keep": "photo",
+   "minutes": 10,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "any"
+   ]
+  },
+  {
+   "id": "look-above",
+   "sense": "look",
+   "line": "Above the shops there is an older street.",
+   "how": [
+    "Stand still first, then look up.",
+    "Find a date, a ghost sign, a bricked window.",
+    "Photograph it without the shops."
+   ],
+   "keep": "photo",
+   "minutes": 12,
+   "where": [
+    "city"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "shadow-climbs",
+   "sense": "look",
+   "line": "Watch one edge of shadow climb the far side.",
+   "how": [
+    "Choose the edge, and a rock above it.",
+    "Guess how long it needs to reach the rock.",
+    "One frame now, one frame when it arrives."
+   ],
+   "keep": "photo",
+   "minutes": 15,
+   "where": [
+    "mountain"
+   ],
+   "light": [
+    "golden"
+   ],
+   "care": "Only at a rest stop, with your guide and your group."
+  },
+  {
+   "id": "room-comes-back",
+   "sense": "look",
+   "line": "Turn off the light. Wait until the room comes back.",
+   "how": [
+    "Sit down first.",
+    "Notice what returns first, and what never does.",
+    "Write the order."
+   ],
+   "keep": "words",
+   "minutes": 5,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "night"
+   ]
+  },
+  {
+   "id": "quieter-street",
+   "sense": "lose",
+   "line": "At every choice, take the quieter street.",
+   "how": [
+    "Set twenty minutes.",
+    "No map, no hurry. If a lane ends, turn round and choose again.",
+    "Where the time ends, take one frame and find your way back."
+   ],
+   "keep": "photo",
+   "minutes": 20,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ],
+   "care": "Public lanes only. Note where you start. When the time is up, find your way back; the map in this app works with no signal."
+  },
+  {
+   "id": "left-at-arches",
+   "sense": "lose",
+   "line": "Turn left at every arch until you are not sure where you are.",
+   "how": [
+    "Set twenty minutes.",
+    "Stay in open, public lanes with people in them.",
+    "When you are unsure, stop and look: what would you have missed?"
+   ],
+   "keep": "photo",
+   "minutes": 20,
+   "where": [
+    "medina"
+   ],
+   "light": [
+    "day"
+   ],
+   "care": "Public lanes only. Note where you start. When the time is up, find your way back; the map in this app works with no signal."
+  },
+  {
+   "id": "blue-thing",
+   "sense": "lose",
+   "line": "Follow the first blue thing you see until it leaves you.",
+   "how": [
+    "A door, a boat, a jacket on a line.",
+    "When it ends, wait for the next blue thing to choose.",
+    "Stop after five. Photograph the last."
+   ],
+   "keep": "photo",
+   "minutes": 25,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ],
+   "care": "Things, not people: never follow a person. Public lanes only. Note where you start. When the time is up, find your way back; the map in this app works with no signal."
+  },
+  {
+   "id": "smell-changes",
+   "sense": "lose",
+   "line": "Turn where the smell changes.",
+   "how": [
+    "Walk slowly, mouth closed.",
+    "Bread, leather, fish, soap, rain: turn at each change.",
+    "Write the turns as a list of smells."
+   ],
+   "keep": "words",
+   "minutes": 20,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ],
+   "care": "Public lanes only. Note where you start. When the time is up, find your way back; the map in this app works with no signal."
+  },
+  {
+   "id": "ask-the-way",
+   "sense": "lose",
+   "line": "Walk ten minutes with no map. Then ask someone the way back.",
+   "how": [
+    "Turn whenever you feel like it.",
+    "Ask in a shop or a cafe, and say thank you in their language.",
+    "Write what they said, or drew in the air."
+   ],
+   "keep": "words",
+   "minutes": 25,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ],
+   "care": "Public lanes only. Note where you start. When the time is up, find your way back; the map in this app works with no signal."
+  },
+  {
+   "id": "where-it-changes",
+   "sense": "lose",
+   "line": "Find the exact place where one neighbourhood becomes another.",
+   "how": [
+    "Walk until the mood of the street changes.",
+    "Go back ten steps, then forward five.",
+    "Stand on the line. Photograph both sides."
+   ],
+   "keep": "photo",
+   "minutes": 20,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ],
+   "care": "Public lanes only. Note where you start. When the time is up, find your way back; the map in this app works with no signal."
+  },
+  {
+   "id": "half-speed",
+   "sense": "lose",
+   "line": "Walk at half your usual speed for fifteen minutes.",
+   "how": [
+    "It will feel silly for three.",
+    "Let everyone pass you.",
+    "Write what you saw at the slowest moment."
+   ],
+   "keep": "words",
+   "minutes": 15,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ],
+   "care": "Public lanes only. If someone says no, or a lane is closed, turn back."
+  },
+  {
+   "id": "first-bus",
+   "sense": "lose",
+   "line": "Take the first bus that comes. Get off when something makes you look twice.",
+   "how": [
+    "Sit by a window.",
+    "Write down the number and the stop: they are your way back.",
+    "One frame of the thing that made you get off."
+   ],
+   "keep": "photo",
+   "minutes": 40,
+   "where": [
+    "city"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "towards-the-light",
+   "sense": "lose",
+   "line": "Walk towards the light, street by street, until it goes.",
+   "how": [
+    "At each corner, take the brighter side.",
+    "Do not look at the sun itself.",
+    "Stop when the last wall goes grey, and turn for home."
+   ],
+   "keep": "photo",
+   "minutes": 20,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "golden"
+   ],
+   "care": "Public lanes only. Note where you start. When the time is up, find your way back; the map in this app works with no signal."
+  },
+  {
+   "id": "draw-what-you-hear",
+   "sense": "make",
+   "line": "Draw what you hear for one minute, without looking at the paper.",
+   "how": [
+    "Paper and pen, or a napkin.",
+    "A dot for a short sound, a line for a long one.",
+    "Photograph the drawing. Sign it with the time."
+   ],
+   "keep": "photo",
+   "minutes": 4,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "any"
+   ]
+  },
+  {
+   "id": "walk-from-memory",
+   "sense": "make",
+   "line": "Draw today’s walk from memory, as one line.",
+   "how": [
+    "Do not lift the pen.",
+    "Make it wider where you were happy to stay.",
+    "Then compare it with the map. Which one is right?"
+   ],
+   "keep": "photo",
+   "minutes": 6,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "blue",
+    "night"
+   ]
+  },
+  {
+   "id": "seven-words",
+   "sense": "make",
+   "line": "Write this place in seven words. No adjectives.",
+   "how": [
+    "Look around once.",
+    "Nouns and verbs only.",
+    "Read it aloud and cut one."
+   ],
+   "keep": "words",
+   "minutes": 5,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "any"
+   ]
+  },
+  {
+   "id": "card-for-someone",
+   "sense": "make",
+   "line": "Write a card for someone else: one turn to take, one thing to notice.",
+   "how": [
+    "Choose something you found today.",
+    "Do not say what it is. Say how to find it.",
+    "Give it to them tomorrow."
+   ],
+   "keep": "words",
+   "minutes": 6,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "golden",
+    "blue",
+    "night"
+   ]
+  },
+  {
+   "id": "nine-surfaces",
+   "sense": "make",
+   "line": "Collect nine surfaces: wall, rope, bread, net, stone.",
+   "how": [
+    "Straight on, close, light from the side.",
+    "No whole objects, only skin.",
+    "Put the nine in one square tonight."
+   ],
+   "keep": "photo",
+   "minutes": 20,
+   "where": [
+    "town"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "one-to-print",
+   "sense": "make",
+   "line": "Choose the one picture of today you would print. Say why in one line.",
+   "how": [
+    "Look at all of them once, quickly.",
+    "Keep the one you go back to.",
+    "Not the best: the one that is yours."
+   ],
+   "keep": "words",
+   "minutes": 6,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "night"
+   ]
+  },
+  {
+   "id": "sound-and-place",
+   "sense": "make",
+   "line": "Keep ten seconds of sound, then one photo of where it came from.",
+   "how": [
+    "Sound first. Do not look for a picture yet.",
+    "Now find the source and photograph it.",
+    "Do they agree?"
+   ],
+   "keep": "photo",
+   "minutes": 6,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden",
+    "blue"
+   ]
+  },
+  {
+   "id": "five-stones",
+   "sense": "make",
+   "line": "Five stones, one line. Photograph it, then put them back.",
+   "how": [
+    "Use what is loose and already there.",
+    "Decide where the line points.",
+    "Leave the place as you found it."
+   ],
+   "keep": "photo",
+   "minutes": 8,
+   "where": [
+    "mountain",
+    "coast"
+   ],
+   "light": [
+    "dawn",
+    "day",
+    "golden"
+   ],
+   "care": "In the mountain, only at a rest stop. Never move stones that mark a path."
+  },
+  {
+   "id": "three-frames",
+   "sense": "make",
+   "line": "Tell this walk in three photos: a start, a doubt, an end.",
+   "how": [
+    "Take the start now, before anything happens.",
+    "The doubt is a corner, a closed door, a wrong turn.",
+    "You will know the end."
+   ],
+   "keep": "photo",
+   "minutes": 25,
+   "where": [
+    "town",
+    "coast"
+   ],
+   "light": [
+    "day",
+    "golden"
+   ]
+  },
+  {
+   "id": "three-things",
+   "sense": "make",
+   "line": "Write the first three things you notice, before you look at this phone again.",
+   "how": [
+    "Put it away now.",
+    "Wait for the third. It is usually the good one.",
+    "Then write them down."
+   ],
+   "keep": "words",
+   "minutes": 4,
+   "where": [
+    "any"
+   ],
+   "light": [
+    "dawn",
+    "day"
+   ]
+  }
+ ]
+}

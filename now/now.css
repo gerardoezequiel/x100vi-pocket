@@ -1,0 +1,43 @@
+/* Now: the invitation. One flat field in the colour of the hour (EXPERIENCE.md 2.4); the hour is always written too.
+   Direction fuji-x100vi-32, for fuji-x100vi-18 to refine. Uses the faces and motion tokens of design.css. */
+.w-now { --f: #BFE0EA; --k: #121110; background: var(--f); color: var(--k); margin: 0 calc(var(--gut, 20px) * -1) 24px; padding: 20px var(--gut, 20px) 20px; }
+.w-now[data-light="dawn"] { --f: #F0B3A6; }
+.w-now[data-light="golden"] { --f: #F5B335; }
+.w-now[data-light="blue"] { --f: #243B8F; --k: #F4F1EA; }
+.w-now[data-light="night"] { --f: #1B1836; --k: #F4F1EA; }
+.w-now-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; height: 124px; }
+/* the sense, painted on the ground: letters stretched tall, as on a road */
+.w-now-word { margin: 0; height: 116px; overflow: visible; }
+.w-now-word span { display: block; font-family: var(--f-eng); font-weight: 700; font-size: 62px; line-height: 58px; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; transform: scaleY(2); transform-origin: 0 0; }
+.w-now-lose span { font-size: 54px; line-height: 58px; }
+.w-now-ring { flex: none; width: 116px; height: 116px; margin: 0 -6px 0 0; overflow: visible; }
+.w-now-ring path { fill: none; stroke: var(--k); }
+.w-now-day { stroke-width: 13; }
+.w-now-rays { stroke-width: 3.2; }
+.w-now-halo { fill: var(--f); }
+.w-now-dot { fill: var(--k); }
+.w-now h2, .w-now h1 { margin: 16px 0 8px; font-size: 32px; line-height: 1.08; font-weight: 600; color: var(--k); text-wrap: balance; }
+.w-now-meta { margin: 0 0 16px; font-size: 17px; color: var(--k); }
+.w-now-go { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+.w-now-go .btn, .w-now-go button { margin: 0; min-height: 56px; font-family: var(--f-eng); font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.w-now-go .btn.w-now-main { background: var(--k); color: var(--f); box-shadow: none; }
+.w-now-go button { background: transparent; color: var(--k); box-shadow: inset 0 0 0 2px var(--k); }
+.w-now :focus-visible { outline: 3px solid var(--k); outline-offset: 3px; }
+/* one invitation */
+.w-now-open { margin-top: -20px; padding-bottom: 24px; } /* up to the top edge of main */
+.w-now-open .back { color: var(--k); }
+.w-now-open .w-now-word { margin-top: 12px; }
+.w-now-open h1 { font-size: 36px; }
+.w-now-how { list-style: none; counter-reset: s; margin: 24px 0 0; padding: 0; }
+.w-now-how li { counter-increment: s; position: relative; padding: 14px 0 14px 40px; font-size: 19px; line-height: 1.35; box-shadow: inset 0 2px 0 var(--k); }
+.w-now-how li::before { content: counter(s); position: absolute; left: 0; top: 12px; font-family: var(--f-eng); font-weight: 700; font-size: 24px; line-height: 1.2; }
+.w-now-care { margin: 8px 0 0; padding: 14px 0 0; font-size: 17px; box-shadow: inset 0 2px 0 var(--k); }
+.w-now-end { margin-bottom: 24px; }
+@media (max-width: 359px) { .w-now-word span { font-size: 52px; } .w-now-lose span { font-size: 45px; } .w-now-ring { width: 96px; height: 96px; } }
+/* where you are: a native picker, the whole row is the target */
+.w-now-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.w-now-place { display: block; position: relative; margin: 0 0 2px; }
+.w-now-place select { appearance: none; -webkit-appearance: none; width: auto; max-width: 100%; min-height: 48px; margin: 0; padding: 4px 30px 4px 0; border: 0; border-radius: 4px; background: transparent; color: var(--ink); font-family: var(--f-eng); font-size: 26px; font-weight: 600; line-height: 1.2; }
+.w-now-place::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: -22px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-5px) rotate(45deg); pointer-events: none; }
+#light + .w-now { margin-top: 16px; }
+.w-now-end .links { margin-top: 24px; }
