@@ -1,5 +1,6 @@
 {"files": [
   {"path": "data/lessons-camera.json", "replaces": ["Your camera"]},
   {"path": "data/lessons-light-focus.json", "replaces": ["Light", "Focus", "ISO modes"]},
+  {"path": "data/lessons-settings.json", "replaces": []},
   {"path": "data/lessons-street.json", "replaces": ["Street photography"]}
 ], "recipes": "data/recipes.json"}

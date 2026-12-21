@@ -1,0 +1,457 @@
+{
+ "area": "settings",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "set-light",
+   "title": "What the light settings do",
+   "level": 1,
+   "intro": "Four settings decide how bright, how clean and how sharp the picture is. Move each one and watch the picture respond.",
+   "lessons": [
+    {
+     "id": "set-iso-modes",
+     "title": "AUTO1, AUTO2, AUTO3: what the camera does as the light falls",
+     "level": 1,
+     "minutes": 3,
+     "letter": "I",
+     "idea": "As light falls, the shutter slows to its aim, then ISO climbs, then the shutter slows more.",
+     "body": [
+      "The three modes differ only in the slowest shutter speed they aim for: AUTO1 1/250, AUTO2 1/125, AUTO3 1/500. All three start at ISO 125 and stop at 12800.",
+      "The graph shows both lines for all three modes. Slide the light down. First the shutter line climbs to the mode's aim. Then it stays flat while the ISO line climbs. Only at ISO 12800 does the shutter line rise again.",
+      "The lowest ISO can be higher than 125. Dynamic range sets it: 250 with DR200 and 500 with DR400. All your looks use one of these. See the next lesson, and for who is moving see 'Which ISO mode? Ask who is moving'."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setIso",
+      "script": "widgets/settings/iso.js",
+      "css": "widgets/settings/settings.css",
+      "options": {
+       "mode": "AUTO1",
+       "dr": "DR400"
+      }
+     },
+     "success": "At the darkest end the ISO line is flat at 12800 and the shutter line climbs again. The grain tile has dots and the blur tile shows ghosts.",
+     "mistake": "Thinking AUTO3 is the best in the dark. It aims for 1/500, so ISO climbs sooner and grain comes sooner. In the dark with people moving use AUTO1; with people still use AUTO2.",
+     "check": [
+      {
+       "q": "Which mode keeps the fastest shutter before ISO climbs?",
+       "a": "AUTO3, which aims for 1/500."
+      },
+      {
+       "q": "With DR400, what is the lowest ISO?",
+       "a": "500."
+      }
+     ],
+     "source": [
+      "FACTS 4",
+      "FACTS 12",
+      "manual: Sensitivity (taking_photo__iso)"
+     ],
+     "see_also": [
+      "lf-iso-fall",
+      "lf-iso-pick",
+      "cam-rear-iso",
+      "cam-menu-shoot"
+     ],
+     "places": [
+      "Marrakesh"
+     ]
+    },
+    {
+     "id": "set-dr",
+     "title": "Dynamic range: save the sky, raise the floor",
+     "level": 2,
+     "minutes": 3,
+     "letter": "L",
+     "idea": "DR400 keeps more of a bright sky but cannot go below ISO 500. DR200 starts at ISO 250.",
+     "body": [
+      "Dynamic range is how much brightness the picture can hold, from dark shade to bright sky. A wider setting reduces loss of detail in highlights. The names are DR100, DR200 and DR400.",
+      "The price is the lowest ISO. DR200 needs ISO 250 or more and DR400 needs ISO 500 or more. In bright light the camera cannot use ISO 125, so the shutter is one or two stops faster than it would be. That is fine in the sun.",
+      "Your looks decide for you: C1, C3, C5 and C7 use DR400; C2, C4 and C6 use DR200. None uses DR100."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setDr",
+      "script": "widgets/settings/dr.js",
+      "css": "widgets/settings/settings.css",
+      "options": {}
+     },
+     "success": "With DR100 the clouds are white. With DR400 they show. Tap DR400 at ISO 125 and the slider jumps to 500. The ISO slider will not go below 500 while DR400 is on.",
+     "mistake": "Switching DR400 on and then wondering why the ISO never shows 125. This is the rule, not a fault. Higher values can also show mottling.",
+     "check": [
+      {
+       "q": "Which dynamic range needs ISO 250 or more?",
+       "a": "DR200."
+      },
+      {
+       "q": "Which of your looks use DR200?",
+       "a": "C2, C4 and C6."
+      }
+     ],
+     "source": [
+      "FACTS 5",
+      "FACTS 12",
+      "manual: DYNAMIC RANGE (menu_shooting__image_quality_setting)"
+     ],
+     "see_also": [
+      "set-iso-modes",
+      "cam-q-light",
+      "lf-histogram"
+     ]
+    },
+    {
+     "id": "set-shutter-types",
+     "title": "Mechanical or electronic shutter",
+     "level": 2,
+     "minutes": 3,
+     "letter": "E",
+     "idea": "Mechanical clicks and stays straight. Electronic is silent and can bend fast things.",
+     "body": [
+      "The mechanical shutter is two blades. It clicks, and a moving pole stays straight. It stops at 1/2000 at f/2 and 1/4000 at f/4.5 and smaller openings. The electronic shutter reads the sensor line by line. It makes no sound and reaches faster speeds, but fast movement can lean and flickering lamps can leave bands.",
+      "Your camera is set to MECHANICAL + ELECTRONIC: it uses the blades when it can and switches to electronic when you ask for a speed the blades cannot reach. ELECTRONIC only is a Quick Menu tile (tile 14) for silence.",
+      "Silent does not mean invisible. Respect the people you photograph."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setShutter",
+      "script": "widgets/settings/shutter.js",
+      "css": "widgets/settings/settings.css",
+      "options": {}
+     },
+     "success": "On ELECTRONIC the pole in your photo leans and the label says silent. On MECHANICAL + ELECTRONIC at 1/16000 it switches to electronic by itself.",
+     "mistake": "Choosing MECHANICAL ONLY in full sun at f/2. The blades stop at 1/2000, so the photo comes out too bright.",
+     "check": [
+      {
+       "q": "What is the fastest mechanical speed at f/2?",
+       "a": "1/2000."
+      },
+      {
+       "q": "What can electronic do to a fast-moving pole?",
+       "a": "Make it lean."
+      }
+     ],
+     "source": [
+      "FACTS 6",
+      "FACTS 8",
+      "FACTS 12",
+      "manual: SHUTTER TYPE (menu_shooting__shooting_setting)"
+     ],
+     "see_also": [
+      "lf-sun-nd",
+      "cam-q-quiet",
+      "cam-menu-shoot"
+     ]
+    },
+    {
+     "id": "set-nd",
+     "title": "The ND filter: sunglasses for f/2",
+     "level": 2,
+     "minutes": 2,
+     "letter": "E",
+     "idea": "The ND filter cuts four stops, so f/2 works in full sun with the mechanical shutter.",
+     "body": [
+      "The built-in ND filter reduces exposure by 4 stops: 16 times less light. It lets you use a wide aperture, or a slow shutter, in bright light without over-exposing.",
+      "Full sun at f/8 and ISO 250 needs about 1/1000. The same sun at f/2 needs about 1/16000. With ND on, f/2 needs about 1/1000 again.",
+      "At f/2 the background melts into blur. At f/8 it stays sharp. The ND filter is how you keep f/2 by day."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setNd",
+      "script": "widgets/settings/nd.js",
+      "css": "widgets/settings/settings.css",
+      "options": {}
+     },
+     "success": "At f/2 with ND off and MECHANICAL ONLY, the photo goes white and the marker slides to too bright. Switch ND on and it returns to right. At f/8 you need no filter.",
+     "mistake": "Leaving ND on when you walk into shade. The picture gets dark. ND is OFF in all your looks; switch it on only when you want it.",
+     "check": [
+      {
+       "q": "How many stops does the ND filter cut?",
+       "a": "Four, which is 16 times less light."
+      }
+     ],
+     "source": [
+      "FACTS 3",
+      "FACTS 6",
+      "FACTS 12",
+      "manual: ND FILTER (menu_shooting__shooting_setting)"
+     ],
+     "see_also": [
+      "lf-sun-nd",
+      "cam-nd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "set-focus",
+   "title": "What the focus settings do",
+   "level": 1,
+   "intro": "Two switches decide where the camera looks for focus and how long it keeps it.",
+   "lessons": [
+    {
+     "id": "set-focus-scm",
+     "title": "S, C and M: lock, follow or stay",
+     "level": 1,
+     "minutes": 3,
+     "letter": "F",
+     "idea": "S locks, C follows, M stays put. Pick the one that matches who is moving.",
+     "body": [
+      "S (single) locks focus while you half-press. If the person walks, the focus stays behind. C (continuous) keeps adjusting while you half-press, so it follows a person who moves. M (manual) never moves by itself.",
+      "On M your plan is: press AEL/AFL once with your thumb and focus is set. Then just shoot. S is for the dark and C is for one moving person, with face detection on Fn2.",
+      "The photo tile shows what you would get: sharp when the focus line meets the person, soft when it does not."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setFocus",
+      "script": "widgets/settings/focus.js",
+      "css": "widgets/settings/settings.css",
+      "options": {
+       "mode": "S"
+      }
+     },
+     "success": "On S, the focus line stays at 5 m while the person walks to 2 m and the photo goes soft. On C, the line follows and stays sharp.",
+     "mistake": "Using S for a person who is walking towards you. Release the button and half-press again, or use C.",
+     "check": [
+      {
+       "q": "Which mode follows a moving person?",
+       "a": "C, while you hold the half-press."
+      },
+      {
+       "q": "On M, what makes the camera focus?",
+       "a": "Press AEL/AFL once."
+      }
+     ],
+     "source": [
+      "FACTS 2",
+      "FACTS 3",
+      "manual: Focus Mode (taking_photo__autofocus)"
+     ],
+     "see_also": [
+      "lf-scm",
+      "lf-zone",
+      "cam-ael",
+      "cam-menu-focus"
+     ]
+    },
+    {
+     "id": "set-af-frames",
+     "title": "AF frames and face detection",
+     "level": 2,
+     "minutes": 3,
+     "letter": "F",
+     "idea": "A small frame is exact. A big zone is quick. Face detection finds one face.",
+     "body": [
+      "Your camera has 117 focus points. The AF mode decides how many of them look at once: a single point, a zone of 3 x 3, 5 x 5 or 7 x 7 points, or the whole frame (wide). Move the frame with the focus stick; tilt it, then turn the rear dial to change the size.",
+      "A bigger frame finds something faster, but it can find the wrong thing, like a post in front of your person. In the drawing the nearest thing in the frame wins. The real camera decides by itself.",
+      "Face detection (Fn2) puts a white frame on a face in or near the focus area and focuses on it. Keep it off in crowds and on for one person."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setAf",
+      "script": "widgets/settings/af.js",
+      "css": "widgets/settings/settings.css",
+      "options": {}
+     },
+     "success": "With a single point on the face, the face is sharp. With a 5 x 5 zone over the person and the post, the post can win. With face detection on and a zone near the face, a white frame snaps to it.",
+     "mistake": "Leaving face detection on in a crowd. The camera may choose a different face than yours. Press Fn2 to switch it off.",
+     "check": [
+      {
+       "q": "How many focus points does the camera have?",
+       "a": "117."
+      },
+      {
+       "q": "When should face detection be off?",
+       "a": "In a crowd."
+      }
+     ],
+     "source": [
+      "FACTS 3",
+      "FACTS 6",
+      "manual: Autofocus Options, FACE/EYE DETECTION SETTING"
+     ],
+     "see_also": [
+      "cam-fn2",
+      "cam-q-faces",
+      "cam-menu-focus",
+      "lf-crowd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "set-look",
+   "title": "What the look settings do",
+   "level": 1,
+   "intro": "A look is a bundle of settings. See what each part adds, then how the RAW file lets you change your mind.",
+   "lessons": [
+    {
+     "id": "set-looks-c1-c7",
+     "title": "The seven looks, C1 to C7",
+     "level": 1,
+     "minutes": 3,
+     "letter": "L",
+     "idea": "A look is a bundle: film, range, tone, colour, grain. Fn1 swaps the whole bundle.",
+     "body": [
+      "Each of your looks stores a film simulation, dynamic range, highlight and shadow tone, colour, white balance, grain, sharpness and Color Chrome. Fn1 picks one and brings all its settings back.",
+      "The photos are real: one RAW file developed in the camera with each look. Drag the line to compare. Tap a row to read what that setting does.",
+      "Use C1, C2 and C4 for most photos (opinion). C3, C5, C6 and C7 when the light suits them."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setLook",
+      "script": "widgets/settings/look.js",
+      "css": "widgets/settings/settings.css",
+      "options": {
+       "look": "C1"
+      }
+     },
+     "success": "The line moves between the chosen look and C1 (or C4 if you chose C1). C4 and C7 are black and white. C3 is warm and C5 is cool.",
+     "mistake": "Changing one value by hand and forgetting. Pick the look again with Fn1 to bring back everything.",
+     "check": [
+      {
+       "q": "What does Fn1 change?",
+       "a": "The whole look: film, range, tone, colour, grain and more."
+      },
+      {
+       "q": "Which looks are black and white?",
+       "a": "C4 and C7."
+      }
+     ],
+     "source": [
+      "FACTS 5",
+      "FACTS 3",
+      "manual: FILM SIMULATION (menu_shooting__image_quality_setting)"
+     ],
+     "see_also": [
+      "cam-fn1",
+      "cam-q-look",
+      "set-tone",
+      "set-grain-chrome"
+     ]
+    },
+    {
+     "id": "set-tone",
+     "title": "Highlight tone and shadow tone",
+     "level": 2,
+     "minutes": 3,
+     "letter": "L",
+     "idea": "Lower Highlight to soften the sun. Lower Shadow to open the dark.",
+     "body": [
+      "The tone curve changes how harsh the bright and dark parts are. Each runs from -2 to +4. A higher number is harsher: highlights harder, shadows darker. A lower number is softer.",
+      "In harsh sun lower Highlight (Quick Menu tile 9). To open a dark doorway lower Shadow (tile 10). C4 uses +1 and +4 for punchy black and white. C5 uses -2 and +3.",
+      "Start from a look button, then move one slider at a time. The line on the right is the tone curve."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setTone",
+      "script": "widgets/settings/tone.js",
+      "css": "widgets/settings/settings.css",
+      "options": {}
+     },
+     "success": "At Highlight -2 the sky and clouds soften. At Shadow +3 or more the arch goes black. At Shadow -2 the person in the arch can be seen.",
+     "mistake": "Raising both to +4 in the souk. The shade goes black and the details are lost. Start at the look's own values.",
+     "check": [
+      {
+       "q": "Which number makes shadows darker?",
+       "a": "A higher Shadow, for example +4."
+      },
+      {
+       "q": "What range does each slider have?",
+       "a": "-2 to +4."
+      }
+     ],
+     "source": [
+      "FACTS 5",
+      "FACTS 8",
+      "manual: TONE CURVE (menu_shooting__image_quality_setting)"
+     ],
+     "see_also": [
+      "cam-q-light",
+      "set-dr",
+      "lf-histogram"
+     ]
+    },
+    {
+     "id": "set-grain-chrome",
+     "title": "Grain and Color Chrome",
+     "level": 3,
+     "minutes": 3,
+     "letter": "L",
+     "idea": "Grain is rough film texture. Color Chrome keeps tone in strong colours.",
+     "body": [
+      "Grain effect adds film grain. Roughness is OFF, WEAK or STRONG; size is SMALL (finer) or LARGE (coarser). C1 and C2 use weak and small. C4, C5 and C7 use strong and large.",
+      "Color Chrome adds range of tone to strongly saturated colours, like reds, yellows and greens. FX Blue does the same for blues. With them off, dark parts of a saturated colour can merge into one flat tone. Your looks use Chrome STRONG in C1 to C6 and OFF in C7.",
+      "The drawing exaggerates both effects to make them easy to see. On the camera they are subtler."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setGrain",
+      "script": "widgets/settings/grain.js",
+      "css": "widgets/settings/settings.css",
+      "options": {}
+     },
+     "success": "At STRONG and LARGE the picture is rough. With Color Chrome OFF the stripes show 5 of 8 tones; with STRONG all 8 show.",
+     "mistake": "Adding strong grain at high ISO and getting a very noisy photo. Grain is a look, not a fix.",
+     "check": [
+      {
+       "q": "Which grain setting is coarsest?",
+       "a": "STRONG roughness with LARGE size."
+      },
+      {
+       "q": "What does FX Blue work on?",
+       "a": "Blue tones."
+      }
+     ],
+     "source": [
+      "FACTS 5",
+      "manual: GRAIN EFFECT, COLOR CHROME EFFECT, COLOR CHROME FX BLUE (menu_shooting__image_quality_setting)"
+     ],
+     "see_also": [
+      "set-looks-c1-c7",
+      "set-tone"
+     ]
+    },
+    {
+     "id": "set-raw",
+     "title": "FINE+RAW and converting in the camera",
+     "level": 3,
+     "minutes": 3,
+     "idea": "FINE+RAW keeps a finished JPEG and a RAW. The RAW can become a new JPEG later.",
+     "body": [
+      "Your camera saves FINE+RAW: a good JPEG with the look baked in, and a RAW file with nothing baked in. The JPEG is ready to share now. The RAW lets you change your mind later.",
+      "In playback, show the RAW, press Q, and change the film simulation, dynamic range or exposure (push/pull). The camera saves a new JPEG. The first JPEG and the RAW stay as they were. Some settings may be unavailable, depending on how the photo was taken.",
+      "RAW takes space on the card. Your RAW RECORDING is LOSSLESS COMPRESSED: the same quality, about 30 to 90 per cent of the uncompressed size."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "setRaw",
+      "script": "widgets/settings/raw.js",
+      "css": "widgets/settings/settings.css",
+      "options": {}
+     },
+     "success": "After Take a photo, two files appear. After Convert, a third appears and the first two stay as they were. Converting with DR400 brings the clouds back.",
+     "mistake": "Expecting conversion to change the original. It never does: it always makes a new file.",
+     "check": [
+      {
+       "q": "What does FINE+RAW save?",
+       "a": "A fine JPEG and a RAW file."
+      },
+      {
+       "q": "Does RAW conversion change the RAW?",
+       "a": "No. It makes a new JPEG."
+      }
+     ],
+     "source": [
+      "FACTS 5",
+      "FACTS 6",
+      "manual: IMAGE QUALITY, RAW RECORDING, RAW CONVERSION"
+     ],
+     "see_also": [
+      "cam-menu-files",
+      "set-dr"
+     ]
+    }
+   ]
+  }
+ ]
+}

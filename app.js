@@ -514,7 +514,12 @@
       return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls };
     }), done: false }));
     const out = [];
-    const emit = (g) => { if (!g.done) { g.done = true; g.chapters.forEach((c) => out.push(c)); } };
+    const emit = (g) => { // a file that replaces nothing follows the file listed before it
+      if (g.done) return;
+      g.done = true; g.chapters.forEach((c) => out.push(c));
+      const after = groups[groups.indexOf(g) + 1];
+      if (after && !after.replaces.length) emit(after);
+    };
     legacy.forEach((c) => {
       if (!hidden.has(c.title)) { out.push(c); return; }
       const g = groups.find((x) => !x.done && x.replaces.indexOf(c.title) >= 0);
@@ -614,6 +619,10 @@
   }
   let widget = null;
   function unmountDo() { if (widget) { try { if (widget.destroy) widget.destroy(); } catch (e) { /* gone */ } widget = null; } }
+  const related = (l) => {
+    const to = (l.see_also || []).map((id) => COURSE.byId[id]).filter(Boolean);
+    return to.length ? `<h2>Related lessons</h2><ul class="links" id="l-related">${to.map((x) => `<li><a href="#/lesson/${esc(x.id)}"><span>${isDone(x.id) ? '<span class="donemark">Done</span> ' : ''}${esc(x.title)}</span></a></li>`).join('')}</ul>` : '';
+  };
   const CALM = 'This practice could not start. The idea and the steps above still work: try it on your camera, then tap Done.';
   function renderNewLesson(item) {
     const l = item.raw, d = l.do || {};
@@ -632,6 +641,7 @@
       <p class="pass"><span class="lbl">You should see:</span> ${esc(l.success)}</p>
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
       ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
+      ${related(l)}
       ${l.manual_page ? `<p class="note">Manual page ${esc(l.manual_page)}</p>` : ''}
       <button type="button" class="full mt" id="l-done" aria-pressed="${doneNow}"></button>
       ${lessonNav(item)}`;
