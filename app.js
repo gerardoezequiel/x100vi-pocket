@@ -141,6 +141,13 @@
     return `<section class="card" id="due"><h2>${due.length} card${due.length === 1 ? '' : 's'} due today</h2><ul class="plain">${due.slice(0, 3).map((c) => `<li>${esc(c.q)}</li>`).join('')}</ul>
       <a class="btn full" href="#/learn/cards/due">Answer ${due.length === 1 ? 'it' : 'them'}</a></section>`;
   }
+  // Today's light, worked out on the phone for the chosen place (pocket-sun.js); positions from map/places.json.
+  const SUN = { Essaouira: [31.5142, -9.7724], Marrakesh: [31.62583, -7.98892], Toubkal: [31.13576, -7.91866] };
+  function lightLine() {
+    const city = store.get('city', 'Marrakesh'), l = window.PocketSun && SUN[city] ? window.PocketSun.next(Date.now(), SUN[city][0], SUN[city][1]) : null;
+    return l ? `<b>${esc(l.now)}.</b> ${esc(l.line)}${city === 'Toubkal' ? ' Behind a ridge the sun goes earlier.' : ''}` : '';
+  }
+  document.addEventListener('visibilitychange', () => { const e = $('#light'); if (e && document.visibilityState === 'visible') e.innerHTML = lightLine(); });
   function evening() {
     const h = new Date().getHours();
     return D.meta.journal && (h >= 18 || h < 3) ? '<ul class="links" id="evening"><li><a href="#/journal"><span>This evening: keep one photo, write one sentence<br><small class="mute">In your Journal</small></span></a></li></ul>' : '';
@@ -158,6 +165,7 @@
       <div class="seg" role="group" aria-label="Where are you today?">
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
       </div>
+      <p id="light">${lightLine()}</p>
       <figure>${photo(D.photos.city_photo[city], 'wide')}</figure>
       <section class="card" aria-labelledby="m-title">${missionCard(c, 'm-title')}</section>
       ${look ? `<section class="card">
@@ -852,6 +860,7 @@
       <ul class="plain credits">${ph.map((p) => `<li><b>${esc(p.title)}</b> by ${esc(p.author)}. <a href="${esc(p.licence_url)}" rel="noopener noreferrer" target="_blank">${esc(p.licence)}</a>. <a href="${esc(p.source)}" rel="noopener noreferrer" target="_blank">Source</a>. ${esc(p.changes)}.</li>`).join('')}
         <li>${esc(D.looks.sample_credit)}</li></ul>
       ${D.meta.map_credits ? `<h2>Map</h2><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
+      <h2>Light times</h2><p class="note">Sunrise, golden light and sunset are calculated on your phone, not taken from the manual. The method follows SunCalc (BSD-2-Clause, Volodymyr Agafonkin); the licence text is in LICENSE-suncalc.txt.</p>
       <p class="note">Build ${esc(D.meta.build || '')}.</p>`;
   }
   let mapLoading = null;

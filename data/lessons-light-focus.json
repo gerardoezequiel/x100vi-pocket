@@ -29,7 +29,7 @@
        "aperture": "f/8"
       }
      },
-     "success": "At f/2 the hole is big and, focused at 3 m, the sharp zone is only 2.5 to 3.8 m. At f/8 the hole is small and the zone is 1.6 to 20.7 m.",
+     "success": "At f/2 the hole is big and, focused at 3 m, the sharp zone is only 2.5 to 3.8 m. At f/8 the hole is small and the zone is about 1.6 m to 18 m or more.",
      "mistake": "Leaving the ring on A. On A the camera picks the aperture and your plan no longer holds. Turn the ring to a number: f/8, f/4 or f/2.",
      "check": [
       {
@@ -86,7 +86,7 @@
      "level": 1,
      "minutes": 2,
      "letter": "I",
-     "idea": "First the shutter slows down. Then ISO climbs. Only then does the shutter go slower.",
+     "idea": "As light falls: the shutter slows to its limit, then ISO rises, and last the shutter slows more.",
      "body": [
       "You choose one of three ISO modes: AUTO1, AUTO2 or AUTO3. They differ only in the slowest shutter speed they aim for: 1/250, 1/125 and 1/500.",
       "In bright light the camera keeps the lowest ISO and uses a fast shutter. As the light falls the shutter slows to that minimum, then ISO rises to 12800, and only then does the shutter go slower than the minimum.",
@@ -101,7 +101,7 @@
        "mode": "AUTO1"
       }
      },
-     "success": "As you slide the light down, the shutter bar grows first, then the ISO bar fills and the grain appears. At the darkest step the blur picture moves.",
+     "success": "As you slide the light down, the shutter bar grows first (the shutter slows), then the ISO bar fills and the grain appears. At the darkest step the blur picture moves.",
      "mistake": "Choosing AUTO3 in the dark. It aims for 1/500, so ISO climbs sooner and the grain comes sooner.",
      "check": [
       {
@@ -123,7 +123,7 @@
      "letter": "I",
      "idea": "AUTO1 for most things. AUTO2 in the dark if people stand still. AUTO3 for fast action by day.",
      "body": [
-      "Press the rear dial, turn to pick, press again. The mode shows on the screen. Only Fn1 and Fn2 are confirmed on your camera, so check the rear dial press with the button test first.",
+      "Change the mode with the rear dial, as in the lesson The rear dial. Test that press once in Six presses first.",
       "Ask one question: who is moving? Walkers need 1/250 (AUTO1). A still person lets the shutter go slower, so there is less grain (AUTO2). Fast action in daylight needs 1/500 (AUTO3)."
      ],
      "do": {
@@ -149,7 +149,10 @@
       "FACTS 3",
       "pages/05-iso.html"
      ],
-     "manual_page": 37
+     "manual_page": 37,
+     "see_also": [
+      "cam-rear-iso"
+     ]
     }
    ],
    "step": 4
@@ -251,7 +254,7 @@
      "body": [
       "The focus switch is on the side of the body. On S the half-press focuses. On C the camera keeps following. On M you focus with your thumb: press AEL/AFL once.",
       "M is not harder. It is the fastest, because the camera has nothing left to do. The shutter never waits for focus.",
-      "AEL/AFL set to AF-ON is the recommended setup and is not yet confirmed on your camera. If nothing moves, run the button test."
+      "AEL/AFL is set to AF-ON. If nothing moves, run the six-press test."
      ],
      "do": {
       "type": "steps",
@@ -289,45 +292,50 @@
      "manual_page": 29
     },
     {
-     "id": "lf-zone",
-     "title": "Zone focus: set it once, then just shoot",
+     "id": "cam-fn2",
+     "title": "Fn2: faces on or off",
      "level": 1,
-     "minutes": 3,
-     "letter": "F",
-     "idea": "f/8 at 3 m: sharp from about 1.6 m to 18 m or more.",
+     "minutes": 1,
+     "idea": "Fn2 turns faces off in a crowd and on for one person. Not in the optical finder.",
      "body": [
-      "A zone in front of and behind the focus looks sharp too. At f/8 it is very deep. Put the focus where people walk.",
-      "Set f/8 and the switch to M. Point at something 3 m away and press AEL/AFL once. Then just shoot. This is the 3 m habit.",
-      "On the camera screen the white line is the focus distance and the blue bar is the sharp zone: short at f/2, long at f/8."
+      "Fn2 is set to FACE DETECTION ON/OFF, and this is confirmed on your camera. In a crowd the camera would pick a face for you, so you want it off. For a portrait you want it at once. One press does both."
      ],
-     "photo": "ph-layers",
      "do": {
       "type": "widget",
-      "widget": "lightZone",
-      "script": "widgets/light/zone.js",
-      "css": "widgets/light/light.css",
+      "widget": "cameraBody",
+      "script": "widgets/camera/camera-body.js",
+      "css": "widgets/camera/camera-body.css",
       "options": {
-       "aperture": "f/8",
-       "distance": 3
+       "view": "front",
+       "views": [
+        "front"
+       ],
+       "prompt": "Find Fn2. Tap it again to switch faces off.",
+       "goal": {
+        "controls": [
+         "fn2"
+        ]
+       }
       }
      },
-     "success": "The widget shows the blue bar from 1.6 m to 20.7 m. On the camera the white line sits on 3 and the blue bar is long.",
-     "mistake": "Pressing AEL/AFL before every photo. Set 3 m once and just shoot. After the camera sleeps or is switched off, press it again and check the ISO mode.",
+     "success": "The drawn screen shows FACE DETECTION ON with a green face frame, then OFF.",
+     "mistake": "Leaving faces on in a crowd: the camera chooses a face for you. One press of Fn2 turns them off.",
      "check": [
       {
-       "q": "f/2 at 3 m: sharp from where to where?",
-       "a": "2.5 m to 3.8 m only."
+       "q": "Fn2 does nothing. Which finder may be up?",
+       "a": "The optical finder: faces cannot switch on there."
+      },
+      {
+       "q": "In a crowd, should faces be on or off?",
+       "a": "Off: the camera would pick a face for you."
       }
      ],
      "source": [
-      "FACTS 10",
-      "FACTS 9",
-      "pages/04-focus.html"
+      "FACTS 2",
+      "FACTS 3",
+      "pages/07-buttons.html#btn-fn"
      ],
-     "manual_page": 30,
-     "places": [
-      "Marrakesh"
-     ]
+     "manual_page": 47
     },
     {
      "id": "lf-see-3m",
@@ -548,7 +556,7 @@
      "idea": "SPOT: what you focus on gets the right brightness. Go back to MULTI after.",
      "body": [
       "MULTI looks at the whole scene. It makes the dark lane visible and burns the lit face. SPOT measures only about 2% of the frame.",
-      "Choose SPOT in SHOOTING SETTING > PHOTOMETRY (Quick Menu tile 12 is only a plan and is not on the camera yet). Switch on S, put the small frame on the lit cheek, half-press and hold. Focus and brightness are locked. Reframe, then shoot. Go back to MULTI.",
+      "Choose SPOT in SHOOTING SETTING > PHOTOMETRY, or in Quick Menu tile 12, PHOTOMETRY. Switch on S, put the small frame on the lit cheek, half-press and hold. Focus and brightness are locked. Reframe, then shoot. Go back to MULTI.",
       "The spot follows your focus frame, because INTERLOCK SPOT AE & FOCUS AREA is ON. Face and subject detection must be off, or SPOT has no effect. The lazy way: stay in MULTI and turn the dial to -1."
      ],
      "photo": "ph-souk",
@@ -571,7 +579,8 @@
       "pages/12-expert.html",
       "FACTS 6",
       "FACTS 8",
-      "taking_photo__photometry.txt"
+      "taking_photo__photometry.txt",
+      "shortcuts__quick_menu.txt"
      ],
      "places": [
       "Marrakesh"

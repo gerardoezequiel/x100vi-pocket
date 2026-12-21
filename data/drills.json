@@ -351,7 +351,7 @@
    "letter": "E",
    "q": "Snow looks grey (C2). Which dial value?",
    "a": "+2/3",
-   "hook": "Grey: more plus. White plus",
+   "hook": "Grey snow? Add plus.",
    "sheet_key": "Blink on a face: -1/3, then -2/3. Bright behind a person: -1 or lower. Different jobs."
   },
   {

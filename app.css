@@ -392,3 +392,7 @@ h1:focus { outline: none; }
 .searching > *:not(h1):not(.finder) { display: none; }
 [data-at] { scroll-margin-top: calc(16px + env(safe-area-inset-top)); }
 [data-at]:focus { outline: none; }
+
+/* today's light: one line under the place */
+#light { margin: 0 0 20px; font-variant-numeric: tabular-nums; }
+#light:empty { display: none; }

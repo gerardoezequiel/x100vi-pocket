@@ -281,6 +281,10 @@
      "STRONG, LARGE"
     ],
     [
+     "MONOCHROMATIC COLOR",
+     "WC -1, MG -1"
+    ],
+    [
      "SHARPNESS",
      "+2"
     ],
@@ -289,7 +293,7 @@
      "OFF / OFF"
     ]
    ],
-   "best_for": "Night and dark places in black and white (ISO up to 12800); toning WC -1, MG -1",
+   "best_for": "Night and dark places in black and white",
    "dial_start": "0 (author: 0 to +2/3)",
    "img": "img/look-c7.jpg",
    "role": "When the light suits"
