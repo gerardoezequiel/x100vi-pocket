@@ -1,0 +1,252 @@
+/* X100VI Pocket: scroll stories. Spec: /tmp/x100vi-app/DESIGN.md. The stage is always the camera's black body, on both grounds.
+   Everything that moves is moved by transform or opacity, from pocket-stories.js. Nothing here animates by itself. */
+.ps {
+  --bg: #100F0E; --s1: #1A1917; --s2: #24221F; --s3: #2F2C28;
+  --line: #4A453F; --edge: #746D62; --hair: rgba(243, 239, 230, 0.13);
+  --ink: #F3EFE6; --mute: #B5AEA2; --focus: #E9C46A; --blue: #5AA9E6;
+  --ps-eng: "Plex Cond", "Arial Narrow", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ps-read: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ps-step: 80vh;
+  --ps-tab: calc(var(--tabh, 60px) + env(safe-area-inset-bottom, 0px));
+  position: relative; display: block;
+  margin: calc(-20px - env(safe-area-inset-top, 0px)) calc(-1 * var(--gut, 20px)) 0;
+  background: var(--bg); color: var(--ink); color-scheme: dark;
+  font: 17px/1.45 var(--ps-read);
+  -webkit-tap-highlight-color: transparent;
+}
+@supports (height: 1svh) { .ps { --ps-step: 80svh; } }
+.ps p { margin: 0; }
+.ps-wait { padding: 120px 20px; color: var(--mute); }
+
+/* ------------------------------------------------------------ the pinned stage */
+.ps-track { position: relative; }
+.ps-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top, 0px) 0 var(--ps-tab);
+  background: var(--bg); contain: layout paint style;
+}
+.ps-mark { position: absolute; left: 0; width: 1px; pointer-events: none; visibility: hidden; }
+.ps-top { position: relative; z-index: 3; flex: none; height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+.ps-count { min-width: 64px; margin-right: -8px; padding: 0 10px; border-radius: 8px; background: var(--bg); color: var(--ink); font: 600 17px/36px var(--ps-eng); font-variant-numeric: lining-nums tabular-nums; text-align: center; }
+.ps-stage::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); }
+.ps-back { display: inline-flex; align-items: center; min-height: 44px; margin-left: -8px; padding: 0 16px 0 8px; background: var(--bg); border-radius: 8px; color: var(--ink); font: 600 17px/1.2 var(--ps-eng); text-decoration: none; }
+.ps-back::before { content: ""; width: 9px; height: 9px; margin: 0 9px 0 3px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.ps-view { position: relative; z-index: 1; isolation: isolate; flex: 1 1 auto; min-height: 0; margin-top: -48px; }
+/* their own layers, always above the moving picture (Safari would otherwise paint them under a 3D neighbour) */
+.ps-top, .ps-caps, .ps-rail { transform: translateZ(0); will-change: transform; }
+.ps-caps { position: relative; z-index: 2; flex: none; height: 158px; margin: 0 20px; }
+.ps-cap { position: absolute; left: 0; right: 0; top: 16px; will-change: transform, opacity; }
+.ps .ps-h { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font: 600 28px/1.1 var(--ps-eng); letter-spacing: 0; color: var(--ink); text-wrap: balance; }
+.ps h1.ps-h { font-size: 38px; line-height: 1; font-weight: 700; }
+.ps .ps-p { font-size: 18px; line-height: 1.42; color: var(--ink); text-wrap: pretty; }
+
+.ps-b { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: var(--line); color: #FFFDFA; font: 700 20px/1 var(--ps-eng); }
+.ps-b-A { background: #B45309; } .ps-b-L { background: #7E22CE; } .ps-b-I { background: #1D4ED8; } .ps-b-F { background: #047857; } .ps-b-E { background: #BE123C; }
+
+/* ------------------------------------------------------------ the rail: checkpoints for the thumb */
+.ps-rail { position: relative; z-index: 3; flex: none; display: flex; gap: 3px; margin: 0 20px 8px; }
+.ps .ps-cell { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--ink); touch-action: manipulation; cursor: pointer; }
+.ps .ps-cell:active { transform: none; }
+.ps-seg { display: block; width: 100%; height: 6px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.ps-fill { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+.ps-cell[aria-current="step"] .ps-seg { background: var(--edge); }
+/* the A LIFE plate as the rail */
+.ps-plate { gap: 0; height: 80px; background: var(--s2); border-radius: 8px; }
+.ps-plate .ps-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 0; }
+.ps-plate .ps-cell + .ps-cell { box-shadow: inset 1px 0 0 var(--hair); }
+.ps-plate .ps-v { font: 700 18px/1.1 var(--ps-eng); font-variant-numeric: lining-nums tabular-nums; }
+.ps-plate .ps-b, .ps-plate .ps-v { will-change: transform, opacity; }
+
+/* ------------------------------------------------------------ after the story: try it */
+.ps-end { position: relative; padding: 32px 20px 16px; background: var(--bg); }
+.ps .ps-end h2 { margin: 0 0 12px; font: 600 30px/1.08 var(--ps-eng); color: var(--ink); }
+.ps .ps-end p { margin: 0 0 16px; }
+.ps-keep { list-style: none; margin: 0 0 24px; padding: 0; }
+.ps-keep li { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 0; border-top: 1px solid var(--hair); font-size: 17px; line-height: 1.35; }
+.ps-keep li:last-child { border-bottom: 1px solid var(--hair); }
+.ps .ps-go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin: 0 0 12px; border-radius: 8px; background: var(--s2); color: var(--ink); font: 600 19px/1.2 var(--ps-eng); text-decoration: none; text-align: center; }
+.ps .ps-go.primary { background: var(--ink); color: var(--bg); font-weight: 700; }
+.ps .ps-next { margin: 12px 0 20px; }
+.ps-next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 600 19px/1.2 var(--ps-eng); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ps .ps-small { font-size: 16px; color: var(--mute); }
+.ps :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.ps-camera .ps-caps { height: 172px; }
+
+.ps .ps-end h3 { margin: 0 0 12px; font: 600 21px/1.2 var(--ps-eng); color: var(--ink); } .ps .ps-end h3:focus { outline: none; }
+.ps-ask { margin: 0 0 32px; padding: 20px; background: var(--s1); border-radius: 8px; }
+.ps .ps-ask .ps-n { margin: 0 0 8px; color: var(--mute); font: 600 17px/1.2 var(--ps-eng); font-variant-numeric: lining-nums tabular-nums; }
+.ps .ps-ask h3 { font-size: 26px; line-height: 1.18; margin: 0 0 16px; }
+.ps-opts { display: grid; gap: 8px; }
+.ps .ps-opt { display: flex; align-items: center; justify-content: flex-start; min-height: 56px; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--s3); color: var(--ink); font: 600 19px/1.25 var(--ps-eng); text-align: left; touch-action: manipulation; }
+.ps .ps-opt.ps-right { background: #7FC79A; color: #0F2418; } .ps .ps-opt.ps-wrong { background: transparent; box-shadow: inset 0 0 0 2px var(--line); color: var(--mute); text-decoration: line-through; } .ps .ps-opt:disabled { opacity: 1; }
+.ps .ps-ask .ps-fb { margin: 16px 0 0; } .ps .ps-ask .ps-fb:empty { display: none; } .ps .ps-ask .ps-go { margin: 16px 0 0; border: 0; } .ps .ps-ask .ps-all { margin: 8px 0 0; color: #7FC79A; font: 600 21px/1.2 var(--ps-eng); }
+.ps-hand li { padding: 0; } .ps .ps-tick { display: flex; align-items: center; justify-content: flex-start; gap: 14px; width: 100%; min-height: 60px; padding: 10px 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); font: 17px/1.35 var(--ps-read); text-align: left; touch-action: manipulation; }
+.ps-box { flex: none; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid var(--edge); border-radius: 6px; } .ps-tick[aria-pressed="true"] .ps-box { border: 9px solid #7FC79A; background: #0F2418; }
+
+/* short phones, and Safari with its bars showing */
+@media (max-height: 720px) {
+  .ps-caps { height: 150px; }
+  .ps .ps-h { font-size: 25px; } .ps h1.ps-h { font-size: 33px; }
+  .ps .ps-p { font-size: 17px; }
+  .ps-plate { height: 68px; }
+}
+
+/* shared parts: the drawing frame, number drums, number tapes */
+.ps-fit { position: absolute; left: 50%; bottom: 0; width: 390px; transform-origin: 50% 100%; }
+.ps-drum { display: block; height: 40px; overflow: hidden; }
+.ps-drum-s { display: block; will-change: transform; }
+.ps-drum b { display: block; height: 40px; font: 700 34px/40px var(--ps-eng); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+
+/* ============================================================ story 1: the camera in 3D */
+.ps-c-fit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.ps-c-persp { position: absolute; left: 0; top: 0; width: 100%; height: 100%; perspective: 1500px; perspective-origin: 50% 50%; }
+.ps-c-rig, .ps-c-group { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0; will-change: transform; }
+.ps-c-rig { left: 50%; top: 50%; }
+.ps-c-f { position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ps-c-art { position: absolute; left: 0; top: 0; display: block; overflow: hidden; }
+.ps-c-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #0B0A09; pointer-events: none; }
+.ps-c-table { overflow: hidden; } .ps-t1 { fill: #181715; } .ps-t2 { fill: none; stroke: #5A544C; stroke-width: 1.5; }
+[data-ctl="fn1"] .ps-a-tint, [data-ctl="shutter-button"] .ps-a-tint { fill: #6A655E; }
+.ps-a-out { fill: #454340; stroke: #0A0908; stroke-width: 2.5; stroke-linejoin: round; }
+.ps-a-skin { fill: #211F1D; stroke: #0A0908; stroke-width: 2.5; stroke-linejoin: round; }
+.ps-a-tint { fill: #353330; stroke: #0A0908; stroke-width: 2.5; stroke-linejoin: round; }
+.ps-a-det { fill: none; stroke: #7A7368; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ps-a-knurl { fill: none; stroke: #857D71; stroke-width: 1.2; }
+.ps-a-dark { fill: #EDE8DF; stroke: none; }
+.ps-a-pale { fill: #57514A; stroke: #7A7368; stroke-width: 1.6; }
+.ps-a-engraving { fill: #F3EFE6; font-family: "Plex Cond", -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: 700; text-anchor: middle; }
+.ps-a-end { text-anchor: end; } .ps-a-start { text-anchor: start; }
+[data-ctl="lcd"] .ps-a-tint, [data-ctl="viewfinder"] .ps-a-tint { fill: #100F0E; }
+
+.ps-c-wall { background: #454340; }
+.ps-c-wall i { position: absolute; left: 0; right: 0; top: 120px; height: 284px; background: #211F1D; }
+.ps-c-wall.ps-c-low { background: linear-gradient(transparent 34px, #454340 34px); }
+.ps-c-base { background: #24211E; }
+.ps-c-plate { background: #504D49; }
+.ps-c-tall { border-radius: 14px 0 0 14px; } .ps-c-lowp { border-radius: 0 14px 14px 0; }
+.ps-c-step { background: #393633; }
+.ps-c-disc { border-radius: 50%; background: #2B2824; box-shadow: inset 0 0 0 2px #6B645A; }
+.ps-c-top { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 50%; overflow: hidden; background: #37332E; transform-origin: 50% 50%; will-change: transform; }
+.ps-c-eye { border-radius: 56px; background: #1A1816; }
+
+.ps-c-barrel { background: #33312E; }
+.ps-c-ringa { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: #4A4743; border-bottom: 2px solid #0A0908; }
+.ps-c-knurl { position: absolute; left: 0; right: 0; top: 24px; height: 35px; background: repeating-linear-gradient(90deg, #1E1C19 0 3px, #5E574E 3px 5.5px); border-bottom: 2px solid #0A0908; }
+.ps-c-index { position: absolute; left: 50%; top: 62px; width: 6px; height: 11px; margin-left: -3px; background: #F3EFE6; }
+.ps-c-apr { background: #3B3936; box-shadow: inset 0 2px 0 #0A0908, inset 0 -2px 0 #0A0908; }
+.ps-c-tab { background: repeating-linear-gradient(90deg, #26231F 0 3px, #5E574E 3px 5.5px); }
+.ps-c-num { position: absolute; left: -10px; right: -10px; top: 3px; text-align: center; color: #F3EFE6; font: 700 19px/19px "Plex Cond", -apple-system, "Helvetica Neue", Arial, sans-serif; z-index: 2; }
+.ps-c-hot { position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; border-top: 5px solid #F3EFE6; border-bottom: 5px solid #F3EFE6; z-index: 1; }
+.ps-c-lensback, .ps-c-lensface { border-radius: 50%; box-sizing: border-box; border: 41px solid #3D3B38; box-shadow: inset 0 0 0 3px #0A0908, 0 0 0 2px #0A0908; }
+.ps-c-lensback { border: 48px solid #2B2824; }
+.ps-c-glass { border-radius: 50%; background: #0B0A09; overflow: hidden; }
+.ps-g1 { fill: #1A1816; stroke: #4A453F; stroke-width: 2; } .ps-g2 { fill: #14120F; stroke: #5E574E; stroke-width: 2; } .ps-g3 { fill: #0E0D0C; stroke: #4A453F; stroke-width: 2; }
+.ps-g4 { fill: #1C1F24; stroke: #5E574E; stroke-width: 2; } .ps-g5 { fill: #0A0A0B; stroke: #39424E; stroke-width: 3; }
+.ps-g6, .ps-g7 { fill: none; stroke: #CFC8BA; stroke-width: 5; stroke-linecap: round; opacity: .75; } .ps-g7 { stroke-width: 3; opacity: .4; }
+.ps-c-glint { position: absolute; left: 70px; top: 60px; width: 54px; height: 34px; border-radius: 50%; background: #F3EFE6; opacity: .16; }
+.ps-c-knob { position: absolute; left: 0; top: 202px; width: 42px; height: 74px; will-change: transform; }
+
+.ps-c-lcd { position: absolute; left: 50px; top: 141.4px; width: 359px; height: 241.3px; overflow: hidden; background: #0A0908; color: #F3EFE6; }
+.ps-c-lcd img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.ps-c-menu { position: absolute; left: 116px; right: 0; top: 0; bottom: 0; padding: 24px 16px 0 12px; background: #0E0D0C; font: 700 25px/1.1 "Plex Cond", -apple-system, sans-serif; }
+.ps-c-rows { position: relative; margin-top: 20px; }
+.ps-c-rows span { position: relative; display: flex; justify-content: space-between; height: 40px; padding: 0 12px; align-items: center; }
+.ps-c-rows em { font-style: normal; font-weight: 600; color: #B5AEA2; }
+.ps-c-sel { position: absolute; left: 0; right: 0; top: 0; height: 40px; box-sizing: border-box; border: 4px solid #F3EFE6; border-radius: 4px; will-change: transform; }
+.ps-c-box { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; box-sizing: border-box; border: 4px solid #7FC79A; will-change: transform, opacity; }
+
+.ps-c-over { pointer-events: none; }
+.ps-c-halo { position: absolute; box-sizing: border-box; border: 5px solid #F3EFE6; will-change: transform, opacity; }
+.ps-c-badge { position: absolute; will-change: transform, opacity; }
+
+/* ============================================================ story 3: the zone */
+.ps-z-scene { position: absolute; left: 0; top: 0; width: 390px; height: 440px; }
+.ps-z-street { position: absolute; left: -115px; top: -120px; width: 620px; height: 590px; display: block; max-width: none; }
+.ps-z-soft { will-change: opacity; }
+.ps-z-sky { fill: #DCD5C8; } .ps-z-far { fill: #B3AB9C; } .ps-z-end { fill: #A39A8B; } .ps-z-ground { fill: #A69E90; } .ps-z-pave { fill: none; stroke: #8B8376; stroke-width: 1.4; }
+.ps-z-lit { fill: #C4BBAB; } .ps-z-dado { fill: #A89F90; } .ps-z-shade { fill: #6F685D; } .ps-z-dado2 { fill: #595349; } .ps-z-door { fill: #38342E; }
+.ps-z-awn { fill: #8D8578; } .ps-z-awn2 { fill: #4B463E; } .ps-z-iron { fill: none; stroke: #24221F; stroke-width: 2; } .ps-z-lamp { fill: #24221F; }
+.ps-z-night { position: absolute; left: -115px; top: -120px; width: 620px; height: 590px; background: rgba(11, 10, 9, .8); will-change: opacity; }
+.ps-z-lamps { display: block; will-change: opacity; }
+.ps-z-pool { fill: rgba(232, 222, 200, .22); } .ps-z-lampon { fill: #FFF6DF; }
+.ps-z-strip { position: absolute; left: -115px; width: 620px; will-change: opacity; }
+.ps-z-band { fill: #5AA9E6; opacity: .62; }
+.ps-z-vp { position: absolute; left: 195px; top: 170px; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.ps-z-edge { position: absolute; left: -239.4px; width: 478.8px; top: 124.5px; height: 3px; background: #BFE0FA; }
+.ps-z-edge.ps-z-white { background: #FFFDFA; height: 4px; top: 124px; }
+.ps-z-lab { position: absolute; left: -186px; top: 96px; padding: 0 8px; background: #100F0E; color: #F3EFE6; border-radius: 4px; font: 700 20px/26px var(--ps-eng); white-space: nowrap; }
+.ps-z-hide { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: opacity; }
+.ps-z-person { position: absolute; left: -115px; top: -252px; width: 290px; height: 586px; transform-origin: 50% 97%; will-change: transform; }
+.ps-z-sharp { position: absolute; left: 0; top: 0; width: 290px; height: 586px; overflow: visible; will-change: opacity; }
+.ps-z-blur { position: absolute; left: -58px; top: -58px; width: 406px; height: 702px; max-width: none; will-change: opacity; }
+.ps-p-shadow { fill: rgba(11, 10, 9, .4); }
+.ps-p-robe { fill: #34302B; stroke: #100F0E; stroke-width: 1.2; } .ps-p-hood { fill: #46413A; stroke: #100F0E; stroke-width: 1; } .ps-p-str { fill: none; stroke: #A79E8F; stroke-width: 1.7; } .ps-p-seam { fill: none; stroke: #100F0E; stroke-width: 1.1; } .ps-p-foot { fill: #D9CFBB; stroke: #100F0E; stroke-width: 1; }
+.ps-p-skin { fill: #A87F63; stroke: #100F0E; stroke-width: .8; } .ps-p-hair { fill: #1D1916; } .ps-p-cap { fill: #E4DCCB; stroke: #100F0E; stroke-width: 1; }
+.ps-p-b .ps-p-robe { fill: #CDBFA5; } .ps-p-b .ps-p-hood { fill: #B7A88C; } .ps-p-b .ps-p-str { stroke: #6B5F4C; } .ps-p-b .ps-p-foot { fill: #8A6F3E; } .ps-p-b .ps-p-cap { fill: #3A3631; }
+.ps-p-c .ps-p-robe { fill: #5A544B; } .ps-p-c .ps-p-hood { fill: #665F55; } .ps-p-c .ps-p-str { stroke: #8D8578; } .ps-p-c .ps-p-cap { fill: #B3AB9C; }
+.ps-z-frame { position: absolute; left: 6px; top: 40px; width: 374px; height: 257px; border: 3px solid #FFFDFA; border-radius: 4px; box-sizing: content-box; margin: 0; will-change: transform, opacity; }
+.ps-z-hud { position: absolute; left: 0; top: 440px; width: 390px; height: 108px; background: var(--bg); }
+.ps-z-hud::before { content: ""; position: absolute; left: -200px; right: -200px; top: 0; bottom: -320px; background: var(--bg); }
+.ps-z-ring { position: absolute; left: 20px; top: 24px; display: flex; align-items: center; gap: 10px; }
+.ps-z-scale { position: absolute; left: 122px; top: 18px; width: 232px; height: 80px; }
+.ps-z-axis { position: absolute; left: 0; width: 232px; top: 29px; height: 2px; background: var(--edge); }
+.ps-z-tick { position: absolute; top: 50px; width: 30px; margin-left: -15px; text-align: center; font: 600 17px/20px var(--ps-eng); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.ps-z-tick::before { content: ""; position: absolute; left: 14px; top: -20px; width: 2px; height: 12px; background: var(--edge); }
+.ps-z-unit { position: absolute; left: 242px; top: 50px; font: 600 17px/20px var(--ps-eng); color: var(--mute); }
+.ps-z-bar { position: absolute; left: 0; top: 23px; width: 232px; height: 14px; background: var(--blue); transform-origin: 0 50%; will-change: transform, opacity; }
+.ps-z-focus { position: absolute; top: 14px; width: 4px; height: 32px; margin-left: -2px; background: #FFFDFA; }
+.ps-z-you { position: absolute; left: -7px; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #FFFDFA; border: 3px solid #100F0E; box-sizing: border-box; will-change: transform; }
+
+/* ============================================================ story 2: light falls */
+.ps-l-scene { position: absolute; left: 0; top: 0; width: 390px; height: 356px; }
+.ps-l-full { display: block; }
+.ps-l-sky, .ps-l-veil { position: absolute; left: -115px; top: -120px; width: 620px; height: 600px; background: #E2DBCE; }
+.ps-l-dusk { background: #8F877A; will-change: opacity; } .ps-l-nsky { background: #171614; will-change: opacity; } .ps-l-veil { background: #0B0A09; will-change: opacity; }
+.ps-l-stars { position: absolute; left: 0; top: 0; width: 620px; height: 300px; fill: #CFC8BA; }
+.ps-l-sun { position: absolute; left: 0; top: 0; width: 58px; height: 58px; border-radius: 50%; background: #FFFDF6; box-shadow: 0 0 0 2px #C9C1B2; will-change: transform; }
+.ps-l-mtn { fill: #B9B1A3; } .ps-l-snow { fill: #F0EBE0; } .ps-l-wall { fill: #8F8678; } .ps-l-wall2 { fill: #A1988A; } .ps-l-hole { fill: #2F2B26; } .ps-l-tower { fill: #7C7467; } .ps-l-lit { fill: #A1988A; }
+.ps-l-line { fill: none; stroke: #4F493F; stroke-width: 1.6; } .ps-l-dot { fill: #4F493F; } .ps-l-ground { fill: #C6BEAF; } .ps-l-pave { fill: none; stroke: #AAA192; stroke-width: 1.3; }
+.ps-l-trunk { fill: #4B453C; } .ps-l-leaf { fill: #38342D; } .ps-l-palm { position: absolute; left: 136px; top: 92px; width: 120px; height: 172px; display: block; max-width: none; }
+.ps-l-stall { fill: #6B6458; } .ps-l-awn { fill: #4B453C; } .ps-l-awnl { fill: none; stroke: #8D8578; stroke-width: 6; } .ps-l-cnt { fill: #38342D; } .ps-l-goods { fill: #8D8578; }
+.ps-l-sh { position: absolute; width: 0; height: 0; transform-origin: 0 0; will-change: transform, opacity; } .ps-l-shs { position: absolute; left: -60px; top: -240px; width: 120px; height: 240px; display: block; max-width: none; } .ps-l-shs * { fill: #4B453C; }
+.ps-l-lamps { will-change: opacity; }
+.ps-l-glowwall { fill: #CFC3A6; } .ps-l-goodson { fill: #7C7058; } .ps-l-pool { fill: rgba(232, 222, 200, .26); } .ps-l-bulb { fill: #FFFDF6; } .ps-l-win { fill: #E8DEC8; } .ps-l-towerlit { fill: rgba(232, 222, 200, .2); }
+.ps-l-burn { fill: #FFFDFA; } .ps-l-zebra { fill: none; stroke: #100F0E; stroke-width: 5; }
+.ps-l-walk { position: absolute; left: 0; top: 318px; width: 0; height: 0; will-change: transform; } .ps-l-body { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.ps-l-man { position: absolute; left: -42px; top: -106px; width: 84px; height: 109px; display: block; max-width: none; fill: #1A1816; } 
+.ps-l-mansh { fill: #4B453C; } .ps-l-ghost { will-change: transform, opacity; }
+.ps-l-grain { position: absolute; left: -115px; top: -120px; width: 620px; height: 480px; background: url("img/grain.webp") 0 0 / 96px 96px; will-change: opacity; }
+
+.ps-l-hud { position: absolute; left: 0; top: 356px; width: 390px; height: 192px; background: var(--bg); }
+.ps-l-hud::before { content: ""; position: absolute; left: -200px; right: -200px; top: 0; bottom: -320px; background: var(--bg); }
+.ps-l-row { position: absolute; left: 0; width: 390px; height: 48px; will-change: transform, opacity; }
+.ps-l-ap, .ps-l-ev { top: 16px; } .ps-l-shu { top: 72px; } .ps-l-iso { top: 128px; }
+.ps-l-name { position: absolute; left: 20px; top: 0; height: 48px; display: flex; align-items: center; gap: 10px; font: 600 18px/1 var(--ps-eng); color: var(--ink); }
+.ps-l-win2 { position: absolute; left: 122px; right: 0; top: 0; height: 48px; overflow: hidden; border-radius: 8px 0 0 8px; background: var(--s1); }
+.ps-tape { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ps-tape-s { position: absolute; top: 0; height: 48px; will-change: transform; }
+.ps-tape-s > b { position: absolute; top: 0; width: 84px; margin-left: -42px; text-align: center; font: 600 22px/48px var(--ps-eng); font-variant-numeric: lining-nums tabular-nums; color: var(--mute); }
+.ps-tape-i { display: none; }
+.ps-l-tape .ps-tape-s { left: 131px; }
+.ps-l-lens { position: absolute; left: 89px; top: 0; width: 84px; height: 48px; overflow: hidden; border-radius: 4px; background: var(--ink); }
+.ps-l-tape2 .ps-tape-s { left: 42px; }
+.ps-l-lens .ps-tape-s > b { color: #100F0E; font-weight: 700; font-size: 24px; }
+.ps-l-pin { position: absolute; top: 0; width: 70px; height: 48px; margin-left: 0; box-sizing: border-box; border-left: 6px solid #5B86F7; background: #1D4ED8; will-change: transform; }
+.ps-l-pin b { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 700 19px/48px var(--ps-eng); color: #FFFDFA; }
+
+/* ============================================================ story 4: read a street photo */
+.ps-f-cam { position: absolute; left: 0; top: 0; width: 855px; height: 570px; transform-origin: 0 0; will-change: transform; }
+.ps-f-l { position: absolute; left: 0; top: 0; width: 855px; height: 570px; max-width: none; display: block; will-change: opacity; }
+.ps-f-edge { position: absolute; height: 0; transform-origin: 0 0; } .ps-f-edge i { position: absolute; left: 0; top: -2.5px; width: 100%; height: 5px; background: #FFFDFA; transform-origin: 0 50%; will-change: transform, opacity; }
+.ps-f-arch { position: absolute; box-sizing: border-box; border: 5px solid #FFFDFA; border-radius: 50px 50px 0 0; border-bottom: 0; will-change: transform, opacity; }
+.ps-f-chips { position: absolute; left: 20px; right: 20px; bottom: 16px; display: flex; gap: 8px; }
+.ps-f-chip { flex: 1 1 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 10px; background: var(--bg); border-radius: 8px; will-change: transform, opacity; }
+.ps-f-chip i { width: 32px; height: 32px; border-radius: 4px; box-shadow: 0 0 0 1px var(--edge); } .ps-f-chip b { font: 600 18px/1 var(--ps-eng); color: var(--ink); }
+.ps-f-c1 { background: #4A0D18; } .ps-f-c2 { background: #D08450; } .ps-f-c3 { background: #B99183; }
+/* the picture ends in a clean edge above the words, in every story */
+.ps-caps::before { content: ""; position: absolute; left: -200px; right: -200px; top: 0; bottom: -300px; background: var(--bg); }
+.ps-f-plate { position: absolute; left: 16px; right: 16px; top: 372px; height: 128px; display: flex; }
+.ps-f-cell { flex: 1 1 auto; min-width: 58px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 14px; will-change: transform, opacity; }
+.ps-f-cell .ps-b { width: 52px; height: 52px; font-size: 32px; } .ps-f-v { font: 700 22px/1.1 var(--ps-eng); color: var(--ink); white-space: nowrap; }

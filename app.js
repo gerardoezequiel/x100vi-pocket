@@ -542,6 +542,20 @@
   const LEVELS = { 1: 'Start', 2: 'Confident', 3: 'Expert' };
   const levelName = (n) => `Level ${n}, ${LEVELS[n] || ''}`.replace(/, $/, '');
   let COURSE = { chapters: [], order: [], byId: {} };
+  // The four scroll stories (stories/pocket-stories.js has the same list; this one is needed before that file loads)
+  const STORIES = [
+    { id: 'camera', title: 'Your camera in 60 seconds', line: 'Five controls, five letters. The camera turns to each one.', minutes: 1, lessons: ['cam-tour-controls'], say: 'controls dial ring a life' },
+    { id: 'light', title: 'Light falls', line: 'Lower the sun and watch the shutter, then ISO.', minutes: 2, lessons: ['lf-iso-fall'], say: 'sunset shutter iso auto1 auto2 exposure' },
+    { id: 'zone', title: 'The 3 metre zone', line: 'Someone walks from 1 m to 10 m. When are they sharp?', minutes: 2, lessons: ['lf-zone', 'lf-see-3m'], say: 'focus distance sharp f/8 zone' },
+    { id: 'photo', title: 'Read a street photo', line: 'One photo from Marrakesh, opened in layers.', minutes: 1, lessons: ['st-read-medina'], say: 'layers moment colour medina' },
+  ];
+  const storyList = () => (D.meta.stories ? STORIES : []);
+  function storyRows() {
+    let seen = {}; try { seen = JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { /* none yet */ }
+    return storyList().length ? `<h2>Stories</h2><p class="mute">Scroll with your thumb and the picture moves.</p>
+      <ul class="looklist stories">${STORIES.map((x) => `<li><a href="#/story/${x.id}"><img src="stories/img/still-${x.id}.webp" alt="" width="112" height="75" loading="lazy">
+        <span>${seen[x.id] ? '<span class="donemark">Done</span> ' : ''}<b>${esc(x.title)}</b><br><span class="mute">${esc(x.line)} ${x.minutes} min.</span></span></a></li>`).join('')}</ul>` : '';
+  }
   function buildCourse(idx, files) {
     const hidden = new Set();
     (idx.files || []).forEach((f) => (f.replaces || []).forEach((n) => hidden.add(n)));
@@ -598,6 +612,7 @@
     learnShell('hub', `<p class="scores">${scoreLine()}</p>
       <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.</p>
       ${nextCard}
+      ${storyRows()}
       ${COURSE.chapters.map((c, i, all) => (i && all[i - 1].lo === c.lo ? '' : `<h2>${esc(levelName(c.lo))}</h2>`) + chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
       <h2>Practise</h2>
       <ul class="links">
@@ -693,6 +708,7 @@
       <h1>${esc(l.title)}</h1>
       <p class="meta">${esc(meta.join('. '))}</p>
       <p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
+      ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}
       ${(l.body || []).map((b) => `<p>${esc(b)}</p>`).join('')}
       ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
       ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
@@ -858,6 +874,7 @@
       <p class="note">${esc(D.meta.disclaimer)}</p>
       <h2>Photo credits</h2>
       <ul class="plain credits">${ph.map((p) => `<li><b>${esc(p.title)}</b> by ${esc(p.author)}. <a href="${esc(p.licence_url)}" rel="noopener noreferrer" target="_blank">${esc(p.licence)}</a>. <a href="${esc(p.source)}" rel="noopener noreferrer" target="_blank">Source</a>. ${esc(p.changes)}.</li>`).join('')}
+        ${storyList().length ? '<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. Those pictures have the same licence.</li>' : ''}
         <li>${esc(D.looks.sample_credit)}</li></ul>
       ${D.meta.map_credits ? `<h2>Map</h2><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
       <h2>Light times</h2><p class="note">Sunrise, golden light and sunset are calculated on your phone, not taken from the manual. The method follows SunCalc (BSD-2-Clause, Volodymyr Agafonkin); the licence text is in LICENSE-suncalc.txt.</p>
@@ -952,7 +969,8 @@
     if (window.PocketJournal) go(); else openModule('journal/pocket-journal.js', '', 'Journal', go);
   }
   function renderStory(id) {
-    openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', 'Story', () => { story = window.PocketStories.mount(view, { story: id, onDone: () => activity() }); });
+    const x = STORIES.find((s) => s.id === id) || STORIES[0], b = backTo('#/learn', 'Learn');
+    openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', x.title, () => { story = window.PocketStories.mount(view, { story: x.id, back: b.href, backName: b.name.length > 22 ? 'Back' : b.name, go: b.go, onDone: () => activity() }); });
   }
 
   // ------------------------------------------------------------ Derive: a random walk
@@ -1034,6 +1052,7 @@
     D.looks.looks.forEach((l) => add('Look', `${l.slot} ${l.name}`, l.best_for, `#/looks/${l.slot.toLowerCase()}`, l.values.map((v) => v.join(' ')).join(' '), 3));
     D.missions.missions.forEach((m) => add('Mission', `${m.n} ${m.title}`, cap(m.goal), `#/trip/ch-${m.n}`, [m.city, m.place_name, m.rules].join(' '), 1));
     D.missions.eye_drills.forEach((d) => add('Drill', d.title, d.text, `#/trip/dr-${d.id}`, '', 0));
+    storyList().forEach((x) => add('Story', x.title, x.line, `#/story/${x.id}`, `story ${x.say}`, 2));
     SCREENS.forEach((s) => { if (s[2] !== '#/map' || D.meta.map) add('Screen', s[0], s[1], s[2], s[3], 2); });
     if (D.learn && D.learn.recipes) recipeSets(D.learn.recipes).forEach((s) => s.items.forEach((x) => { if (!s.on) add('Recipe', x.name || x.title, x.when || x.role || x.why || '', '#/recipes', s.name, 0); }));
     [['cameraBody', 'controls', 'Control', 3], ['cameraScreen', 'screen', 'On the screen', 1], ['menuMap', 'settings', 'Setting', 1]].forEach(([w, layer, kind, k]) => {
@@ -1096,12 +1115,13 @@
     here = trail.length - 1;
     if (!k) history.replaceState({ k: trail[here].k }, '');
   }
-  function back(href, name) { // skips screens of the same kind: from the fifth lesson, back leads to the course
+  function backTo(href, name) { // skips screens of the same kind: from the fifth lesson, back leads to the course
     const now = kindOf(location.hash);
-    for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now) return `<a class="back" href="${esc(trail[i].hash)}" data-go="${i - here}">${esc(trail[i].name || name)}</a>`;
-    return `<a class="back" href="${href}">${name}</a>`;
+    for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now) return { href: trail[i].hash, name: trail[i].name || name, go: i - here };
+    return { href, name, go: 0 };
   }
-  view.addEventListener('click', (e) => { const a = e.target.closest('a.back[data-go]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); history.go(Number(a.dataset.go)); } });
+  function back(href, name) { const b = backTo(href, name); return `<a class="back" href="${esc(b.href)}"${b.go ? ` data-go="${b.go}"` : ''}>${esc(b.name)}</a>`; }
+  view.addEventListener('click', (e) => { const a = e.target.closest('a.back[data-go], a.ps-back[data-go]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); history.go(Number(a.dataset.go)); } });
   function scrollBack(y) { // a map or a tour may still be loading: try until the screen is long enough, or the reader moves
     const end = Date.now() + 1500, at = here; let moved = false;
     const stop = () => { moved = true; };
