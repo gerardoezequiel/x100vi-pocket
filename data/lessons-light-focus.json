@@ -219,8 +219,8 @@
      "idea": "Something important blinks? Turn the exposure dial one click to minus.",
      "body": [
       "The histogram is a hill. Black is on the left, white on the right. A hill pressed against the right edge means bright parts are lost.",
-      "The highlight alert is quicker: lost areas blink. It needs LIVE VIEW HIGHLIGHT ALERT ticked in SET UP > SCREEN SETTING > DISP. CUSTOM SETTING.",
-      "A blinking lamp or the sun itself is fine. A blinking wall or face: turn the dial to -1/3, then -2/3."
+      "The highlight alert is quicker: lost areas blink.",
+      "A blinking lamp or the sun itself is fine: fixing it darkens the whole picture for nothing. A blinking wall or face: turn the dial to -1/3, then -2/3."
      ],
      "do": {
       "type": "widget",
@@ -230,7 +230,7 @@
       "options": {}
      },
      "success": "On the lit face the blinking stops at -2/3. On the sun it keeps blinking and you leave it.",
-     "mistake": "Fixing a blink on a lamp or the sun. That darkens the whole picture for nothing. Only fix a blinking wall or face.",
+     "mistake": "Nothing blinks on the camera: LIVE VIEW HIGHLIGHT ALERT is not ticked. Tick it in SET UP > SCREEN SETTING > DISP. CUSTOM SETTING.",
      "check": [
       {
        "q": "A lit face blinks. How far do you turn the dial?",
@@ -569,7 +569,7 @@
      "level": 3,
      "minutes": 3,
      "letter": "E",
-     "idea": "SPOT: what you focus on gets the right brightness. Go back to MULTI after.",
+     "idea": "SPOT on Quick Menu tile 12, face and subject detection off, focus switch on S.",
      "body": [
       "MULTI looks at the whole scene. It makes the dark lane visible and burns the lit face. SPOT measures only about 2% of the frame.",
       "Choose SPOT in SHOOTING SETTING > PHOTOMETRY, or in Quick Menu tile 12, PHOTOMETRY. Switch on S, put the small frame on the lit cheek, half-press and hold. Focus and brightness are locked. Reframe, then shoot. Go back to MULTI.",

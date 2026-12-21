@@ -115,7 +115,7 @@
       '<p class="w-now-word w-now-' + x.sense + '"><span>' + esc(DATA.words[x.sense]) + '</span></p>' +
       '<h1>' + esc(x.line) + '</h1><p class="w-now-meta">' + x.minutes + ' minutes</p>' +
       '<ol class="w-now-how">' + x.how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>' +
-      (x.care ? '<p class="w-now-care">' + esc(x.care) + '</p>' : '') + '</section>' +
+      (x.care || o.place === 'Toubkal' ? '<p class="w-now-care">' + esc(x.care || 'At a rest stop or where you sleep, with your guide and your group.') + '</p>' : '') + '</section>' +
       '<div class="w-now-end">' + (k ? '<a class="btn primary full" id="w-now-keep" href="' + k[1] + '">' + k[0] + '</a>' : '') +
       '<button type="button" class="full" id="w-now-done"></button>' +
       (x.keep === 'photo' ? '<ul class="links"><li><a href="#/pick"><span>Settings for this light</span></a></li></ul>' : '') + '</div>';

@@ -441,9 +441,7 @@
    ],
    "keep": "photo",
    "minutes": 6,
-   "where": [
-    "any"
-   ],
+   "where": ["town", "coast"],
    "light": [
     "dawn",
     "day",

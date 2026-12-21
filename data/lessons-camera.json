@@ -536,7 +536,7 @@
             "options": {}
           },
           "success": "A green square for each press that worked. A red one shows the row to fix and what it does from the factory.",
-          "mistake": "Trusting the rear dial or AEL/AFL without testing. A zoomed picture or no focus means the factory role is still there.",
+          "mistake": "Trusting the rear dial or AEL/AFL without testing. A zoomed picture or no focus means the factory role is still there: fix it in SET UP > BUTTON/DIAL SETTING > FUNCTION (Fn) SETTING, then press again.",
           "check": [
             {
               "q": "One press fails. Which menu path fixes it?",
@@ -948,9 +948,9 @@
           "title": "Row 4, speed and quiet: tiles 13 to 16",
           "level": 3,
           "minutes": 2,
-          "idea": "For quiet: ELECTRONIC shutter and SOUND & FLASH OFF. Keep CLARITY at 0.",
+          "idea": "Quiet: ELECTRONIC shutter, SOUND & FLASH OFF, ELECTRONIC SHUTTER VOLUME on mute.",
           "body": [
-            "ELECTRONIC SHUTTER is silent but can bend fast movement. SOUND & FLASH OFF quiets the camera. To undo everything: Fn1 and your look, then check flash, metering and sound.",
+            "ELECTRONIC SHUTTER is silent but can bend fast movement. SOUND & FLASH OFF quiets the camera and stops the flash. CLARITY at any value but 0 makes the camera pause after each photo.",
             "To silence the shutter sound itself, set ELECTRONIC SHUTTER VOLUME to mute: MENU/OK > SET UP > SOUND SETTING > ELECTRONIC SHUTTER VOLUME, the line with the mechanical shutter icon. The real shutter still makes its own faint click."
           ],
           "do": {
@@ -976,8 +976,8 @@
               ]
             }
           },
-          "success": "Tiles 14 and 15 are underlined as changed, and the menu is closed.",
-          "mistake": "Touching CLARITY for more punch: any value but 0 makes the camera pause after each photo.",
+          "success": "Tiles 14 and 15 are underlined as changed and the menu is closed. On the camera: SET UP > SOUND SETTING > ELECTRONIC SHUTTER VOLUME, mute.",
+          "mistake": "Leaving SOUND & FLASH OFF afterwards: the flash needs it ON. To undo, pick your look again with Fn1, then check flash, metering and sound.",
           "check": [
             {
               "q": "Why keep CLARITY at 0?",

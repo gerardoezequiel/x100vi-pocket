@@ -348,11 +348,7 @@
    "media": "sound",
    "source": "Derive: derive/src/lib/constants.ts"
   },
-  {
-   "text": "Record a call to prayer from where you stand, then write nothing for a minute.",
-   "media": "sound",
-   "source": "Derive: derive/src/lib/oracle-generator.ts"
-  },
+  {"text": "When the call to prayer starts, stop walking. Listen, phone in your pocket, then write one line.", "media": "words", "source": "Derive: derive/src/lib/oracle-generator.ts"},
   {
    "text": "Hold the phone still near water or wind for the full minute.",
    "media": "sound",

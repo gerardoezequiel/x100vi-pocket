@@ -52,7 +52,7 @@
 .pj-endrow { margin-top: 40px; }
 
 /* the capture bar: the thumb's home, above the tab bar */
-.pj-bar { position: sticky; bottom: calc(var(--tabh, 60px) + env(safe-area-inset-bottom, 0px) + 8px); z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+.pj-bar { position: sticky; bottom: calc(var(--tabh, 60px) + env(safe-area-inset-bottom, 0px)); z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
   margin: 28px 0 0; padding: 8px; background: var(--pj-s1); border: 1px solid var(--pj-line); border-radius: var(--pj-r2); }
 .pj-bar1 { grid-template-columns: 1fr; }
 .pj-bar[hidden] { display: none; }
