@@ -1,0 +1,164 @@
+{
+ "area": "phrases",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "lang-say",
+   "title": "Say it in their words",
+   "step": 7.1,
+   "level": 2,
+   "intro": "Greet and ask in the local language: Tashelhit around Imlil and Toubkal, Darija in Marrakesh and Essaouira.",
+   "badge": {
+    "name": "Local words",
+    "line": "You can greet, ask for a photo and say thank you in Tashelhit and Darija."
+   },
+   "lessons": [
+    {
+     "id": "lang-tashelhit",
+     "title": "Tashelhit for Imlil and Toubkal",
+     "level": 2,
+     "minutes": 4,
+     "idea": "Salamu alaykum first, then yat tswira? One photo, asked by you.",
+     "body": [
+      "Around Imlil and on the way to Toubkal, Tashelhit is the home language. Most men and children also speak Darija; some older women speak only Tashelhit. Asking yourself is usually well received.",
+      "Each card gives the easy Latin spelling, the Tifinagh script and how to say it. Azul and tanmmirt are the modern Amazigh words; in the villages most people say salamu alaykum and shukran, so lead with those.",
+      "A guide may ask for you, but make sure they really ask the person: \"it's okay, take a picture\" is not a yes. A no is final."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "phrases",
+      "script": "widgets/phrases/phrases.js",
+      "css": "widgets/phrases/phrases.css",
+      "options": {
+       "lang": "tsh",
+       "mode": "cards"
+      }
+     },
+     "success": "You turned every card and can say the four photo moments without looking: greet, ask, show, thank.",
+     "mistake": "Taking a guide's \"it's okay\" as a yes, or arguing with a no. Ask the person yourself and accept the answer.",
+     "check": [
+      {
+       "q": "One photo? in Tashelhit.",
+       "a": "Yat tswira?"
+      },
+      {
+       "q": "The safest greeting in a village?",
+       "a": "Salamu alaykum."
+      },
+      {
+       "q": "A photo is feminine. How do you say it is lovely?",
+       "a": "Thla."
+      }
+     ],
+     "source": [
+      "data/phrases.json",
+      "Kasbah du Toubkal, Imlil Valley guide",
+      "Peace Corps Morocco, Tashlheet textbook (2007)",
+      "delta.md A10"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "see_also": [
+      "st-mo-toubkal",
+      "st-pe-phrases",
+      "lang-walk"
+     ]
+    },
+    {
+     "id": "lang-darija",
+     "title": "Darija for Marrakesh and Essaouira",
+     "level": 2,
+     "minutes": 4,
+     "idea": "Salamu alaykum, wash nqder nsawwrek? Then show the photo: shuf!",
+     "body": [
+      "In Marrakesh and Essaouira, Darija (Moroccan Arabic) comes first, and many people speak French. Around Essaouira you may also hear Tashelhit.",
+      "Ask in Moroccan words: tswira for a photo, not sura. Say no to a seller with a pause: la, shukran. Run together, la shukran is how \"don't mention it\" begins.",
+      "Prices are sometimes said in rials: 20 rials make 1 dirham. Ask which before you agree."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "phrases",
+      "script": "widgets/phrases/phrases.js",
+      "css": "widgets/phrases/phrases.css",
+      "options": {
+       "lang": "dar",
+       "mode": "cards"
+      }
+     },
+     "success": "You turned every card and can greet, ask, show and thank in Darija without looking.",
+     "mistake": "Agreeing a price without asking dirhams or rials, or saying la shukran in one breath.",
+     "check": [
+      {
+       "q": "May I take your photo? in Darija.",
+       "a": "Wash nqder nsawwrek?"
+      },
+      {
+       "q": "How many rials make a dirham?",
+       "a": "20."
+      },
+      {
+       "q": "No, thank you, so it is not heard as \"don't mention it\"?",
+       "a": "La, shukran, with a pause after la."
+      }
+     ],
+     "source": [
+      "data/phrases.json",
+      "Peace Corps Morocco, Moroccan Arabic textbook (2016)",
+      "Darija learning sites: easydarija.com, darija.io"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira"
+     ],
+     "see_also": [
+      "st-pe-phrases",
+      "st-mo-portraits",
+      "lang-walk"
+     ]
+    },
+    {
+     "id": "lang-walk",
+     "title": "Say it: a walk, and your mark",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Say each phrase out loud before you look. Finish the walk to earn the mark.",
+     "body": [
+      "Nine moments in Imlil, ten in the souk. Read the moment, say the phrase out loud, then check. Be honest: Not yet brings it back at the end.",
+      "Finish every moment to earn the mark for that language; switch between Tashelhit and Darija at the top. Then try one phrase for real today, and accept any answer."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "phrases",
+      "script": "widgets/phrases/phrases.js",
+      "css": "widgets/phrases/phrases.css",
+      "options": {
+       "lang": "tsh",
+       "mode": "say"
+      }
+     },
+     "success": "The mark shows today's date, and you can say the whole walk without looking.",
+     "mistake": "Tapping Got it without saying the phrase out loud. Saying it is the practice.",
+     "check": [
+      {
+       "q": "They said yes and you took the photo. What next?",
+       "a": "Show them the photo: shuf! in Darija (zr! in Tashelhit, check it with a local)."
+      }
+     ],
+     "source": [
+      "data/phrases.json"
+     ],
+     "places": [
+      "Toubkal",
+      "Marrakesh"
+     ],
+     "see_also": [
+      "lang-tashelhit",
+      "lang-darija",
+      "st-pe-phrases"
+     ]
+    }
+   ]
+  }
+ ]
+}

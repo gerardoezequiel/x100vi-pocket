@@ -1,0 +1,1263 @@
+{
+ "area": "masters",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "ms-see-1",
+   "step": 8.1,
+   "title": "The language of seeing: one clear subject",
+   "level": 2,
+   "intro": "How to move, where to stand, and five ideas that make one person stand out.",
+   "lessons": [
+    {
+     "id": "ms-move",
+     "title": "Three ways to move: fish, walk, follow the light",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Fish more than you walk. Good pictures come to people who wait.",
+     "body": [
+      "Fishing: find a good background, stand still, and let people walk into it. Walking: go slowly, half your normal pace, on the shady side, looking at the sunny side. Following the light: never mind the map, turn wherever the light is better.",
+      "Look in this order: light, background, then people. Beginners do it the other way round and come home with interesting people in front of bins.",
+      "In London you do not need a permit to photograph in public places (Metropolitan Police). Shopping centres, stations and estates such as Canary Wharf set their own rules. In Morocco, ask before you photograph people."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Fish for ten minutes: one background you like, feet still. Count how many people walk through."
+       },
+       {
+        "text": "Walk for ten minutes at half pace on the shady side. Stop each time something makes you look twice."
+       },
+       {
+        "text": "Follow the light for ten minutes: at each corner, take the street with the better light."
+       },
+       {
+        "text": "Sit down. Which of the three gave the best frame? Do that one tomorrow."
+       }
+      ]
+     },
+     "success": "One of the three ways feels natural. That is your way in; keep the other two for slow days.",
+     "mistake": "Walking fast with the camera at your face. Slow down: at half pace you see twice as much.",
+     "check": [
+      {
+       "q": "What do you look for first: people, background or light?",
+       "a": "Light, then background, then people."
+      },
+      {
+       "q": "What does fishing mean here?",
+       "a": "Stay at a good background and let people come."
+      }
+     ],
+     "source": [
+      "FACTS 9, 14",
+      "https://www.met.police.uk/advice/advice-and-information/ph/photography-advice",
+      "Opinion: the three ways and their order are ours"
+     ],
+     "see_also": [
+      "st-stage",
+      "st-first-hour"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ]
+    },
+    {
+     "id": "ms-stand",
+     "title": "Where would you stand?",
+     "level": 2,
+     "minutes": 2,
+     "idea": "Stand in the shade, look at the light, with a plain wall behind the people.",
+     "body": [
+      "Half of a street photo is decided by your feet, before you lift the camera. You want three things: good light on the people, a calm background, and a reason for people to pass.",
+      "Two plans, four places on each. One place gives you all three."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "mastersStand",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-stand",
+       "field": {
+        "Morocco": {
+         "where": "Any lane that opens on a small square",
+         "text": "Before you shoot, say it: light from there, wall there, people from there. Then stand still for ten minutes.",
+         "pass": "three frames where the light, the wall and a person all work"
+        },
+        "London": {
+         "where": "Any crossing with low winter sun and a plain wall or hoarding",
+         "text": "In December and January the sun stays low all day, so it draws long shadows even at lunch. Stand across the road from the plain wall.",
+         "pass": "three frames where the light, the wall and a person all work"
+        }
+       }
+      }
+     },
+     "success": "You find the good place on both plans, and you can say why it is good.",
+     "mistake": "Standing where the view is nice. Stand where the background is quiet and people have to pass.",
+     "check": [
+      {
+       "q": "Name the three things a good place gives you.",
+       "a": "Good light on people, a calm background, and a reason for people to pass."
+      }
+     ],
+     "source": [
+      "FACTS 9",
+      "Opinion: the plans are ours"
+     ],
+     "see_also": [
+      "st-tt-light-first",
+      "st-background"
+     ],
+     "places": [
+      "Marrakesh",
+      "London"
+     ]
+    },
+    {
+     "id": "ms-scan",
+     "title": "The five-second scan",
+     "level": 2,
+     "minutes": 2,
+     "idea": "Light, background, edges, hands, next. Five looks, five seconds.",
+     "body": [
+      "Trained eyes check a scene in a fixed order. Learn the order on a photo, where nothing moves, then use it in the street.",
+      "Light: where is it bright? Background: what is behind the heads? Edges: is anything cut or poking in? Hands: what are people doing? Next: what will happen in two seconds?"
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "readPhoto",
+      "script": "widgets/street/read-photo.js",
+      "css": "widgets/street/read-photo.css",
+      "options": {
+       "id": "ms-scan",
+       "src": "img/ph-frame.jpg",
+       "alt": "A dark stone arch frames people walking towards the bright harbour of Essaouira.",
+       "prompt": "Tap 1 to 5 in order, and say each word aloud.",
+       "doneText": "Light, background, edges, hands, next. That is the scan. Photo: giggel, CC BY 3.0, resized.",
+       "spots": [
+        {
+         "x": 54,
+         "y": 26,
+         "label": "Light. ",
+         "text": "Bright harbour, dark arch. Set the exposure for the bright part and let the arch go black."
+        },
+        {
+         "x": 29,
+         "y": 40,
+         "label": "Background. ",
+         "text": "A tall lamp post cuts the sky. A step to one side moves it behind the arch."
+        },
+        {
+         "x": 7,
+         "y": 76,
+         "label": "Edges. ",
+         "text": "A dark figure stands half in, half out. Either let him in or keep him out."
+        },
+        {
+         "x": 56,
+         "y": 72,
+         "label": "Hands and feet. ",
+         "text": "Two people in mid-step, seen from behind. Their legs are apart, so you can read that they walk."
+        },
+        {
+         "x": 68,
+         "y": 68,
+         "label": "Next. ",
+         "text": "A man in a white cap comes the other way. In two seconds he passes them. That is the picture to wait for."
+        }
+       ]
+      }
+     },
+     "success": "You can say the five words without looking: light, background, edges, hands, next.",
+     "mistake": "Stopping at the interesting person. The scan goes on to the edges and to what happens next.",
+     "check": [
+      {
+       "q": "Say the five words in order.",
+       "a": "Light, background, edges, hands, next."
+      },
+      {
+       "q": "Which of the five is about the future?",
+       "a": "Next: what will happen in two seconds."
+      }
+     ],
+     "source": [
+      "photos/credits.json (ph-frame)",
+      "Opinion: the order is ours"
+     ],
+     "see_also": [
+      "st-read-medina"
+     ],
+     "places": [
+      "Essaouira"
+     ]
+    },
+    {
+     "id": "ms-light",
+     "title": "Light and shadow: let the light choose",
+     "level": 2,
+     "minutes": 3,
+     "idea": "The eye goes to the brightest shape first. Put your person there.",
+     "body": [
+      "In hard sun, a lane is a dark stage with a few bright patches. Pick a patch and wait. Whoever walks into it becomes the subject, and the shade removes everything else.",
+      "The words: a pool of light, a shaft, hard light (sharp shadows), soft light (cloud or shade). Strong contrast between light and dark in one picture is called chiaroscuro."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-light",
+       "scene": "light",
+       "look": [
+        {
+         "by": "Fan Ho",
+         "title": "Approaching Shadow",
+         "year": "1954",
+         "where": "M+, Hong Kong",
+         "url": "https://www.mplus.org.hk/en/collection/objects/approaching-shadow-2015446/",
+         "note": "A woman stands small against a sunlit wall while a huge diagonal shadow comes towards her. The museum notes that he staged some pictures and cropped others; you will wait for yours."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "A lane in the Marrakesh medina, 11:00 or 15:00",
+         "text": "Find one patch of sun with shade on both sides. Stand in the shade, 3 m from the patch. Wait for ten people. If the lit part blinks, turn the dial to -1/3.",
+         "pass": "three frames with the face or the hood inside the light"
+        },
+        "London": {
+         "where": "Leadenhall Street or Cornhill in the City, late morning",
+         "text": "Low winter sun falls between the towers in narrow strips. Stand opposite one strip and let office workers walk through it. C4 suits it.",
+         "pass": "three frames with the person inside the strip"
+        }
+       }
+      }
+     },
+     "success": "The person glows, and the street around them falls away.",
+     "mistake": "Following the person with the camera. Point at the patch and stay there; let them come.",
+     "check": [
+      {
+       "q": "Which do you choose first, the person or the light?",
+       "a": "The light. Then wait for a person."
+      },
+      {
+       "q": "The lit wall blinks. What now?",
+       "a": "Exposure dial to -1/3, then -2/3."
+      }
+     ],
+     "source": [
+      "FACTS 9, 10",
+      "https://www.mplus.org.hk/en/magazine/10-facts-about-the-photographer-who-documented-1950s-and-60s-hong-kong/"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-light-patch",
+      "lf-dial"
+     ]
+    },
+    {
+     "id": "ms-ground",
+     "title": "Figure and ground: head on a plain wall",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Dark on light, or light on dark. Never dark on dark.",
+     "body": [
+      "Figure is your subject. Ground is what is behind it. If both have the same tone, the subject disappears, however good the moment was.",
+      "You rarely move the person, so you move yourself. One step to the side slides the background behind them like a stage set."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-ground",
+       "scene": "ground",
+       "look": [
+        {
+         "by": "Aaron Siskind",
+         "title": "Pleasures and Terrors of Levitation 491",
+         "year": "1954",
+         "where": "Art Institute of Chicago",
+         "url": "https://www.artic.edu/artworks/119525/pleasures-and-terrors-of-levitation-491",
+         "note": "Divers at a Chicago beach, shown as bodies in the air with nothing behind them. The purest figure on ground you can find."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The white lanes of Essaouira",
+         "text": "Wait for someone in dark clothes to pass a white wall. Then find a blue door and wait for someone in light clothes.",
+         "pass": "one dark on light, one light on dark"
+        },
+        "London": {
+         "where": "Tate Modern, on the terrace or in the Turbine Hall",
+         "text": "Big plain walls and floors. Look down from a bridge or a balcony: the floor becomes the ground, and every person is separate.",
+         "pass": "one dark on light, one light on dark"
+        }
+       }
+      }
+     },
+     "success": "You can cut the person out with scissors: the whole outline is clear.",
+     "mistake": "A pole or a door grows out of the head. Step sideways, or bend your knees to put the head on the sky.",
+     "check": [
+      {
+       "q": "A man in a black coat stands at a dark door. What do you do?",
+       "a": "Step to one side until his head is on pale wall."
+      },
+      {
+       "q": "Which part of the body matters most?",
+       "a": "The head. Then the hands."
+      }
+     ],
+     "source": [
+      "FACTS 9",
+      "https://www.artic.edu/artworks/119525/pleasures-and-terrors-of-levitation-491"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-background"
+     ]
+    },
+    {
+     "id": "ms-frame",
+     "title": "Frame within a frame",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Something dark around the edges, one person inside, clean edges between them.",
+     "body": [
+      "Doors, arches, windows, car windows, a gap between two people: anything with an edge can hold a picture. It says look here, and it hides the mess outside.",
+      "Most people stand too close. Step back until you see the edges, then wait."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-frame",
+       "scene": "frame",
+       "look": [
+        {
+         "by": "Robert Frank",
+         "title": "Trolley, New Orleans",
+         "year": "1955",
+         "where": "MoMA, New York",
+         "url": "https://www.moma.org/collection/works/54484",
+         "note": "A row of tram windows, each one a frame with different people looking out. Count the frames, then notice who sits at the front and who at the back."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Any old gate of the medina, Marrakesh or Essaouira",
+         "text": "Stand inside, in the dark, 3 to 5 m from the opening. Set exposure for the bright side. Wait for one person at a time. Not at guarded buildings.",
+         "pass": "three frames where nobody touches the edge"
+        },
+        "London": {
+         "where": "The Barbican walkways, or a bus window after dark",
+         "text": "Concrete openings make strong frames by day. In the evening, stand at a bus stop: each lit bus window is a frame with a life in it. For the bus: f/2, AUTO1, S.",
+         "pass": "three frames where nobody touches the edge"
+        }
+       }
+      }
+     },
+     "success": "Clean edges, and one person inside with air around them.",
+     "mistake": "The person overlaps the edge of the frame. Wait half a step more.",
+     "check": [
+      {
+       "q": "You cannot see the edges of the arch. What do you do?",
+       "a": "Step back."
+      },
+      {
+       "q": "What does the dark part do?",
+       "a": "It hides the mess and gives you one place to look."
+      }
+     ],
+     "source": [
+      "FACTS 9, 10",
+      "https://www.metmuseum.org/art/collection/search/285923"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-frame"
+     ]
+    },
+    {
+     "id": "ms-lines",
+     "title": "Lines: a road for the eye",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Lines pull. Make sure they pull towards a person.",
+     "body": [
+      "Walls, kerbs, shadows, railings and rows of lamps all work as lines. When they run away from you they meet at one point, the vanishing point. That is the strongest seat in the picture.",
+      "Straight lines feel fast, diagonal lines feel restless, curves feel slow. Say which one you see before you shoot."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-lines",
+       "scene": "lines",
+       "look": [
+        {
+         "by": "Robert Frank",
+         "title": "U.S. 285, New Mexico",
+         "year": "1955",
+         "where": "National Gallery of Art, Washington",
+         "url": "https://www.nga.gov/artworks/83326-us-285-new-mexico",
+         "note": "A low view along an empty road to a high horizon. The line does almost all the work. Ask yourself where it would end if someone stood there."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The ramparts of Essaouira, or a long covered souk",
+         "text": "Stand where the wall or the roof beams run away from you. Wait until someone reaches the far point.",
+         "pass": "three frames where the lines end on a person"
+        },
+        "London": {
+         "where": "The Millennium Bridge, or the Greenwich foot tunnel",
+         "text": "Both are long straight lines with people coming and going. Stand in the middle of the line, step aside when someone needs to pass, and wait for one person alone.",
+         "pass": "three frames where the lines end on a person"
+        }
+       }
+      }
+     },
+     "success": "Your eye runs along the line and stops at the person.",
+     "mistake": "Lines that lead out of the frame or to a bin. Step sideways until they end on someone.",
+     "check": [
+      {
+       "q": "Where do lines that run away from you meet?",
+       "a": "At the vanishing point: the strongest place for a person."
+      },
+      {
+       "q": "How do diagonal lines feel?",
+       "a": "Restless. Straight lines feel fast, curves feel slow."
+      }
+     ],
+     "source": [
+      "FACTS 9",
+      "https://www.nga.gov/artworks/83326-us-285-new-mexico"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-lines"
+     ]
+    },
+    {
+     "id": "ms-silhouette",
+     "title": "Silhouette: a story without a face",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Bright behind, dial at -1 or lower, arms and legs apart.",
+     "body": [
+      "A silhouette removes age, face and clothes, so only the shape speaks. The shape must be clear: a profile, a hat, an umbrella, a long step.",
+      "It is also the kindest street photo. Nobody can be recognised."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "-1"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-silhouette",
+       "scene": "silhouette",
+       "look": [
+        {
+         "by": "Fan Ho",
+         "title": "Moonlight",
+         "year": "1961",
+         "where": "Fan Ho, official site",
+         "url": "https://fanho-forgetmenot.com/work-2",
+         "note": "On his page of works, look for the dark figure in a hat against bright water. No face, and you still know the mood. Journey to Uncertainty, on the same page, does it with one tiny figure and shafts of light."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The sea wall in Essaouira, from half an hour before sunset",
+         "text": "Stand low, with the person between you and the bright sky. Dial to -1, then -1 2/3. Shoot at the widest point of the step.",
+         "pass": "three shapes with clear legs"
+        },
+        "London": {
+         "where": "The South Bank or Primrose Hill at sunset, about 16:00 in December",
+         "text": "People stop at the railings to look at the river. Get low, put heads above the skyline, dial to -1.",
+         "pass": "three shapes with clear legs"
+        }
+       }
+      }
+     },
+     "success": "Black shape, colour in the sky, and you can read what the person is doing.",
+     "mistake": "Two people overlap and become one lump, or the head sinks into a building. Move until each shape has sky around it.",
+     "check": [
+      {
+       "q": "What do you turn, and how far?",
+       "a": "The exposure dial, to -1 or lower."
+      },
+      {
+       "q": "When in the step do you press?",
+       "a": "When the legs are widest apart."
+      }
+     ],
+     "source": [
+      "FACTS 9, 12",
+      "https://fanho-forgetmenot.com/work-2"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-silhouette"
+     ],
+     "letter": "E"
+    }
+   ],
+   "badge": {
+    "name": "One clear subject",
+    "line": "You can make one person stand out with light, a plain background or a frame."
+   }
+  },
+  {
+   "id": "ms-see-2",
+   "step": 10.1,
+   "title": "The language of seeing: colour, space and time",
+   "level": 2,
+   "intro": "Five ideas that give a picture a mood and a moment.",
+   "lessons": [
+    {
+     "id": "ms-colour",
+     "title": "Colour: one wall, one accent",
+     "level": 2,
+     "minutes": 3,
+     "idea": "One quiet colour, one loud one. Three loud ones is noise.",
+     "body": [
+      "Opposite colours on the wheel make each other stronger: blue and orange, red and green, yellow and violet. They are called complementary colours. Neighbours, such as red and orange, feel calm.",
+      "Ask one question: would this photo lose something in black and white? If not, use C4."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-colour",
+       "scene": "colour",
+       "look": [
+        {
+         "by": "Saul Leiter",
+         "title": "Taxi, 1957; Red Curtain, 1956; Phone Call, 1957",
+         "year": "",
+         "where": "Saul Leiter Foundation",
+         "url": "https://www.saulleiterfoundation.org/color",
+         "note": "A whole page of his colour. In each one, name the quiet colour and the loud one. Notice how small the loud one often is."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Essaouira harbour and the blue doors, C2",
+         "text": "Choose one blue wall or boat first. Then wait for yellow, orange or red to pass. Check the edges for a second loud thing.",
+         "pass": "three frames with one quiet and one loud colour"
+        },
+        "London": {
+         "where": "Brick Lane or Columbia Road, on a grey day",
+         "text": "Grey London is your quiet colour. Wait for one red coat, one yellow umbrella, one bus.",
+         "pass": "three frames with one quiet and one loud colour"
+        }
+       }
+      }
+     },
+     "success": "You can name the photo by two colours.",
+     "mistake": "Shooting everything colourful. A market stall with ten colours has no accent. Go closer, or choose one.",
+     "check": [
+      {
+       "q": "What is the opposite of blue on the wheel?",
+       "a": "Orange."
+      },
+      {
+       "q": "There is a bright thing at the edge. Why does it matter?",
+       "a": "The eye goes there and leaves the picture."
+      }
+     ],
+     "source": [
+      "FACTS 5, 9",
+      "https://www.saulleiterfoundation.org/color"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-mo-essaouira"
+     ],
+     "letter": "L"
+    },
+    {
+     "id": "ms-space",
+     "title": "Negative space: let it be empty",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Small person, big nothing, more room in front than behind.",
+     "body": [
+      "Negative space is the empty part: a wall, sky, fog, a dark road. It is not wasted. It tells the viewer how the person feels: free, calm, lost.",
+      "Empty space needs courage. Your hand will want to go closer. Go back instead."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-space",
+       "scene": "space",
+       "look": [
+        {
+         "by": "Saul Leiter",
+         "title": "Through Boards",
+         "year": "1957",
+         "where": "National Gallery of Art, Washington",
+         "url": "https://www.nga.gov/artworks/134759-through-boards",
+         "note": "Most of the picture is dark boards. The street, a car and some people live in one thin strip across the middle. The empty part is the picture."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The beach at Essaouira, or a long plain wall in the medina",
+         "text": "Stand 10 m or more from the wall, and wait for one person alone. Leave the empty part in front of them.",
+         "pass": "three frames where the person is under a quarter of the height"
+        },
+        "London": {
+         "where": "The Barbican, or a foggy morning on Hampstead Heath",
+         "text": "Big concrete, big sky. Use one small red coat or one dog walker. Resist going closer.",
+         "pass": "three frames where the person is under a quarter of the height"
+        }
+       }
+      }
+     },
+     "success": "You find the person at once, although they are tiny.",
+     "mistake": "The person is in the exact middle, or walks out of the frame. Give them room to walk into.",
+     "check": [
+      {
+       "q": "They walk to the right. Where do you put them?",
+       "a": "On the left, so the empty part is in front of them."
+      },
+      {
+       "q": "What makes a tiny person easy to find?",
+       "a": "They are alone, and their tone differs from the background."
+      }
+     ],
+     "source": [
+      "FACTS 9, 10",
+      "https://www.nga.gov/artworks/134759-through-boards"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-ground"
+     ]
+    },
+    {
+     "id": "ms-reflection",
+     "title": "Reflections: two worlds at once",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Get low for puddles. For windows, stand where both sides are equally bright.",
+     "body": [
+      "Water doubles the world, and a camera held just above it shows the most. Shop windows mix two streets: the one inside and the one behind you.",
+      "Windows work best when one side is in shade. Move until your own body makes a dark hole in the reflection, then look through it."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-reflection",
+       "scene": "reflection",
+       "look": [
+        {
+         "by": "Vivian Maier",
+         "title": "Self-portraits",
+         "year": "1950s to 1970s",
+         "where": "vivianmaier.com",
+         "url": "https://www.vivianmaier.com/gallery/self-portraits/",
+         "note": "Mirrors, shop windows, shadows on grass. In the first one, two women on a bench sit inside her own dark reflection. Find where she is in each picture, and what else is in there with her."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Mirror stalls and lamp shops in the Marrakesh souks",
+         "text": "Ask the seller first. Look for a mirror that shows the lane behind you, and wait for someone to walk into it. f/2, AUTO2, S.",
+         "pass": "two frames with two worlds, both readable"
+        },
+        "London": {
+         "where": "Any puddle after rain, or the windows of Soho at dusk",
+         "text": "Hold the camera a hand above the water, screen tilted up. At dusk, inside and outside are equally bright for about twenty minutes (opinion).",
+         "pass": "two frames with two worlds, both readable"
+        }
+       }
+      }
+     },
+     "success": "Turn the photo upside down: it still makes sense.",
+     "mistake": "Only shoes in the puddle. Go lower, or one step back.",
+     "check": [
+      {
+       "q": "What makes a puddle show more?",
+       "a": "A lower camera."
+      },
+      {
+       "q": "Where do you look through a bright shop window?",
+       "a": "Through the dark shape of your own body."
+      }
+     ],
+     "source": [
+      "FACTS 9",
+      "https://www.vivianmaier.com/gallery/self-portraits/"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-reflection"
+     ]
+    },
+    {
+     "id": "ms-gesture",
+     "title": "Gesture: the hand tells the story",
+     "level": 2,
+     "minutes": 3,
+     "idea": "A photo needs a verb. Watch hands, feet and shoulders.",
+     "body": [
+      "A person standing is a noun. A person pouring, pointing, hugging or yawning is a verb. The gesture has a peak, a still point at the top, and that is your frame.",
+      "Gestures repeat. The tea seller pours again, the fishmonger throws again. Watch it once, learn the rhythm, shoot the second."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-gesture",
+       "scene": "gesture",
+       "look": [
+        {
+         "by": "Helen Levitt",
+         "title": "Old Woman with Dog, New York City",
+         "year": "1972",
+         "where": "The Met, New York",
+         "url": "https://www.metmuseum.org/art/collection/search/264883",
+         "note": "The standing woman's head is outside the frame. Her arm does the talking, beside the old woman and her dog. Cover the arm with your thumb and the picture stops."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "A tea stall or a fish seller, after a greeting and a yes",
+         "text": "Watch one pour or one throw without shooting. Then shoot the next three, each a little early.",
+         "pass": "two frames with the hand at its peak"
+        },
+        "London": {
+         "where": "Ridley Road or Borough Market",
+         "text": "Market traders use their whole body. Buy something first. Watch one hand, not the crowd.",
+         "pass": "two frames with the hand at its peak"
+        }
+       }
+      }
+     },
+     "success": "Someone who sees the photo can say what is happening in one verb.",
+     "mistake": "Waiting for the smile. Faces pose, hands do not.",
+     "check": [
+      {
+       "q": "When is a gesture at its best?",
+       "a": "At its peak, the still point before it comes down."
+      },
+      {
+       "q": "You missed it. What now?",
+       "a": "Wait. Gestures repeat."
+      }
+     ],
+     "source": [
+      "FACTS 9, 11",
+      "https://www.metmuseum.org/art/collection/search/264883"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-gesture"
+     ]
+    },
+    {
+     "id": "ms-moment",
+     "title": "The decisive moment",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Shape and event agree for one instant. Press just before it.",
+     "body": [
+      "Henri Cartier-Bresson described it as recognising, in a fraction of a second, both what an event means and the precise organisation of forms that expresses it. So it is two things: something happens, and the picture is well built. One without the other is not enough.",
+      "The English title came from the American publisher in 1952. The French title is Images à la sauvette, roughly pictures taken on the run.",
+      "You cannot chase it. You build the stage, you wait, and you press a little early."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-moment",
+       "scene": "moment",
+       "look": [
+        {
+         "by": "Henri Cartier-Bresson",
+         "title": "Behind the Gare St. Lazare",
+         "year": "1932",
+         "where": "MoMA, New York",
+         "url": "https://www.moma.org/collection/works/98333",
+         "note": "A man leaps over a flooded yard, his heel just above the water. Look for what repeats: his reflection, and the small leaping dancer on the poster behind him."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "Jemaa el-Fnaa before sunset, or the harbour in Essaouira",
+         "text": "Find a stage with a gap in it. Decide what is missing: a cart, a gull, a cook with a tray. Stay for twenty minutes.",
+         "pass": "one frame where two things happen at once"
+        },
+        "London": {
+         "where": "Piccadilly Circus or Waterloo Bridge",
+         "text": "Traffic, crowds and birds move in cycles. Learn the cycle of the lights, then wait for one odd thing inside it.",
+         "pass": "one frame where two things happen at once"
+        }
+       }
+      }
+     },
+     "success": "Two things meet in the frame, and a second later it would be nothing.",
+     "mistake": "Holding the button down and hoping. Watch, then take one or two.",
+     "check": [
+      {
+       "q": "Which two things must agree?",
+       "a": "What happens, and how the picture is built."
+      },
+      {
+       "q": "Do you press when you see it?",
+       "a": "Just before. If you see it, it has gone."
+      }
+     ],
+     "source": [
+      "FACTS 9, 11",
+      "https://www.henricartierbresson.org/wp-content/uploads/2016/12/Press-Kit-Images-a%CC%80-la-Sauvette-FHCB-GB.pdf",
+      "https://www.moma.org/audio/playlist/244/3135"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-stage",
+      "st-gesture"
+     ]
+    }
+   ],
+   "badge": {
+    "name": "Colour and moment",
+    "line": "You can use colour, empty space, a reflection or a gesture on purpose."
+   }
+  },
+  {
+   "id": "ms-see-3",
+   "step": 17.1,
+   "title": "The language of seeing: several things at once",
+   "level": 3,
+   "intro": "The hard ones: layers, contrast and shape. Then name all thirteen.",
+   "lessons": [
+    {
+     "id": "ms-layers",
+     "title": "Layers: three stories in one frame",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Near, middle, far, and air between them.",
+     "body": [
+      "Layers are the hardest skill in street photography, because three things must be right at once. Do not chase it. Fix the far layer first, then the middle, and let the near one walk in.",
+      "At f/8, focused at 3 m, the zone does the focusing for you. Your only job is the gaps."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-layers",
+       "scene": "layers",
+       "look": [
+        {
+         "by": "Alex Webb",
+         "title": "Nuevo Laredo, Tamaulipas, Mexico",
+         "year": "1996",
+         "where": "Magnum Photos",
+         "url": "https://store.magnumphotos.com/products/nuevo-laredo-tamaulipas-mexico-1996",
+         "note": "Deep shade in front, a bright arch behind, and separate small scenes in each. Count the people, then find the gaps between them."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The square with the spice sellers, Rahba Kedima, Marrakesh",
+         "text": "Stand at the edge with something close at one side. Wait until the near, middle and far people are apart. Two of three is already good.",
+         "pass": "one frame with three clear distances"
+        },
+        "London": {
+         "where": "Leadenhall Market or the steps at Trafalgar Square",
+         "text": "Stairs help: people stand at different heights, so they cover each other less. Stay for fifteen minutes at one corner.",
+         "pass": "one frame with three clear distances"
+        }
+       }
+      }
+     },
+     "success": "You find a second story after the first, and a third after that.",
+     "mistake": "Everyone at the same distance: that is a crowd, not layers. Let one person come close, about 1.6 m.",
+     "check": [
+      {
+       "q": "In which order do you build it?",
+       "a": "Far, then middle, then let the near one arrive."
+      },
+      {
+       "q": "What must be between the layers?",
+       "a": "Air: a clear gap."
+      }
+     ],
+     "source": [
+      "FACTS 9, 10",
+      "https://store.magnumphotos.com/products/nuevo-laredo-tamaulipas-mexico-1996"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-layers",
+      "lf-zone"
+     ],
+     "letter": "F"
+    },
+    {
+     "id": "ms-juxtaposition",
+     "title": "Juxtaposition: two things that argue",
+     "level": 3,
+     "minutes": 3,
+     "idea": "One frame, two ideas that disagree. Then say nothing.",
+     "body": [
+      "Rich and poor, huge and tiny, a promise on a poster and the truth below it. Put side by side, each changes the other. That is juxtaposition.",
+      "Find the fixed half first: a poster, a statue, a shop name. Then fish for the other half.",
+      "Be fair. Laugh with people, not at them. If the joke needs a stranger to look stupid, leave it."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-juxtaposition",
+       "scene": "juxtaposition",
+       "look": [
+        {
+         "by": "Margaret Bourke-White",
+         "title": "At the Time of the Louisville Flood",
+         "year": "1937",
+         "where": "MoMA, New York",
+         "url": "https://www.moma.org/collection/works/46797",
+         "note": "People queue with bags and baskets under a billboard that shows a happy family in a car and promises the world's highest standard of living. She adds no comment. The wall does it."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The new town in Marrakesh, Gueliz, or the edge of the souk",
+         "text": "Old trade beside new sign, donkey beside sports car, satellite dishes above a clay wall. Find the sign first.",
+         "pass": "one frame that needs both halves"
+        },
+        "London": {
+         "where": "Oxford Street, or any bus stop with a big poster",
+         "text": "Perfume faces three metres high, tired people below. Wait for one person who answers the poster by accident.",
+         "pass": "one frame that needs both halves"
+        }
+       }
+      }
+     },
+     "success": "Cover one half with your hand: the picture stops working.",
+     "mistake": "Two odd things that have nothing to say to each other. Ask: what is the sentence?",
+     "check": [
+      {
+       "q": "Which half do you look for first?",
+       "a": "The one that does not move."
+      },
+      {
+       "q": "How do you test it?",
+       "a": "Cover one half. If the photo still works, it is not juxtaposition."
+      }
+     ],
+     "source": [
+      "FACTS 9",
+      "https://www.moma.org/collection/works/46797"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "st-contrast"
+     ]
+    },
+    {
+     "id": "ms-geometry",
+     "title": "Geometry: circle, diagonal, triangle",
+     "level": 3,
+     "minutes": 3,
+     "idea": "Squint until people become shapes. Then wait for the missing one.",
+     "body": [
+      "Half close your eyes. Faces go, and circles, squares and diagonals stay. Heavy shapes need an answer on the other side, or the picture tips over.",
+      "Three points make a triangle, and a triangle keeps the eye inside. Heads, lamps, hands, birds: any three will do."
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "do": {
+      "type": "widget",
+      "widget": "mastersSeeing",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-geometry",
+       "scene": "geometry",
+       "look": [
+        {
+         "by": "Henri Cartier-Bresson",
+         "title": "Hyères, France",
+         "year": "1932",
+         "where": "MoMA, New York",
+         "url": "https://www.moma.org/collection/works/44586",
+         "note": "A spiral of stairs and railings, seen from above, and a cyclist blurred at the one place where the curves let go. The stairs are the trap; the cyclist is the reason to wait."
+        }
+       ],
+       "field": {
+        "Morocco": {
+         "where": "The stairs of the ramparts in Essaouira, or an old medersa open to visitors",
+         "text": "Find one circle or one stair first. Compose it with a hole in it. Wait for a person to fill the hole.",
+         "pass": "one frame where you can draw the triangle"
+        },
+        "London": {
+         "where": "The stairs at Embankment, the Barbican or the National Theatre",
+         "text": "Concrete London is made of diagonals. Shoot from above, and use C4 so only shapes are left.",
+         "pass": "one frame where you can draw the triangle"
+        }
+       }
+      }
+     },
+     "success": "You can draw the picture in five strokes, and the person is one of them.",
+     "mistake": "Good shapes and no person, or a person who covers the best shape. Wait, or step.",
+     "check": [
+      {
+       "q": "How do you see shapes instead of things?",
+       "a": "Squint."
+      },
+      {
+       "q": "Why three points?",
+       "a": "A triangle keeps the eye moving inside the frame."
+      }
+     ],
+     "source": [
+      "FACTS 5, 9",
+      "https://www.moma.org/collection/works/44586"
+     ],
+     "places": [
+      "Marrakesh",
+      "Essaouira",
+      "London"
+     ],
+     "see_also": [
+      "ms-lines",
+      "ms-moment"
+     ]
+    },
+    {
+     "id": "ms-name",
+     "title": "Name it: thirteen frames",
+     "level": 3,
+     "minutes": 4,
+     "idea": "If you can name it, you can find it again.",
+     "body": [
+      "You now have thirteen words. A trained eye uses them without thinking: strong ground, bad edge, wait for the gesture.",
+      "Thirteen frames, four words each. Ten right at the first try is a pass."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "mastersName",
+      "script": "widgets/masters/seeing.js",
+      "css": "widgets/masters/masters.css",
+      "options": {
+       "id": "ms-name",
+       "pass": 10,
+       "scenes": [
+        "light",
+        "ground",
+        "frame",
+        "lines",
+        "silhouette",
+        "colour",
+        "space",
+        "reflection",
+        "gesture",
+        "moment",
+        "layers",
+        "juxtaposition",
+        "geometry"
+       ]
+      }
+     },
+     "success": "Ten of thirteen at the first try.",
+     "mistake": "Looking for things (a man, a wall) and not for the idea. Ask: what would break the picture if I took it away?",
+     "check": [
+      {
+       "q": "One word a day: how do you practise?",
+       "a": "Pick one word in the morning. Look only for that until lunch."
+      }
+     ],
+     "source": [
+      "Drawings and rules from the thirteen lessons above"
+     ],
+     "see_also": [
+      "ms-scan",
+      "st-practice"
+     ],
+     "places": [
+      "London"
+     ]
+    }
+   ],
+   "badge": {
+    "name": "Thirteen ideas",
+    "line": "You can look at any street photo and name the idea that makes it work."
+   }
+  }
+ ]
+}

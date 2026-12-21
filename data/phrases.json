@@ -1,0 +1,937 @@
+{
+ "version": 1,
+ "title": "Say it in their words",
+ "intro": "A few words in the local language before you raise the camera. Greet first, ask, show the photo, and accept a no.",
+ "langs": {
+  "tsh": {
+   "name": "Tashelhit",
+   "where": "For Imlil, Toubkal and the Atlas villages. The Amazigh language of the High Atlas and the Souss."
+  },
+  "dar": {
+   "name": "Darija",
+   "where": "For Marrakesh and Essaouira. Moroccan Arabic, understood almost everywhere."
+  }
+ },
+ "where": [
+  {
+   "place": "Imlil and the Toubkal villages",
+   "use": "tsh",
+   "text": "Tashelhit is the home language. Most men and children also speak Darija; some older women speak only Tashelhit. Guides and lodge staff often speak French."
+  },
+  {
+   "place": "Marrakesh, the medina and the souks",
+   "use": "dar",
+   "text": "Darija first. French is common in shops, and English in the tourist trade (general knowledge, not checked against a source)."
+  },
+  {
+   "place": "Essaouira",
+   "use": "dar",
+   "text": "Darija is the safer first choice, and many people speak French. Tashelhit is the language of the Haha countryside around the town, so you may hear it too."
+  },
+  {
+   "place": "Everywhere",
+   "use": "both",
+   "text": "Salamu alaykum works in all three places. Greet first, then ask, show the photo, and accept a no."
+  }
+ ],
+ "sounds": [
+  {
+   "key": "gh",
+   "text": "Like a French r, at the back of the throat (written ɣ)."
+  },
+  {
+   "key": "kh",
+   "text": "Like the ch in Scottish loch (written x in Tashelhit)."
+  },
+  {
+   "key": "h",
+   "text": "In lhamdulillah, bshhal and smah: a breathy h from the throat."
+  },
+  {
+   "key": "a",
+   "text": "A throaty a at the start of afak and ashra: the Arabic ayn, often written 3."
+  },
+  {
+   "key": "mm, zz",
+   "text": "A doubled letter is held a little longer: tanmmirt, bzzaf."
+  },
+  {
+   "key": "d, z",
+   "text": "In krad, kkuz and zr they are heavy: darker and deeper than in English (written ḍ, ẓ)."
+  }
+ ],
+ "groups": [
+  {
+   "id": "greet",
+   "title": "Greetings"
+  },
+  {
+   "id": "polite",
+   "title": "Please and thank you"
+  },
+  {
+   "id": "photo",
+   "title": "Asking for a photo"
+  },
+  {
+   "id": "answer",
+   "title": "Yes, no and sorry"
+  },
+  {
+   "id": "bye",
+   "title": "Goodbye"
+  },
+  {
+   "id": "buy",
+   "title": "Buying"
+  },
+  {
+   "id": "trail",
+   "title": "Water and tea"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "peace",
+   "group": "greet",
+   "en": "Peace be with you (hello)",
+   "when": "The greeting that works everywhere, in both languages",
+   "tsh": {
+    "latin": "Salamu alaykum",
+    "tif": "ⵙⵙⴰⵍⴰⵎⵓ ⵄⴰⵍⴰⵢⴽⵓⵎ",
+    "ircam": "ssalamu ɛalaykum",
+    "say": "sa-laa-mu a-lay-kum",
+    "note": "The reply: wa alaykum salam (wa a-lay-kum sa-laam). The usual greeting in the villages too."
+   },
+   "dar": {
+    "latin": "Salamu alaykum",
+    "say": "sa-laa-mu a-lay-kum",
+    "note": "The reply: wa alaykum salam (wa a-lay-kum sa-laam)."
+   },
+   "src": [
+    "pc-tsh",
+    "pc-dar",
+    "kasbah",
+    "wv-tsh"
+   ]
+  },
+  {
+   "id": "hello",
+   "group": "greet",
+   "en": "Hello",
+   "tsh": {
+    "latin": "Azul",
+    "tif": "ⴰⵣⵓⵍ",
+    "ircam": "azul",
+    "say": "a-zool",
+    "note": "A modern Amazigh greeting: understood and welcome, a nod to Amazigh culture. Most villagers greet with salamu alaykum, so start with that."
+   },
+   "dar": {
+    "latin": "Salam",
+    "say": "sa-laam",
+    "note": "The short, everyday hello."
+   },
+   "src": [
+    "wv-tsh",
+    "kasbah",
+    "wiktionary",
+    "pc-tsh",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "how",
+   "group": "greet",
+   "en": "How are you?",
+   "tsh": {
+    "latin": "Manik a tgit?",
+    "tif": "ⵎⴰⵏⵉⴽ ⴰ ⵜⴳⵉⵜ?",
+    "ircam": "manik a tgit?",
+    "say": "ma-nik a t-geet",
+    "note": "Also written mamnk a tgit."
+   },
+   "dar": {
+    "latin": "Kif dayr?",
+    "say": "keef dayr",
+    "woman": {
+     "latin": "Kif dayra?",
+     "say": "keef day-ra"
+    },
+    "note": "Shorter, to anyone: labas? (are you well?)."
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "fine",
+   "group": "greet",
+   "en": "Fine, praise be to God",
+   "tsh": {
+    "latin": "Labas, lhamdulillah",
+    "tif": "ⵍⴰⴱⴰⵙ, ⵍⵃⴰⵎⴷⵓⵍⵉⵍⵍⴰⵀ",
+    "ircam": "labas, lḥamdulillah",
+    "say": "la-bas, l-ham-du-lil-lah",
+    "note": "A short answer like this is all that is expected."
+   },
+   "dar": {
+    "latin": "Labas, lhamdulillah",
+    "say": "la-bas, l-ham-du-lil-lah"
+   },
+   "src": [
+    "pc-tsh",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "please",
+   "group": "polite",
+   "en": "Please",
+   "tsh": {
+    "latin": "Afak",
+    "tif": "ⵄⴰⴼⴰⴽ",
+    "ircam": "ɛafak",
+    "say": "a-fak",
+    "woman": {
+     "latin": "Afakm",
+     "tif": "ⵄⴰⴼⴰⴽⵎ",
+     "ircam": "ɛafakm",
+     "say": "a-fa-km"
+    },
+    "note": "Starts with a throaty a. The same word as in Darija."
+   },
+   "dar": {
+    "latin": "Afak",
+    "say": "a-fak",
+    "note": "Starts with a throaty a. Same to a man or a woman. Also the polite way to get someone's attention."
+   },
+   "src": [
+    "pc-tsh",
+    "kasbah",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "thanks",
+   "group": "polite",
+   "en": "Thank you",
+   "tsh": {
+    "latin": "Tanmmirt",
+    "tif": "ⵜⴰⵏⵎⵎⵉⵔⵜ",
+    "ircam": "tanmmirt",
+    "say": "tan-meert (hold the m)",
+    "note": "The Amazigh word, understood and liked. Many villagers simply say shukran, as in Darija."
+   },
+   "dar": {
+    "latin": "Shukran",
+    "say": "shook-ran"
+   },
+   "src": [
+    "wv-tsh",
+    "kasbah",
+    "wiktionary",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "thanks-god",
+   "group": "polite",
+   "en": "Thank you: may God reward you",
+   "when": "The warm village thank-you",
+   "tsh": {
+    "latin": "Ak isrbh rbbi",
+    "tif": "ⴰⴽ ⵉⵙⵔⴱⵃ ⵔⴱⴱⵉ",
+    "ircam": "ak isrbḥ rbbi",
+    "say": "ak is-rbh rab-bee",
+    "woman": {
+     "latin": "Akm isrbh rbbi",
+     "tif": "ⴰⴽⵎ ⵉⵙⵔⴱⵃ ⵔⴱⴱⵉ",
+     "ircam": "akm isrbḥ rbbi",
+     "say": "a-km is-rbh rab-bee"
+    },
+    "note": "The h is breathy, from the throat."
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh"
+   ]
+  },
+  {
+   "id": "thanks-lot",
+   "group": "polite",
+   "en": "Thank you very much",
+   "dar": {
+    "latin": "Shukran bzzaf",
+    "say": "shook-ran bez-zaf",
+    "note": "Bzzaf means a lot, or very."
+   },
+   "src": [
+    "pc-dar",
+    "darija-sites"
+   ]
+  },
+  {
+   "id": "welcome",
+   "group": "polite",
+   "en": "You're welcome",
+   "when": "When someone thanks you, for example for showing them the photo",
+   "tsh": {
+    "latin": "Bla jmil",
+    "tif": "ⴱⵍⴰ ⵊⵎⵉⵍ",
+    "ircam": "bla jmil",
+    "say": "bla j-meel"
+   },
+   "dar": {
+    "latin": "Bla jmil",
+    "say": "bla j-meel",
+    "note": "Also mashi mushkil (ma-shee mush-kil): no problem."
+   },
+   "src": [
+    "pc-tsh",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "one-photo",
+   "group": "photo",
+   "en": "One photo?",
+   "when": "The short way to ask, with the camera still lowered",
+   "tsh": {
+    "latin": "Yat tswira?",
+    "tif": "ⵢⴰⵜ ⵜⵚⵡⵉⵔⴰ?",
+    "ircam": "yat tṣwira?",
+    "say": "yat t-swee-ra",
+    "note": "The Kasbah du Toubkal guide writes it ya tsouira. Ask the person yourself: a guide's \"it's okay, take a picture\" is not a yes."
+   },
+   "dar": {
+    "latin": "Mumkin tswira?",
+    "say": "mum-kin t-swee-ra",
+    "note": "Tswira is the Moroccan word for a photo. Mumkin sura? is understood but sounds like school Arabic."
+   },
+   "src": [
+    "kasbah",
+    "pc-tsh",
+    "pc-dar",
+    "darija-sites"
+   ]
+  },
+  {
+   "id": "may-photo",
+   "group": "photo",
+   "en": "May I take your photo?",
+   "tsh": {
+    "latin": "Is wakha ad k swwregh?",
+    "tif": "ⵉⵙ ⵡⴰⵅⵅⴰ ⴰⴷ ⴽ ⵚⵡⵡⵔⵖ?",
+    "ircam": "is waxxa ad k ṣwwrɣ?",
+    "say": "iss wa-kha ad k swwr-gh",
+    "woman": {
+     "latin": "Is wakha ad km swwregh?",
+     "tif": "ⵉⵙ ⵡⴰⵅⵅⴰ ⴰⴷ ⴽⵎ ⵚⵡⵡⵔⵖ?",
+     "ircam": "is waxxa ad km ṣwwrɣ?",
+     "say": "iss wa-kha ad km swwr-gh"
+    },
+    "note": "Built from checked words; no source prints the whole sentence. Yat tswira? is the sure way.",
+    "check": true
+   },
+   "dar": {
+    "latin": "Wash nqder nsawwrek?",
+    "say": "wash n-qder n-saw-wrek",
+    "note": "Same to a man or a woman. Add afak (please) at the end. Also heard: wash mumkin nsawwrek?"
+   },
+   "src": [
+    "pc-tsh",
+    "pc-dar",
+    "darija-sites"
+   ]
+  },
+  {
+   "id": "look",
+   "group": "photo",
+   "en": "Look!",
+   "when": "Showing them the photo on the screen",
+   "tsh": {
+    "latin": "Zr!",
+    "tif": "ⵥⵔ!",
+    "ircam": "ẓr!",
+    "say": "zr (a heavy z, almost no vowel)",
+    "note": "From the verb to see; no source prints it as \"look at this\".",
+    "check": true
+   },
+   "dar": {
+    "latin": "Shuf!",
+    "say": "shoof",
+    "woman": {
+     "latin": "Shufi!",
+     "say": "shoo-fee"
+    }
+   },
+   "src": [
+    "pc-tsh",
+    "wiktionary",
+    "pc-dar"
+   ]
+  },
+  {
+   "id": "beautiful",
+   "group": "photo",
+   "en": "Beautiful, lovely",
+   "when": "For the photo, the view or a carpet",
+   "tsh": {
+    "latin": "Ihla",
+    "tif": "ⵉⵃⵍⴰ",
+    "ircam": "iḥla",
+    "say": "ee-hla",
+    "woman": {
+     "latin": "Thla",
+     "tif": "ⵜⵃⵍⴰ",
+     "ircam": "tḥla",
+     "say": "t-hla"
+    },
+    "labels": [
+     "For a masculine thing",
+     "For a feminine thing, like a photo"
+    ],
+    "note": "The word follows the thing you praise, not the listener. A photo (tswira) is feminine: thla."
+   },
+   "dar": {
+    "latin": "Zwin",
+    "say": "zween",
+    "woman": {
+     "latin": "Zwina",
+     "say": "zwee-na"
+    },
+    "labels": [
+     "For a masculine thing",
+     "For a feminine thing, like a photo"
+    ],
+    "note": "A photo is feminine: zwina. Mzyan (good, nice) works for anything."
+   },
+   "src": [
+    "pc-tsh",
+    "wiktionary",
+    "pc-dar"
+   ]
+  },
+  {
+   "id": "no-thanks",
+   "group": "answer",
+   "en": "No, thank you",
+   "when": "To a seller, a guide or an offer you do not want",
+   "tsh": {
+    "latin": "Uhu, shukran",
+    "tif": "ⵓⵀⵓ, ⵛⵓⴽⵔⴰⵏ",
+    "ircam": "uhu, cukran",
+    "say": "oo-hoo, shook-ran",
+    "note": "Two checked words with a pause. Also uhu, baraka: no, that's enough."
+   },
+   "dar": {
+    "latin": "La, shukran",
+    "say": "la, shook-ran",
+    "note": "Pause after la. Run together, la shukran is how \"don't mention it\" (la shukran ala wajib) begins. Also safi, shukran."
+   },
+   "src": [
+    "pc-tsh",
+    "pc-dar"
+   ]
+  },
+  {
+   "id": "yes",
+   "group": "answer",
+   "en": "Yes",
+   "tsh": {
+    "latin": "Yah",
+    "tif": "ⵢⴰⵀ",
+    "ircam": "yah",
+    "say": "yah"
+   },
+   "dar": {
+    "latin": "Iyeh",
+    "say": "ee-yeh"
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "kasbah",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "no",
+   "group": "answer",
+   "en": "No",
+   "tsh": {
+    "latin": "Uhu",
+    "tif": "ⵓⵀⵓ",
+    "ircam": "uhu",
+    "say": "oo-hoo",
+    "note": "The Kasbah du Toubkal guide writes it oho."
+   },
+   "dar": {
+    "latin": "La",
+    "say": "la"
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "wiktionary",
+    "kasbah",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "ok",
+   "group": "answer",
+   "en": "OK",
+   "tsh": {
+    "latin": "Wakha",
+    "tif": "ⵡⴰⵅⵅⴰ",
+    "ircam": "waxxa",
+    "say": "wa-kha (kh as in loch)"
+   },
+   "dar": {
+    "latin": "Wakha",
+    "say": "wa-kha (kh as in loch)"
+   },
+   "src": [
+    "pc-tsh",
+    "pc-dar",
+    "wiktionary"
+   ]
+  },
+  {
+   "id": "sorry",
+   "group": "answer",
+   "en": "Sorry, excuse me",
+   "tsh": {
+    "latin": "Samh iyyi",
+    "tif": "ⵙⴰⵎⵃ ⵉⵢⵢⵉ",
+    "ircam": "samḥ iyyi",
+    "say": "samh ee-yee (breathy h)"
+   },
+   "dar": {
+    "latin": "Smah liya",
+    "say": "smah lee-ya",
+    "woman": {
+     "latin": "Smhi liya",
+     "say": "sm-hee lee-ya"
+    },
+    "note": "To get past in a crowd: balak (ba-lak), watch out."
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "dont-understand",
+   "group": "answer",
+   "en": "I don't understand",
+   "tsh": {
+    "latin": "Ur fhmegh",
+    "tif": "ⵓⵔ ⴼⵀⵎⵖ",
+    "ircam": "ur fhmɣ",
+    "say": "oor fhm-gh"
+   },
+   "dar": {
+    "latin": "Ma fhemtsh",
+    "say": "ma fhemt-sh"
+   },
+   "src": [
+    "pc-tsh",
+    "pc-dar",
+    "wv-dar"
+   ]
+  },
+  {
+   "id": "bye",
+   "group": "bye",
+   "en": "Goodbye",
+   "tsh": {
+    "latin": "Bslama",
+    "tif": "ⴱⵙⵍⴰⵎⴰ",
+    "ircam": "bslama",
+    "say": "b-sla-ma",
+    "note": "Warmer, the Tashelhit way: a kk iawn rbbi, may God help you (spellings vary)."
+   },
+   "dar": {
+    "latin": "Bslama",
+    "say": "b-sla-ma",
+    "note": "Leaving a shop or a meal: Allah yatik ssaha, may God give you health."
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "pc-dar",
+    "wv-dar",
+    "wiktionary"
+   ]
+  },
+  {
+   "id": "how-much",
+   "group": "buy",
+   "en": "How much?",
+   "tsh": {
+    "latin": "Mnshk?",
+    "tif": "ⵎⵏⵛⴽ?",
+    "ircam": "mnck?",
+    "say": "mnshk (almost no vowel)",
+    "note": "Many village shoppers use the Darija bshhal too."
+   },
+   "dar": {
+    "latin": "Bshhal?",
+    "say": "b-shhal (breathy h)",
+    "note": "Point at the thing. Ask dirhams or rials before you agree (see Numbers)."
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "pc-dar",
+    "wiktionary"
+   ]
+  },
+  {
+   "id": "too-much",
+   "group": "buy",
+   "en": "Too expensive",
+   "tsh": {
+    "latin": "Ighla bzzaf",
+    "tif": "ⵉⵖⵍⴰ ⴱⵣⵣⴰⴼ",
+    "ircam": "iɣla bzzaf",
+    "say": "ee-ghla bez-zaf",
+    "woman": {
+     "latin": "Tghla bzzaf",
+     "tif": "ⵜⵖⵍⴰ ⴱⵣⵣⴰⴼ",
+     "ircam": "tɣla bzzaf",
+     "say": "t-ghla bez-zaf"
+    },
+    "labels": [
+     "For a masculine thing",
+     "For a feminine thing, like a photo"
+    ]
+   },
+   "dar": {
+    "latin": "Ghali bzzaf",
+    "say": "gha-lee bez-zaf",
+    "woman": {
+     "latin": "Ghaliya bzzaf",
+     "say": "gha-lee-ya bez-zaf"
+    },
+    "labels": [
+     "For a masculine thing",
+     "For a feminine thing, like a photo"
+    ],
+    "note": "Lower it a little: nqes shwiya."
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "pc-dar",
+    "wiktionary"
+   ]
+  },
+  {
+   "id": "water",
+   "group": "trail",
+   "en": "Water",
+   "tsh": {
+    "latin": "Aman",
+    "tif": "ⴰⵎⴰⵏ",
+    "ircam": "aman",
+    "say": "a-man"
+   },
+   "dar": {
+    "latin": "L-ma",
+    "say": "l-ma"
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "wiktionary",
+    "pc-dar"
+   ]
+  },
+  {
+   "id": "tea",
+   "group": "trail",
+   "en": "Tea",
+   "tsh": {
+    "latin": "Atay",
+    "tif": "ⴰⵜⴰⵢ",
+    "ircam": "atay",
+    "say": "a-tay"
+   },
+   "dar": {
+    "latin": "Atay",
+    "say": "a-tay",
+    "note": "Mint tea: atay b nnaanaa."
+   },
+   "src": [
+    "pc-tsh",
+    "wv-tsh",
+    "wiktionary",
+    "pc-dar"
+   ]
+  }
+ ],
+ "numbers": {
+  "note": "One is yan, or yat for a feminine thing: yat tswira, one photo. In the villages people count one to three in Tashelhit and mostly use the Darija numbers from four, so learn those for prices. Prices are sometimes said in rials: 20 rials make 1 dirham. Ask which before you agree.",
+  "rows": [
+   {
+    "n": 1,
+    "tsh": {
+     "latin": "Yan",
+     "tif": "ⵢⴰⵏ",
+     "ircam": "yan",
+     "say": "yan"
+    },
+    "dar": {
+     "latin": "Wahed",
+     "say": "wa-hed"
+    }
+   },
+   {
+    "n": 2,
+    "tsh": {
+     "latin": "Sin",
+     "tif": "ⵙⵉⵏ",
+     "ircam": "sin",
+     "say": "seen"
+    },
+    "dar": {
+     "latin": "Juj",
+     "say": "joozh"
+    }
+   },
+   {
+    "n": 3,
+    "tsh": {
+     "latin": "Krad",
+     "tif": "ⴽⵔⴰⴹ",
+     "ircam": "kraḍ",
+     "say": "krad (heavy d)"
+    },
+    "dar": {
+     "latin": "Tlata",
+     "say": "tla-ta"
+    }
+   },
+   {
+    "n": 4,
+    "tsh": {
+     "latin": "Kkuz",
+     "tif": "ⴽⴽⵓⵥ",
+     "ircam": "kkuẓ",
+     "say": "kkooz (heavy z)"
+    },
+    "dar": {
+     "latin": "Rbaa",
+     "say": "r-ba-a (throaty a)"
+    }
+   },
+   {
+    "n": 5,
+    "tsh": {
+     "latin": "Smmus",
+     "tif": "ⵙⵎⵎⵓⵙ",
+     "ircam": "smmus",
+     "say": "smmoos"
+    },
+    "dar": {
+     "latin": "Khamsa",
+     "say": "kham-sa"
+    }
+   },
+   {
+    "n": 10,
+    "tsh": {
+     "latin": "Mraw",
+     "tif": "ⵎⵔⴰⵡ",
+     "ircam": "mraw",
+     "say": "m-raw"
+    },
+    "dar": {
+     "latin": "Ashra",
+     "say": "ash-ra (throaty a first)"
+    }
+   }
+  ]
+ },
+ "practice": {
+  "tsh": {
+   "title": "A walk through Imlil",
+   "intro": "Nine moments on a walk through the village. Say each phrase out loud before you look, then be honest: Got it or Not yet. Not yet comes back at the end.",
+   "steps": [
+    {
+     "id": "peace",
+     "where": "On the path into Imlil",
+     "prompt": "An old man sits by his door. Greet him first."
+    },
+    {
+     "id": "how",
+     "where": "At his door",
+     "prompt": "He answers. Ask how he is."
+    },
+    {
+     "id": "fine",
+     "where": "At his door",
+     "prompt": "He asks you back. Say you are fine, praise be to God."
+    },
+    {
+     "id": "one-photo",
+     "where": "At his door",
+     "prompt": "You would like a photo of him. Ask the short way."
+    },
+    {
+     "id": "look",
+     "where": "He said yes",
+     "prompt": "Show him the photo on the screen."
+    },
+    {
+     "id": "beautiful",
+     "where": "He smiles at it",
+     "prompt": "Say the photo is lovely."
+    },
+    {
+     "id": "thanks",
+     "where": "Before you go",
+     "prompt": "Thank him."
+    },
+    {
+     "id": "no-thanks",
+     "where": "Further up the lane",
+     "prompt": "A seller offers you a fossil you do not want."
+    },
+    {
+     "id": "bye",
+     "where": "At the end of the village",
+     "prompt": "Time to walk on. Say goodbye."
+    }
+   ]
+  },
+  "dar": {
+   "title": "A walk through the souk",
+   "intro": "Ten moments in the Marrakesh souk. Say each phrase out loud before you look, then be honest: Got it or Not yet. Not yet comes back at the end.",
+   "steps": [
+    {
+     "id": "peace",
+     "where": "A lamp shop in the souk",
+     "prompt": "Greet the owner as you step in."
+    },
+    {
+     "id": "how",
+     "where": "In the shop",
+     "prompt": "Ask him how he is."
+    },
+    {
+     "id": "how-much",
+     "where": "In the shop",
+     "prompt": "You like a small brass lamp. Ask the price."
+    },
+    {
+     "id": "too-much",
+     "where": "In the shop",
+     "prompt": "The price is high. Say so, kindly. A lamp is masculine."
+    },
+    {
+     "id": "may-photo",
+     "where": "In the shop",
+     "prompt": "The shop glows. Ask if you may take his photo."
+    },
+    {
+     "id": "look",
+     "where": "He said yes",
+     "prompt": "Show him the photo on the screen."
+    },
+    {
+     "id": "beautiful",
+     "where": "He likes it",
+     "prompt": "Say the photo is lovely."
+    },
+    {
+     "id": "thanks",
+     "where": "Before you go",
+     "prompt": "Thank him."
+    },
+    {
+     "id": "bye",
+     "where": "At the door",
+     "prompt": "Say goodbye."
+    },
+    {
+     "id": "no-thanks",
+     "where": "Back in the lane",
+     "prompt": "A man offers to guide you. Say no, thank you."
+    }
+   ]
+  }
+ },
+ "badges": {
+  "tsh": {
+   "name": "Azul: asked in Tashelhit",
+   "rule": "Walk through Imlil with every phrase marked Got it."
+  },
+  "dar": {
+   "name": "Salam: asked in Darija",
+   "rule": "Walk through the souk with every phrase marked Got it."
+  }
+ },
+ "spelling_note": "Tashelhit is mostly spoken, and spellings vary between books and villages. The Latin spelling here is the easy one. The Tifinagh line is the Amazigh script you will see on Moroccan public signs; we wrote it from the standard spelling, so treat it as a guide. \"Check with a local\" marks a phrase built from checked words that no source prints whole.",
+ "sources": [
+  {
+   "id": "pc-tsh",
+   "title": "Peace Corps Morocco: Tashlheet textbook (2007) and dictionary (2011)",
+   "url": "https://www.friendsofmorocco.org/Docs/Tashlheet/TashlHeet2007.pdf"
+  },
+  {
+   "id": "pc-dar",
+   "title": "Peace Corps Morocco: Moroccan Arabic (Darija) textbook (2016)",
+   "url": "https://friendsofmorocco.org/Docs/MorrocanArabicSept2016.pdf"
+  },
+  {
+   "id": "kasbah",
+   "title": "Kasbah du Toubkal: Imlil Valley guide, photo etiquette and Berber words; newsletter, January 2026",
+   "url": "https://www.kasbahdutoubkal.com/downloads/pdf/ImlilValley.pdf"
+  },
+  {
+   "id": "wiktionary",
+   "title": "Wiktionary: Tashelhit and Moroccan Arabic entries",
+   "url": "https://en.wiktionary.org/wiki/Appendix:Tashelhit_Swadesh_list"
+  },
+  {
+   "id": "wv-tsh",
+   "title": "Wikivoyage: Tashelhit phrasebook (second support only)",
+   "url": "https://en.wikivoyage.org/wiki/Tashelhit_phrasebook"
+  },
+  {
+   "id": "wv-dar",
+   "title": "Wikivoyage: Moroccan Arabic phrasebook (second support only)",
+   "url": "https://en.wikivoyage.org/wiki/Moroccan_Arabic_phrasebook"
+  },
+  {
+   "id": "darija-sites",
+   "title": "Darija learning sites (easydarija.com, darija.io): asking for a photo",
+   "url": "https://easydarija.com/blog/darija-phrases-chefchaouen"
+  },
+  {
+   "id": "wikipedia",
+   "title": "Wikipedia: Shilha language; Haha (Berber); Essaouira",
+   "url": "https://en.wikipedia.org/wiki/Shilha_language"
+  },
+  {
+   "id": "tifinagh",
+   "title": "Tifinagh written by us from the standard Latin spelling (IRCAM letter values, Unicode Tifinagh); font: Noto Sans Tifinagh, SIL Open Font Licence",
+   "url": "https://github.com/notofonts/tifinagh"
+  }
+ ]
+}

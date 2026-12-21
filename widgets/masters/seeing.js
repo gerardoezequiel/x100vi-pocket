@@ -1,0 +1,460 @@
+/* X100VI Pocket: masters course, the viewfinder. Original drawings only.
+   Plain JS, no build step, no inline styles, CSP-safe. CSS: masters.css (named by do.css in the lesson).
+   window.PocketWidgets.mastersSeeing  one drawn scene: move, wait, take the photo, learn why it works
+   window.PocketWidgets.mastersName    name the idea in each drawn frame
+   window.PocketWidgets.mastersStand   where would you stand: two plans
+   More scenes can be added by later files: window.PocketMasters.scenes.<id> = {...} */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg', W = (window.PocketWidgets = window.PocketWidgets || {});
+  var M = (window.PocketMasters = window.PocketMasters || {}), S = (M.scenes = M.scenes || {});
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var uid = 0;
+  /* paper-cut palette: tones first; colour only where the picture needs it */
+  var P = { paper: '#E9E1D0', sun: '#EFDDB2', wall: '#CDB48C', mid: '#9A8B73', shade: '#4A423A', deep: '#332D27', dark: '#1E1B18', night: '#141210', sky: '#BFD0D6', blue: '#2F6A9B', red: '#A63A2A', ochre: '#D9862F' };
+
+  function fill(e, a, kids) {
+    var k, v;
+    if (a) for (k in a) {
+      v = a[k]; if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+    if (kids != null) (Array.isArray(kids) ? kids : [kids]).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function h(t, a, k) { return fill(document.createElement(t), a, k); }
+  function v(t, a, k) { return fill(document.createElementNS(NS, t), a, k); }
+  function rect(x, y, w, hh, f, o) { return v('rect', Object.assign({ x: x, y: y, width: w, height: hh, fill: f }, o || {})); }
+  function path(d, f, o) { return v('path', Object.assign({ d: d, fill: f }, o || {})); }
+  function circ(x, y, r, f, o) { return v('circle', Object.assign({ cx: x, cy: y, r: r, fill: f }, o || {})); }
+  function set(e, a) { for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mix(c1, c2, t) {
+    function p(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+    var a = p(c1), b = p(c2);
+    return '#' + a.map(function (x, i) { return ('0' + Math.round(lerp(x, b[i], clamp(t, 0, 1))).toString(16)).slice(-2); }).join('');
+  }
+  function store(k, val) { try { if (val === undefined) return localStorage.getItem('pocket.masters.' + k); localStorage.setItem('pocket.masters.' + k, val); } catch (e) { /* private mode */ } return null; }
+
+  /* ---------- figures: feet at 0,0, about 100 units tall, facing right ---------- */
+  var F = {
+    walk: [['M-3 -44 L-17 -4 L-21 -1 L-10 0 L4 -36 Z'], ['M-2 -44 L10 -20 L15 -3 L25 -1 L25 0 L11 0 L3 -18 L-9 -40 Z'], ['M-8 -80 Q0 -86 8 -80 Q11 -62 12 -38 Q0 -33 -13 -38 Q-12 -62 -8 -80 Z'], ['M-6 -78 Q-15 -66 -14 -50 L-10 -48 Q-7 -60 -2 -70 Z'], ['M5 -78 Q13 -66 16 -50 L12 -47 Q5 -58 1 -70 Z'], ['M-3 -87 L5 -87 L5 -79 L-3 -79 Z'], ['o', 1.5, -91.5, 7.2]],
+    hood: [['M-9 -76 Q-16 -40 -18 -4 Q-6 0 2 -1 Q12 -1 19 -5 Q15 -44 9 -76 Q0 -82 -9 -76 Z'], ['M-10 -74 Q-13 -90 -7 -98 Q-9 -103 -12 -105 Q3 -106 8 -96 Q12 -86 9 -74 Q0 -70 -10 -74 Z'], ['M8 -5 L18 -2 L20 0 L8 0 Z M-14 -5 L-4 -2 L-4 0 L-14 0 Z']],
+    stand: [['M-9 -48 L-7 0 L-1 0 L0 -40 L1 0 L7 0 L9 -48 Z'], ['M-12 -78 Q0 -86 12 -78 Q15 -62 14 -42 L10 -41 L9 -46 L-9 -46 L-10 -41 L-14 -42 Q-15 -62 -12 -78 Z'], ['M-3.6 -88 L3.6 -88 L4 -79 L-4 -79 Z'], ['o', 0, -92, 7.4]],
+    brolly: [['M-30 -92 Q-26 -116 4 -118 Q32 -116 36 -92 Q28 -97 22 -92 Q12 -98 3 -92 Q-8 -98 -15 -92 Q-22 -97 -30 -92 Z'], ['l', 'M3 -118 L3 -122 M3 -94 L6 -62', 2], ['M-3 -44 L-17 -4 L-21 -1 L-10 0 L4 -36 Z'], ['M-2 -44 L10 -20 L15 -3 L25 -1 L25 0 L11 0 L3 -18 L-9 -40 Z'], ['M-8 -78 Q0 -84 8 -78 Q11 -60 12 -36 Q0 -31 -13 -36 Q-12 -60 -8 -78 Z'], ['M4 -76 L9 -60 L4 -56 L0 -68 Z'], ['o', 0, -87, 7]],
+    bike: [['ring', -26, -18, 17], ['ring', 28, -18, 17], ['l', 'M-26 -18 L-12 -46 L18 -46 L2 -18 L-26 -18 M-12 -46 L2 -18 M28 -18 L18 -52 L24 -56 M-18 -49 L-6 -49', 2.6], ['M-14 -52 Q-6 -78 9 -83 L15 -74 Q4 -66 -2 -50 Z'], ['M8 -80 L24 -58 L21 -55 L6 -70 Z'], ['M-12 -54 L8 -40 L2 -16 L8 -14 L-3 -13 L1 -37 L-12 -46 Z'], ['M8 -84 L12 -88 L17 -80 L13 -75 Z'], ['o', 15.5, -88, 7.2]],
+    cat: [['M-10 0 Q-13 -16 -4 -22 L-6 -32 L-1 -28 L4 -32 L6 -22 Q9 -10 8 0 Z'], ['l', 'M-9 -1 Q-22 -2 -20 -14', 3]],
+    bird: [['M0 0 Q-8 -10 -20 -9 Q-10 -4 -5 3 Q0 7 6 4 L13 6 L8 1 Q14 -8 24 -12 Q10 -13 3 -3 Z']],
+    bags: [['M-9 -46 L-8 0 L-1 0 L0 -40 L1 0 L8 0 L9 -46 Z'], ['M-11 -76 Q0 -82 11 -76 Q15 -58 17 -34 L12 -33 L9 -44 L-9 -44 L-12 -33 L-17 -34 Q-15 -58 -11 -76 Z'], ['M-24 -26 L-10 -26 L-8 -6 L-26 -6 Z M10 -26 L24 -26 L26 -6 L8 -6 Z'], ['l', 'M-17 -35 L-21 -26 M-15 -35 L-12 -26 M17 -35 L21 -26 M15 -35 L12 -26', 1.4], ['M-3 -83 L4 -83 L4 -75 L-3 -75 Z'], ['o', 1, -87, 7.4]]
+  };
+  function fig(name, colour) {
+    return v('g', null, F[name].map(function (p) {
+      if (p[0] === 'o') return circ(p[1], p[2], p[3], colour);
+      if (p[0] === 'ring') return circ(p[1], p[2], p[3], 'none', { stroke: colour, 'stroke-width': 2.6 });
+      if (p[0] === 'l') return path(p[1], 'none', { stroke: colour, 'stroke-width': p[2], 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      return path(p[0], colour);
+    }));
+  }
+  function at(e, x, y, s, flip) { e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (flip ? -s : s).toFixed(3) + ' ' + s.toFixed(3) + ')'); return e; }
+  /* a figure with legs and arms that open: used by the silhouette */
+  function jointed(colour) {
+    var l1 = path('M-5 -46 L5 -46 L4 -4 L12 -1 L12 0 L-4 0 Z', colour), l2 = path('M-5 -46 L5 -46 L4 -4 L12 -1 L12 0 L-4 0 Z', colour);
+    var a1 = path('M-3 -78 L3 -78 L3 -44 L-3 -44 Z', colour), a2 = path('M-3 -78 L3 -78 L3 -44 L-3 -44 Z', colour);
+    var body = path('M-9 -80 Q0 -86 9 -80 L9 -42 Q0 -38 -9 -42 Z M-3.4 -88 L3.4 -88 L3.4 -79 L-3.4 -79 Z', colour), head = circ(1, -92, 7.3, colour);
+    var parts = [l1, l2, a1, a2, body, head];
+    return { g: v('g', null, parts),
+      pose: function (a) { set(l1, { transform: 'rotate(' + (-a) + ' 0 -46)' }); set(l2, { transform: 'rotate(' + a + ' 0 -46)' }); set(a1, { transform: 'rotate(' + a * 1.1 + ' 0 -76)' }); set(a2, { transform: 'rotate(' + (-a * 1.1) + ' 0 -76)' }); },
+      tint: function (c) { parts.forEach(function (p) { p.setAttribute('fill', c); }); } };
+  }
+  /* overlay marks: white line with a dark edge, numbered like the list under the picture */
+  function line(d, dash) { return v('g', null, [path(d, 'none', { stroke: '#000', 'stroke-opacity': 0.55, 'stroke-width': 5, 'stroke-linecap': 'round' }), path(d, 'none', { stroke: '#FFFDFA', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-dasharray': dash || null })]); }
+  function num(n, x, y) { return v('g', null, [circ(x, y, 11, '#FFFDFA', { stroke: '#000', 'stroke-opacity': 0.5 }), v('text', { x: x, y: y + 5, 'text-anchor': 'middle', class: 'w-ms-n', text: String(n) })]); }
+  function ring(x, y, r) { return line('M' + (x - r) + ' ' + y + ' A' + r + ' ' + r + ' 0 1 0 ' + (x + r) + ' ' + y + ' A' + r + ' ' + r + ' 0 1 0 ' + (x - r) + ' ' + y + ' Z'); }
+  M.kit = { h: h, v: v, rect: rect, path: path, circ: circ, set: set, at: at, fig: fig, jointed: jointed, line: line, num: num, ring: ring, lerp: lerp, clamp: clamp, mix: mix, P: P, F: F, store: store };
+
+  /* ================= scenes, 360 x 240. build(id) returns {els, draw(vals), marks()} ================= */
+  S.light = {
+    name: 'Light and shadow', alt: 'A dark lane with one bright patch of sun. A person in a hood walks through it.',
+    task: 'One patch of sun, one person coming. Slide to wait, then take the photo.',
+    controls: [{ label: 'Wait', a: 'Earlier', b: 'Later', start: 0.06, n: 60, play: 5000 }], best: [0.48],
+    x: function (t) { return -20 + 400 * t; },
+    build: function (id) {
+      var me = this, clip = v('clipPath', { id: id }, [path('M150 0 L252 0 L212 196 L236 240 L88 240 L110 196 Z')]);
+      var dark = fig('hood', '#151210'), lit = fig('hood', P.red), sh = path('M-8 0 L10 0 L64 22 L40 22 Z', '#7A6A4C');
+      return { els: [v('defs', null, [clip]), rect(0, 0, 360, 240, '#3A332C'), rect(0, 196, 360, 44, '#2C2621'), path('M34 196 V112 Q34 88 58 88 Q82 88 82 112 V196 Z', '#2A241F'), rect(278, 92, 46, 60, '#2A241F'), path('M301 92 V152 M278 122 H324', 'none', { stroke: '#3A332C', 'stroke-width': 3 }),
+          path('M150 0 L252 0 L212 196 L110 196 Z', '#D9BC82'), path('M110 196 L212 196 L236 240 L88 240 Z', P.sun), path('M0 0 H360 V14 H0 Z', '#1C1815'), dark, v('g', { 'clip-path': 'url(#' + id + ')' }, [sh, lit])],
+        draw: function (q) { var x = me.x(q[0]); at(dark, x, 216, 0.98); at(lit, x, 216, 0.98); at(sh, x, 216, 1); },
+        marks: function (q) { return [line('M150 2 L252 2 L212 196 L236 238 L88 238 L110 196 Z', '6 6'), num(1, 226, 40), num(2, me.x(q[0]) + 28, 122), num(3, 312, 178)]; } };
+    },
+    judge: function (q) { var x = this.x(q[0]); return x < 140 ? [0, 'Too early. The face is still in the shade.'] : x > 206 ? [0, 'Too late. The light is behind them now.'] : [1, 'Kept. The light chose your subject.']; },
+    why: ['The eye goes to the brightest shape first.', 'The person is inside that shape, so they are seen first.', 'The shade hides everything you do not need.']
+  };
+
+  S.ground = {
+    name: 'Figure and ground', alt: 'A man in a dark coat in front of a pale wall with a dark door and a lamp post.',
+    task: 'His head gets lost in the dark door. Step to one side until it stands on plain wall.',
+    controls: [{ label: 'Step sideways', a: 'Left', b: 'Right', start: 0.5, n: 60 }], best: [0.19],
+    d: function (t) { return -90 + 180 * t; },
+    build: function () {
+      var me = this, back = v('g', null, [rect(-120, 0, 600, 200, '#D8C7A4'), rect(-120, 200, 600, 4, '#A89470'), path('M150 200 V84 Q150 56 180 56 Q210 56 210 84 V200 Z', '#2B2520'), rect(271, 26, 7, 176, '#2B2520'), path('M261 26 H288 L283 12 H266 Z', '#2B2520'), rect(70, 0, 8, 200, '#8F7E60'), rect(-40, 70, 56, 74, '#8F7E60'), rect(330, 60, 60, 78, '#8F7E60')]);
+      return { els: [rect(0, 0, 360, 240, '#B9A683'), back, at(fig('stand', P.dark), 180, 232, 1.35)],
+        draw: function (q) { set(back, { transform: 'translate(' + me.d(q[0]).toFixed(1) + ' 0)' }); },
+        marks: function (q) { return [ring(180, 108, 22), num(1, 180, 70), num(2, 180 + me.d(q[0]), 176), num(3, 180, 178)]; } };
+    },
+    judge: function (q) {
+      var d = this.d(q[0]);
+      if (Math.abs(180 - (274 + d)) < 16) return [0, 'A lamp post grows out of his head. One more step.'];
+      if (Math.abs(180 - (74 + d)) < 16) return [0, 'The drainpipe grows out of his head. One step back.'];
+      if (180 > 150 + d - 13 && 180 < 210 + d + 13) return [0, 'Dark hair on a dark door: the head is gone.'];
+      return [1, 'Kept. One step made him readable.'];
+    },
+    why: ['Dark head on pale wall: the outline is complete.', 'The door still tells us where he is, but beside him.', 'Figure means the subject, ground means what is behind it. They need different tones.']
+  };
+
+  S.frame = {
+    name: 'Frame within a frame', alt: 'A dark arch with a sunny courtyard behind it and a person crossing the courtyard.',
+    task: 'You stand too close to see the arch. Step back until it has clean edges, then wait for the person.',
+    controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Wait', a: 'Earlier', b: 'Later', start: 0.08, n: 60, play: 5000 }], best: [0.55, 0.5],
+    s: function (t) { return 2.7 * Math.pow(0.235, t); }, x: function (t, s) { return 180 + (-150 + 300 * t) * (0.6 + 0.4 * s); },
+    build: function () {
+      var me = this, wall = path('M-900 -900 H900 V900 H-900 Z M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90 Z', '#1B1714', { 'fill-rule': 'evenodd' }), rim = path('M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90', 'none', { stroke: '#4A3E33', 'stroke-width': 5 });
+      var a = v('g', null, [wall, rim]), who = fig('walk', P.dark), yard = v('g', null, [rect(-400, -260, 800, 330, '#E6CF9C'), rect(-400, 62, 800, 200, '#F2E2BA'), rect(-128, -40, 44, 102, '#C9AC74'), rect(92, -40, 44, 102, '#C9AC74'), rect(-26, -14, 52, 30, '#C9AC74')]);
+      return { els: [yard, who, a], draw: function (q) { var s = me.s(q[0]); at(a, 180, 142, s); at(yard, 180, 142, 0.6 + 0.4 * s); at(who, me.x(q[1], s), 142 + 74 * (0.6 + 0.4 * s), 0.86 * (0.6 + 0.4 * s)); },
+        marks: function (q) { var s = me.s(q[0]), w = 74 * s, t = 142 - 112 * s, k = 142 - 34 * s, x = me.x(q[1], s); return [line('M' + (180 - w) + ' 238 V' + k + ' Q' + (180 - w) + ' ' + (142 - 104 * s) + ' 180 ' + t + ' Q' + (180 + w) + ' ' + (142 - 104 * s) + ' ' + (180 + w) + ' ' + k + ' V238', '6 6'), num(1, 180 + w, k), num(2, x + 24, 142), num(3, 34, 150)]; } };
+    },
+    judge: function (q) {
+      var s = this.s(q[0]), x = this.x(q[1], s), half = 74 * s;
+      if (142 - 112 * s < 4) return [0, 'You cannot see the arch yet, so nothing frames the person. Step back.'];
+      if (s < 0.76) return [0, 'Now it is a keyhole: the person is too small. Come a little closer.'];
+      if (Math.abs(x - 180) > half - 24) return [0, 'The person touches the edge of the arch. Wait until they are inside.'];
+      return [1, 'Kept. Clean edges, one person inside.'];
+    },
+    why: ['The arch has clean edges on all sides you can see.', 'The person is inside, not touching the edge.', 'The dark wall hides the street around you, so there is only one place to look.']
+  };
+
+  S.lines = {
+    name: 'Leading lines', alt: 'A street with walls and paving lines that run to one far point. A person stands to one side.',
+    task: 'All the lines run to one point, and nobody is there. Step sideways until they end on the person.',
+    controls: [{ label: 'Step sideways', a: 'Left', b: 'Right', start: 0.08, n: 60 }], best: [0.6875],
+    c: function (t) { return -1.6 + 3.2 * t; },
+    build: function () {
+      var me = this, g = v('g'), who = fig('brolly', P.dark);
+      function pt(X, Y, s, c) { return (180 + (X - c) * s).toFixed(1) + ' ' + (96 - Y * s).toFixed(1); }
+      function quad(X, y1, y2, s1, s2, c, f) { return path('M' + pt(X, y1, s1, c) + ' L' + pt(X, y1, s2, c) + ' L' + pt(X, y2, s2, c) + ' L' + pt(X, y2, s1, c) + ' Z', f); }
+      return { els: [rect(0, 0, 360, 240, P.sky), g, who], draw: function (q) {
+          var c = me.c(q[0]); g.textContent = '';
+          g.appendChild(path('M180 96 L' + pt(-3, -1.5, 400, c) + ' L' + pt(3, -1.5, 400, c) + ' Z', '#D9C9A6'));
+          [-1.8, -0.6, 0.6, 1.8].forEach(function (X) { g.appendChild(path('M180 96 L' + pt(X, -1.5, 400, c), 'none', { stroke: '#A89470', 'stroke-width': 2 })); });
+          g.appendChild(path('M180 96 L' + pt(-3, 2.6, 400, c) + ' L' + pt(-3, -1.5, 400, c) + ' Z', '#8C5A3C'));
+          g.appendChild(path('M180 96 L' + pt(3, 2.6, 400, c) + ' L' + pt(3, -1.5, 400, c) + ' Z', '#6E4430'));
+          [[34, 42], [50, 64], [80, 108]].forEach(function (z) { g.appendChild(quad(-3, -1.5, 0.7, z[0], z[1], c, '#5E3A28')); g.appendChild(quad(3, -1.5, 0.7, z[0], z[1], c, '#472B1F')); });
+          [-3, 3].forEach(function (X) { g.appendChild(path('M180 96 L' + pt(X, 1.25, 400, c), 'none', { stroke: '#E9D9B4', 'stroke-width': 2.5 })); });
+          at(who, 180 + (0.6 - c) * 58, 96 + 1.5 * 58, 1);
+        }, marks: function (q) { return [line('M8 236 L172 104 M352 236 L188 104 M4 22 L166 90 M356 34 L196 90', '6 6'), num(1, 60, 194), num(2, 212, 118), num(3, 300, 60)]; } };
+    },
+    judge: function (q) { var x = 180 + (0.6 - this.c(q[0])) * 58; return Math.abs(x - 180) < 12 ? [1, 'Kept. Every line now ends on a person.'] : [0, x > 180 ? 'The lines end in an empty street. Keep going right.' : 'You stepped past. The lines miss the person on the other side.']; },
+    why: ['Paving and walls pull the eye along.', 'The person stands where the lines meet, so the eye arrives and stays.', 'You moved, not the person: one step changes where lines end.']
+  };
+
+  S.silhouette = {
+    name: 'Silhouette', alt: 'A person walks along a wall by the sea in front of a bright evening sky.',
+    task: 'Turn the exposure dial down until the person goes black, then wait until the legs are apart.',
+    controls: [{ label: 'Exposure dial', a: '+1', b: '-2', start: 1 / 3, n: 9 }, { label: 'Wait for the step', a: 'Earlier', b: 'Later', start: 0, n: 60, play: 4000 }], best: [7 / 9, 0.375],
+    ev: function (t) { return Math.round(3 - 9 * t); }, a: function (t) { return Math.abs(Math.sin(t * Math.PI * 4)) * 25; },
+    evText: function (n) { var a = Math.abs(n), w = Math.floor(a / 3), f = ['', '1/3', '2/3'][a % 3]; return n === 0 ? '0' : (n > 0 ? '+' : '-') + (w || '') + (w && f ? ' ' : '') + f; },
+    build: function () {
+      var me = this, sky = rect(0, 0, 360, 170, '#fff'), sea = rect(0, 150, 360, 34, '#888'), sun = circ(248, 128, 17, '#fff'), wall = rect(0, 182, 360, 58, '#000'), p = jointed('#000'), det = v('g', null, [path('M-4 -78 L0 -70 L4 -78 M0 -70 V-44', 'none', { stroke: '#E9E1D0', 'stroke-width': 1.6 }), circ(4, -92, 1.2, '#1E1B18')]);
+      var who = v('g', null, [p.g, det]);
+      return { els: [sky, sea, sun, wall, who], draw: function (q) {
+          var e = me.ev(q[0]) / 3, d = clamp((1 - e) / 3, 0, 1), t = clamp((1 - e) / 2, 0, 1); /* t: 0 at +1, 1 at -1 */
+          set(sky, { fill: e > -0.4 ? mix('#FBF8F0', '#E3D9C4', t) : mix('#E6BE84', '#A0523A', clamp((-e - 0.33) / 1.67, 0, 1)) }); set(sun, { fill: mix('#FFFFFF', '#FFE9B8', d) });
+          set(sea, { fill: mix('#E4E2DA', '#4C4A4C', d) }); set(wall, { fill: mix('#B3A48A', '#0E0C0B', clamp(t * 1.02, 0, 1)) });
+          p.tint(mix('#9C7F63', '#0E0C0B', clamp(t * 1.02, 0, 1))); set(det, { opacity: clamp(1 - t * 1.05, 0, 1).toFixed(2) });
+          var a = me.a(q[1]); p.pose(a); at(who, 96 + 100 * q[1], 183 - 0.1 * a, 1.2);
+        }, marks: function (q) { var x = 96 + 100 * q[1]; return [ring(x + 1, 73, 20), num(1, x + 36, 60), num(2, x, 206), num(3, 312, 50)]; } };
+    },
+    valueText: function (q, i) { return i === 0 ? this.evText(this.ev(q[0])) : null; },
+    judge: function (q) { if (this.ev(q[0]) > -3) return [0, 'Dial at ' + this.evText(this.ev(q[0])) + '. The coat still shows: go to -1 or lower.']; if (this.a(q[1]) < 15) return [0, 'The legs are one block. Wait until they open.']; return [1, 'Kept. A shape you can read without a face.']; },
+    why: ['The head is clear of everything, with bright sky around it.', 'Legs and arms are apart, so the shape says: walking.', 'The dial at -1 or lower keeps colour in the sky and lets the person go black.']
+  };
+
+  S.colour = {
+    name: 'Colour contrast', alt: 'A blue wall. Different people pass, and a red bin stands at the edge of the frame.',
+    task: 'One wall, one accent. Pick who walks by, and get the red bin out of the frame.',
+    controls: [{ label: 'Who walks by', a: 'First', b: 'Fourth', start: 0, n: 3 }, { label: 'Turn a little left', a: 'Bin in', b: 'Bin out', start: 0, n: 30 }], best: [2 / 3, 1],
+    who: function (t) { return Math.round(t * 3); },
+    build: function () {
+      var me = this, set4 = [fig('walk', '#3C78A8'), fig('hood', '#4E7F46'), fig('hood', P.ochre), fig('walk', '#6F7F8A')];
+      set4[1].appendChild(path('M-17 -20 L18 -20 L17 -30 L-16 -30 Z', '#E3C33B')); set4[1].appendChild(path('M-13 -48 L13 -48 L12 -58 L-12 -58 Z', '#C4412F'));
+      var bin = v('g', null, [path('M300 160 H336 L332 214 H304 Z', '#C4412F'), rect(296, 152, 44, 10, '#8E2B1E')]);
+      return { els: [rect(0, 0, 360, 240, P.blue), rect(0, 0, 360, 26, '#EDE7DA'), rect(0, 206, 360, 34, '#D8CFBE'), rect(52, 72, 54, 134, '#245682'), rect(60, 82, 38, 52, '#1D486E'), rect(60, 142, 38, 56, '#1D486E')].concat(set4, [bin]),
+        draw: function (q) { var n = me.who(q[0]); set4.forEach(function (f, i) { set(f, { opacity: i === n ? 1 : 0 }); at(f, 196 + 14 * q[1], 220, 1.25); }); set(bin, { transform: 'translate(' + (q[1] * 74).toFixed(1) + ' 0)' }); },
+        marks: function (q) { return [ring(210, 154, 64), num(1, 284, 112), num(2, 30, 120), num(3, 340, 186)]; } };
+    },
+    valueText: function (q, i) { return i === 0 ? ['Blue coat', 'Stripes', 'Orange robe', 'Grey coat'][this.who(q[0])] : (q[1] > 0.87 ? 'Bin out' : 'Bin in'); },
+    judge: function (q) {
+      var n = this.who(q[0]);
+      if (n === 0) return [0, 'Blue on blue: the coat melts into the wall.'];
+      if (n === 1) return [0, 'Red, yellow, green and blue all shout. The eye has nowhere to rest.'];
+      if (n === 3) return [0, 'Grey on blue is calm, but nothing calls you.'];
+      if (q[1] < 0.87) return [0, 'Good robe, but the red bin at the edge pulls the eye away.'];
+      return [1, 'Kept. One wall colour, one accent.'];
+    },
+    why: ['Orange and blue sit opposite each other on the colour wheel, so each looks stronger.', 'The wall is one large quiet colour.', 'The edge is clean. A bright thing at the edge always wins.']
+  };
+
+  S.space = {
+    name: 'Negative space', alt: 'A person walks in front of a very large empty wall.',
+    task: 'Make the wall the subject. Step back, then aim so the person has room to walk into.',
+    controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Aim', a: 'Left', b: 'Right', start: 0.45, n: 40 }], best: [0.86, 0.86],
+    hh: function (t) { return 200 * Math.pow(0.2, t); }, x: function (t) { return 330 - 290 * t; },
+    build: function () {
+      var me = this, who = fig('walk', P.dark), gr = rect(0, 0, 360, 240, '#B59F78'), sh = path('M0 0 L30 0 L74 9 L52 9 Z', '#8E7A58'), edge = path('M0 0 H360 V34 L0 84 Z', '#CDB890');
+      return { els: [rect(0, 0, 360, 240, '#E2D2AE'), edge, gr, sh, who], draw: function (q) { var hh = me.hh(q[0]), y = lerp(246, 212, q[0]), x = me.x(q[1]); set(gr, { y: (y - hh * 0.05).toFixed(1) }); at(who, x, y, hh / 100); at(sh, x, y, hh / 100); },
+        marks: function (q) { var hh = me.hh(q[0]), x = me.x(q[1]), y = lerp(246, 212, q[0]); return [line('M' + (x + 32).toFixed(0) + ' 166 H330 M318 158 L330 166 L318 174'), num(1, 210, 74), num(2, x, y - hh - 18), num(3, 270, 192)]; } };
+    },
+    judge: function (q) { var hh = this.hh(q[0]), x = this.x(q[1]); if (hh > 72) return [0, 'The person still fills the frame. That is a portrait of a coat. Step back.']; if (x < 30) return [0, 'Too close to the edge: the frame cuts the step.']; if (x > 132) return [0, x > 230 ? 'They are walking out of the picture. Leave the empty part in front of them.' : 'Nearly. Middle is static: give more room in front than behind.']; return [1, 'Kept. The empty wall does the talking.']; },
+    why: ['The empty part is the biggest shape. It gives calm, distance or loneliness.', 'The person is small but alone, so you find them at once.', 'There is more room in front than behind, so they have somewhere to go.']
+  };
+
+  S.reflection = {
+    name: 'Reflection', alt: 'A puddle on a square with a person and a tower standing behind it.',
+    task: 'The puddle only shows shoes. Crouch until it holds the whole person.',
+    controls: [{ label: 'Lower the camera', a: 'Standing', b: 'At the water', start: 0, n: 40 }], best: [0.92],
+    build: function (id) {
+      var el = v('ellipse', { cx: 180, cy: 188, rx: 40, ry: 8 }), clip = v('clipPath', { id: id }, [el]), rim = v('ellipse', { fill: 'none', stroke: '#6E6250', 'stroke-width': 3 });
+      function world(k) { return [rect(0, 0, 360, 132, k ? '#A9BBC2' : P.sky), path('M56 132 V40 H92 V132 Z M50 40 H98 V32 H50 Z M64 32 V14 H84 V32 Z M70 14 L74 4 L78 14 Z', k ? '#7F6146' : '#9C7754'), rect(112, 92, 248, 40, k ? '#A68A62' : '#C9AC7C'), at(fig('brolly', k ? '#2B2622' : P.dark), 214, 132, 0.84)]; }
+      return { els: [v('defs', null, [clip])].concat(world(0), [rect(0, 131, 360, 109, '#A79878'), v('g', { 'clip-path': 'url(#' + id + ')' }, [v('g', { transform: 'translate(0 264) scale(1 -1)' }, world(1)), rect(0, 132, 360, 108, '#22303A', { opacity: 0.16 })]), rim]),
+        draw: function (q) { var t = q[0], a = { cx: lerp(206, 190, t).toFixed(1), cy: lerp(160, 184, t).toFixed(1), rx: lerp(34, 176, t).toFixed(1), ry: lerp(9, 54, t).toFixed(1) }; set(el, a); set(rim, a); },
+        marks: function (q) { return [line('M8 132 H352', '6 6'), num(1, 300, 132), num(2, 250, 88), num(3, 252, 190)]; } };
+    },
+    judge: function (q) { return q[0] < 0.4 ? [0, 'Only shoes and paving in the water. Bend your knees.'] : q[0] < 0.8 ? [0, 'Half a person. Lower still: hold the camera just above the water.'] : [1, 'Kept. Two worlds, one frame.']; },
+    why: ['The line between the two worlds is level.', 'The real person is whole.', 'The person in the water is whole too. Turn the photo upside down and it still works.']
+  };
+
+  S.gesture = {
+    name: 'Gesture', alt: 'A person pours tea from a pot into a glass on a table, lifting the pot high.',
+    task: 'Watch the hand, not the face. Press when the pour is at its highest.',
+    controls: [{ label: 'The pour', a: 'Start', b: 'End', start: 0, n: 80, play: 4500 }], best: [0.6],
+    up: function (t) { return t < 0.25 ? 0 : t < 0.55 ? (t - 0.25) / 0.3 : t < 0.68 ? 1 : t < 0.9 ? 1 - (t - 0.68) / 0.22 : 0; },
+    build: function () {
+      var me = this, arm = path('', 'none', { stroke: '#6B2F24', 'stroke-width': 17, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), hand = circ(0, 0, 7, '#8C5F45'), stream = rect(236, 0, 2.4, 10, '#F0C878');
+      var pot = v('g', null, [path('M-17 14 Q-20 -6 0 -9 Q20 -6 17 14 Z M-6 -9 L0 -20 L6 -9 Z M14 0 L34 8 L32 13 L15 9 Z', '#C9C3B6'), path('M-15 -4 Q-34 -2 -20 12', 'none', { stroke: '#C9C3B6', 'stroke-width': 4 })]);
+      return { els: [rect(0, 0, 360, 240, '#2A231E'), rect(196, 0, 90, 192, '#372E27'), path('M52 240 Q46 128 92 116 Q138 120 140 240 Z', '#7F382B'), path('M84 100 H104 V122 H84 Z', '#8C5F45'), circ(97, 84, 21, '#8C5F45'), path('M75 78 Q76 56 97 56 Q118 58 118 76 Z', '#E4DAC6'), arm, stream, pot, hand, rect(0, 204, 360, 36, '#4B3A2C'), path('M228 176 H246 L243 204 H231 Z', '#E9E1D0', { opacity: 0.75 }), path('M230 190 H244 L242.6 204 H231.4 Z', '#D9862F')],
+        draw: function (q) {
+          var u = me.up(q[0]), e = u * u * (3 - 2 * u), px = 203, py = lerp(150, 40, e), hx = px - 22, hy = py + 3, sx = 112, sy = 134, ex = lerp(146, 158, e), ey = lerp(172, 104, e);
+          set(arm, { d: 'M' + sx + ' ' + sy + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L' + hx + ' ' + hy.toFixed(1) }); set(hand, { cx: hx, cy: hy.toFixed(1) });
+          set(pot, { transform: 'translate(' + px + ' ' + py.toFixed(1) + ') rotate(' + (e * 6).toFixed(1) + ')' }); var top = py + 14, on = q[0] > 0.22 && q[0] < 0.92; set(stream, { y: top.toFixed(1), height: Math.max(0, 192 - top).toFixed(1), opacity: on ? 1 : 0 });
+        }, marks: function (q) { return [line('M262 60 V196 M254 70 L262 58 L270 70'), num(1, 176, 24), num(2, 290, 122), num(3, 97, 84)]; } };
+    },
+    judge: function (q) { var t = q[0], u = this.up(t); return u > 0.93 ? [1, 'Kept. The arm is at the top: the whole story in one line.'] : t < 0.5 ? [0, u === 0 ? 'Nothing is happening yet. A hand at rest says little.' : 'A little early. The arm is still going up.'] : [0, 'Late. The hand is on its way down.']; },
+    why: ['The hand is at its peak, the still point between up and down.', 'The long stream shows how high: it draws the action.', 'You can read what is happening without the face.']
+  };
+
+  S.moment = {
+    name: 'The decisive moment', alt: 'A dark wall with a round pool of light. A cyclist and a bird are coming from opposite sides.',
+    task: 'A cyclist from the left, a bird from the right, a circle of light. Press when all three agree.',
+    controls: [{ label: 'Time', a: 'Now', b: 'Four seconds on', start: 0, n: 100, play: 4200 }], best: [0.63],
+    x: function (t) { return -46 + 448 * t; },
+    build: function () {
+      var me = this, bike = fig('bike', P.night), bird = fig('bird', '#D9CDB4'), man = at(fig('stand', '#171411'), 44, 214, 0.92);
+      return { els: [rect(0, 0, 360, 240, '#4B4138'), rect(0, 208, 360, 32, '#2B2520'), path('M0 40 H360 M0 84 H360 M0 128 H360 M0 172 H360', 'none', { stroke: '#433A32', 'stroke-width': 2 }), circ(236, 142, 74, '#EBD7A8'), rect(162, 208, 148, 14, '#C9B27F'), man, bike, bird],
+        draw: function (q) { at(bike, me.x(q[0]), 210, 1.12); at(bird, lerp(420, 60, q[0] / 0.8), lerp(24, 74, q[0]), 1.15, true); },
+        marks: function (q) { return [ring(236, 142, 78), line('M50 118 L112 72 L204 104', '6 6'), num(1, 306, 84), num(2, 112, 34), num(3, 80, 176)]; } };
+    },
+    judge: function (q) { var x = this.x(q[0]); return x < 218 ? [0, x > 196 ? 'A hair early. You saw it, but the wheel still cuts the circle.' : 'Too early. The parts have not met.'] : x > 254 ? [0, x < 276 ? 'A hair late. Press just before you see it, not when you see it.' : 'Too late. The cyclist has left the circle.'] : [1, 'Kept. Everything meets once, then it is gone.']; },
+    why: ['The cyclist is whole inside the circle.', 'The bird fills the empty corner at the same instant.', 'The standing man was there all along. He gives the scale and the waiting.']
+  };
+
+  S.layers = {
+    name: 'Layers', alt: 'Three people at three distances in a street, hiding each other.',
+    task: 'Three people, three distances, one mess. Step sideways until none hides another.',
+    controls: [{ label: 'Step sideways', a: 'Left', b: 'Right', start: 0.27, n: 60 }], best: [0.62],
+    k: function (t) { return -1 + 2 * t; }, n: function (k) { return 112 - 196 * k; }, m: function (k) { return 196 - 70 * k; }, f: function (k) { return 232 - 16 * k; },
+    build: function () {
+      var me = this, near = fig('stand', '#17130F'), mid = fig('hood', P.red), far = fig('walk', '#6B5B48'), bg = v('g', null, [rect(-60, 0, 170, 168, '#C2A272'), rect(110, 0, 34, 168, '#D8BE8E'), rect(262, 0, 180, 168, '#A98A5E'), rect(144, 0, 118, 168, '#EAD9B2'), path('M144 40 H262 V60 H144 Z', '#C98B4B'), rect(20, 92, 40, 76, '#7E6440'), rect(300, 84, 44, 84, '#735936')]);
+      return { els: [rect(0, 0, 360, 240, '#D9C49A'), bg, far, mid, near], draw: function (q) { var k = me.k(q[0]); set(bg, { transform: 'translate(' + (-10 * k).toFixed(1) + ' 0)' }); at(near, me.n(k), 262, 1.95); at(mid, me.m(k), 206, 1.08); at(far, me.f(k), 178, 0.56); },
+        marks: function (q) { var k = me.k(q[0]), n = me.n(k), m = me.m(k), f = me.f(k); return [line('M' + n + ' 84 L' + m + ' 118 L' + f + ' 128', '6 6'), num(1, n, 170), num(2, m, 164), num(3, f + 24, 150)]; } };
+    },
+    judge: function (q) {
+      var k = this.k(q[0]), n = this.n(k), m = this.m(k), f = this.f(k);
+      if (n < 26) return [0, 'You lost the near person at the edge. Half a step back.'];
+      if (n > 330) return [0, 'The near person has gone, and depth went with them.'];
+      if (Math.abs(n - m) < 54) return [0, 'The near person hides the middle one.'];
+      if (n > m && n - f < 48) return [0, 'The near person hides the far one.'];
+      if (f - m < 34) return [0, 'The middle person covers the far one.'];
+      return [1, 'Kept. Three people, three distances, three clear shapes.'];
+    },
+    why: ['Near: large and dark, it opens the picture.', 'Middle: the colour, the first thing you look at.', 'Far: small and alone in its own gap. Air between shapes keeps depth readable.']
+  };
+
+  S.juxtaposition = {
+    name: 'Juxtaposition', alt: 'A wall with painted white wings. A tired man with shopping bags walks past.',
+    task: 'The wings are on the wall. The tired man is walking. Wait until they belong to each other.',
+    controls: [{ label: 'Wait', a: 'Earlier', b: 'Later', start: 0.05, n: 80, play: 5200 }], best: [0.55],
+    x: function (t) { return -30 + 400 * t; },
+    build: function () {
+      var me = this, wing = 'M0 0 Q18 -40 62 -46 Q98 -48 108 -28 Q98 -30 92 -26 Q104 -18 100 -6 Q90 -12 82 -8 Q90 2 84 12 Q74 4 66 8 Q72 18 64 26 Q56 16 48 18 Q50 28 42 32 Q20 30 0 16 Z', man = fig('bags', P.dark);
+      var ln = 'M14 0 Q40 -28 88 -30 M14 8 Q44 -10 82 -10 M14 14 Q40 4 64 6';
+      function w(sx) { return v('g', { transform: 'translate(' + (190 + sx * 12) + ' 122) scale(' + sx + ' 1)' }, [path(wing, '#F1EBDD'), path(ln, 'none', { stroke: '#BFC7BE', 'stroke-width': 3, 'stroke-linecap': 'round' })]); }
+      return { els: [rect(0, 0, 360, 240, '#7E9A92'), rect(0, 208, 360, 32, '#B7AC98'), rect(0, 204, 360, 5, '#5F776F'), w(1), w(-1), man], draw: function (q) { at(man, me.x(q[0]), 226, 1.32); },
+        marks: function (q) { return [line('M84 84 Q190 40 296 84', '6 6'), num(1, 84, 112), num(2, 190, 168), num(3, 190, 58)]; } };
+    },
+    judge: function (q) { var x = this.x(q[0]); return x < 176 ? [0, x > 150 ? 'So close. One wing only: he looks as if he drags it.' : 'A man and a mural. Two photos, not one.'] : x > 204 ? [0, 'Past it. The wings are on their own again.'] : [1, 'Kept. Now it is a story: an angel doing the shopping.']; },
+    why: ['One thing says: free, light, magic.', 'The other says: tired, heavy, Tuesday.', 'They touch in one frame, and the viewer makes the joke. Never explain it.']
+  };
+
+  S.geometry = {
+    name: 'Geometry', alt: 'A round window, a diagonal staircase and a cat. A person climbs the stairs.',
+    task: 'A circle, a diagonal, a cat. Something is missing on the right. Wait for the person to finish the shape.',
+    controls: [{ label: 'Wait', a: 'Earlier', b: 'Later', start: 0.04, n: 60, play: 5000 }], best: [0.74],
+    pos: function (t) { var i = t * 9; return [44 + 32 * i, 224 - 17 * i]; },
+    build: function () {
+      var me = this, d = 'M20 240 V224', i; for (i = 0; i < 11; i++) d += ' H' + (60 + 32 * i) + ' V' + (207 - 17 * i); d += ' V240 Z';
+      var who = fig('walk', P.dark);
+      return { els: [rect(0, 0, 360, 240, '#E4D6B6'), path('M0 0 H360 L0 176 Z', '#EFE5CC'), circ(78, 70, 40, '#33404A'), circ(78, 70, 40, 'none', { stroke: '#B9A683', 'stroke-width': 7 }), path('M78 32 V108 M40 70 H116', 'none', { stroke: '#B9A683', 'stroke-width': 4 }), path(d, '#8F5C3E'), at(fig('cat', P.dark), 226, 240, 1.15), rect(0, 238, 360, 2, '#5F3C28'), who],
+        draw: function (q) { var p = me.pos(q[0]); at(who, p[0], p[1] + 0.5, 0.74); },
+        marks: function (q) { var p = me.pos(q[0]); return [line('M78 70 L' + p[0] + ' ' + (p[1] - 40) + ' L226 214 Z'), num(1, 78, 70), num(2, p[0] + 26, p[1] - 52), num(3, 256, 216)]; } };
+    },
+    judge: function (q) { var t = q[0]; return t < 0.62 ? [0, t < 0.35 ? 'Everything heavy is on the left. The right side is asleep.' : 'Getting there. The person is still under the circle, not answering it.'] : t > 0.86 ? [0, 'The head is about to leave through the top corner.'] : [1, 'Kept. Circle, person, cat: a triangle the eye can walk around.']; },
+    why: ['The circle is the heavy shape on the left.', 'The person balances it on the right, high on the diagonal.', 'The cat closes the triangle. Three points keep the eye inside the frame.']
+  };
+
+  /* ================= stage: one svg that can draw any scene ================= */
+  function stage(sc, cls) {
+    var cur = sc.best, id = 'wms' + (++uid), b = sc.build(id), over = v('g', { class: 'w-ms-over' });
+    var svg = v('svg', { viewBox: '0 0 360 240', class: 'w-ms-svg ' + (cls || ''), role: 'img', 'aria-label': 'Drawing: ' + sc.alt }, b.els.concat([over]));
+    return { svg: svg, draw: function (q) { cur = q; b.draw(q); }, marks: function (on) { over.textContent = ''; if (on) b.marks(cur).forEach(function (m) { over.appendChild(m); }); svg.classList.toggle('is-marked', !!on); } };
+  }
+  M.stage = stage;
+  function snap(svg) { /* a still copy for the contact sheet, with its own ids */
+    var c = svg.cloneNode(true), n = '-c' + (++uid);
+    c.querySelectorAll('[id]').forEach(function (e) { e.id += n; }); c.querySelectorAll('[clip-path]').forEach(function (e) { e.setAttribute('clip-path', e.getAttribute('clip-path').replace(')', n + ')')); });
+    var o = c.querySelector('.w-ms-over'); if (o) o.remove(); c.removeAttribute('role'); c.removeAttribute('aria-label'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('class', 'w-ms-svg'); return c;
+  }
+
+  /* ================= shared blocks: the real picture, and the exercise outside ================= */
+  function looks(list) {
+    if (!list || !list.length) return null;
+    return h('section', { class: 'w-ms-look' }, [h('h3', { class: 'w-ms-h', text: list.length > 1 ? 'See the real pictures' : 'See the real picture' }),
+      h('ul', { class: 'w-ms-links' }, list.map(function (l) {
+        return h('li', null, [h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, [h('b', { text: l.by }), h('span', { text: l.title + (l.year ? ', ' + l.year : '') }), h('small', { text: l.where + '. Opens their page, needs internet.' })]), l.note ? h('p', { class: 'w-ms-note', text: l.note }) : null]);
+      }))]);
+  }
+  function field(f, id, off) {
+    if (!f) return null;
+    var places = Object.keys(f), cur = store('place'); if (places.indexOf(cur) < 0) cur = places[0];
+    var seg = h('div', { class: 'w-ms-seg', role: 'group', 'aria-label': 'Where are you?' }), body = h('div', { class: 'w-ms-field' }), btns = {};
+    function show(p) {
+      cur = p; store('place', p); places.forEach(function (x) { btns[x].setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+      var d = f[p], key = 'field.' + id + '.' + p, got = store(key) === '1';
+      var t = h('button', { type: 'button', class: 'w-ms-got', 'aria-pressed': got ? 'true' : 'false' }, [h('span', { class: 'w-ms-box', 'aria-hidden': 'true' }), h('span', { text: 'Got it: ' + d.pass })]);
+      t.addEventListener('click', function () { got = !got; store(key, got ? '1' : '0'); t.setAttribute('aria-pressed', got ? 'true' : 'false'); });
+      body.textContent = ''; fill(body, null, [h('p', { class: 'w-ms-where', text: d.where }), h('p', { text: d.text }), t]);
+    }
+    places.forEach(function (p) { var b = btns[p] = h('button', { type: 'button', text: p }); b.addEventListener('click', function () { show(p); }); seg.appendChild(b); });
+    show(cur);
+    return h('section', { class: 'w-ms-out' }, [h('h3', { class: 'w-ms-h', text: 'Now outside' }), seg, body]);
+  }
+  M.looks = looks; M.field = field;
+
+  /* ================= mastersSeeing ================= */
+  W.mastersSeeing = { mount: function (el, o) {
+    o = o || {}; var sc = S[o.scene]; if (!sc) throw new Error('masters: no scene ' + o.scene);
+    var q = sc.controls.map(function (c) { return c.start; }), st = stage(sc), kept = false, shots = 0, raf = 0, timer = 0, dead = false;
+    var frame = h('div', { class: 'w-ms-frame' }, [st.svg]), say = h('p', { class: 'w-ms-say', role: 'status', 'aria-live': 'polite', text: '' });
+    var press = h('button', { type: 'button', class: 'w-ms-press', text: 'Take the photo' }), sheet = h('ol', { class: 'w-ms-sheet', 'aria-label': 'Your contact sheet' }), why = h('div', { class: 'w-ms-why' }); why.hidden = true; sheet.hidden = true;
+    var inputs = sc.controls.map(function (c, i) {
+      var id = 'wmsr' + (++uid), inp = h('input', { type: 'range', id: id, min: 0, max: c.n, step: 1, value: Math.round(c.start * c.n) }), out = h('span', { class: 'w-ms-val' });
+      function txt() { var t = sc.valueText && sc.valueText(q, i); out.textContent = t || ''; inp.setAttribute('aria-valuetext', t || Math.round(q[i] * 100) + ' per cent, from ' + c.a + ' to ' + c.b); }
+      inp.addEventListener('input', function () { stop(); q[i] = +inp.value / c.n; clean(); st.draw(q); txt(); });
+      var row = h('div', { class: 'w-ms-range' }, [h('div', { class: 'w-ms-rh' }, [h('label', { for: id, text: c.label }), out]), inp, h('div', { class: 'w-ms-ends', 'aria-hidden': 'true' }, [h('span', { text: c.a }), h('span', { text: c.b })])]);
+      var api = { row: row, inp: inp, txt: txt, c: c };
+      if (c.play && !mq.matches) {
+        var pb = h('button', { type: 'button', class: 'w-ms-play', text: 'Let it run' });
+        pb.addEventListener('click', function () { if (raf) { stop(); return; } run(i, api, pb); });
+        api.pb = pb; row.appendChild(pb);
+      }
+      return api;
+    });
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; inputs.forEach(function (a) { if (a.pb) a.pb.textContent = 'Let it run'; }); }
+    function run(i, api, pb) {
+      stop(); clean(); say.textContent = ''; var t0 = 0, from = q[i] > 0.9 ? 0 : q[i]; pb.textContent = 'Stop';
+      function step(t) { if (dead) return; if (!t0) t0 = t; var x = from + (t - t0) / api.c.play; q[i] = clamp(x, 0, 1); api.inp.value = q[i] * api.c.n; st.draw(q); if (x < 1) raf = requestAnimationFrame(step); else { stop(); api.txt(); say.textContent = 'It is over. Let it run again and press earlier.'; } }
+      raf = requestAnimationFrame(step);
+    }
+    function clean() { st.marks(false); }
+    press.addEventListener('click', function () {
+      stop(); inputs.forEach(function (a) { a.txt(); }); var r = sc.judge(q); shots++;
+      frame.classList.add('is-shut'); clearTimeout(timer); timer = setTimeout(function () { frame.classList.remove('is-shut'); }, 90);
+      sheet.hidden = false; var li = h('li', { class: r[0] ? 'ok' : 'no' }, [snap(st.svg), h('span', { text: r[0] ? 'Keep' : 'No' })]); sheet.appendChild(li); while (sheet.children.length > 4) sheet.removeChild(sheet.firstChild);
+      say.textContent = r[1]; say.className = 'w-ms-say ' + (r[0] ? 'ok' : 'no');
+      if (r[0]) { st.marks(true); why.hidden = false; if (!kept) { kept = true; press.textContent = 'Take another'; if (typeof o.onDone === 'function') { try { o.onDone({ correct: true }); } catch (e) { /* host */ } } } }
+    });
+    fill(why, null, [h('h3', { class: 'w-ms-h', text: 'Why it works' }), h('ol', { class: 'w-ms-whyl' }, sc.why.map(function (t) { return h('li', { text: t }); }))]);
+    var root = h('div', { class: 'w-ms' }, [h('p', { class: 'w-ms-task', text: o.task || sc.task }), frame].concat(inputs.map(function (a) { return a.row; }), [press, say, sheet, why, looks(o.look), field(o.field, o.id || o.scene)]));
+    el.appendChild(root); st.draw(q); inputs.forEach(function (a) { a.txt(); });
+    return { destroy: function () { dead = true; stop(); clearTimeout(timer); if (root.parentNode) root.parentNode.removeChild(root); } };
+  } };
+
+  /* ================= mastersName: say the word ================= */
+  W.mastersName = { mount: function (el, o) {
+    o = o || {}; var ids = (o.scenes || Object.keys(S)).slice(), pass = o.pass || Math.ceil(ids.length * 0.75), i = 0, right = 0, first = true, timer = 0;
+    function mixUp(a) { for (var n = a.length - 1; n > 0; n--) { var k = Math.floor(Math.random() * (n + 1)), t = a[n]; a[n] = a[k]; a[k] = t; } return a; }
+    var root = h('div', { class: 'w-ms' }); el.appendChild(root);
+    function round() {
+      root.textContent = ''; first = true; var sc = S[ids[i]], st = stage(sc); st.draw(sc.best); st.svg.setAttribute('aria-label', 'Drawing: ' + sc.alt);
+      var opts = mixUp([ids[i]].concat(mixUp(ids.filter(function (x) { return x !== ids[i]; })).slice(0, 3))), say = h('p', { class: 'w-ms-say', role: 'status', 'aria-live': 'polite' });
+      var next = h('button', { type: 'button', class: 'w-ms-press', text: i + 1 < ids.length ? 'Next frame' : 'See your score' }); next.hidden = true; next.addEventListener('click', function () { i++; if (i < ids.length) round(); else end(); });
+      var grid = h('div', { class: 'w-ms-opts', role: 'group', 'aria-label': 'Which idea is it?' }, opts.map(function (x) {
+        var b = h('button', { type: 'button', text: S[x].name });
+        b.addEventListener('click', function () {
+          if (x === ids[i]) { if (first) right++; b.className = 'ok'; say.className = 'w-ms-say ok'; say.textContent = sc.why[0]; st.marks(true); next.hidden = false; grid.querySelectorAll('button').forEach(function (y) { y.disabled = true; }); }
+          else { first = false; b.className = 'no'; b.disabled = true; say.className = 'w-ms-say no'; say.textContent = 'Not this one. Look again.'; }
+        }); return b; }));
+      fill(root, null, [h('p', { class: 'w-ms-task', text: 'Frame ' + (i + 1) + ' of ' + ids.length + '. Which idea makes it work?' }), h('div', { class: 'w-ms-frame' }, [st.svg]), grid, say, next]);
+    }
+    function end() {
+      var ok = right >= pass; root.textContent = '';
+      var again = h('button', { type: 'button', class: 'w-ms-press', text: 'Play again' }); again.addEventListener('click', function () { i = 0; right = 0; mixUp(ids); round(); });
+      fill(root, null, [h('p', { class: 'w-ms-score', text: right + ' of ' + ids.length }), h('p', { class: 'w-ms-say ' + (ok ? 'ok' : ''), role: 'status', text: ok ? 'You have the words. Now use one per walk: say it, then look for it.' : 'You need ' + pass + ' at the first try. Play once more; the order changes.' }), again]);
+      if (ok && typeof o.onDone === 'function') { try { o.onDone({ correct: true }); } catch (e) { /* host */ } }
+    }
+    mixUp(ids); round();
+    return { destroy: function () { clearTimeout(timer); if (root.parentNode) root.parentNode.removeChild(root); } };
+  } };
+
+  /* ================= mastersStand: where would you stand? ================= */
+  var PLAN = {
+    Morocco: { alt: 'Plan of a covered lane that opens on a small square. The sun comes from the lower left. One side of the lane is in shade. People walk along the lane and across the square.',
+      task: 'Marrakesh, 16:00. Where do you stand?',
+      spots: [['A', 96, 60, 0, 'In the middle of the lane. Everyone walks around you, and you are the thing they look at.'], ['B', 196, 132, 1, 'Yes. In the shade, at the corner, facing the sunny square. People step out of the dark into the light, and a plain wall is behind them.'], ['C', 306, 196, 0, 'In the full sun, looking back into the lane. Flat light on the wall, and everyone comes at you as a dark shape with a hard edge.'], ['D', 316, 56, 0, 'Behind the stalls. You see backs, and three poles in every picture.']],
+      art: function () { return [rect(0, 0, 360, 240, '#CDB48C'), rect(0, 40, 222, 40, '#5A5046'), rect(180, 40, 42, 122, '#5A5046'), rect(222, 40, 138, 200, P.sun), path('M222 40 V240 H236 L292 40 Z', '#8E7E66', { opacity: 0.0 }), rect(340, 40, 20, 200, '#CDB48C'), rect(296, 40, 44, 34, '#7E9A92'), rect(296, 84, 44, 22, '#7E9A92'), path('M20 60 H70 M58 52 L70 60 L58 68 M208 96 V120 M200 110 L208 122 L216 110 M236 150 H292 M280 142 L292 150 L280 158', 'none', { stroke: '#FFFDFA', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), circ(248, 222, 9, '#D9862F'), path('M262 208 L282 188 M272 188 H282 V198', 'none', { stroke: '#D9862F', 'stroke-width': 3, 'stroke-linecap': 'round' })]; } },
+    London: { alt: 'Plan of a London crossing with a bus stop. Low winter sun comes along the street from the left. A plain hoarding stands on the far side.',
+      task: 'London, a December afternoon. The sun is low, along the street. Where do you stand?',
+      spots: [['A', 62, 178, 0, 'With your back to the sun. Faces are lit but flat, and your own long shadow lies in every frame.'], ['B', 180, 120, 0, 'On the crossing. You have ten seconds, and you are watching the traffic, not the people.'], ['C', 180, 196, 1, 'Yes. On the pavement opposite the plain hoarding. The sun comes from the side, people cross in front of it, and the bus stop brings a new cast every few minutes.'], ['D', 312, 72, 0, 'Under the shop awning, among the signs. Every head has a letter growing out of it.']],
+      art: function () { return [rect(0, 0, 360, 240, '#A79E90'), rect(0, 0, 360, 52, '#7B6A5A'), rect(0, 188, 360, 52, '#BDB4A5'), rect(0, 52, 360, 34, '#BDB4A5'), rect(0, 86, 360, 72, '#5B5A5C'), rect(0, 158, 360, 60, '#BDB4A5'), rect(0, 218, 360, 22, '#7B6A5A'), rect(100, 40, 150, 12, '#EFE5CC'), rect(262, 40, 98, 12, '#A63A2A'), v('g', null, [152, 166, 180, 194, 208].map(function (x) { return rect(x - 4, 86, 8, 72, '#EDE7DA'); })), rect(212, 164, 52, 10, '#A63A2A'), path('M0 122 H140 M220 122 H360', 'none', { stroke: '#EDE7DA', 'stroke-width': 2, 'stroke-dasharray': '10 8' }), path('M106 70 H150 M138 62 L150 70 L138 78 M252 70 H208 M220 62 L208 70 L220 78', 'none', { stroke: '#332D27', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), circ(16, 122, 9, '#D9862F'), path('M32 122 H62 M52 114 L62 122 L52 130', 'none', { stroke: '#D9862F', 'stroke-width': 3, 'stroke-linecap': 'round' })]; } }
+  };
+  W.mastersStand = { mount: function (el, o) {
+    o = o || {}; var won = {}, root = h('div', { class: 'w-ms' }), seg = h('div', { class: 'w-ms-seg', role: 'group', 'aria-label': 'Which plan?' }), body = h('div'), btns = {};
+    function show(p) {
+      Object.keys(PLAN).forEach(function (x) { btns[x].setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+      var d = PLAN[p], say = h('p', { class: 'w-ms-say', role: 'status', 'aria-live': 'polite' });
+      var svg = v('svg', { viewBox: '0 0 360 240', class: 'w-ms-svg', role: 'img', 'aria-label': 'Plan: ' + d.alt }, d.art().concat(d.spots.map(function (s) { return v('g', { class: 'w-ms-spot', 'data-s': s[0] }, [circ(s[1], s[2], 14, '#FFFDFA', { stroke: '#1E1B18', 'stroke-width': 2 }), v('text', { x: s[1], y: s[2] + 6, 'text-anchor': 'middle', class: 'w-ms-n big', text: s[0] })]); })));
+      var row = h('div', { class: 'w-ms-four', role: 'group', 'aria-label': 'Stand at' }, d.spots.map(function (s) {
+        var b = h('button', { type: 'button', text: s[0] });
+        b.addEventListener('click', function () {
+          row.querySelectorAll('button').forEach(function (x) { x.className = ''; }); b.className = s[3] ? 'ok' : 'no'; say.className = 'w-ms-say ' + (s[3] ? 'ok' : 'no'); say.textContent = s[4];
+          svg.querySelectorAll('.w-ms-spot').forEach(function (g) { g.classList.toggle('is-on', g.getAttribute('data-s') === s[0]); });
+          if (s[3]) { won[p] = 1; if (Object.keys(PLAN).every(function (x) { return won[x]; }) && typeof o.onDone === 'function') { try { o.onDone({ correct: true }); } catch (e) { /* host */ } } }
+        }); return b; }));
+      body.textContent = ''; fill(body, null, [h('p', { class: 'w-ms-task', text: d.task }), h('div', { class: 'w-ms-frame' }, [svg]), h('p', { class: 'w-ms-note', text: 'Orange: where the sun comes from. Arrows: how people walk. Dark: shade.' }), row, say]);
+    }
+    Object.keys(PLAN).forEach(function (p) { var b = btns[p] = h('button', { type: 'button', text: p }); b.addEventListener('click', function () { show(p); }); seg.appendChild(b); });
+    fill(root, null, [seg, body, field(o.field, o.id || 'stand')]); el.appendChild(root); show('Morocco');
+    return { destroy: function () { if (root.parentNode) root.parentNode.removeChild(root); } };
+  } };
+})();

@@ -870,7 +870,7 @@
      "idea": "Greet, then ask, in Darija or French. A no is final.",
      "body": [
       "Greet or buy first, then ask. Learn the sound of each phrase, then check it with a local. Consent before portraits. Children are never the subject. A no is a full answer: accept it.",
-      "The Darija lines are from the manual. The French lines are ours: check them with a local.",
+      "The Darija lines are checked against a Moroccan Arabic textbook (Peace Corps Morocco, 2016). The French lines are ours: check them with a local.",
       "Try it: ask three people today, then show each the photo. You pass when: one yes of three."
      ],
      "do": {
@@ -888,7 +888,7 @@
         },
         {
          "front": "May I take a photo?",
-         "back": "Mumkin sura?",
+         "back": "Mumkin tswira?",
          "hint": "Darija"
         },
         {
@@ -898,7 +898,7 @@
         },
         {
          "front": "No thank you",
-         "back": "La shukran",
+         "back": "La, shukran (with a pause)",
          "hint": "Darija"
         },
         {
@@ -937,14 +937,20 @@
       },
       {
        "q": "How do you say 'May I take a photo?' in Darija?",
-       "a": "Mumkin sura?"
+       "a": "Mumkin tswira?"
       }
      ],
      "source": [
       "pages/10-street.html",
-      "pages/12c-cheatsheets.html"
+      "pages/12c-cheatsheets.html",
+      "Peace Corps Morocco, Moroccan Arabic textbook (2016), https://friendsofmorocco.org/Docs/MorrocanArabicSept2016.pdf"
      ],
-     "manual_page": 76
+     "manual_page": 76,
+     "see_also": [
+      "lang-darija",
+      "lang-tashelhit",
+      "lang-walk"
+     ]
     },
     {
      "id": "st-mo-portraits",
@@ -1002,6 +1008,10 @@
      ],
      "places": [
       "Marrakesh"
+     ],
+     "see_also": [
+      "lang-darija",
+      "lang-tashelhit"
      ]
     },
     {
@@ -1464,6 +1474,10 @@
      ],
      "places": [
       "Toubkal"
+     ],
+     "see_also": [
+      "lang-tashelhit",
+      "lang-walk"
      ]
     },
     {
