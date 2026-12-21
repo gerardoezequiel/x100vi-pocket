@@ -117,8 +117,7 @@
       <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p>
       <p><span class="lbl">Rules:</span> ${esc(c.rules)}</p>
       <p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
-      <button type="button" class="full mt" data-tick="ch" data-id="${c.n}" aria-pressed="${done}">${done ? `Done, ${c.points} points. Tap to undo` : `Mark as done, ${c.points} points`}</button>
-      ${D.meta.map ? `<a class="btn full mt" href="#/map/${c.n}">Show on map</a>` : ''}
+      <div class="actionbar">${D.meta.map ? `<a class="btn full" href="#/map/${c.n}">Show on map</a>` : ''}<button type="button" class="full${done ? '' : ' primary'}" data-tick="ch" data-id="${c.n}" aria-pressed="${done}" aria-label="${done ? `Done, ${c.points} points. Tap to undo` : `Mark as done, ${c.points} points`}">${done ? 'Done' : 'Mark as done'}</button></div>
       <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>
       <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${sdone}">${sdone ? `Stretch done, ${c.stretch_points} points. Tap to undo` : `Stretch done, ${c.stretch_points} points`}</button>`;
   }
@@ -151,7 +150,8 @@
         <p class="note mt">Press Fn1, pick ${esc(look.slot)}, press MENU/OK.</p>
       </section>` : ''}
       ${renderTip(tip)}
-      <button type="button" class="primary full" id="another">Another one</button>
+      <button type="button" class="full" id="another">Another one</button>
+      <a class="btn full mt" href="#/trip">All missions, drills and bingo</a>
       <a class="btn full mt" href="#/derive">Or go on a derive: a random walk</a>
       <p class="note mt">${esc(D.starts.pocket_notes[2] || '')}</p>`;
     $$('[data-city]').forEach((b) => b.addEventListener('click', () => { store.set('city', b.dataset.city); renderToday(); }));
@@ -262,7 +262,7 @@
 
   // ------------------------------------------------------------ Looks
   function renderLooks() {
-    view.innerHTML = `<h1>The seven looks</h1>
+    view.innerHTML = `${D.meta.camera ? '<a class="back" href="#/camera">Camera</a>' : ''}<h1>The seven looks</h1>
       <p>${esc(thing('L').control)}: press it, pick a look, press MENU/OK.</p>
       <p class="opinion">${esc(D.looks.opinion.replace('Opinion given to the user: ', 'Opinion: '))}</p>
       <ul class="looklist">${D.looks.looks.map((l) => `<li><a href="#/looks/${l.slot.toLowerCase()}">
@@ -309,7 +309,7 @@
     const t = ticks();
     const M = D.missions;
     const nB = Object.keys(t.bingo).filter((k) => M.bingo[k] && !M.bingo[k].free).length;
-    const bar = (label, n, of) => `<div class="prog"><p><span>${label}</span><span>${n} of ${of}</span></p><progress max="${of}" value="${n}" aria-label="${label}: ${n} of ${of}"></progress></div>`;
+    const bar = (label, n, of) => `<div class="prog"><p><span>${label}</span><span>${n} of ${of}</span></p><progress class="segs n${of}" max="${of}" value="${n}" aria-label="${label}: ${n} of ${of}"></progress></div>`;
     let body = '';
     if (tab === 'ch') {
       const ci = M.intro;
@@ -334,7 +334,7 @@
         ${M.bingo_rules.map((r) => `<p class="note">${esc(r)}</p>`).join('')}
         <p class="note">Points: ${POINTS.bingo} a square, ${POINTS.line} a line.</p>`;
     }
-    view.innerHTML = `<h1>Trip missions</h1>
+    view.innerHTML = `<a class="back" href="#/today">Today</a><h1>Trip missions</h1>
       <p class="scores">${scoreLine()}</p>
       ${bar('Missions', Object.keys(t.ch).length, M.missions.length)}${bar('Eye drills', Object.keys(t.dr).length, M.eye_drills.length)}${bar('Bingo squares', nB, M.bingo.filter((b) => !b.free).length)}
       <div class="seg" role="group" aria-label="Show">
@@ -537,7 +537,7 @@
   function chapterBlock(c, open) {
     const n = c.lessons.filter((l) => isDone(l.id)).length;
     const lv = c.lo === c.hi ? levelName(c.lo) : `${levelName(c.lo)} to ${c.hi}`;
-    return `<details class="chap"${open ? ' open' : ''}><summary><span class="ct"><b>${esc(c.title)}</b><span class="mute">${esc(lv)}. ${n} of ${c.lessons.length} done</span></span><progress max="${c.lessons.length}" value="${n}" aria-label="${n} of ${c.lessons.length} lessons done"></progress></summary>
+    return `<details class="chap"${open ? ' open' : ''}><summary><span class="ct"><b>${esc(c.title)}</b><span class="mute">${esc(lv)}. ${n} of ${c.lessons.length} done</span></span><progress class="segs n${c.lessons.length}" max="${c.lessons.length}" value="${n}" aria-label="${n} of ${c.lessons.length} lessons done"></progress></summary>
       ${c.intro ? `<p class="mute">${esc(c.intro)}</p>` : ''}
       <ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul></details>`;
   }
@@ -546,28 +546,22 @@
     const nx = nextLesson();
     const lvl = nx ? nx.level : 3;
     const nextCard = nx
-      ? `<section class="next"><h2>Next lesson</h2><h3>${esc(nx.title)}</h3>
+      ? `<section class="next" aria-labelledby="next-t"><h2 id="next-t">${esc(nx.title)}</h2>
+          <p class="mute">Next lesson. ${esc(nx.chapterTitle)}. ${esc(levelName(nx.level))}${nx.minutes ? `. ${esc(nx.minutes)} min` : ''}</p>
           ${lessonIdea(nx) ? `<p class="idea-sm">${esc(lessonIdea(nx))}</p>` : ''}
-          <p class="mute">${esc(nx.chapterTitle)}. ${esc(levelName(nx.level))}${nx.minutes ? `. ${esc(nx.minutes)} min` : ''}</p>
           <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start the first lesson'}</a></section>`
       : '<section class="next"><h2>All lessons done</h2><p>Open any chapter below to go again. Cards keep the facts fresh.</p></section>';
     learnShell('hub', `<p class="scores">${scoreLine()}</p>
       <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.</p>
       ${nextCard}
-      ${D.meta.tour ? `<h2>Your camera</h2>
-      <ul class="links" id="hub-camera">
-        <li><a href="#/tour/controls"><span>Every control<br><small class="mute">Tap a button or dial: what it does and your setting</small></span></a></li>
-        <li><a href="#/tour/screen"><span>Everything on the screen<br><small class="mute">What each icon means, while you shoot and after</small></span></a></li>
-        <li><a href="#/tour/settings"><span>Every setting<br><small class="mute">Yours, why, and when to change it. With search</small></span></a></li>
-      </ul>` : ''}
+      <h2>Chapters</h2>
+      ${COURSE.chapters.map((c) => chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
       <h2>Practise</h2>
       <ul class="links">
         <li><a href="#/learn/cards"><span>Cards<br><small class="mute">Questions that come back until you know them</small></span></a></li>
         <li><a href="#/learn/find"><span>Find it<br><small class="mute">Touch the control on your camera, against the clock</small></span></a></li>
         <li><a href="#/learn/quiz"><span>Quiz<br><small class="mute">Three minutes before you land</small></span></a></li>
       </ul>
-      <h2>Chapters</h2>
-      ${COURSE.chapters.map((c) => chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
       <p class="mt"><a class="btn full" href="#/learn/lessons">All lessons as one list</a></p>`);
   }
   function renderLessons() {
@@ -577,7 +571,7 @@
   }
   function lessonNav(l) {
     const i = COURSE.order.indexOf(l), next = i >= 0 ? COURSE.order[i + 1] : null;
-    return next ? `<a class="btn primary full mt" id="l-next" href="#/lesson/${esc(next.id)}">Next: ${esc(next.title)}</a>` : '<a class="btn primary full mt" id="l-next" href="#/learn">Back to the course</a>';
+    return next ? `<a class="btn primary full" id="l-next" href="#/lesson/${esc(next.id)}" aria-label="Next lesson: ${esc(next.title)}">Next lesson</a>` : '<a class="btn primary full" id="l-next" href="#/learn">Back to the course</a>';
   }
   function renderLesson(id) {
     const item = COURSE.byId[id];
@@ -602,8 +596,8 @@
       ${l.watch ? `<p><span class="lbl">Watch:</span> ${esc(l.watch)}</p>` : ''}
       ${ask ? `<details class="card"><summary class="lbl">Check yourself</summary><p>${esc(ask[0])}</p>${ask[1] ? `<p class="note">Answers: ${esc(ask[1])}</p>` : ''}</details>` : ''}
       <p class="note">More in the PDF manual, page ${esc(l.page)}: "${esc(l.title)}".</p>
-      <button type="button" class="full" data-tick="ls" data-id="${esc(l.id)}" aria-pressed="${done}">${done ? 'Done. Tap to undo' : `Mark as done, ${POINTS.lesson} points`}</button>
-      ${lessonNav(item)}`;
+      <div class="actionbar"><button type="button" class="full" data-tick="ls" data-id="${esc(l.id)}" aria-pressed="${done}" aria-label="${done ? `Done, ${POINTS.lesson} points. Tap to undo` : `Mark as done, ${POINTS.lesson} points`}">${done ? 'Done' : 'Mark as done'}</button>
+      ${lessonNav(item)}</div>`;
     bindTicks(() => renderLesson(id));
   }
 
@@ -649,12 +643,12 @@
       ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
       ${related(l)}
       ${l.manual_page ? `<p class="note">Manual page ${esc(l.manual_page)}</p>` : ''}
-      <button type="button" class="full mt" id="l-done" aria-pressed="${doneNow}"></button>
-      ${lessonNav(item)}`;
+      <div class="actionbar"><button type="button" class="full" id="l-done" aria-pressed="${doneNow}"></button>
+      ${lessonNav(item)}</div>`;
     const fig = $('#l-fig img');
     if (fig) fig.addEventListener('error', () => { const f = $('#l-fig'); if (f) f.remove(); });
     const btn = $('#l-done');
-    const paint = () => { const on = isDone(l.id); btn.setAttribute('aria-pressed', on); btn.textContent = on ? `Done, ${POINTS.lesson} points. Tap to undo` : `Mark as done, ${POINTS.lesson} points`; };
+    const paint = () => { const on = isDone(l.id); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Done' : 'Mark as done'; btn.setAttribute('aria-label', on ? `Done, ${POINTS.lesson} points. Tap to undo` : `Mark as done, ${POINTS.lesson} points`); };
     const markDone = () => { if (!isDone(l.id)) { setTick('ls', l.id, true); paint(); pop('#l-done'); } };
     btn.addEventListener('click', () => { if (isDone(l.id)) setTick('ls', l.id, false); else { setTick('ls', l.id, true); pop('#l-done'); } paint(); });
     paint();
@@ -753,14 +747,23 @@
     view.innerHTML = `<h1>More</h1><ul class="links">
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
-      ${D.meta.tour ? '<li><a href="#/tour">Camera tour: controls, screen, settings</a></li>' : ''}
-      ${D.meta.camera ? '<li><a href="#/camera">Your camera: explore, drill, simulator</a></li>' : ''}
+      <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
       <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
       <li><a href="#/travel">Flight and battery</a></li>
       <li><a href="#/about">About, sources and photo credits</a></li></ul>
+      <h2>Display</h2>
+      <div class="seg" role="group" aria-label="Display">${[['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
+      <p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>
       <p class="note">The PDF manual is the master copy. This app is a pocket companion.</p>`;
+    $$('[data-ground]').forEach((b) => b.addEventListener('click', () => {
+      const go = () => { if (window.PocketTheme) window.PocketTheme.set(b.dataset.ground); renderMore(); };
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !still) { try { const vt = document.startViewTransition(go); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((x) => x.catch(() => {})); return; } catch (e) { /* fall through */ } }
+      go();
+    }));
   }
+  function groundPref() { return window.PocketTheme ? window.PocketTheme.get() : 'night'; }
   function shutterLine() { const l = D.settings.also_stored.find((x) => /SHUTTER TYPE/.test(x)) || ''; const m = l.match(/(SHOOTING SETTING): (SHUTTER TYPE [A-Z +]+?);/); return m ? `${m[1]} > SHUTTER TYPE. Stored in every look: ${m[2].replace('SHUTTER TYPE ', '')}` : 'SHOOTING SETTING > SHUTTER TYPE'; }
   function renderFix() {
     view.innerHTML = `<a class="back" href="#/more">More</a><h1>Fix it</h1>
@@ -844,9 +847,30 @@
     return camLoading;
   }
   const CAM_MODES = [['explore', 'Explore'], ['drill', 'Drill'], ['simulator', 'Simulator']];
+  // the Camera tab: the Camera tour first (controls, screen, settings), then looks and recipes, then the top-plate model
+  const CAM_NOTE = { explore: 'The top plate: tap a control to see your setting', drill: 'Find the control, rounds of eight', simulator: 'Change A LIFE and watch the photo change' };
+  const TOUR = ['controls', 'screen', 'settings'];
+  function renderCameraHome(layer) { // #/camera, and #/tour/<layer> for a direct link
+    view.innerHTML = `<h1>Your camera</h1>
+      <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
+      <h2>Looks and recipes</h2>
+      <ul class="links"><li><a href="#/looks"><span>The seven looks<br><small class="mute">C1 to C7, and what each one is for</small></span></a></li>
+        ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes<br><small class="mute">The settings stored in each slot</small></span></a></li>' : ''}</ul>
+      <h2>Practise on the model</h2>
+      <ul class="links">${CAM_MODES.map(([k, l]) => `<li><a href="#/camera/${k}"><span>${l}<br><small class="mute">${CAM_NOTE[k]}</small></span></a></li>`).join('')}</ul>`;
+    const th = $('#tour-host');
+    Promise.all([loadOnce('css', 'widgets/camera/camera-tour.css').catch(() => null), loadOnce('js', 'widgets/camera/camera-tour.js')]).then(() => {
+      if (!th.isConnected) return;
+      const w = window.PocketWidgets && window.PocketWidgets.cameraTour;
+      if (!w || !w.mount) throw new Error('tour');
+      th.innerHTML = '';
+      widget = w.mount(th, { layer: TOUR.indexOf(layer) >= 0 ? layer : 'controls', onDone: () => activity() }) || null;
+    }).catch(() => { if (th.isConnected) th.innerHTML = '<p class="mute">The tour could not start. The model below works without it.</p>'; });
+  }
   function renderCamera(mode) {
+    if (!mode) { renderCameraHome(); return; }
     if (!CAM_MODES.some(([k]) => k === mode)) mode = 'explore';
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Your camera</h1>
+    view.innerHTML = `<a class="back" href="#/camera">Camera</a><h1>Practise on the model</h1>
       <div class="seg" role="group" aria-label="Camera mode">${CAM_MODES.map(([k, l]) => `<a class="btn" href="#/camera/${k}" aria-current="${k === mode ? 'true' : 'false'}">${l}</a>`).join('')}</div>
       <div id="cam-host" class="camhost"><p class="mute">Loading the camera…</p></div>`;
     const host = $('#cam-host');
@@ -855,16 +879,6 @@
       host.innerHTML = '';
       cam = window.PocketCamera.mount(host, { mode, switcher: false, onAnswer: (a) => { if (a && a.correct) activity(); } });
     }).catch(() => { host.innerHTML = '<p>The camera could not start. Everything else works without it.</p>'; });
-  }
-
-  // Camera tour (widgets/camera/camera-tour.js): controls, the screen, every setting; progress is kept by the widget
-  const TOUR = ['controls', 'screen', 'settings'];
-  function renderTour(layer) {
-    view.innerHTML = `<a class="back" href="#/learn">Learn</a><h1>Camera tour</h1>
-      <div id="tour-host" class="instrument"></div>
-      <p class="mt"><a class="btn full" href="#/camera">Turn the dials on the virtual camera</a></p>`;
-    doWidget($('#tour-host'), { widget: 'cameraTour', script: 'widgets/camera/camera-tour.js', css: 'widgets/camera/camera-tour.css', options: { layer: TOUR.indexOf(layer) >= 0 ? layer : 'controls' } }, activity,
-      'The tour could not start. Close the app and open it again; the lessons below still work.');
   }
 
   // ------------------------------------------------------------ Derive: a random walk
@@ -936,9 +950,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    recipes: renderRecipes, tour: renderTour,
+    recipes: renderRecipes, tour: renderCameraHome,
   };
-  const TAB_OF = { camera: 'more', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'more', lesson: 'learn', tour: 'learn', recipes: 'looks' };
+  const TAB_OF = { fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function doRoute() {
     unmountDo();
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
