@@ -441,7 +441,10 @@
    ],
    "keep": "photo",
    "minutes": 6,
-   "where": ["town", "coast"],
+   "where": [
+    "town",
+    "coast"
+   ],
    "light": [
     "dawn",
     "day",
@@ -720,6 +723,30 @@
    ],
    "light": [
     "night"
+   ]
+  },
+  {
+   "id": "altair",
+   "sense": "look",
+   "line": "Find Altair, the star this app is named after.",
+   "how": [
+    "Wait until the lamps are on, then face west.",
+    "Three fists above the horizon at arm’s length. The brighter star to its right is Vega.",
+    "Stay until it goes down a finger. Sailors find their way by it."
+   ],
+   "keep": "words",
+   "minutes": 15,
+   "where": [
+    "medina",
+    "coast",
+    "mountain"
+   ],
+   "light": [
+    "blue"
+   ],
+   "dates": [
+    "12-15",
+    "12-30"
    ]
   },
   {

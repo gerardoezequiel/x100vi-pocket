@@ -84,7 +84,8 @@
     return p;
   }
   const scoreLine = () => { const s = streak(); if (!points() && !s) return ''; return `<span class="pill">${points()} points</span> <span class="pill">${s} day${s === 1 ? '' : 's'} streak</span>`; };
-  const scoreRow = () => { const t = scoreLine(); return t ? `<p class="scores">${t}</p>` : ''; }; // nothing before the first thing is done
+  const hasRoll = () => !!(window.PocketRoll && window.PocketRoll.ok);
+  const scoreRow = () => { if (hasRoll()) return ''; const t = scoreLine(); return t ? `<p class="scores">${t}</p>` : ''; }; // nothing before the first thing is done
 
   // ------------------------------------------------------------ Today
   const cityMissions = (city) => D.missions.missions.filter((c) => c.city === city);
@@ -123,9 +124,9 @@
       <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p>
       <p><span class="lbl">Rules:</span> ${esc(c.rules)}</p>
       <p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
-      <div class="actionbar">${D.meta.map ? `<a class="btn full" href="#/map/${c.n}">Show on map</a>` : ''}<button type="button" class="full${done ? '' : ' primary'}" data-tick="ch" data-id="${c.n}" aria-pressed="${done}" aria-label="${done ? `Done, ${c.points} points. Tap to undo` : `Mark as done, ${c.points} points`}">${done ? 'Done' : 'Mark as done'}</button></div>
+      <div class="actionbar">${D.meta.map ? `<a class="btn full" href="#/map/${c.n}">Show on map</a>` : ''}<button type="button" class="full${done ? '' : ' primary'}" data-tick="ch" data-id="${c.n}" aria-pressed="${done}" aria-label="${done ? 'Done. Tap to undo' : 'Mark as done'}">${done ? 'Done' : 'Mark as done'}</button></div>
       <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>${seriesLink(c)}
-      <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${sdone}">${sdone ? `Stretch done, ${c.stretch_points} points. Tap to undo` : `Stretch done, ${c.stretch_points} points`}</button>`;
+      <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${sdone}">${sdone ? 'Stretch done. Tap to undo' : 'Stretch done'}</button>`;
   }
   function bindTicks(rerender) {
     $$('[data-tick]').forEach((b) => b.addEventListener('click', () => {
@@ -162,7 +163,17 @@
   // The invitation for this place, day and light (now/pocket-now.js). If it cannot load, Today keeps the city buttons and the light line.
   let nowOn = null;
   const hasNow = () => !!(window.PocketNow && window.PocketNow.ok);
-  function nowOff() { if (nowOn) { try { nowOn.destroy(); } catch (e) { /* gone */ } nowOn = null; } }
+  let rollOn = null;
+  // The Journal's frames need its script; it is on the phone already, and without it the roll shows the rest
+  const loadJournal = () => (window.PocketJournal || !D.meta.journal ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'journal/pocket-journal.js'; s.onload = s.onerror = res; document.head.appendChild(s); }));
+  function renderRoll(n, up) { // the contact sheet, and under it the same things day by day
+    if (!hasRoll()) { location.replace('#/journey'); return; }
+    const at = location.hash, b = up || back('#/today', 'Today');
+    view.innerHTML = `<div id="roll-sheet">${b}<h1>Roll</h1></div><div id="jy"></div>`;
+    loadJournal().then(() => { if (location.hash === at) rollOn = window.PocketRoll.mount($('#roll-sheet'), { roll: n, back: b, deed, ready: () => journeyDays(() => {}) }); });
+  }
+  function nowOff() {
+    if (rollOn) { rollOn.destroy(); rollOn = null; } if (nowOn) { try { nowOn.destroy(); } catch (e) { /* gone */ } nowOn = null; } }
   function renderInvite(id) {
     if (!hasNow()) { location.replace('#/today'); return; }
     nowOn = window.PocketNow.screen(view, id, { place: store.get('city', 'Marrakesh'), back: back('#/today', 'Today'), journal: !!D.meta.journal });
@@ -178,6 +189,7 @@
       <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
       ${scoreRow()}
       ${hasNow() ? '<div id="now-host"></div>' : ''}
+      ${hasRoll() ? '<div id="roll-host"></div>' : ''}
       ${firstDay()}
       ${hasNow() ? '' : `<div class="seg" role="group" aria-label="Where are you today?">
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
@@ -200,6 +212,7 @@
       <a class="btn full mt" href="#/derive">Or go on a derive: a random walk</a>
       <p class="note mt">${esc(D.starts.pocket_notes[2] || '')}</p>`;
     $$('[data-city]').forEach((b) => b.addEventListener('click', () => { store.set('city', b.dataset.city); renderToday(); }));
+    if (hasRoll()) { const h = $('#roll-host'); rollOn = window.PocketRoll.strip(h); if (!window.PocketJournal) loadJournal().then(() => { if (h.isConnected && window.PocketJournal && window.PocketJournal.frames) { if (rollOn) rollOn.destroy(); rollOn = window.PocketRoll.strip(h); } }); }
     if (hasNow()) nowOn = window.PocketNow.mount($('#now-host'), { place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
     $('#another').addEventListener('click', () => { another(city); renderToday(); const m = $('#m-title'); if (m) m.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); });
     bindTicks(renderToday);
@@ -367,7 +380,7 @@
           body += item('ch', c.n, `<span class="n">${c.n}</span>${esc(c.title)}${t.st[c.n] ? ' <span class="star">plus stretch</span>' : ''}`, `<p class="note">${esc(c.place_name)}</p>${strip(c.life, c.title)}
             <p><span class="lbl">Goal:</span> ${esc(c.goal)}</p><p><span class="lbl">Rules:</span> ${esc(c.rules)}</p><p class="pass"><span class="lbl">You nailed it when:</span> ${esc(c.pass)}</p>
             <p class="stretch mt"><span class="lbl">Stretch:</span> ${esc(c.stretch)}</p>${seriesLink(c)}
-            <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${!!t.st[c.n]}">${t.st[c.n] ? 'Stretch done. Tap to undo' : `Stretch done, ${c.stretch_points} points`}</button>`);
+            <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${!!t.st[c.n]}">${t.st[c.n] ? 'Stretch done. Tap to undo' : 'Stretch done'}</button>`);
         });
       });
     } else if (tab === 'dr') {
@@ -379,7 +392,7 @@
     } else {
       body = `<p class="key">Lines made: ${bingoLines(t.bingo)}</p><div class="bingo">${M.bingo.map((b, i) => `<button type="button" data-bingo="${i}" aria-pressed="${b.free || !!t.bingo[i]}" class="${b.free ? 'free' : ''}"${b.free ? ' disabled' : ''}>${b.free ? '' : `<span class="bn">${b.n}</span>`}${esc(b.text)}</button>`).join('')}</div>
         ${M.bingo_rules.map((r) => `<p class="note">${esc(r)}</p>`).join('')}
-        <p class="note">Points: ${POINTS.bingo} a square, ${POINTS.line} a line.</p>`;
+`;
     }
     view.innerHTML = `${back('#/today', 'Today')}<h1>Trip missions</h1>
       ${scoreRow()}
@@ -387,8 +400,8 @@
       <div class="seg" role="group" aria-label="Show">
         ${[['ch', 'Missions'], ['dr', 'Drills'], ['bingo', 'Bingo']].map(([k, l]) => `<button type="button" data-trip="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}
       </div>${body}
-      <hr><button type="button" class="full" id="trip-reset">Clear all ticks, points and notes</button>
-      <p class="note">Ticks, points and notes stay on this phone only.</p>`;
+      <hr><button type="button" class="full" id="trip-reset">Clear all ticks and notes</button>
+      <p class="note">Ticks and notes stay on this phone only.</p>`;
     $$('[data-trip]').forEach((b) => b.addEventListener('click', () => { store.set('tripTab', b.dataset.trip); renderTrip(); }));
     $$('.tick').forEach((b) => b.addEventListener('click', () => { setTick(b.dataset.kind, b.dataset.id, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); pop(`.tick[data-kind="${b.dataset.kind}"][data-id="${b.dataset.id}"]`); }));
     bindTicks(renderTrip);
@@ -402,7 +415,7 @@
     });
     $$('[data-bingo]').forEach((b) => b.addEventListener('click', () => { setTick('bingo', b.dataset.bingo, b.getAttribute('aria-pressed') !== 'true'); renderTrip(); pop(`[data-bingo="${b.dataset.bingo}"]`); }));
     $('#trip-reset').addEventListener('click', () => {
-      if (window.confirm('Clear every tick, bingo square, point and note?')) { store.set('ticks', {}); store.set('notes', {}); store.set('days', {}); renderTrip(); }
+      if (window.confirm('Clear every tick, bingo square and note?')) { store.set('ticks', {}); store.set('notes', {}); store.set('days', {}); renderTrip(); }
     });
   }
   function item(kind, id, title, inner) {
@@ -642,7 +655,7 @@
           <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start the first lesson'}</a></section>`
       : '<section class="next"><h2>All lessons done</h2><p>Open any chapter below to go again. Cards keep the facts fresh.</p></section>';
     learnShell('hub', `${scoreRow()}
-      <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.${done || points() ? ' <a href="#/journey">Your journey, day by day</a>' : ''}</p>
+      <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.${done || points() ? ' <a href="#/journey">Your roll, day by day</a>' : ''}</p>
       ${nextCard}
       ${storyRows()}
       ${levelGroups(nx)}
@@ -666,16 +679,14 @@
     if (kind === 'story') { const s = STORIES.find((x) => x.id === ref); if (s) return { kind: 'Story', many: 'stories', title: s.title, sub: '', href: `#/story/${ref}` }; }
     return null;
   }
-  function renderJourney() {
-    view.innerHTML = `${back('#/journal', 'Journal')}<h1>Your journey</h1>${scoreRow()}<div id="jy"></div>
-      ${D.meta.journal ? '<ul class="links mt"><li><a href="#/journal"><span>Journal</span></a></li></ul>' : ''}`;
-    const host = $('#jy'), none = () => { host.innerHTML = `<section class="card"><h2>Nothing yet</h2><p>Finish a lesson or a mission and it is written here, with its date.</p>${nextLesson() ? `<a class="btn primary full" href="#/lesson/${esc(nextLesson().id)}">Start with a lesson</a>` : ''}</section>`; };
-    if (!window.PocketProgress) { none(); return; }
-    window.PocketProgress.journey().then((all) => {
+  function journeyDays(none) { // newest day first; what is in the Journal has its own days there
+    const host = $('#jy'), P = window.PocketProgress; if (!host) return;
+    const all = hasRoll() ? window.PocketRoll.frames().then((a) => a.filter((x) => !/^pj:/.test(x.id)).reverse()) : P ? P.journey() : Promise.resolve([]);
+    all.then((list) => {
       if (!host.isConnected) return;
       const days = [];
-      all.forEach((x) => {
-        const d = deed(x.id); if (!d) return;
+      list.forEach((x) => {
+        const d = x.kind === 'iv' ? { kind: 'Invitation', many: 'invitations', title: x.title, sub: '', href: x.href } : deed(x.id); if (!d) return;
         const key = x.at ? dayKey(new Date(x.at)) : '';
         let g = days.find((y) => y.key === key); if (!g) days.push(g = { key, at: x.at, rows: [] });
         g.rows.push(d);
@@ -687,6 +698,12 @@
           <ul class="links">${g.rows.map((d) => `<li><a href="${esc(d.href)}"><span>${esc(d.title)}<br><small class="mute">${esc(d.kind)}${d.sub ? `. ${esc(d.sub)}` : ''}</small></span></a></li>`).join('')}</ul>`;
       }).join('');
     }).catch(() => { if (host.isConnected) none(); });
+  }
+  function renderJourney() {
+    if (hasRoll()) { renderRoll(0, back('#/journal', 'Journal')); return; }
+    view.innerHTML = `${back('#/journal', 'Journal')}<h1>Your journey</h1>${scoreRow()}<div id="jy"></div>
+      ${D.meta.journal ? '<ul class="links mt"><li><a href="#/journal"><span>Journal</span></a></li></ul>' : ''}`;
+    journeyDays(() => { $('#jy').innerHTML = `<section class="card"><h2>Nothing yet</h2><p>Finish a lesson or a mission and it is written here, with its date.</p>${nextLesson() ? `<a class="btn primary full" href="#/lesson/${esc(nextLesson().id)}">Start with a lesson</a>` : ''}</section>`; });
   }
   function renderLessons() {
     const n = COURSE.order.filter((l) => isDone(l.id)).length;
@@ -704,11 +721,11 @@
     const paint = () => {
       const on = isDone(id);
       btn.hidden = !on; skip.hidden = on;
-      btn.setAttribute('aria-pressed', on); btn.textContent = 'Done'; btn.setAttribute('aria-label', `Done, ${lessonPoints(id)} points. Tap to undo`);
+      btn.setAttribute('aria-pressed', on); btn.textContent = 'Done'; btn.setAttribute('aria-label', 'Done. Tap to undo');
       skip.setAttribute('aria-label', title ? `Skip to the next lesson: ${title}` : 'Skip, back to the course');
       const to = title ? 'next lesson' : 'back to the course';
       go.textContent = on ? cap(to) : `Done, ${to}`;
-      go.setAttribute('aria-label', `${on ? cap(to) : `Mark as done, ${lessonPoints(id)} points, ${to}`}${title ? `: ${title}` : ''}`);
+      go.setAttribute('aria-label', `${on ? cap(to) : `Mark as done, ${to}`}${title ? `: ${title}` : ''}`);
     };
     const markDone = () => { if (!isDone(id)) { setTick('ls', id, true); paint(); pop('#l-done'); } };
     btn.addEventListener('click', () => { setTick('ls', id, false); paint(); go.focus({ preventScroll: true }); });
@@ -904,7 +921,7 @@
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
-      <li><a href="#/journey">Your journey: what you learned and did, day by day</a></li>
+      <li><a href="#/journey">Your roll: what you did, day by day</a></li>
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
       <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
       <li><a href="#/travel">Flight and battery</a></li>
@@ -956,7 +973,7 @@
       <section class="card"><p class="key">The PDFs are the master.</p><p>If the app and the X100VI street manual differ, follow the PDF.</p></section>
       <h2>Offline on iPhone</h2>
       <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. Today shows "Ready offline" when every file is saved.</li></ol>
-      <p class="note">Ticks, points, notes and card boxes stay on this phone. Nothing is sent anywhere. The Home Screen icon and Safari keep separate copies, so use one of them.</p>
+      <p class="note">Ticks, notes and card boxes stay on this phone. Nothing is sent anywhere. The Home Screen icon and Safari keep separate copies, so use one of them.</p>
       <p class="pass"><b>Never remove the icon from the Home Screen.</b> The iPhone deletes your Journal with it. Export first.</p>
       <h2>Where the facts come from</h2><ul class="plain">${D.meta.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
       <p class="note">${esc(D.meta.disclaimer)}</p>
@@ -1080,12 +1097,12 @@
     if (!w) {
       view.innerHTML = `${back('#/today', 'Today')}<h1>Derive</h1><p>${esc(V.about)}</p>${safety}
         <div class="row">${V.lengths.map(([k, l, n]) => `<button type="button" class="primary" data-walk="${n}">${esc(l)}, ${n} stops</button>`).join('')}</div>
-        <p class="note mt">A finished walk is worth ${V.points} points. Settings: use Pick for the light you are in.</p>`;
+        <p class="note mt">Settings: use Pick for the light you are in.</p>`;
       $$('[data-walk]').forEach((b) => b.addEventListener('click', () => { newWalk(Number(b.dataset.walk)); renderDerive(); }));
       return;
     }
     if (w.at >= w.stops.length) {
-      view.innerHTML = `${back('#/today', 'Today')}<h1>Walk done</h1><section class="card"><p class="key">${esc(V.end)}</p><p>${V.points} points added.</p></section>
+      view.innerHTML = `${back('#/today', 'Today')}<h1>Walk done</h1><section class="card"><p class="key">${esc(V.end)}</p></section>
         <button type="button" class="primary full" id="w-new">New walk</button>`;
       $('#w-new').addEventListener('click', () => { store.set('walk', null); renderDerive(); });
       return;
@@ -1131,7 +1148,7 @@
   const SCREENS = [
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
     ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Missions in every place, drills and bingo', '#/trip', 'ideas challenge'],
-    ['Your journey', 'What you learned and did, day by day', '#/journey', 'progress history diary done badges points'], ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+    ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
   ];
   let index = null, indexFull = false;
   function buildIndex() {
@@ -1239,9 +1256,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    invite: renderInvite, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
+    invite: renderInvite, roll: renderRoll, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
-  const TAB_OF = { invite: 'today', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { invite: 'today', roll: 'today', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1283,7 +1300,7 @@
     moved = true;
   }
   let moved = false;
-  const SHORT = { invite: 'Invitation', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
+  const SHORT = { invite: 'Invitation', roll: 'Roll', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let routed = false;

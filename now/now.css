@@ -41,3 +41,4 @@
 .w-now-place::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: -22px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-5px) rotate(45deg); pointer-events: none; }
 #light + .w-now { margin-top: 16px; }
 .w-now-end .links { margin-top: 24px; }
+.w-now h1:focus, .w-now h1:focus-visible { outline: none; } /* the heading takes focus for screen readers only */

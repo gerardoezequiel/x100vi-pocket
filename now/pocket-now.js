@@ -26,15 +26,20 @@
     return ms < t.goldenStart ? 'day' : 'blue';
   }
   function dayNumber(ms) { var d = new Date(ms); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
-  function pool(data, place, lt) {
+  function inSeason(x, day) { // a star has its weeks: dates ["12-15", "01-03"], both ends included
+    if (!x.dates) return true;
+    var md = new Date(day * 86400000).toISOString().slice(5, 10), a = x.dates[0], b = x.dates[1];
+    return a <= b ? md >= a && md <= b : md >= a || md <= b;
+  }
+  function pool(data, place, lt, day) {
     var tags = (data.places[place] || data.places.Elsewhere).tags;
     return data.invitations.filter(function (x) {
-      return x.where.some(function (w) { return tags.indexOf(w) >= 0; }) && (x.light.indexOf('any') >= 0 || x.light.indexOf(lt) >= 0);
+      return inSeason(x, day) && x.where.some(function (w) { return tags.indexOf(w) >= 0; }) && (x.light.indexOf('any') >= 0 || x.light.indexOf(lt) >= 0);
     });
   }
   // step 0 is the invitation of the hour, the same on both phones; each "Another" is one step on, a different sense each time
   function pick(data, q) {
-    var all = pool(data, q.place, q.light); if (!all.length) return null;
+    var all = pool(data, q.place, q.light, q.day); if (!all.length) return null;
     var senses = SENSES.filter(function (s) { return all.some(function (x) { return x.sense === s; }); }), n = senses.length;
     var step = q.step || 0, round = Math.floor(step / n), at = q.day + Math.max(0, LIGHTS.indexOf(q.light)) + step % n, turn = Math.floor(at / n);
     var mine = all.filter(function (x) { return x.sense === senses[at % n]; });
@@ -128,5 +133,5 @@
 
   root.PocketNow = { ok: false, ready: Promise.resolve(false), pick: pick, light: light, dayNumber: dayNumber, ring: ring, field: field, mount: mount, screen: screen };
   if (HERE && root.fetch) root.PocketNow.ready = root.fetch(HERE.replace(/[^/]*$/, 'invitations.json')).then(function (r) { if (!r.ok) throw new Error('invitations'); return r.json(); })
-    .then(function (d) { DATA = d; root.PocketNow.ok = !!(d && d.invitations && d.invitations.length && d.places); return root.PocketNow.ok; }).catch(function () { return false; });
+    .then(function (d) { DATA = d; root.PocketNow.data = d; root.PocketNow.ok = !!(d && d.invitations && d.invitations.length && d.places); return root.PocketNow.ok; }).catch(function () { return false; });
 })(typeof window === 'undefined' ? globalThis : window);

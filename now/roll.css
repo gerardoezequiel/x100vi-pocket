@@ -1,0 +1,36 @@
+/* The roll: film on the black body, on either ground. Six strips of six, as 36 frames are cut. Hour colours as in now.css. */
+.w-roll-sheet, .w-roll-film { --film: #1A1917; --k: #F3EFE6; --none: #0B0A09; }
+.w-roll-sheet { display: grid; gap: 8px; margin: 0 calc(var(--gut, 20px) * -1) 24px; padding: 14px 8px; background: #000; }
+.w-roll-film { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 6px 5px 1px; background: var(--film); }
+.w-roll-f { position: relative; display: block; min-width: 0; color: var(--k); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.w-roll-f b { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; overflow: hidden; background: var(--none); font-weight: 400; }
+.w-roll-f em { display: block; padding: 2px 0 1px; font: 600 16px/1.1 var(--f-eng); font-variant-numeric: tabular-nums; text-align: center; color: #B5AEA2; }
+.w-roll-none em { color: #8F887C; }
+.w-roll-f i { font: 700 16px/1 var(--f-eng); font-style: normal; text-transform: uppercase; letter-spacing: 0; transform: scaleY(1.45); white-space: nowrap; }
+.w-roll-f .w-roll-num { font-size: 24px; transform: none; font-variant-numeric: tabular-nums; }
+.w-roll-f .w-roll-say { align-self: stretch; width: 100%; max-height: 35px; padding: 3px 3px 0; box-sizing: border-box; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; text-transform: none; font-weight: 600; font-size: 16px; line-height: 1; transform: none; }
+.w-roll-f canvas { width: 100%; height: 100%; display: block; }
+.w-roll-f svg:not(.w-roll-loop) { width: 100%; height: 100%; fill: none; stroke: #F3EFE6; stroke-width: 1; }
+.w-roll-f svg circle { stroke-width: 1.6; }
+.w-roll-f[data-t="dawn"] b { background: #F0B3A6; color: #121110; } .w-roll-f[data-t="golden"] b { background: #F5B335; color: #121110; }
+.w-roll-f[data-t="day"] b { background: #BFE0EA; color: #121110; } .w-roll-f[data-t="blue"] b { background: #243B8F; color: #F4F1EA; }
+.w-roll-f[data-t="night"] b { background: #2B2752; color: #F4F1EA; }
+.w-roll-f[data-t="ink"] b { background: #F3EFE6; color: #121110; } .w-roll-f[data-t="paper"] b { background: #D9D3C5; color: #121110; }
+.w-roll-f[data-t="grey"] b { background: #3A3631; color: #F3EFE6; }
+.w-roll-loop { position: absolute; left: -7px; top: -6px; width: calc(100% + 14px); height: calc(100% - 6px); fill: none; stroke: #FFFDFA; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; pointer-events: none; overflow: visible; z-index: 1; }
+.w-roll-loop path { vector-effect: non-scaling-stroke; }
+.w-roll-sub { margin: -8px 0 16px; font: 600 21px/1.2 var(--f-eng); font-variant-numeric: tabular-nums; color: var(--mute); }
+.w-roll-pick .w-roll-f:not(.w-roll-none) b { outline: 2px solid #FFFDFA; outline-offset: -2px; }
+.w-roll-sheet a:focus-visible, .w-roll-strip:focus-visible { outline: 3px solid var(--focus, #E9C46A); outline-offset: 1px; }
+.w-roll-strip { display: block; text-decoration: none; margin: 0 calc(var(--gut, 20px) * -1) 16px; background: #1A1917; }
+.w-roll-strip .w-roll-film { padding: 6px 20px 1px; }
+.w-roll-hold { height: 68px; margin: 0 calc(var(--gut, 20px) * -1) 16px; background: #1A1917; }
+.w-now + .w-roll-strip, .w-now + .w-roll-hold { margin-top: 0; }
+/* frame 36: developed once, in under 1.5 s */
+@media (prefers-reduced-motion: no-preference) {
+  .w-roll-develop .w-roll-f b > * { animation: w-roll-in 420ms var(--ease-out, ease-out) both; }
+  .w-roll-develop .w-roll-film:nth-child(2) b > * { animation-delay: 160ms; } .w-roll-develop .w-roll-film:nth-child(3) b > * { animation-delay: 320ms; }
+  .w-roll-develop .w-roll-film:nth-child(4) b > * { animation-delay: 480ms; } .w-roll-develop .w-roll-film:nth-child(5) b > * { animation-delay: 640ms; }
+  .w-roll-develop .w-roll-film:nth-child(6) b > * { animation-delay: 800ms; }
+  @keyframes w-roll-in { from { opacity: 0; } to { opacity: 1; } }
+}
