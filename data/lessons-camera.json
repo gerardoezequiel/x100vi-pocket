@@ -32,7 +32,7 @@
             }
           },
           "success": "Each control lights up as you tap it and its card explains it. The goal line turns green after the third.",
-          "mistake": "Turning the shutter speed or ISO dial off A. Leave both on A: your ISO mode on the rear dial does that job.",
+          "mistake": "Turning the shutter speed or ISO dial off A. Leave both on A: the ISO mode does that job.",
           "check": [
             { "q": "Which two dials stay on A?", "a": "The shutter speed dial and the ISO dial inside it." },
             { "q": "Eyes shut: where is Fn1?", "a": "On top, beside the shutter button, in front of the exposure dial." }
@@ -47,7 +47,8 @@
           "minutes": 2,
           "idea": "Rear dial = ISO mode. AEL/AFL = focus. Q = Quick Menu. MENU/OK = menus.",
           "body": [
-            "Your right thumb rests on the back. The rear dial changes the ISO mode, AEL/AFL focuses, Q opens sixteen shortcuts and MENU/OK opens the menus. DISP/BACK changes how much the screen shows and steps back in a menu."
+            "Your right thumb rests on the back. The rear dial changes the ISO mode, AEL/AFL focuses, Q opens sixteen shortcuts and MENU/OK opens the menus. DISP/BACK changes how much the screen shows and steps back in a menu.",
+            "The rear dial and AEL/AFL roles are the recommended setup, not yet confirmed on your camera: test them once in the lesson Six presses."
           ],
           "photo": "ph-camera-back",
           "do": {
@@ -96,7 +97,7 @@
           "success": "The three controls are outlined in green. Fn2 shows the face frame on the drawn screen.",
           "mistake": "Pressing Fn2 with the optical finder up: faces cannot switch on there. Pull the selector for the electronic finder, or use the screen.",
           "check": [
-            { "q": "Which focus switch position goes with your thumb?", "a": "M: AEL/AFL focuses." }
+            { "q": "Which focus switch position goes with your thumb?", "a": "M: AEL/AFL focuses, once the six-press test confirms it." }
           ],
           "source": ["FACTS 2", "FACTS 3", "pages/02-camera.html#cam-side"],
           "manual_page": 17
@@ -162,7 +163,7 @@
           "minutes": 1,
           "idea": "Half-press = get ready. Full press = photo.",
           "body": [
-            "Hold the camera with both hands, elbows in. The half-press locks the brightness. On S it also focuses; on C it keeps following. On M it does not focus: press straight through, because your thumb already focused with AEL/AFL."
+            "Hold the camera with both hands, elbows in. The half-press locks the brightness. On S it also focuses; on C it keeps following. On M it does not focus: press straight through. AEL/AFL focuses (test it once in Six presses)."
           ],
           "do": {
             "type": "quiz",
@@ -470,7 +471,7 @@
               ]
             }
           },
-          "success": "Tile 3 reads DR400 with an amber line under it: changed from the look.",
+          "success": "Tile 3 reads DR400 with a line under it: changed from the look.",
           "mistake": "Thinking the change is now part of C2. Pick the look again with Fn1 and it is undone.",
           "source": ["FACTS 5", "FACTS 8", "FACTS 12", "pages/08-quick.html#q-tiles-1"],
           "manual_page": 51
@@ -530,7 +531,7 @@
               ]
             }
           },
-          "success": "Tile 9 reads -1.5 and tile 12 reads SPOT, both with an amber line.",
+          "success": "Tile 9 reads -1.5 and tile 12 reads SPOT, both underlined as changed.",
           "mistake": "Setting the flash to TTL with SOUND & FLASH OFF: the flash needs SOUND & FLASH ON.",
           "source": ["FACTS 5", "FACTS 8", "pages/08-quick.html#q-tiles-2"],
           "manual_page": 52
@@ -558,7 +559,7 @@
               ]
             }
           },
-          "success": "Tiles 14 and 15 show amber lines, and the menu is closed.",
+          "success": "Tiles 14 and 15 are underlined as changed, and the menu is closed.",
           "mistake": "Touching CLARITY for more punch: any value but 0 makes the camera pause after each photo.",
           "source": ["FACTS 5", "FACTS 8", "pages/08-quick.html#q-tiles-2"],
           "manual_page": 52
@@ -607,7 +608,7 @@
           "minutes": 2,
           "idea": "MENU/OK, then tab, row, value. Half-press the shutter button to leave.",
           "body": [
-            "MENU/OK opens the menus. Stick left reaches the tabs, up or down picks one, right goes in. DISP/BACK steps back. A green dot means set from the Mac and checked; amber means set by hand, so check it once."
+            "MENU/OK opens the menus. Stick left reaches the tabs, up or down picks one, right goes in. DISP/BACK steps back. A green dot means set from the Mac and checked; a ring means set by hand, so check it once; a dash means leave it."
           ],
           "do": {
             "type": "widget",
@@ -662,7 +663,7 @@
           "letter": "F",
           "idea": "On the street, you choose what is sharp.",
           "body": [
-            "AF MODE ALL puts every frame size one turn of the rear dial away. INSTANT AF SETTING AF-S makes AEL/AFL focus once on M. RELEASE/FOCUS PRIORITY: AF-S FOCUS, because on S you want it sharp; AF-C RELEASE, because on C you want the moment."
+            "AF MODE ALL puts every frame size one turn of the rear dial away. INSTANT AF SETTING AF-S makes AEL/AFL (set to AF-ON) focus once on M. RELEASE/FOCUS PRIORITY: AF-S FOCUS, because on S you want it sharp; AF-C RELEASE, because on C you want the moment."
           ],
           "do": {
             "type": "widget",
@@ -796,7 +797,7 @@
               { "text": "AF/MF SETTING: AF MODE ALL; FACE/EYE DETECTION SETTING OFF; INSTANT AF SETTING AF-S; AF RANGE LIMITER OFF." },
               { "b": "I", "text": "SHOOTING SETTING > ISO AUTO SETTING: AUTO1 125/12800, 1/250; AUTO2 1/125; AUTO3 1/500." },
               { "text": "SET UP > SCREEN SETTING: IMAGE DISP. OFF; FOCUS SCALE UNITS METERS; ticks on AF DISTANCE INDICATOR, MF DISTANCE INDICATOR, LIVE VIEW HIGHLIGHT ALERT." },
-              { "text": "SET UP > BUTTON/DIAL SETTING: Fn1 SELECT CUSTOM SETTING; Fn2 FACE DETECTION ON/OFF; centre of rear dial ISO AUTO SETTING; AEL/AFL AF-ON." },
+              { "text": "SET UP > BUTTON/DIAL SETTING: Fn1 SELECT CUSTOM SETTING; Fn2 FACE DETECTION ON/OFF; centre of rear dial ISO AUTO SETTING; AEL/AFL AF-ON. Then run the six-press test." },
               { "text": "SET UP > BUTTON/DIAL SETTING: SHUTTER AF > AF-S ON; SHOOT WITHOUT CARD OFF; CONTROL RING SETTING OFF; TOUCH SCREEN SETTING OFF." },
               { "text": "SET UP > SAVE DATA SETTING: GEOTAGGING ON." },
               { "text": "NETWORK/USB SETTING: Bluetooth ON; SMARTPHONE LOCATION SYNC. ON; AIRPLANE MODE ON if asked on the plane, OFF after landing." }
@@ -812,9 +813,9 @@
           "title": "Every setting, one tap away",
           "level": 3,
           "minutes": 5,
-          "idea": "Green: set and checked. Amber: check it once. Grey: leave it as it is.",
+          "idea": "Green dot: set and checked. Ring: check it once. Dash: leave it as it is.",
           "body": [
-            "The whole photo menu, tab by tab. Open any row to see your value, why, and whether every look stores it or the camera keeps it. Switch on the grey rows to see what to leave alone. Movie and playback menus are not listed."
+            "The whole photo menu, tab by tab. Open any row to see your value, why, and whether every look stores it or the camera keeps it. Switch on the rows to leave alone to see them too. Movie and playback menus are not listed."
           ],
           "do": {
             "type": "widget",
@@ -824,7 +825,7 @@
             "options": { "tab": "iq", "hideLeave": true }
           },
           "success": "You can find any setting and say whether a look stores it.",
-          "mistake": "Changing grey rows on the trip. They are right as they are.",
+          "mistake": "Changing the rows marked with a dash on the trip. They are right as they are.",
           "source": ["FACTS 5", "FACTS 6", "FACTS 7", "pages/12b-every-setting.html"],
           "manual_page": 116
         }

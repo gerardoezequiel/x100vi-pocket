@@ -11,8 +11,8 @@
  *   }) -> { destroy() }
  *
  * Tiles, "normally" and "touch it when": FACTS 8 and page 08. Look values: FACTS 5. Option lists: the
- * official manual via extra/settings.json. Which values a look stores: FACTS 6 (flash, metering and sound
- * are not stored, so FACTS 8 says to check them after picking the look again).
+ * official manual via extra/settings.json. After picking the look again FACTS 8 says to check flash, metering
+ * and sound, so the undo leaves those three tiles as they are and asks the reader to check them.
  */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
     ['C7', 'TMAX P3200', 'ACROS', 'DR400', '5500K', '+1', '+3']
   ];
   var FILMS = ['PROVIA/STANDARD', 'Velvia/VIVID', 'ASTIA/SOFT', 'CLASSIC CHROME', 'REALA ACE', 'PRO Neg. Hi', 'PRO Neg. Std', 'CLASSIC Neg.', 'NOSTALGIC Neg.', 'ETERNA/CINEMA', 'ETERNA BLEACH BYPASS', 'ACROS', 'ACROS+Ye FILTER', 'ACROS+R FILTER', 'ACROS+G FILTER', 'MONOCHROME', 'MONOCHROME+Ye FILTER', 'MONOCHROME+R FILTER', 'MONOCHROME+G FILTER', 'SEPIA'];
-  var WBS = ['AUTO', 'WHITE PRIORITY', 'AMBIENCE PRIORITY', 'DAYLIGHT', 'SHADE', 'FLUORESCENT LIGHT-1', 'FLUORESCENT LIGHT-2', 'FLUORESCENT LIGHT-3', 'INCANDESCENT', 'COLOR TEMPERATURE'];
+  var WBS = ['WHITE PRIORITY', 'AUTO', 'AMBIENCE PRIORITY', 'CUSTOM 1', 'CUSTOM 2', 'CUSTOM 3', 'COLOR TEMPERATURE', 'DAYLIGHT', 'SHADE', 'FLUORESCENT LIGHT-1', 'FLUORESCENT LIGHT-2', 'FLUORESCENT LIGHT-3', 'INCANDESCENT', 'UNDERWATER'];
 
   // FACTS 8. look: value comes from the look; keep: not stored in the look (FACTS 6)
   var T = [
@@ -212,7 +212,7 @@
     on(root, 'click', function (e) {
       var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
       if (b.dataset.act === 'q') { open = !open; renderScreen(false); check('q'); return; }
-      if (b.dataset.act === 'fn1') { fromLook(false); renderScreen(true); fbEl.textContent = 'Stored values are back. Flash, metering and sound are not stored in a look: check them.'; return; }
+      if (b.dataset.act === 'fn1') { fromLook(false); renderScreen(true); fbEl.textContent = 'The look is picked again. Now check flash, metering and sound.'; return; }
       fbEl.textContent = '';
       if (b.dataset.mv) { move(+b.dataset.mv); return; }
       if (b.dataset.dial) { dial(+b.dataset.dial); return; }
