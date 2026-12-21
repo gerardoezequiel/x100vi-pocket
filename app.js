@@ -603,7 +603,7 @@
 
   // new-format lessons (LESSON-FORMAT.md)
   const assets = {};
-  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
+  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera|journal|stories)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
   function loadOnce(kind, url) {
     if (assets[url]) return assets[url];
     assets[url] = new Promise((res, rej) => {
@@ -881,6 +881,22 @@
     }).catch(() => { host.innerHTML = '<p>The camera could not start. Everything else works without it.</p>'; });
   }
 
+  // Journal (journal/) and scroll stories (stories/): own modules, loaded when first opened
+  let story = null;
+  function openModule(src, css, name, mount) {
+    view.innerHTML = `<h1>${name}</h1><p class="mute" id="mod-wait">Loading…</p>`;
+    const at = location.hash, here = () => location.hash === at;
+    Promise.all([css ? loadOnce('css', css) : null, loadOnce('js', src)]).then(() => { if (here()) { view.innerHTML = ''; mount(); } })
+      .catch(() => { if (here()) view.innerHTML = `<h1>${name}</h1><p>This part could not start. Close the app and open it again. Everything else works without it.</p>`; });
+  }
+  function renderJournal() {
+    const go = () => window.PocketJournal.mount(view, { path: location.hash.replace(/^#\/journal\/?/, ''), base: '#/journal', missions: D.missions.missions, looks: D.looks.looks });
+    if (window.PocketJournal) go(); else openModule('journal/pocket-journal.js', '', 'Journal', go);
+  }
+  function renderStory(id) {
+    openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', 'Story', () => { story = window.PocketStories.mount(view, { story: id, onDone: () => activity() }); });
+  }
+
   // ------------------------------------------------------------ Derive: a random walk
   function newWalk(len) {
     const V = D.derive;
@@ -950,11 +966,13 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    recipes: renderRecipes, tour: renderCameraHome,
+    recipes: renderRecipes, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
-  const TAB_OF = { fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { story: 'learn', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function doRoute() {
     unmountDo();
+    if (story) { try { story.destroy(); } catch (e) { /* gone */ } story = null; }
+    if (window.PocketJournal && !/^#\/journal/.test(location.hash)) { try { window.PocketJournal.unmount(); } catch (e) { /* already gone */ } }
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
     if (window.PocketMap && window.PocketMap.unmount && !/^#\/map/.test(location.hash)) { try { window.PocketMap.unmount(); } catch (e) { /* already gone */ } }
     stopTimer();
@@ -965,7 +983,7 @@
     if (name === 'lesson') { renderLesson(parts[1]); }
     else if (name === 'recipes' && !(D.learn && D.learn.recipes)) { location.hash = '#/looks'; return; }
     else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
-    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour)) name = 'today'; ROUTES[name](parts[1]); }
+    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1]); }
     const tab = TAB_OF[name] || name;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const h = $('h1', view);
