@@ -24,7 +24,7 @@
 .pj-head-entry { margin: 8px 0 12px; }
 /* the entry screen's h1 names the frame (Photo 07); the editable title sits below it */
 .pj .pj-head-entry h1.pj-kind { font: 600 21px/1.2 var(--pj-eng); letter-spacing: 0; margin: 0; }
-.pj-status { flex: none; font-family: var(--pj-eng); font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pj-mute); }
+.pj-status { flex: none; font-family: var(--pj-eng); font-size: 17px; font-weight: 500; color: var(--pj-mute); }
 .pj-status.pj-bad { color: var(--warn, #F2A99C); }
 .pj-meta { color: var(--pj-mute); font-size: 16px; margin: 0 0 20px; }
 .pj-quiet { color: var(--pj-mute); font-size: 16px; }
@@ -33,7 +33,7 @@
 .pj-num { font-family: var(--pj-num); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; }
 .pj-lbl { display: block; font-family: var(--pj-eng); font-size: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pj-mute); margin: 24px 0 8px; }
 .pj-statement { font-family: var(--pj-eng); font-size: 24px; line-height: 1.2; font-weight: 600; margin: 4px 0 16px; text-wrap: balance; }
-.pj-back { display: inline-block; min-height: 44px; padding: 10px 0; color: var(--pj-mute); }
+.pj-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--pj-mute); }
 
 /* buttons */
 .pj-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: var(--pj-r2);
@@ -75,6 +75,14 @@
 .pj-cell { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--pj-r1); background: var(--pj-s2); color: var(--pj-ink); text-decoration: none;
   transition: transform var(--pj-snap) var(--pj-out); }
 .pj-cell:active { transform: scale(0.97); }
+.pj-cell.pj-lead { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.pj-led .pj-cell:not(.pj-lead) .pj-t { display: none; }
+/* plain actions under the picture: words, no boxes */
+.pj-acts { display: flex; gap: 24px; margin: 4px 0 0; }
+.pj-acts .pj-btn { border-color: transparent; padding: 0; }
+/* one plate in the capture bar, the one the prompt asks for; the other two a tone lower */
+.pj-bar .pj-cap ~ .pj-cap, .pj-bar[data-lead="sound"] .pj-cap, .pj-bar[data-lead="words"] .pj-cap { background: var(--pj-s2); color: var(--pj-ink); }
+.pj-bar[data-lead="sound"] .pj-cap:nth-child(2), .pj-bar[data-lead="words"] .pj-cap:nth-child(3) { background: var(--pj-ink); color: var(--pj-bg); }
 .pj-cell canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--pj-base) var(--pj-out); }
 .pj-cell canvas.pj-painted { opacity: 1; }
 .pj-cell .pj-n, .pj-cell .pj-t { position: absolute; bottom: 4px; font: 600 16px/1 var(--pj-num); font-variant-numeric: tabular-nums; padding: 3px 5px; border-radius: 3px; background: var(--pj-bg); color: var(--pj-ink); }
@@ -104,13 +112,21 @@
 .pj-restore { position: relative; }
 
 /* plates */
-.pj-remind, .pj-spark, .pj-empty-plate, .pj-plate { margin: 16px 0; padding: 16px; border-radius: var(--pj-r2); background: var(--pj-s1); border: 1px solid var(--pj-hair); }
+.pj-remind, .pj-empty-plate, .pj-plate { margin: 16px 0; padding: 16px; border-radius: var(--pj-r2); background: var(--pj-s1); border: 1px solid var(--pj-hair); }
 .pj-remind.pj-strong { background: var(--pj-ink); color: var(--pj-bg); border-color: var(--pj-ink); }
 .pj-remind.pj-strong .pj-primary { background: var(--pj-bg); color: var(--pj-ink); border-color: var(--pj-bg); }
 .pj-remind .pj-btn { width: 100%; margin-top: 8px; }
 .pj-okline { color: var(--pj-ok); }
-.pj-spark .pj-lbl { margin-top: 0; }
-.pj-spark .pj-statement { margin: 8px 0 4px; }
+/* the daily prompt: large and unboxed */
+.pj-spark { margin: 32px 0 24px; }
+.pj-spark .pj-statement { font-size: 34px; line-height: 1.1; margin: 0 0 4px; }
+.pj-spark .pj-btn { padding: 0; }
+/* under a large picture the prompt is one step smaller */
+.pj-led ~ .pj-spark { margin-top: 20px; }
+.pj-led ~ .pj-spark .pj-statement { font-size: 28px; line-height: 1.15; }
+/* a fresh phone: the date, the prompt and the three buttons are the first screen; the rest waits below */
+.pj-spark.pj-fresh { min-height: calc(100vh - 280px); min-height: calc(100svh - 280px); }
+.pj-spark.pj-fresh .pj-statement { font-size: 44px; line-height: 1.05; }
 .pj-recnow { display: block; margin: 8px 0 16px; padding: 14px 16px; border-radius: var(--pj-r2); background: var(--bad-bg, #36211E); color: var(--bad-ink, #F4C7BF); font: 600 18px/1.2 var(--pj-eng); text-decoration: none; }
 .pj-how { padding-left: 24px; margin: 8px 0 16px; }
 .pj-how li { margin: 0 0 8px; }
