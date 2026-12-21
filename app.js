@@ -951,11 +951,13 @@
   }
   function renderAbout() {
     const ph = Object.values(D.photos.photos).filter((p) => !p.sample);
-    view.innerHTML = `${back('#/more', 'More')}<h1>About</h1>
-      <section class="card"><p class="key">The PDFs are the master.</p><p>This app is a pocket companion to the X100VI street manual. If the app and the PDF differ, follow the PDF.</p></section>
+    view.innerHTML = `${back('#/more', 'More')}<h1>Altair</h1>
+      <p class="key">A star. Its name comes from the Arabic for "the flying eagle", and sailors find their way by it. In late December it stands in the west, half an hour after sunset.</p>
+      <section class="card"><p class="key">The PDFs are the master.</p><p>If the app and the X100VI street manual differ, follow the PDF.</p></section>
       <h2>Offline on iPhone</h2>
       <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. Today shows "Ready offline" when every file is saved.</li></ol>
-      <p class="note">Ticks, points, notes and card boxes stay on this phone. Nothing is sent anywhere. The Home Screen icon and Safari may keep separate ticks, so use one of them.</p>
+      <p class="note">Ticks, points, notes and card boxes stay on this phone. Nothing is sent anywhere. The Home Screen icon and Safari keep separate copies, so use one of them.</p>
+      <p class="pass"><b>Never remove the icon from the Home Screen.</b> The iPhone deletes your Journal with it. Export first.</p>
       <h2>Where the facts come from</h2><ul class="plain">${D.meta.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
       <p class="note">${esc(D.meta.disclaimer)}</p>
       <h2>Photo credits</h2>
@@ -1269,7 +1271,7 @@
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     tabTick();
     const h = $('h1', view);
-    document.title = (h ? h.textContent + ' | ' : '') + 'X100VI Pocket';
+    document.title = (h ? h.textContent + ' | ' : '') + 'Altair';
     if (trail[here]) trail[here].name = ((!parts[1] || name === 'invite') && SHORT[name]) || (h ? h.textContent : '');
     const was = returning; returning = null;
     const spot = !was && parts[1] ? view.querySelector(`[data-at="${CSS.escape(parts[1])}"]`) : null;

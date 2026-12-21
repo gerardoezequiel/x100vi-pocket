@@ -1,14 +1,14 @@
 {
- "name": "X100VI Pocket",
- "short_name": "X100VI Pocket",
+ "name": "Altair",
+ "short_name": "Altair",
  "lang": "en-GB",
- "description": "Offline pocket companion to the X100VI street manual.",
+ "description": "Look. Listen. Lose your way.",
  "start_url": "./#/today",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0B1220",
- "theme_color": "#0B1220",
+ "background_color": "#100F0E",
+ "theme_color": "#100F0E",
  "icons": [
   {
    "src": "icons/icon-192.png",

@@ -1410,7 +1410,7 @@
   function buildExport(scope) {
     var list = scopeList(scope), title = scopeTitle(scope);
     var files = [], md = [], feats = [], enc = new TextEncoder(), fileOf = {};
-    md.push('# ' + title, '', 'Exported from X100VI Pocket on ' + dayLong(dayKey(Date.now())) + ' at ' + hm(Date.now()) + '. ' + counts(list) + '.', '');
+    md.push('# ' + title, '', 'Exported from Altair on ' + dayLong(dayKey(Date.now())) + ' at ' + hm(Date.now()) + '. ' + counts(list) + '.', '');
     var lastDay = '';
     var gone = scope === 'all' ? S.entries.filter(function (e) { return e.deletedAt; }) : [];
     return list.concat(gone).reduce(function (p, e, i) {
@@ -1450,7 +1450,7 @@
       files.push({ name: 'notes.md', buf: enc.encode(md.join('\n')).buffer, mime: 'text/markdown', time: Date.now() });
       files.push({ name: 'walk.geojson', buf: enc.encode(JSON.stringify({ type: 'FeatureCollection', features: feats }, null, 1)).buffer, mime: 'application/geo+json', time: Date.now() });
       files.push({ name: 'journal.json', buf: enc.encode(JSON.stringify(json)).buffer, mime: 'application/json', time: Date.now() });
-      var notesTxt = { name: 'x100vi-journal-' + tag + '-notes.txt', buf: enc.encode(md.join('\n')).buffer, mime: 'text/plain' };
+      var notesTxt = { name: 'altair-journal-' + tag + '-notes.txt', buf: enc.encode(md.join('\n')).buffer, mime: 'text/plain' };
       return { tag: tag, list: list, files: files, notesTxt: notesTxt, size: files.reduce(function (s, f) { return s + f.buf.byteLength; }, 0) };
     });
   }
@@ -1490,7 +1490,7 @@
         ready = r; ready.at = prepAt; ready.zip = makeZip(r.files);
         if (!b.isConnected) return;
         q('#pj-xstate').textContent = 'Ready: ' + r.files.length + ' files, ' + mb(ready.zip.size) + '. Now choose how to save it.';
-        q('#pj-zipsize').textContent = 'x100vi-journal-' + r.tag + '.zip · ' + mb(ready.zip.size);
+        q('#pj-zipsize').textContent = 'altair-journal-' + r.tag + '.zip · ' + mb(ready.zip.size);
         q('#pj-xready').hidden = false; b.closest('.pj-bar').hidden = true; pulse(q('#pj-xready'));
       }, function (err) { b.disabled = false; b.textContent = 'Prepare again'; toast('Could not prepare: ' + (err && err.message || err)); });
     });
@@ -1498,7 +1498,7 @@
     var share = function (files, fallback) {
       // Called straight from the tap, so iOS allows the share sheet.
       if (navigator.canShare && navigator.canShare({ files: files })) {
-        return navigator.share({ files: files, title: 'X100VI journal: ' + title }).then(function () { done('shared'); }, function (err) {
+        return navigator.share({ files: files, title: 'Altair journal: ' + title }).then(function () { done('shared'); }, function (err) {
           if (err && err.name === 'AbortError') toast('Not shared. Nothing was lost; try again when ready.'); else if (fallback) fallback(); else toast('Could not share: ' + (err && err.message || err));
         });
       }
@@ -1507,7 +1507,7 @@
     };
     on(q('#pj-zip'), 'click', function () {
       if (!ready) return;
-      var name = 'x100vi-journal-' + ready.tag + '.zip';
+      var name = 'altair-journal-' + ready.tag + '.zip';
       var dl = function () { download(ready.zip, name); done('downloaded'); };
       if (!window.File) { dl(); return; }
       share([new File([ready.zip], name, { type: 'application/zip' })], dl);
@@ -1601,7 +1601,7 @@
     if (Rec && !(v === 'new' && parts[1] === 'sound') && v !== '' && !M.root.querySelector('.pj-recnow')) M.root.insertAdjacentHTML('afterbegin', '<a class="pj-recnow" href="' + href('new/sound') + '">Recording now. Open the recorder</a>');
     statusEl = document.getElementById('pj-status');
     var h = M.root.querySelector('h1');
-    if (h) document.title = h.textContent + ' | X100VI Pocket';
+    if (h) document.title = h.textContent + ' | Altair';
     if (!calm() && M.root.animate) M.root.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.2,0,0,1)' });
   }
 

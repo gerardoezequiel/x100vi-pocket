@@ -47,7 +47,7 @@
     plate.className = 'pk-plate';
     var name = document.createElement('div');
     name.className = 'pk-name';
-    name.textContent = 'X100VI';
+    name.textContent = 'ALTAIR';
     var life = document.createElement('div');
     life.className = 'pk-life';
     LIFE.forEach(function (c, i) {
