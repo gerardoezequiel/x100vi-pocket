@@ -138,7 +138,7 @@
   const GET_READY = ['cam-six', 'cam-before-leaving', 'lf-zone']; // the first day: buttons work, camera ready, focus set
   function firstDay() {
     const ls = GET_READY.map((id) => COURSE.byId[id]).filter(Boolean), n = ls.filter((l) => isDone(l.id)).length;
-    if (n === ls.length) return '';
+    if (n === ls.length || hand() === 'phone' || hand() === 'known') return '';
     const l = ls.find((x) => !isDone(x.id)); // one row: the next of the three
     return `<ul class="links" id="get-ready"><li><a href="#/lesson/${esc(l.id)}"><span>Get ready, ${n + 1} of ${ls.length}: ${esc(l.title)}${l.minutes ? `<br><small class="mute">${esc(l.minutes)} min</small>` : ''}</span></a></li></ul>`;
   }
@@ -163,7 +163,13 @@
   // The invitation for this place, day and light (now/pocket-now.js). If it cannot load, Today keeps the city buttons and the light line.
   let nowOn = null;
   const hasNow = () => !!(window.PocketNow && window.PocketNow.ok);
-  let rollOn = null;
+  let rollOn = null, helloOn = null;
+  const hand = () => (window.PocketHello ? window.PocketHello.hand() : null); // what they hold: 'new', 'known', 'phone' or never asked
+  function renderHello(n) {
+    if (!window.PocketHello) { location.replace('#/today'); return; }
+    const r = startRow('Daytime street');
+    helloOn = window.PocketHello.mount(view, { step: n, base: '#/hello', plate: r ? strip(r) : '', onPlace: (p) => store.set('city', p) });
+  }
   // The Journal's frames need its script; it is on the phone already, and without it the roll shows the rest
   const loadJournal = () => (window.PocketJournal || !D.meta.journal ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'journal/pocket-journal.js'; s.onload = s.onerror = res; document.head.appendChild(s); }));
   function renderRoll(n, up) { // the contact sheet, and under it the same things day by day
@@ -173,7 +179,8 @@
     loadJournal().then(() => { if (location.hash === at) rollOn = window.PocketRoll.mount($('#roll-sheet'), { roll: n, back: b, deed, ready: () => journeyDays(() => {}) }); });
   }
   function nowOff() {
-    if (rollOn) { rollOn.destroy(); rollOn = null; } if (nowOn) { try { nowOn.destroy(); } catch (e) { /* gone */ } nowOn = null; } }
+    if (rollOn) { rollOn.destroy(); rollOn = null; }
+    if (helloOn) { helloOn.destroy(); helloOn = null; } if (nowOn) { try { nowOn.destroy(); } catch (e) { /* gone */ } nowOn = null; } }
   function renderInvite(id) {
     if (!hasNow()) { location.replace('#/today'); return; }
     nowOn = window.PocketNow.screen(view, id, { place: store.get('city', 'Marrakesh'), back: back('#/today', 'Today'), journal: !!D.meta.journal });
@@ -1256,9 +1263,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    invite: renderInvite, roll: renderRoll, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
+    invite: renderInvite, roll: renderRoll, hello: renderHello, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
-  const TAB_OF = { invite: 'today', roll: 'today', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { invite: 'today', roll: 'today', hello: 'today', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1358,6 +1365,7 @@
     D.places = null; return Promise.resolve(window.PocketNow && window.PocketNow.ready).then(loadLearn); // ready never fails: without the invitations Today works as before
   }).then(() => {
     window.addEventListener('hashchange', route);
-    route();
+    const start = /^(#\/?(today)?)?$/.test(location.hash) && window.PocketHello ? Promise.race([window.PocketHello.fresh(), new Promise((r) => setTimeout(r, 800, false))]) : Promise.resolve(false); // a slow database never holds the app back
+    return start.then((first) => { if (first) { history.replaceState(history.state, '', '#/hello'); } route(); }); // only a phone with nothing saved
   }).catch(() => { view.innerHTML = '<h1>Could not load</h1><p>Open the page once while online. The PDF manual is the master copy.</p>'; });
 })();
