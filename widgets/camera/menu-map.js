@@ -118,7 +118,7 @@
   function mount(root, opts) {
     opts = opts || {};
     var tasks = (opts.tasks || []).filter(function (t) { return locate(t.id); });
-    var tour = !!opts.tour, query = '', tourDone = false;
+    var tour = !!opts.tour, query = '', must = false, tourDone = false;
     var seen = tour ? loadSeen().filter(function (id) { return locate(id); }) : [];
     var ti = 0, done = false, misses = 0;
     var hide = opts.hideLeave !== false;
@@ -133,7 +133,7 @@
     root.innerHTML =
       (tasks.length ? '<div class="' + P + 'task" aria-live="polite"></div>' : '') +
       (tour ? '<div class="' + P + 'bar"><div class="' + P + 'readout"><span class="' + P + 'lbl">Explored</span><b class="' + P + 'c-all"></b></div>' +
-        '<div class="' + P + 'readout"><span class="' + P + 'lbl">Must</span><b class="' + P + 'c-must"></b></div></div>' +
+        '<button type="button" class="' + P + 'readout" data-act="must" aria-pressed="false"><span class="' + P + 'lbl">Must</span><b class="' + P + 'c-must"></b><i class="' + P + 'more">Show list</i></button></div>' +
         '<label class="' + P + 'search"><span class="' + P + 'lbl">Search every setting</span><input type="search" autocomplete="off" spellcheck="false" placeholder="for example ISO, flash, screen"></label>' : '') +
       '<div class="' + P + 'cam">' +
         '<div class="' + P + 'tabs" role="tablist" aria-label="Menu tabs">' +
@@ -156,12 +156,12 @@
     function mustTag(r) { return r.pri === 'must' ? '<b class="' + P + 'must">Must</b>' : ''; }
     function results() {
       var q = query.toLowerCase();
-      var hits = ITEMS.filter(function (x) { return (x.path + ' ' + (x.row.why || '') + ' ' + (x.row.set || '')).toLowerCase().indexOf(q) >= 0 && (!hide || x.row.status !== 'leave' || x.row.name.toLowerCase().indexOf(q) >= 0); });
-      crumb.innerHTML = '<span>' + hits.length + ' found for \u201c' + esc(query) + '\u201d</span>';
+      var hits = must ? ITEMS.filter(function (x) { return x.row.pri === 'must'; }) : ITEMS.filter(function (x) { return (x.path + ' ' + (x.row.why || '') + ' ' + (x.row.set || '')).toLowerCase().indexOf(q) >= 0 && (!hide || x.row.status !== 'leave' || x.row.name.toLowerCase().indexOf(q) >= 0); });
+      crumb.innerHTML = '<span>' + (must ? 'The ' + hits.length + ' to check before the trip' : hits.length + ' found for \u201c' + esc(query) + '\u201d') + '</span>';
       list.innerHTML = hits.length ? hits.slice(0, 40).map(function (x) {
         var s = STATUS[x.row.status] || STATUS.leave;
         return '<button type="button" class="' + P + 'row" data-id="' + x.id + '"><span class="' + P + 'dot ' + s[1] + '" aria-hidden="true"></span>' +
-          '<span class="' + P + 'name">' + esc(x.row.name) + mustTag(x.row) + '<small class="' + P + 'path">' + esc(x.path.split(' > ').slice(0, -1).join(' > ')) + '</small></span>' +
+          '<span class="' + P + 'name">' + esc(x.row.name) + (must ? (seen.indexOf(x.id) >= 0 ? '<b class="' + P + 'must ' + P + 'seen">Read</b>' : '') : mustTag(x.row)) + '<small class="' + P + 'path">' + esc(x.path.split(' > ').slice(0, -1).join(' > ')) + '</small></span>' +
           '<span class="' + P + 'val">' + esc(shortSet(x.row)) + '</span></button>';
       }).join('') : '<p class="' + P + 'intro">Nothing found. Try one word, such as ISO, focus or sound.</p>';
     }
@@ -169,7 +169,9 @@
     function folder() { return trail.length ? trail[trail.length - 1] : TABS[tab]; }
 
     function render(anim) {
-      if (query && !item) { root.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', 'false'); }); results(); return; }
+      var mb = root.querySelector('[data-act=must]');
+      if (mb) { mb.setAttribute('aria-pressed', String(must)); mb.lastChild.textContent = must ? 'Show the menu' : 'Show list'; }
+      if ((query || must) && !item) { root.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', 'false'); }); results(); return; }
       root.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.tab === tab)); });
       var names = [TABS[tab].title].concat(trail.map(function (f) { return f.name; })).concat(item ? [item.name] : []);
       var depth = trail.length + (item ? 1 : 0);
@@ -252,7 +254,8 @@
 
     on(root, 'click', function (e) {
       var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
-      if (b.dataset.tab != null) { tab = +b.dataset.tab; trail = []; item = null; query = ''; if (sIn) sIn.value = ''; render(true); return; }
+      if (b.dataset.tab != null) { tab = +b.dataset.tab; trail = []; item = null; query = ''; must = false; if (sIn) sIn.value = ''; render(true); return; }
+      if (b.dataset.act === 'must') { must = !must; query = ''; if (sIn) sIn.value = ''; item = null; trail = []; render(true); return; }
       if (b.dataset.act === 'back') { if (item) item = null; else trail.pop(); render(true); return; }
       if (b.dataset.id) { var L2 = locate(b.dataset.id); if (L2) { tab = L2.tab; trail = L2.trail; item = L2.row; explored(item); render(true); } return; }
       if (b.dataset.act === 'hint') { var t = tasks[ti]; if (t) showTask('Path: ' + pathOf(t.id)); return; }
@@ -272,7 +275,7 @@
       if (!tourDone && seen.length >= 8) { tourDone = true; if (typeof opts.onDone === 'function') opts.onDone({ correct: true }); }
     }
     var sIn = root.querySelector('.' + P + 'search input');
-    if (sIn) on(sIn, 'input', function () { query = sIn.value.trim(); item = null; if (!query) trail = []; render(false); });
+    if (sIn) on(sIn, 'input', function () { query = sIn.value.trim(); must = false; item = null; if (!query) trail = []; render(false); });
 
     render(false);
     count();
@@ -287,5 +290,6 @@
   }
 
   window.PocketWidgets = window.PocketWidgets || {};
-  window.PocketWidgets.menuMap = { mount: mount, total: function () { return ITEMS.length; }, key: KEY };
+  window.PocketWidgets.menuMap = { mount: mount, total: function () { return ITEMS.length; }, key: KEY,
+    list: function () { return ITEMS.map(function (x) { return { id: x.id, name: x.row.name, path: x.path, line: x.row.set || 'Leave as it is', text: [x.row.why, WHEN[x.id]].join(' '), leave: x.row.status === 'leave' }; }); } };
 })();

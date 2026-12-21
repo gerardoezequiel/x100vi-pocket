@@ -128,6 +128,23 @@
       pop(`[data-tick="${b.dataset.tick}"][data-id="${b.dataset.id}"]`);
     }));
   }
+  const GET_READY = ['cam-six', 'cam-before-leaving', 'lf-zone']; // the first day: buttons work, camera ready, focus set
+  function firstDay() {
+    const ls = GET_READY.map((id) => COURSE.byId[id]).filter(Boolean), n = ls.filter((l) => isDone(l.id)).length;
+    if (n === ls.length) return '';
+    return `<section class="card" id="get-ready"><h2>Get ready: ${n} of ${ls.length} done</h2><p class="mute">Before your first walk, with the camera in your hand.</p>
+      <ul class="links">${ls.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}<br><small class="mute">${l.minutes ? `${esc(l.minutes)} min. ` : ''}${esc(lessonIdea(l))}</small></span></a></li>`).join('')}</ul></section>`;
+  }
+  function dueToday() {
+    const due = dueCards();
+    if (!due.length) return '';
+    return `<section class="card" id="due"><h2>${due.length} card${due.length === 1 ? '' : 's'} due today</h2><ul class="plain">${due.slice(0, 3).map((c) => `<li>${esc(c.q)}</li>`).join('')}</ul>
+      <a class="btn full" href="#/learn/cards/due">Answer ${due.length === 1 ? 'it' : 'them'}</a></section>`;
+  }
+  function evening() {
+    const h = new Date().getHours();
+    return D.meta.journal && (h >= 18 || h < 3) ? '<ul class="links" id="evening"><li><a href="#/journal"><span>This evening: keep one photo, write one sentence<br><small class="mute">In your Journal</small></span></a></li></ul>' : '';
+  }
   function renderToday() {
     const city = store.get('city', 'Marrakesh');
     const st = todayState(city);
@@ -136,7 +153,8 @@
     const look = lookBySlot(slotOf(c.life.L));
     view.innerHTML = `
       <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
-      <p class="scores">${scoreLine()}</p>
+      ${points() || streak() ? `<p class="scores">${scoreLine()}</p>` : ''}
+      ${evening()}${firstDay()}
       <div class="seg" role="group" aria-label="Where are you today?">
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
       </div>
@@ -149,6 +167,7 @@
         </a></li></ul>
         <p class="note mt">Press Fn1, pick ${esc(look.slot)}, press MENU/OK.</p>
       </section>` : ''}
+      ${dueToday()}
       ${renderTip(tip)}
       <button type="button" class="full" id="another">Another one</button>
       <a class="btn full mt" href="#/trip">All missions, drills and bingo</a>
@@ -172,7 +191,7 @@
       ${t.life ? strip(t.life, 'Settings for this tip') : ''}
       ${t.watch ? `<p><span class="lbl">Watch:</span> ${esc(t.watch)}</p>` : ''}
       ${t.do ? `<p class="note">${t.do_title ? esc(t.do_title) + '. ' : ''}${esc(t.do)}</p>` : ''}
-      <a class="btn full" href="#/lesson/${esc(t.lesson || t.id)}">Open the lesson</a>
+      <a class="btn full" href="#/lesson/${esc(COURSE.byId[t.lesson] ? t.lesson : t.id)}">Open the lesson</a>
     </section>`;
   }
 
@@ -246,7 +265,7 @@
   }
   function startsTable() {
     const fn = [];
-    const rows = D.starts.rows.map((r) => {
+    const rows = D.starts.rows.map((r, i) => {
       const life = {};
       LETTERS.forEach((L) => {
         const s = splitParen(r[L]);
@@ -255,14 +274,14 @@
         life[L] = s.main;
         if (s.note) { fn.push(`${r.situation}, ${L}: ${s.note}`); life[L] += ` (${fn.length})`; }
       });
-      return `<li><p class="lbl">${esc(r.situation)}</p>${strip(life, r.situation)}</li>`;
+      return `<li data-at="row-${i}"><p class="lbl">${esc(r.situation)}</p>${strip(life, r.situation)}</li>`;
     }).join('');
     return `<ul class="startlist">${rows}</ul><p class="lbl">Notes</p><ol class="note fn">${fn.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
   }
 
   // ------------------------------------------------------------ Looks
   function renderLooks() {
-    view.innerHTML = `${D.meta.camera ? '<a class="back" href="#/camera">Camera</a>' : ''}<h1>The seven looks</h1>
+    view.innerHTML = `${D.meta.camera ? back('#/camera', 'Camera') : ''}<h1>The seven looks</h1>
       <p>${esc(thing('L').control)}: press it, pick a look, press MENU/OK.</p>
       <p class="opinion">${esc(D.looks.opinion.replace('Opinion given to the user: ', 'Opinion: '))}</p>
       <ul class="looklist">${D.looks.looks.map((l) => `<li><a href="#/looks/${l.slot.toLowerCase()}">
@@ -281,7 +300,7 @@
     const i = all.indexOf(l);
     const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
     const c6 = l.slot === 'C6' ? ' Daylight here, so it turns blue: wrong light on purpose. It is made for lamps at night.' : '';
-    view.innerHTML = `<a class="back" href="#/looks">All looks</a>
+    view.innerHTML = `${back('#/looks', 'All looks')}
       <h1>${esc(l.slot)} ${esc(l.name)}</h1>
       <p><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span></p>
       <figure><img class="lookimg" src="${esc(l.img)}" alt="A grey stone church under a cloudy sky, developed in the camera with look ${esc(l.slot)}." width="667" height="1000">
@@ -304,7 +323,8 @@
   }
 
   // ------------------------------------------------------------ Trip (missions, drills, bingo)
-  function renderTrip() {
+  function renderTrip(at) { // at: "ch-3" or "dr-c" opens that one
+    if (/^(ch|dr)-\w+$/.test(at || '')) { const o = store.get('open', {}); o[at] = true; store.set('open', o); store.set('tripTab', at.slice(0, 2)); }
     const tab = store.get('tripTab', 'ch');
     const t = ticks();
     const M = D.missions;
@@ -334,7 +354,7 @@
         ${M.bingo_rules.map((r) => `<p class="note">${esc(r)}</p>`).join('')}
         <p class="note">Points: ${POINTS.bingo} a square, ${POINTS.line} a line.</p>`;
     }
-    view.innerHTML = `<a class="back" href="#/today">Today</a><h1>Trip missions</h1>
+    view.innerHTML = `${back('#/today', 'Today')}<h1>Trip missions</h1>
       <p class="scores">${scoreLine()}</p>
       ${bar('Missions', Object.keys(t.ch).length, M.missions.length)}${bar('Eye drills', Object.keys(t.dr).length, M.eye_drills.length)}${bar('Bingo squares', nB, M.bingo.filter((b) => !b.free).length)}
       <div class="seg" role="group" aria-label="Show">
@@ -363,7 +383,7 @@
     const key = `${kind}-${id}`;
     const open = !!store.get('open', {})[key];
     const plain = title.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    return `<div class="item${on ? ' done' : ''}">
+    return `<div class="item${on ? ' done' : ''}" data-at="${esc(key)}">
       <div class="ihead">
         <button type="button" class="tick" data-kind="${kind}" data-id="${esc(id)}" aria-pressed="${on}" aria-label="Done: ${esc(plain)}"><span class="box"></span></button>
         <button type="button" class="open" data-key="${key}" aria-expanded="${open}" aria-controls="body-${key}">${title}</button>
@@ -379,24 +399,39 @@
   let cardRound = null, findRound = null, quizRound = null;
   const LEARN_TABS = [['hub', 'Course'], ['cards', 'Cards'], ['find', 'Find it'], ['quiz', 'Quiz']];
   function learnShell(tab, inner) {
-    view.innerHTML = `<h1>Learn</h1><div class="seg" role="group" aria-label="Learn">
+    const find = tab === 'hub' || tab === 'lessons';
+    view.innerHTML = `<h1>Learn</h1>${find ? finder() : ''}<div class="seg" role="group" aria-label="Learn">
       ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k === 'hub' ? '#/learn' : '#/learn/' + k}" aria-current="${tab === k ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
+    if (find) bindFinder();
   }
-  const deckCards = (deck) => D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck);
+  const deckCards = (deck) => (deck === 'due' ? dueCards() : D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck));
+  // A card comes back 1, 3, 7, 16 or 35 days after its box; a miss comes back tomorrow. Cards answered before this existed count as due.
+  const WAIT = [1, 1, 3, 7, 16, 35];
+  function setBox(id, b, days) {
+    const bx = store.get('boxes', {}), due = store.get('due', {}), d = new Date();
+    d.setDate(d.getDate() + days); bx[id] = b; due[id] = dayKey(d); store.set('boxes', bx); store.set('due', due);
+  }
+  function dueCards() {
+    const bx = store.get('boxes', {}), due = store.get('due', {}), now = dayKey();
+    return D.drills.flashcards.filter((c) => bx[c.id] && (!due[c.id] || due[c.id] <= now));
+  }
   function newCardRound(deck) {
     const box = store.get('boxes', {});
     const cards = shuffle(deckCards(deck)).sort((a, b) => (box[a.id] || 0) - (box[b.id] || 0)).slice(0, 15);
     cardRound = { deck, queue: cards.map((c) => c.id), shown: false, knew: 0, again: 0 };
   }
   function renderCards() {
-    const deck = store.get('deck', 'all');
+    const isDue = location.hash === '#/learn/cards/due', deck = isDue ? 'due' : store.get('deck', 'all');
     if (!cardRound || cardRound.deck !== deck) newCardRound(deck);
     const box = store.get('boxes', {});
     const all = deckCards(deck);
     const learnt = all.filter((c) => (box[c.id] || 0) >= 3).length;
     let card;
     if (!cardRound.queue.length) {
-      card = `<section class="card flash"><h2>Round done</h2><p>Know it: ${cardRound.knew}. Again: ${cardRound.again}.</p><p class="mute">Learnt in this deck: ${learnt} of ${all.length}.</p>
+      card = isDue
+        ? `<section class="card flash"><h2>${cardRound.knew || cardRound.again ? 'Done for today' : 'Nothing is due today'}</h2><p>${cardRound.knew || cardRound.again ? `Know it: ${cardRound.knew}. Again: ${cardRound.again}. ` : ''}Cards come back on the day you are about to forget them.</p>
+        <a class="btn primary full" href="#/learn/cards">More cards</a></section>`
+        : `<section class="card flash"><h2>Round done</h2><p>Know it: ${cardRound.knew}. Again: ${cardRound.again}.</p><p class="mute">Learnt in this deck: ${learnt} of ${all.length}.</p>
         <button type="button" class="primary full" id="c-next">Next round</button></section>`;
     } else {
       const c = D.drills.flashcards.find((x) => x.id === cardRound.queue[0]);
@@ -407,7 +442,7 @@
         <p class="boxes" role="img" aria-label="Box ${b} of 5">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= b ? 'on' : ''}"></span>`).join('')}</p>
         <p class="mute src">${esc(c.sheet_title)}</p>
       </section>
-      <p class="mute">${cardRound.queue.length} left in this round. Learnt: ${learnt} of ${all.length}.</p>
+      <p class="mute">${cardRound.queue.length} left in this round.${isDue ? '' : ` Learnt: ${learnt} of ${all.length}.`}</p>
       <div class="drillbar">${cardRound.shown
         ? '<button type="button" class="again" id="c-again">Again</button><button type="button" class="know" id="c-know">Know it</button>'
         : '<button type="button" class="primary span2" id="c-show">Show answer</button>'}</div>`;
@@ -416,11 +451,11 @@
       ${deck === '2' ? `<p class="note">${esc(D.drills.code_legend)}</p>` : ''}
       <p class="note">Know it moves a card up a box; Again sends it back to box 1, and it comes back soon. Low boxes come first.</p>
       <p class="note">${esc(D.drills.plan)}</p>`);
-    $$('[data-deck]').forEach((b) => b.addEventListener('click', () => { store.set('deck', b.dataset.deck); newCardRound(b.dataset.deck); renderCards(); }));
+    $$('[data-deck]').forEach((b) => b.addEventListener('click', () => { store.set('deck', b.dataset.deck); newCardRound(b.dataset.deck); if (isDue) location.hash = '#/learn/cards'; else renderCards(); }));
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.addEventListener('click', f); };
     on('c-show', () => { cardRound.shown = true; renderCards(); });
-    on('c-know', () => { const id = cardRound.queue.shift(); const bx = store.get('boxes', {}); bx[id] = Math.min(5, (bx[id] || 0) + 1); store.set('boxes', bx); cardRound.knew++; cardRound.shown = false; if (!cardRound.queue.length) activity(); renderCards(); });
-    on('c-again', () => { const id = cardRound.queue.shift(); const bx = store.get('boxes', {}); bx[id] = 1; store.set('boxes', bx); cardRound.queue.splice(Math.min(3, cardRound.queue.length), 0, id); cardRound.again++; cardRound.shown = false; renderCards(); });
+    on('c-know', () => { const id = cardRound.queue.shift(), b = Math.min(5, (store.get('boxes', {})[id] || 0) + 1); setBox(id, b, WAIT[b]); cardRound.knew++; cardRound.shown = false; if (!cardRound.queue.length) activity(); renderCards(); });
+    on('c-again', () => { const id = cardRound.queue.shift(); setBox(id, 1, 1); cardRound.queue.splice(Math.min(3, cardRound.queue.length), 0, id); cardRound.again++; cardRound.shown = false; renderCards(); });
     on('c-next', () => { newCardRound(deck); renderCards(); });
   }
   function renderFind() {
@@ -555,11 +590,10 @@
     learnShell('hub', `<p class="scores">${scoreLine()}</p>
       <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.</p>
       ${nextCard}
-      <h2>Chapters</h2>
-      ${COURSE.chapters.map((c) => chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
+      ${COURSE.chapters.map((c, i, all) => (i && all[i - 1].lo === c.lo ? '' : `<h2>${esc(levelName(c.lo))}</h2>`) + chapterBlock(c, !!nx && c.lessons.indexOf(nx) >= 0)).join('')}
       <h2>Practise</h2>
       <ul class="links">
-        <li><a href="#/learn/cards"><span>Cards<br><small class="mute">Questions that come back until you know them</small></span></a></li>
+        <li><a href="#/learn/cards"><span>Cards<br><small class="mute">${dueCards().length ? `${dueCards().length} due today` : 'Questions that come back until you know them'}</small></span></a></li>
         <li><a href="#/learn/find"><span>Find it<br><small class="mute">Touch the control on your camera, against the clock</small></span></a></li>
         <li><a href="#/learn/quiz"><span>Quiz<br><small class="mute">Three minutes before you land</small></span></a></li>
       </ul>
@@ -600,7 +634,7 @@
     const l = item.raw;
     const act = l.do || (l.steps.length ? '' : l.try);
     const ask = l.ask ? l.ask.split(' Answers: ') : null;
-    view.innerHTML = `<a class="back" href="#/learn">Learn</a>
+    view.innerHTML = `${back('#/learn', 'Learn')}
       <h1>${esc(l.title)}</h1>
       <p class="meta">${esc(l.chapter)}. ${esc(levelName(l.level))}. Manual page ${esc(l.page)}</p>
       ${l.photos.length ? `<div class="${l.photos.length > 1 ? 'grid3' : ''}">${l.photos.map((p) => `<figure>${photo(p)}${l.photos.length > 1 && l.captions[p] ? `<figcaption>${esc(l.captions[p])}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
@@ -647,13 +681,14 @@
     const meta = [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
     const ph = l.photo && D.photos.photos[l.photo];
     const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
-    view.innerHTML = `<a class="back" href="#/learn">Learn</a>
+    view.innerHTML = `${back('#/learn', 'Learn')}
       <h1>${esc(l.title)}</h1>
       <p class="meta">${esc(meta.join('. '))}</p>
       <p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
       ${(l.body || []).map((b) => `<p>${esc(b)}</p>`).join('')}
       ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
       ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
+      ${l.life ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
       <section class="card action" id="l-do"><h2>${esc(heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
       <p class="pass"><span class="lbl">You should see:</span> ${esc(l.success)}</p>
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
@@ -737,7 +772,7 @@
       ${r.sample && on ? `<img class="ph rcimg" src="${esc(r.sample)}" alt="" loading="lazy" width="400" height="600">` : ''}
       ${r.why && r.why !== when ? `<p>${esc(r.why)}</p>` : ''}
       ${vals ? `<table><tbody>${vals}</tbody></table>` : ''}
-      ${dial ? `<p class="note mt">Exposure dial start: ${esc(dial)}</p>` : ''}
+      ${dial ? `<p class="note mt">Recipe author's start for the exposure dial: ${esc(dial)}. Yours is in Pick.</p>` : ''}
       ${r.author ? `<p class="note">By ${esc(r.author)}</p>` : ''}
       ${/^https:\/\//.test(src) ? `<p class="note">Source: <a href="${esc(src)}" rel="noreferrer noopener" target="_blank">${esc(src.replace(/^https:\/\/(www\.)?/, '').split('/')[0])}</a></p>` : ''}
     </details>`;
@@ -746,7 +781,7 @@
     const R = D.learn && D.learn.recipes;
     if (!R) { location.hash = '#/looks'; return; }
     const sets = recipeSets(R);
-    view.innerHTML = `<a class="back" href="#/looks">Looks</a><h1>Recipes</h1>
+    view.innerHTML = `${back('#/looks', 'Looks')}<h1>Recipes</h1>
       ${R.about ? `<p class="mute">${esc(R.about)}</p>` : R.note ? `<p class="mute">${esc(R.note)}</p>` : ''}
       ${sets.map((s) => `<h2>${esc(s.name)}</h2>
         <p class="${s.on ? 'tag main' : 'tag'}">${s.on ? esc(s.badge || 'On your camera') : 'Not on your camera'}</p>
@@ -756,7 +791,7 @@
 
   // ------------------------------------------------------------ More: map, fix, pocket, travel, about
   function renderMore() {
-    view.innerHTML = `<h1>More</h1><ul class="links">
+    view.innerHTML = `<h1>More</h1>${finder()}<ul class="links">
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
@@ -768,6 +803,7 @@
       <div class="seg" role="group" aria-label="Display">${[['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
       <p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>
       <p class="note">The PDF manual is the master copy. This app is a pocket companion.</p>`;
+    bindFinder();
     $$('[data-ground]').forEach((b) => b.addEventListener('click', () => {
       const go = () => { if (window.PocketTheme) window.PocketTheme.set(b.dataset.ground); renderMore(); };
       const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -778,14 +814,14 @@
   function groundPref() { return window.PocketTheme ? window.PocketTheme.get() : 'night'; }
   function shutterLine() { const l = D.settings.also_stored.find((x) => /SHUTTER TYPE/.test(x)) || ''; const m = l.match(/(SHOOTING SETTING): (SHUTTER TYPE [A-Z +]+?);/); return m ? `${m[1]} > SHUTTER TYPE. Stored in every look: ${m[2].replace('SHUTTER TYPE ', '')}` : 'SHOOTING SETTING > SHUTTER TYPE'; }
   function renderFix() {
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Fix it</h1>
+    view.innerHTML = `${back('#/more', 'More')}<h1>Fix it</h1>
       <section class="card"><p class="key">${esc(D.fixes.key)}</p></section>
-      ${D.fixes.rows.map((t) => `<section class="card fix"><h3>${esc(t.see)}</h3><p>${esc(t.do)}</p>${/SHUTTER TYPE/.test(t.do) ? `<p class="note">Menu: ${esc(shutterLine())}.</p>` : ''}</section>`).join('')}
+      ${D.fixes.rows.map((t, i) => `<section class="card fix" data-at="fix-${i}"><h3>${esc(t.see)}</h3><p>${esc(t.do)}</p>${/SHUTTER TYPE/.test(t.do) ? `<p class="note">Menu: ${esc(shutterLine())}.</p>` : ''}</section>`).join('')}
       <h2>Buttons do not do what they should?</h2><p>${esc(D.settings.button_test)}</p>`;
   }
   function renderPocket() {
     const s = D.settings, ft = s.focus.table, strip_txt = (x) => x.replace(/\s*\([^)]*\.txt\)/g, '');
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Pocket card</h1>
+    view.innerHTML = `${back('#/more', 'More')}<h1>Pocket card</h1>
       <h2>Starting points</h2>${startsTable()}
       ${D.starts.pocket_notes.map((n) => `<p>${esc(n)}</p>`).join('')}
       <h2>The five controls</h2><ul class="alist">${s.alife.rows.map((r) => `<li>${badge(r.letter)}<div><b>${esc(r.thing)}</b><br>${esc(r.control)}<br><span class="note">${esc(r.values)}</span></div></li>`).join('')}</ul>
@@ -799,13 +835,13 @@
   function renderTravel() {
     const tr = D.settings.travel;
     const fw = tr.camera[2] || '';
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Flight and battery</h1>
+    view.innerHTML = `${back('#/more', 'More')}<h1>Flight and battery</h1>
       <ul class="plain">${tr.care.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>Firmware</h2><ul class="plain">${fw ? `<li><b>${esc(cap(fw))}</b></li>` : ''}<li>${esc(tr.camera[1] || '')}</li></ul>`;
   }
   function renderAbout() {
     const ph = Object.values(D.photos.photos).filter((p) => !p.sample);
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>About</h1>
+    view.innerHTML = `${back('#/more', 'More')}<h1>About</h1>
       <section class="card"><p class="key">The PDFs are the master.</p><p>This app is a pocket companion to the X100VI street manual. If the app and the PDF differ, follow the PDF.</p></section>
       <h2>Offline on iPhone</h2>
       <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. Today shows "Ready offline" when every file is saved.</li></ol>
@@ -830,7 +866,7 @@
     return mapLoading;
   }
   function renderMap(arg) {
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Map</h1><p class="mute">Missions, spots and your own photos. Works offline once saved.</p><div id="map-host" class="maphost"><p class="mute">Loading the map…</p></div>`;
+    view.innerHTML = `${back('#/more', 'More')}<h1>Map</h1><p class="mute">Missions, spots and your own photos. Works offline once saved.</p><div id="map-host" class="maphost"><p class="mute">Loading the map…</p></div>`;
     const host = $('#map-host');
     loadMap().then(() => {
       if (!document.body.contains(host)) return;
@@ -839,7 +875,7 @@
       const opts = {
         missions: D.missions.missions,
         isDone: (m) => !!t.ch[m.n],
-        onMission: (m) => { const o = store.get('open', {}); o['ch-' + m.n] = true; store.set('open', o); store.set('tripTab', 'ch'); location.hash = '#/trip'; },
+        onMission: (m) => { location.hash = '#/trip/ch-' + m.n; },
       };
       if (arg && /^\d+$/.test(arg)) opts.focus = { mission: Number(arg) };
       window.PocketMap.mount(host, opts);
@@ -862,27 +898,28 @@
   // the Camera tab: the Camera tour first (controls, screen, settings), then looks and recipes, then the top-plate model
   const CAM_NOTE = { explore: 'The top plate: tap a control to see your setting', drill: 'Find the control, rounds of eight', simulator: 'Change A LIFE and watch the photo change' };
   const TOUR = ['controls', 'screen', 'settings'];
-  function renderCameraHome(layer) { // #/camera, and #/tour/<layer> for a direct link
-    view.innerHTML = `<h1>Your camera</h1>
+  function renderCameraHome(layer, open) { // #/camera, and #/tour/<layer>/<item> for a direct link
+    view.innerHTML = `<h1>Your camera</h1>${finder()}
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
       <h2>Looks and recipes</h2>
       <ul class="links"><li><a href="#/looks"><span>The seven looks<br><small class="mute">C1 to C7, and what each one is for</small></span></a></li>
         ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes<br><small class="mute">The settings stored in each slot</small></span></a></li>' : ''}</ul>
       <h2>Practise on the model</h2>
       <ul class="links">${CAM_MODES.map(([k, l]) => `<li><a href="#/camera/${k}"><span>${l}<br><small class="mute">${CAM_NOTE[k]}</small></span></a></li>`).join('')}</ul>`;
+    bindFinder();
     const th = $('#tour-host');
     Promise.all([loadOnce('css', 'widgets/camera/camera-tour.css').catch(() => null), loadOnce('js', 'widgets/camera/camera-tour.js')]).then(() => {
       if (!th.isConnected) return;
       const w = window.PocketWidgets && window.PocketWidgets.cameraTour;
       if (!w || !w.mount) throw new Error('tour');
       th.innerHTML = '';
-      widget = w.mount(th, { layer: TOUR.indexOf(layer) >= 0 ? layer : 'controls', onDone: () => activity() }) || null;
+      widget = w.mount(th, { layer: TOUR.indexOf(layer) >= 0 ? layer : 'controls', open: open || null, onDone: () => activity() }) || null;
     }).catch(() => { if (th.isConnected) th.innerHTML = '<p class="mute">The tour could not start. The model below works without it.</p>'; });
   }
   function renderCamera(mode) {
     if (!mode) { renderCameraHome(); return; }
     if (!CAM_MODES.some(([k]) => k === mode)) mode = 'explore';
-    view.innerHTML = `<a class="back" href="#/camera">Camera</a><h1>Practise on the model</h1>
+    view.innerHTML = `${back('#/camera', 'Camera')}<h1>Practise on the model</h1>
       <div class="seg" role="group" aria-label="Camera mode">${CAM_MODES.map(([k, l]) => `<a class="btn" href="#/camera/${k}" aria-current="${k === mode ? 'true' : 'false'}">${l}</a>`).join('')}</div>
       <div id="cam-host" class="camhost"><p class="mute">Loading the camera…</p></div>`;
     const host = $('#cam-host');
@@ -923,14 +960,14 @@
     const w = store.get('walk', null);
     const safety = `<ul class="plain note">${V.safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
     if (!w) {
-      view.innerHTML = `<a class="back" href="#/more">More</a><h1>Derive</h1><p>${esc(V.about)}</p>${safety}
+      view.innerHTML = `${back('#/today', 'Today')}<h1>Derive</h1><p>${esc(V.about)}</p>${safety}
         <div class="row">${V.lengths.map(([k, l, n]) => `<button type="button" class="primary" data-walk="${n}">${esc(l)}, ${n} stops</button>`).join('')}</div>
         <p class="note mt">A finished walk is worth ${V.points} points. Settings: use Pick for the light you are in.</p>`;
       $$('[data-walk]').forEach((b) => b.addEventListener('click', () => { newWalk(Number(b.dataset.walk)); renderDerive(); }));
       return;
     }
     if (w.at >= w.stops.length) {
-      view.innerHTML = `<a class="back" href="#/more">More</a><h1>Walk done</h1><section class="card"><p class="key">${esc(V.end)}</p><p>${V.points} points added.</p></section>
+      view.innerHTML = `${back('#/today', 'Today')}<h1>Walk done</h1><section class="card"><p class="key">${esc(V.end)}</p><p>${V.points} points added.</p></section>
         <button type="button" class="primary full" id="w-new">New walk</button>`;
       $('#w-new').addEventListener('click', () => { store.set('walk', null); renderDerive(); });
       return;
@@ -938,7 +975,7 @@
     const s = w.stops[w.at];
     const sq = D.missions.bingo[s.sq];
     const ticked = !!ticks().bingo[s.sq];
-    view.innerHTML = `<a class="back" href="#/more">More</a><h1>Derive</h1>
+    view.innerHTML = `${back('#/today', 'Today')}<h1>Derive</h1>
       <p class="mute">Stop ${w.at + 1} of ${w.stops.length}</p>
       <section class="card flash"><p class="eyebrow">Move</p><p class="q">${esc(s.move)}</p>
         <p class="eyebrow">Look for</p><p class="key">${esc(sq.text)} <span class="mute">(bingo ${sq.n})</span></p>
@@ -959,6 +996,109 @@
       store.set('walk', w); renderDerive();
     });
     $('#w-end').addEventListener('click', () => { store.set('walk', null); renderDerive(); });
+  }
+
+  // ------------------------------------------------------------ one search for everything (Learn, Camera, More)
+  // Everyday words on the left; the words the manual uses on the right (an underscore joins a phrase).
+  const SAY = {
+    blurry: 'blurred sharp shutter', blur: 'blurred sharp', unsharp: 'sharp blurred', shaky: 'blurred shutter', dark: 'night souk dim', night: 'dark', bright: 'exposure sun', overexposed: 'bright exposure', underexposed: 'dark exposure', grainy: 'grain iso', noisy: 'grain iso', noise: 'grain iso sound',
+    silent: 'silence quiet sound electronic', quiet: 'silence sound electronic', discreet: 'quiet electronic', loud: 'sound', beep: 'sound', portrait: 'person people face', portraits: 'person people face', person: 'people face', people: 'person', faces: 'face', kids: 'child ask', children: 'child ask', kid: 'child ask', police: 'not_to_photograph', soldiers: 'not_to_photograph', mosque: 'not_to_photograph', permission: 'ask', consent: 'ask',
+    sunny: 'sun', sunset: 'sun light', sunrise: 'sun light', beach: 'coast', sea: 'coast', mountain: 'snow toubkal', mountains: 'snow toubkal', market: 'souk', medina: 'souk street', square: 'jemaa', sand: 'care weather', dust: 'care weather', rain: 'care weather', wet: 'care weather',
+    battery: 'charge', charge: 'battery', charging: 'battery usb', power: 'battery off', plane: 'flight airplane', airport: 'flight', wifi: 'bluetooth connection', phone: 'bluetooth connection', gps: 'bluetooth location', zoom: 'tele-conv crop', crop: 'tele-conv image size', selfie: 'self-timer', timer: 'self-timer',
+    colour: 'color film look', colours: 'color film look', color: 'colour film look', filter: 'look film nd', film: 'look simulation', simulation: 'film look', bw: 'black_and_white acros', monochrome: 'black_and_white acros', moving: 'people blurred af-c', movement: 'moving people shutter', action: 'fast', fast: 'auto3 moving', stripes: 'flicker', yellow: 'white balance', orange: 'white balance', green: 'white balance',
+    locked: 'lock', stuck: 'lock', frozen: 'lock', save: 'raw backup', storage: 'card', memory: 'card', reset: 'custom look', depth: 'zone aperture', bokeh: 'f/2 aperture', background: 'aperture f/2', manual: 'focus aperture', distance: 'zone focus', flashlight: 'flash', video: 'movie',
+  };
+  const SKIP = /^(a|an|the|my|is|are|it|its|to|too|of|in|on|at|how|do|does|i|what|when|why|and|or|for|with|photo|photos|picture|pictures|camera)$/;
+  const plainText = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const SCREENS = [
+    ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
+    ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'The settings stored in each slot', '#/recipes', 'film simulation'], ['Trip missions', 'Twelve missions, drills and bingo', '#/trip', 'ideas challenge'],
+    ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+  ];
+  let index = null, indexFull = false;
+  function buildIndex() {
+    const out = [], W = window.PocketWidgets || {};
+    const add = (kind, title, line, href, text, w) => out.push({ kind, title, line, href, w: w || 0, a: plainText(title), b: plainText(line), c: plainText(text) });
+    D.fixes.rows.forEach((f, i) => add('Fix it', f.see, f.do, `#/fix/fix-${i}`, 'problem wrong', 5));
+    D.starts.rows.forEach((s, i) => add('Starting point', s.situation, LETTERS.map((L) => s[L]).join(', '), `#/pick/row-${i}`, 'settings', 4));
+    COURSE.order.forEach((l) => add('Lesson', l.title, lessonIdea(l), `#/lesson/${l.id}`, [l.chapterTitle, (l.raw.body || []).join(' '), l.raw.success, l.raw.mistake].join(' '), 3));
+    D.looks.looks.forEach((l) => add('Look', `${l.slot} ${l.name}`, l.best_for, `#/looks/${l.slot.toLowerCase()}`, l.values.map((v) => v.join(' ')).join(' '), 3));
+    D.missions.missions.forEach((m) => add('Mission', `${m.n} ${m.title}`, cap(m.goal), `#/trip/ch-${m.n}`, [m.city, m.place_name, m.rules].join(' '), 1));
+    D.missions.eye_drills.forEach((d) => add('Drill', d.title, d.text, `#/trip/dr-${d.id}`, '', 0));
+    SCREENS.forEach((s) => { if (s[2] !== '#/map' || D.meta.map) add('Screen', s[0], s[1], s[2], s[3], 2); });
+    if (D.learn && D.learn.recipes) recipeSets(D.learn.recipes).forEach((s) => s.items.forEach((x) => { if (!s.on) add('Recipe', x.name || x.title, x.when || x.role || x.why || '', '#/recipes', s.name, 0); }));
+    [['cameraBody', 'controls', 'Control', 3], ['cameraScreen', 'screen', 'On the screen', 1], ['menuMap', 'settings', 'Setting', 1]].forEach(([w, layer, kind, k]) => {
+      if (W[w] && W[w].list) W[w].list().forEach((x) => add(kind, x.name, x.line, `#/tour/${layer}/${x.id}`, `${x.path || ''} ${x.text || ''}`, x.leave ? k - 3 : k));
+    });
+    index = out; indexFull = !!(W.cameraBody && W.cameraScreen && W.menuMap);
+  }
+  // Points for one word in one entry: whole word before start of a word, title before line before text.
+  function wordScore(x, w) {
+    const hit = (s, whole, part) => { const i = (' ' + s.replace(/[^a-z0-9/+.-]+/g, ' ') + ' ').indexOf(' ' + w); return i < 0 ? 0 : (' ' + s.replace(/[^a-z0-9/+.-]+/g, ' ') + ' ').charAt(i + 1 + w.length) === ' ' ? whole : part; };
+    return Math.max(hit(x.a, 14, 10), hit(x.b, 7, 5), hit(x.c, 3, 2));
+  }
+  function search(q) {
+    if (!index) buildIndex();
+    const all = plainText(q).split(/[^a-z0-9/+.-]+/).filter(Boolean), some = all.filter((w) => !SKIP.test(w)), words = some.length ? some : all;
+    if (!words.length) return [];
+    const ways = words.map((w) => {
+      const stem = w.length > 4 ? w.replace(/(ing|ies|ed|es|s|y)$/, '') : w;
+      return [[w, 1]].concat(stem !== w ? [[stem, 0.8]] : [], (SAY[w] || '').split(' ').filter(Boolean).map((s, i) => [s.replace(/_/g, ' '), i ? 0.5 : 0.7]));
+    });
+    const phrase = all.length > 1 ? all.join(' ') : ''; // "black and white" as it stands beats the three words apart
+    const scored = index.map((x) => { const each = ways.map((v) => Math.max(...v.map(([w, k]) => wordScore(x, w) * k))); return { x, n: each.filter(Boolean).length, s: each.reduce((a, b) => a + b, 0) + x.w + (phrase ? wordScore(x, phrase) * 2 : 0) }; }).filter((r) => r.n);
+    const most = Math.max(0, ...scored.map((r) => r.n));
+    return scored.filter((r) => r.n === most).sort((a, b) => b.s - a.s).map((r) => r.x);
+  }
+  const finder = () => `<div class="finder" role="search"><label class="sr" for="find-in">Search the whole app</label><input id="find-in" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search: blurry, souk, ISO" value="${esc((trail[here] || {}).q)}"><p class="mute" id="find-n" role="status"></p><ul class="links" id="find-out"></ul></div>`;
+  function bindFinder() {
+    const inp = $('#find-in'), out = $('#find-out'), n = $('#find-n');
+    const paint = () => {
+      const q = inp.value.trim(); if (trail[here]) trail[here].q = q;
+      view.classList.toggle('searching', !!q);
+      const hits = q ? search(q) : [];
+      n.textContent = !q ? '' : hits.length > 20 ? `The best 20 of ${hits.length}` : `${hits.length} found${hits.length ? '' : '. Try one word, such as sharp, night or battery.'}`;
+      out.innerHTML = hits.slice(0, 20).map((x) => `<li><a href="${esc(x.href)}"><span>${esc(x.title)}<br><small class="mute">${esc(x.kind)}. ${esc(x.line.length > 90 ? x.line.slice(0, 88).replace(/\s+\S*$/, '') + '…' : x.line)}</small></span></a></li>`).join('');
+    };
+    const full = () => { // the camera's controls, screen marks and settings live in the tour's own files
+      if (indexFull) return;
+      Promise.all(['camera-body', 'camera-screen', 'menu-map'].map((f) => (D.meta.tour && !(window.PocketWidgets || {})[{ 'camera-body': 'cameraBody', 'camera-screen': 'cameraScreen', 'menu-map': 'menuMap' }[f]] ? loadOnce('js', `widgets/camera/${f}.js`).catch(() => null) : null)))
+        .then(() => { buildIndex(); if (inp.isConnected && inp.value.trim()) paint(); });
+    };
+    inp.addEventListener('focus', full, { once: true });
+    inp.addEventListener('input', paint);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
+    if (inp.value) { paint(); full(); }
+  }
+
+  // ------------------------------------------------------------ where the reader came from
+  // One record per history entry of this visit: address, name, scroll position, open sections, search words.
+  // Going back returns to that place; a back link is named after the screen it leads to.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const trail = []; let here = -1, returning = null, stamp = 0;
+  const kindOf = (hash) => { const x = hash.replace(/^#\/?/, '').split('/'); return x[0] + (x[1] ? '/' : ''); };
+  function keepPlace() { const t = trail[here]; if (t) { t.y = window.scrollY; t.open = $$('details', view).map((d) => d.open); } }
+  function enterPlace() {
+    const k = history.state && history.state.k, at = k ? trail.findIndex((t) => t.k === k) : -1;
+    if (at >= 0) { here = at; returning = trail[at]; return; }
+    returning = null;
+    trail.length = k ? 0 : here + 1; // a known mark that is not in the list comes from before a reload
+    trail.push({ k: k || `${Date.now().toString(36)}-${stamp++}`, hash: location.hash || '#/today', name: '', y: 0, open: null, q: '' });
+    here = trail.length - 1;
+    if (!k) history.replaceState({ k: trail[here].k }, '');
+  }
+  function back(href, name) { // skips screens of the same kind: from the fifth lesson, back leads to the course
+    const now = kindOf(location.hash);
+    for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now) return `<a class="back" href="${esc(trail[i].hash)}" data-go="${i - here}">${esc(trail[i].name || name)}</a>`;
+    return `<a class="back" href="${href}">${name}</a>`;
+  }
+  view.addEventListener('click', (e) => { const a = e.target.closest('a.back[data-go]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); history.go(Number(a.dataset.go)); } });
+  function scrollBack(y) { // a map or a tour may still be loading: try until the screen is long enough, or the reader moves
+    const end = Date.now() + 1500, at = here; let moved = false;
+    const stop = () => { moved = true; };
+    ['touchstart', 'wheel', 'keydown'].forEach((n) => window.addEventListener(n, stop, { once: true, passive: true }));
+    const go = () => { if (moved || at !== here) return; window.scrollTo(0, y); if (Math.abs(window.scrollY - y) > 2 && Date.now() < end) requestAnimationFrame(go); };
+    go();
   }
 
   // ------------------------------------------------------------ offline status, router
@@ -992,24 +1132,33 @@
     if (location.hash !== '#/learn/quiz') quizRound = null;
     const parts = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
     let name = parts[0];
+    view.classList.remove('searching');
     if (name === 'lesson') { renderLesson(parts[1]); }
     else if (name === 'recipes' && !(D.learn && D.learn.recipes)) { location.hash = '#/looks'; return; }
     else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
-    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1]); }
+    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1], parts[2]); }
     const tab = TAB_OF[name] || name;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const h = $('h1', view);
     document.title = (h ? h.textContent + ' | ' : '') + 'X100VI Pocket';
-    window.scrollTo(0, 0);
-    if (routed && moved && h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } // a screen reader announces the new screen
+    if (trail[here]) trail[here].name = (!parts[1] && SHORT[name]) || (h ? h.textContent : '');
+    const was = returning; returning = null;
+    const spot = !was && parts[1] ? view.querySelector(`[data-at="${CSS.escape(parts[1])}"]`) : null;
+    if (was) { const ds = $$('details', view); if (was.open && was.open.length === ds.length) ds.forEach((d, i) => { d.open = was.open[i]; }); scrollBack(was.y); }
+    else if (spot) spot.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
+    const to = spot || h;
+    if (moved && to) { to.tabIndex = -1; to.focus({ preventScroll: true }); } // a screen reader announces the new screen
     moved = true;
   }
   let moved = false;
+  const SHORT = { today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let routed = false;
   function route() {
     const first = !routed; routed = true;
+    keepPlace(); enterPlace();
     if (first || calm.matches) { doRoute(); return; }
     if (document.startViewTransition) { try { const vt = document.startViewTransition(doRoute); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((x) => x.catch(() => {})); return; } catch (e) { /* fall through */ } }
     doRoute();

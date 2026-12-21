@@ -344,7 +344,7 @@
     function sayHTML(k) {
       var L = LOOKS[S.look], iso = ISO[S.iso];
       if (k === 'aperture') return '<p class="pc-say-main">' + badge(CTL.aperture) + esc(zoneSay(AP[S.ap])) + '</p><p class="pc-say-sub">On the screen: the white line is the focus distance, the blue bar is the sharp zone. Figures stand at 1, 2, 3, 5 and 10 m.</p>';
-      if (k === 'fn1') return '<p class="pc-say-main">' + badge(CTL.fn1) + '<b>' + L.slot + ' ' + esc(L.name) + '</b> (' + esc(L.film) + '). ' + esc(L.best) + '.</p><p class="pc-say-sub">Exposure dial start: ' + esc(L.dial) + '. The scene is one RAW developed in each look on your camera.</p>';
+      if (k === 'fn1') return '<p class="pc-say-main">' + badge(CTL.fn1) + '<b>' + L.slot + ' ' + esc(L.name) + '</b> (' + esc(L.film) + '). ' + esc(L.best) + '.</p><p class="pc-say-sub">Recipe author\u2019s start for the exposure dial: ' + esc(L.dial) + '. Yours is in Pick. The scene is one RAW developed in each look on your camera.</p>';
       if (k === 'rear-dial') {
         // walker movement during the slowest shutter of each mode (FACTS 11), bars to scale
         var rows = [1, 0, 2].map(function (i) {

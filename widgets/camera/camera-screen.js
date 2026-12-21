@@ -4,6 +4,7 @@
  *
  *   PocketWidgets.cameraScreen.mount(el, {
  *     screen: 'shoot' | 'play',       first screen (default 'shoot')
+ *     item: 's-A',                    item selected at start
  *     onProgress: fn(seen, total),    called when the explored count changes (kept on the phone)
  *     onDone: fn                      called once with { correct: true } after 8 items explored
  *   }) -> { destroy() }
@@ -210,6 +211,7 @@
       if (scr === 'shoot' && e.target.closest('.' + P + 'stage')) { var k = nearest(e.clientX, e.clientY); if (k) select(k); }
     });
 
+    if (opts.item && BY[opts.item]) { sel = opts.item; if (!SHOOT.concat(SOMETIMES).some(function (x) { return x.k === sel; })) scr = 'play'; }
     draw(); renderCard(false); count();
     return {
       destroy: function () {
@@ -220,5 +222,6 @@
   }
 
   window.PocketWidgets = window.PocketWidgets || {};
-  window.PocketWidgets.cameraScreen = { mount: mount, total: function () { return ALL.length; }, key: KEY };
+  window.PocketWidgets.cameraScreen = { mount: mount, total: function () { return ALL.length; }, key: KEY,
+    list: function () { return ALL.map(function (x) { return { id: x.k, name: x.name, line: x.one, text: x.more || '' }; }); } };
 })();

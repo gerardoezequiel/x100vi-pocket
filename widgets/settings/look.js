@@ -277,7 +277,7 @@
           });
           var hint = ROWS[ri][2](L);
           out.textContent = L.id + ' ' + L.name + ': ' + L.best + '.';
-          note.textContent = hint + ' Exposure dial start: ' + L.dial + '.';
+          note.textContent = hint + ' Recipe author\u2019s start for the exposure dial: ' + L.dial + '. Yours is in Pick.';
           sh.say(out.textContent);
           if (Object.keys(views).length >= 3) T.done('looks');
           if (seenWipe) T.done('wipe');

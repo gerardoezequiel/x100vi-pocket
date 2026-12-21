@@ -382,3 +382,13 @@ details.chap .links a { background: var(--s2); }
 /* lesson action bar: only one of Skip and Done shows; the heading takes focus on a new screen without a ring */
 .actionbar > [hidden] { display: none; }
 h1:focus { outline: none; }
+
+/* search on Learn, Camera and More: while there are words in it, only the results show */
+.finder { margin: 0 0 24px; }
+.finder input { width: 100%; min-height: 52px; padding: 0 16px; font: inherit; font-size: 17px; color: var(--ink); background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-2, 8px); appearance: none; -webkit-appearance: none; }
+.finder input::placeholder { color: var(--mute); opacity: 1; }
+.finder p { margin: 12px 0 8px; }
+.finder p:empty, .finder ul:empty { display: none; }
+.searching > *:not(h1):not(.finder) { display: none; }
+[data-at] { scroll-margin-top: calc(16px + env(safe-area-inset-top)); }
+[data-at]:focus { outline: none; }

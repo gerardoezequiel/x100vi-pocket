@@ -5,6 +5,7 @@
  *
  *   PocketWidgets.cameraTour.mount(el, {
  *     layer: 'controls' | 'screen' | 'settings',   first layer (default 'controls')
+ *     open: 'q'                                    the item shown at start in that layer (ids from the layer's list())
  *     onDone: fn                                   called once with { correct: true } when the first layer
  *                                                  reaches its explored goal (8 items) or a find-it round ends
  *   }) -> { destroy() }
@@ -17,11 +18,11 @@
   var BASE = new URL('.', here || location.href).href;
   var P = 'w-cameraTour-';
   var LAYERS = [
-    { id: 'controls', name: 'Controls', widget: 'cameraBody', file: 'camera-body', opts: { tour: true },
+    { id: 'controls', name: 'Controls', widget: 'cameraBody', file: 'camera-body', opts: { tour: true }, open: 'control',
       intro: 'Every button, dial and door. Tap one: what it does, your setting, and what else it can do.' },
-    { id: 'screen', name: 'Screen', widget: 'cameraScreen', file: 'camera-screen', opts: {},
+    { id: 'screen', name: 'Screen', widget: 'cameraScreen', file: 'camera-screen', opts: {}, open: 'item',
       intro: 'Everything the screen shows, while you shoot and when you look back.' },
-    { id: 'settings', name: 'Settings', widget: 'menuMap', file: 'menu-map', opts: { tour: true, tab: 'iq' },
+    { id: 'settings', name: 'Settings', widget: 'menuMap', file: 'menu-map', opts: { tour: true, tab: 'iq' }, open: 'open',
       intro: 'Every photo setting, tab by tab: yours, why, and when to change it.' }
   ];
   var loaded = {};
@@ -76,6 +77,7 @@
         if (dead || cur !== layer) return;
         host.innerHTML = '';
         var o = {}; for (var k in layer.opts) o[k] = layer.opts[k];
+        if (opts.open) { o[layer.open] = opts.open; opts.open = null; }
         o.onProgress = function () { counts(); };
         o.onDone = function () { if (!done) { done = true; if (typeof opts.onDone === 'function') opts.onDone({ correct: true }); } };
         inner = window.PocketWidgets[layer.widget].mount(host, o);
