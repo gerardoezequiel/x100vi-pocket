@@ -92,7 +92,7 @@
     const all = store.get('today', {});
     let st = all[city];
     const chs = cityMissions(city), tips = cityTips(city);
-    if (!st || st.day !== dayKey() || st.ch >= chs.length || st.tip >= tips.length) {
+    if (!st || st.day !== dayKey() || (chs.length && st.ch >= chs.length) || (tips.length && st.tip >= tips.length)) { // a place may have no missions yet
       const t = ticks().ch;
       let ch = chs.findIndex((c) => !t[c.n]);
       if (ch < 0) ch = Math.floor(Math.random() * chs.length);
@@ -105,7 +105,7 @@
     const all = store.get('today', {});
     const st = todayState(city);
     const n = cityMissions(city).length, m = cityTips(city).length;
-    st.ch = (st.ch + 1) % n;
+    st.ch = n ? (st.ch + 1) % n : 0;
     st.tip = m > 1 ? (st.tip + 1 + Math.floor(Math.random() * (m - 1))) % m : 0;
     all[city] = st; store.set('today', all);
   }
@@ -157,12 +157,13 @@
     const h = new Date().getHours();
     return D.meta.journal && (h >= 18 || h < 3) ? '<ul class="links" id="evening"><li><a href="#/journal"><span>This evening: keep one photo, write one sentence<br><small class="mute">In your Journal</small></span></a></li></ul>' : '';
   }
+  const noMission = (city) => `<h2 id="m-title">${esc(city)}: no missions here yet</h2><p>Go on a derive instead: a random walk, one instruction at a time. It works in any city.</p><a class="btn primary full" href="#/derive">Start a derive</a>`;
   function renderToday() {
     const city = store.get('city', 'Marrakesh');
     const st = todayState(city);
     const c = cityMissions(city)[st.ch];
     const tip = cityTips(city)[st.tip];
-    const look = lookBySlot(slotOf(c.life.L));
+    const look = c ? lookBySlot(slotOf(c.life.L)) : null, pic = (D.photos.city_photo || {})[city];
     view.innerHTML = `
       <div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
       ${points() || streak() ? `<p class="scores">${scoreLine()}</p>` : ''}
@@ -171,8 +172,8 @@
         ${CITIES.map((x) => `<button type="button" data-city="${x}" aria-pressed="${x === city}">${x}</button>`).join('')}
       </div>
       <p id="light">${lightLine()}</p>
-      <figure>${photo(D.photos.city_photo[city], 'wide')}</figure>
-      <section class="card" aria-labelledby="m-title">${missionCard(c, 'm-title')}</section>
+      ${pic ? `<figure>${photo(pic, 'wide')}</figure>` : ''}
+      <section class="card" aria-labelledby="m-title">${c ? missionCard(c, 'm-title') : noMission(city)}</section>
       ${evening()}
       ${look ? `<section class="card">
         <h2>The look to use</h2>
@@ -790,6 +791,7 @@
     $$('.opts button', host).forEach((b) => b.addEventListener('click', () => {
       const i = Number(b.dataset.i), right = i === d.answer;
       b.classList.add(right ? 'right' : 'wrong');
+      if (!right) { b.classList.add('nudge'); b.addEventListener('animationend', () => b.classList.remove('nudge'), { once: true }); }
       b.setAttribute('aria-disabled', 'true');
       fb.innerHTML = `<p class="${right ? 'fbok' : 'fbno'}"><b>${right ? 'Right.' : 'Not this one. Try another.'}</b>${d.why ? ` ${esc(d.why)}` : ''}</p>`;
       if (right) { $$('.opts button', host).forEach((x) => { x.disabled = true; }); markDone(); }
@@ -1222,6 +1224,15 @@
     recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
   const TAB_OF = { story: 'learn', journey: 'learn', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
+    const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
+    if (!tabs) return;
+    if (!cur || !cur.offsetWidth) { tabs.style.removeProperty('--tick-x'); return; }
+    tabs.style.setProperty('--tick-x', (cur.offsetLeft + cur.offsetWidth / 2) + 'px');
+    if (!tabs.dataset.ticked) requestAnimationFrame(() => { tabs.dataset.ticked = '1'; });
+  }
+  window.addEventListener('resize', tabTick);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tabTick, () => {});
   function doRoute() {
     unmountDo();
     if (story) { try { story.destroy(); } catch (e) { /* gone */ } story = null; }
@@ -1240,6 +1251,7 @@
     else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1], parts[2]); }
     const tab = TAB_OF[name] || name;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    tabTick();
     const h = $('h1', view);
     document.title = (h ? h.textContent + ' | ' : '') + 'X100VI Pocket';
     if (trail[here]) trail[here].name = (!parts[1] && SHORT[name]) || (h ? h.textContent : '');

@@ -11,7 +11,7 @@
 :root {
   --bg: #100F0E; --s1: #1A1917; --s2: #24221F; --s3: #2F2C28;
   --line: #4A453F; --edge: #746D62; --hair: rgba(243, 239, 230, 0.13);
-  --ink: #F3EFE6; --mute: #B5AEA2; --faint: #8F887C;
+  --ink: #F3EFE6; --mute: #B5AEA2; --faint: #A39C90;
   --ok: #7FC79A; --okbg: #1C2A21; --ok-ink: #DDF2E3; --ok-deep: #0F2418; --ok-line: #3E7D57;
   --bad-bg: #36211E; --bad-ink: #F4C7BF; --warn: #F2A99C;
   --gold: #F0D78C; --focus: #E9C46A; --tabbar: #0A0908; --on-badge: #FFFDFA;
@@ -30,7 +30,7 @@
 html[data-theme="day"] {
   --bg: #F4F1EA; --s1: #EAE6DD; --s2: #DFDACF; --s3: #D3CDC1;
   --line: #A39C8F; --edge: #8E877B; --hair: rgba(18, 17, 16, 0.16);
-  --ink: #121110; --mute: #4C473F; --faint: #6B655B;
+  --ink: #121110; --mute: #4C473F; --faint: #5A544A;
   --ok: #1C6B3D; --okbg: #DCEADF; --ok-ink: #0E3A20; --ok-deep: #F4F1EA; --ok-line: #1C6B3D;
   --bad-bg: #F3DDD8; --bad-ink: #7E1A10; --warn: #8A1C12;
   --gold: #6E5200; --focus: #9A3412;
@@ -41,7 +41,7 @@ html[data-theme="day"] {
 html[data-theme="day"] :is(.instrument, .tabs, #l-do, .camhost, .maphost) {
   --bg: #100F0E; --s1: #1A1917; --s2: #24221F; --s3: #2F2C28;
   --line: #4A453F; --edge: #746D62; --hair: rgba(243, 239, 230, 0.13);
-  --ink: #F3EFE6; --mute: #B5AEA2; --faint: #8F887C;
+  --ink: #F3EFE6; --mute: #B5AEA2; --faint: #A39C90;
   --ok: #7FC79A; --okbg: #1C2A21; --ok-ink: #DDF2E3; --ok-deep: #0F2418; --ok-line: #3E7D57;
   --bad-bg: #36211E; --bad-ink: #F4C7BF; --warn: #F2A99C;
   --gold: #F0D78C; --focus: #E9C46A; --img-edge: oklch(1 0 0 / 0.1);
@@ -474,3 +474,166 @@ html body .pc-row { color: var(--ink); }
 html body .pc-row.pc-sel { background: var(--s2); box-shadow: inset 4px 0 0 var(--ink); }
 html body .pc-steps li.pc-now { background: var(--ink); color: var(--bg); }
 html body .pc-tag { background: color-mix(in srgb, var(--bg) 95%, transparent); border-color: var(--edge); }
+
+
+/* ================================================================ step 4: premium pass (fuji-x100vi-18, 21 Dec) ================================================================
+   DESIGN.md section 13: machined edges, a silver frame for the camera on Day, units, detents, press and error, counter roll, title continuity.
+   Transform and opacity motion only (state colours already transition elsewhere). Everything new that moves is off under reduced motion at the end of this section. */
+
+:root {
+  --ease-settle: cubic-bezier(0.3, 1.25, 0.6, 1);   /* a soft settle: at most 3 percent overshoot, like a detent */
+  --t-detent: 200ms;
+  --silver: #D9D6CF; --engrave: #121110;            /* the X100VI's top plate and its engravings (Day frame only) */
+  --machined: rgba(243, 239, 230, 0.06);            /* the light that catches the top edge of a plate, Night */
+}
+html[data-theme="day"] { --machined: rgba(255, 255, 255, 0.7); }
+/* instruments are black bodies on either ground, so their edge is the Night one */
+html[data-theme="day"] :is(.instrument, .tabs, #l-do, .camhost, .maphost, .tourhost) { --machined: rgba(243, 239, 230, 0.06); }
+
+/* ---------------------------------------------------------------- 13.1 machined edges: one inner top hairline, an edge and not a shadow.
+   None of these plates sets a box-shadow of its own (checked in app.css and design.css), so nothing doubles up. */
+:is(.strip, .next, .idea, .pass, .stretch, .instrument, #l-do, .camhost, .maphost, .tourhost) { box-shadow: inset 0 1px 0 var(--machined); }
+
+/* ---------------------------------------------------------------- 13.1 silver frame (Day): the camera's bezel is the top plate's silver.
+   The module still draws a black camera until its palette contract is applied (HANDOVER-step4-draft.md, section 2). */
+html[data-theme="day"] :is(.camhost, .tourhost) { border: 4px solid var(--silver); padding: 4px; }
+
+/* ---------------------------------------------------------------- 13.2 units: value first, unit quieter. Never below 16 px. */
+.u { font-size: max(16px, 0.8em); font-weight: 500; letter-spacing: 0; color: var(--mute); }
+:is(button.primary, .btn.primary, .choices button[aria-pressed="true"], .seg [aria-pressed="true"], .seg [aria-current="true"], .chips button[aria-pressed="true"]) .u { color: inherit; opacity: 0.8; }
+body { font-kerning: normal; }
+:is(p, li, blockquote, .lead, .idea, .idea-sm, .key) { hanging-punctuation: first; }
+
+/* ---------------------------------------------------------------- 13.3 detents: one thumb slides between 2, 3 or 4 equal options.
+   Without :has() nothing here applies and each chosen button is inverted by itself, as in step 1. */
+@supports selector(:has(a)) {
+  .seg:is(:has(> :nth-child(2):last-child), :has(> :nth-child(3):last-child), :has(> :nth-child(4):last-child)) {
+    position: relative; --n: 2; --i: 0;
+  }
+  .seg:has(> :nth-child(3):last-child) { --n: 3; }
+  .seg:has(> :nth-child(4):last-child) { --n: 4; }
+  .seg:has(> :nth-child(2):is([aria-pressed="true"], [aria-current="true"])) { --i: 1; }
+  .seg:has(> :nth-child(3):is([aria-pressed="true"], [aria-current="true"])) { --i: 2; }
+  .seg:has(> :nth-child(4):is([aria-pressed="true"], [aria-current="true"])) { --i: 3; }
+  .seg:is(:has(> :nth-child(2):last-child), :has(> :nth-child(3):last-child), :has(> :nth-child(4):last-child))::before {
+    content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n));
+    border-radius: var(--r-1); background: var(--ink); box-shadow: inset 0 1px 0 var(--machined);
+    transform: translateX(calc(var(--i) * 100%));
+    transition: transform var(--t-detent) var(--ease-settle);
+  }
+  /* the labels sit above the thumb; the chosen one is inverted by colour only (the thumb is its plate) */
+  .seg:is(:has(> :nth-child(2):last-child), :has(> :nth-child(3):last-child), :has(> :nth-child(4):last-child)) > :is(button, a.btn) {
+    position: relative; z-index: 1; transition: color var(--t-detent) var(--ease-settle), transform var(--t-snap) var(--ease-settle);
+  }
+  .seg:is(:has(> :nth-child(2):last-child), :has(> :nth-child(3):last-child), :has(> :nth-child(4):last-child)) > :is([aria-pressed="true"], [aria-current="true"]) {
+    background: transparent;
+  }
+  /* a screen that rebuilds its control (Today city, Display, Learn tabs, Camera mode) sets --from on the new .seg: the thumb arrives from the old place */
+  .seg[style*="--from"]::before { animation: detent var(--t-detent) var(--ease-settle) both; }
+  @keyframes detent { from { transform: translateX(calc(var(--from) * 100%)); } }
+}
+
+/* the tab bar's index tick: one tick that glides when app.js publishes --tick-x (the centre of the current tab, in px). Otherwise each tab keeps its own tick (step 1). */
+.tabs[style*="--tick-x"]::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 10px; margin-left: -1.5px; border-radius: 0 0 1px 1px;
+  background: var(--ink); pointer-events: none; transform: translateX(var(--tick-x));
+}
+.tabs[style*="--tick-x"][data-ticked]::after { transition: transform var(--t-detent) var(--ease-settle); }
+.tabs[style*="--tick-x"] a::before, .tabs[style*="--tick-x"] a[aria-current="page"]::before { opacity: 0; transition: none; }
+
+/* ---------------------------------------------------------------- 13.4 press: darker at once, 0.97, settles back in 160 ms with the same curve */
+html body :is(button, .btn, .links li a, .links a, .looklist a, .card .looklist a, .choices button, details.chap > summary, details.qa > summary, details.rc > summary, details.more > summary) {
+  transition-property: transform, background-color, color, box-shadow; transition-duration: var(--t-snap); transition-timing-function: var(--ease-settle);
+}
+html body :is(button, .btn, .links li a, .links a, .looklist a, .card .looklist a, .choices button, details.chap > summary, details.qa > summary, details.rc > summary, details.more > summary):active {
+  transform: scale(0.97); transition-duration: 0s;
+}
+:is(.btn, button.full):not(.primary):active { background: color-mix(in srgb, var(--s2), black 14%); }
+:is(button.primary, .btn.primary):active { background: color-mix(in srgb, var(--ink), black 14%); }
+:is(#l-done, button[data-tick])[aria-pressed="true"]:active { background: color-mix(in srgb, var(--okbg), black 14%); }
+.chips button:not([aria-pressed="true"]):active { background: color-mix(in srgb, var(--s1), black 14%); }
+html body :is(.links li a, .links a, .looklist a, .card .looklist a, .choices button:not([aria-pressed="true"]), details.chap > summary, details.qa > summary, details.rc > summary, details.more > summary):active { background: var(--s1); }
+.choices button[aria-pressed="true"]:active { background: color-mix(in srgb, var(--ink), black 14%); }
+html body :is(.seg button, .seg a.btn):active { transform: scale(0.97); }
+summary { transition-property: transform, background-color; }
+
+/* wrong answer: one nudge sideways (two small swings), no red flash */
+.nudge { animation: nudge 200ms var(--ease-out) both; }
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  12.5% { transform: translateX(4px); } 37.5% { transform: translateX(-4px); }
+  62.5% { transform: translateX(4px); } 87.5% { transform: translateX(-4px); }
+}
+
+/* ---------------------------------------------------------------- 13.3 counter roll: .roll holds one .rd per digit; a changed digit holds .out (old) and .in (new).
+   The old digit rises and leaves, the new one rises into place, 240 ms. At rest only .in is there, so the text is just the number. */
+.roll { display: inline-flex; vertical-align: baseline; font-variant-numeric: lining-nums tabular-nums; }
+.roll .rd { position: relative; display: inline-block; overflow: hidden; height: 1.2em; line-height: 1.2; vertical-align: bottom; }
+.roll .rd .in { display: block; font-weight: inherit; }
+.roll .rd .out { position: absolute; left: 0; top: 0; font-weight: inherit; }
+.roll .rd.go .in { animation: roll-in var(--t-base) var(--ease-out) both; }
+.roll .rd.go .out { animation: roll-out var(--t-base) var(--ease-out) both; }
+@keyframes roll-in { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes roll-out { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
+
+/* ---------------------------------------------------------------- 13.3 continuity: a lesson row's title becomes the lesson's h1 (View Transitions).
+   app.js names the tapped row's title; the h1 carries the class below. Only one element may hold a name at a time. */
+h1.vt-title { view-transition-name: lesson-title; }
+::view-transition-group(lesson-title) { animation-duration: var(--t-base); animation-timing-function: var(--ease-out); }
+
+/* ---------------------------------------------------------------- reduced motion: nothing new moves; state still changes */
+@media (prefers-reduced-motion: reduce) {
+  .seg::before, .tabs::after { transition: none !important; animation: none !important; }
+  .seg > :is(button, a.btn) { transition: none !important; }
+  html body :is(button, .btn, .links li a, .links a, .looklist a, .card .looklist a, .choices button, details > summary):active { transform: none !important; }
+  .nudge, .roll .rd.go .in, .roll .rd.go .out { animation: none !important; }
+  .roll .rd .out { display: none; }
+  ::view-transition-group(lesson-title), ::view-transition-old(lesson-title), ::view-transition-new(lesson-title) { animation: none !important; }
+}
+
+/* ================================================================ step 5: opening, contrast, targets (Lane D)
+   Opening: theme.js injects <div class="pk-open"> once per launch on the start route. The plate is the camera's top plate
+   (black body on Night, silver on Day); the five A LIFE letters wake in order; the plate lifts away and shows Today.
+   Timeline (ms): name 60 to 260; letters 200, 290, 380, 470, 560 (160 each, lit by 720); lift 820 to 1200. Transform and opacity only,
+   plays once, pointer-events none. Removed by theme.js on animationend of pk-lift, on a tap, or at 1.6 s. */
+.pk-open { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; contain: layout paint; --pk-plate: #1A1917; --pk-ink: #F3EFE6; --pk-edge: rgba(243, 239, 230, 0.22); --pk-light: rgba(243, 239, 230, 0.07); }
+html[data-theme="day"] .pk-open { --pk-plate: #D9D6CF; --pk-ink: #121110; --pk-edge: rgba(18, 17, 16, 0.32); --pk-light: rgba(255, 255, 255, 0.7); }
+.pk-plate {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  background: var(--pk-plate); box-shadow: inset 0 1px 0 var(--pk-light), inset 0 -2px 0 var(--pk-edge); will-change: transform;
+  animation: pk-lift 380ms cubic-bezier(0.5, 0, 0.2, 1) 820ms both;
+}
+.pk-name {
+  font-family: var(--f-eng); font-weight: 600; font-size: 28px; line-height: 1; letter-spacing: 0.32em; padding-left: 0.32em; color: var(--pk-ink);
+  opacity: 0; animation: pk-in 200ms var(--ease-out) 60ms both;
+}
+.pk-name::after { content: ""; display: block; width: 12px; height: 3px; margin: 16px auto 0; background: var(--pk-ink); }
+.pk-life { display: flex; gap: 8px; }
+.pk-b {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 7px; font-family: var(--f-eng); font-weight: 700; font-size: 23px; line-height: 1;
+  color: var(--on-badge, #FFFDFA); opacity: 0.28; animation: pk-wake 160ms var(--ease-out) calc(200ms + var(--i, 0) * 90ms) both;
+}
+.pk-A { background: var(--A, #B45309); } .pk-L { background: var(--L, #7E22CE); } .pk-I { background: var(--I, #1D4ED8); }
+.pk-F { background: var(--F, #047857); } .pk-E { background: var(--E, #BE123C); }
+.pk-skip { animation: pk-fade 160ms var(--ease-in) both; }
+@keyframes pk-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pk-wake { from { opacity: 0.28; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes pk-lift { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes pk-fade { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pk-open { display: none !important; } }
+
+/* ---------------------------------------------------------------- contrast (QUALITY: cam-q-faces, cam-q-light, cam-q-quiet at 3.7:1)
+   The tile numbers in the Quick Menu widget were #8A8478 on #2F2C28 (3.74:1). #C9C2B5 on the same tile is 7.85:1. The current tile keeps its own #4C473F on paper. */
+html .w-quickMenu-tile:not(.w-quickMenu-cur) i { color: #C9C2B5; }
+/* camera tour screen: the on-screen overlays sit on a photograph, so give them a solid enough plate and a light ink (the 16 px floor is already set in section 1 of step 3) */
+html .w-cameraScreen-pi, html .w-cameraScreen-pginfo { background: rgba(5, 5, 5, 0.86); color: #F5F2EC; }
+
+/* ---------------------------------------------------------------- targets and text floors (QUALITY: 11 lessons with targets under 44 px, 3 with 13 px text)
+   Small controls get a 44 px hit area without changing how they look: an invisible ::after grows the box by 8 px each way. */
+html .w-cameraScreen-pi::after { content: ""; position: absolute; inset: -8px; }
+html :is(.pj-small, .pm-btn.pm-small) { min-height: 44px; }
+html .pj-lifein { min-height: 44px; }
+html .w-set-t.s { font-size: 16px; }
+html .w-ms-n { font-size: 16px; }
+html .pm-place span, html .pm-count { font-size: 16px; }
+html .pm-pin span { font-size: 16px; }

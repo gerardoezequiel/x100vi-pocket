@@ -24,6 +24,62 @@
     if (mq.addEventListener) mq.addEventListener('change', onChange);
     else if (mq.addListener) mq.addListener(onChange);
   }
+  /* Opening: the camera's top plate wakes, lifts away and shows Today. At most once per launch (sessionStorage), only on the
+     start route, never under reduced motion, never under automation unless ?intro=1. It never takes a click: pointer-events none
+     (design.css), a tap anywhere ends it early, and a timer removes it at 1.6 s whatever happens. Styling and motion: design.css. */
+  (function opening() {
+    var FLAG = 'x100vi-opened', LIFE = ['A', 'L', 'I', 'F', 'E'];
+    try {
+      var q = location.search || '';
+      if (/[?&]intro=0\b/.test(q)) return;
+      var forced = /[?&]intro=1\b/.test(q);
+      if (!forced && navigator.webdriver) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var h = location.hash;
+      if (h && h !== '#' && h !== '#/' && h !== '#/today') return;
+      if (!forced && sessionStorage.getItem(FLAG)) return;
+      sessionStorage.setItem(FLAG, '1');
+    } catch (e) { return; }
+    var box = document.createElement('div');
+    box.className = 'pk-open';
+    box.setAttribute('aria-hidden', 'true');
+    var plate = document.createElement('div');
+    plate.className = 'pk-plate';
+    var name = document.createElement('div');
+    name.className = 'pk-name';
+    name.textContent = 'X100VI';
+    var life = document.createElement('div');
+    life.className = 'pk-life';
+    LIFE.forEach(function (c, i) {
+      var b = document.createElement('span');
+      b.className = 'pk-b pk-' + c;
+      b.textContent = c;
+      b.style.setProperty('--i', String(i));
+      life.appendChild(b);
+    });
+    plate.appendChild(name);
+    plate.appendChild(life);
+    box.appendChild(plate);
+    var done = false;
+    function end() {
+      if (done) return;
+      done = true;
+      document.removeEventListener('pointerdown', skip, true);
+      document.removeEventListener('keydown', skip, true);
+      if (box.parentNode) box.parentNode.removeChild(box);
+    }
+    function skip() {
+      if (done) return;
+      box.classList.add('pk-skip');
+      setTimeout(end, 200);
+    }
+    plate.addEventListener('animationend', function (e) { if (e.animationName === 'pk-lift') end(); });
+    document.addEventListener('pointerdown', skip, { capture: true, passive: true });
+    document.addEventListener('keydown', skip, { capture: true, passive: true });
+    setTimeout(end, 1600);
+    document.documentElement.appendChild(box);
+  })();
+
   window.PocketTheme = {
     get: read,
     set: function (pref) {
