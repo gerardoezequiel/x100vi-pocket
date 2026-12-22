@@ -1059,7 +1059,7 @@
   const placesReady = () => Promise.all([loadOnce('css', 'widgets/places/places.css'), loadOnce('js', 'widgets/places/places.js')]);
   let placesTown = ''; // the town whose list was open last; a card leads back to its own town
   function renderPlaces(at) {
-    const mine = trail[here];
+    const mine = trail[here], speak = moved; // not on the first screen of a visit, as in doRoute
     if (!returning && !(trail[here - 1] && kindOf(trail[here - 1].hash) === 'places')) placesTown = ''; // a new visit starts in the town chosen on Today
     const tab = /^(culture|claims|field)$/.test(at || '') ? at : '';
     view.innerHTML = `${at && !tab ? '' : back('#/more', 'More') + '<h1>Places</h1>'}<div id="pl-host"><p class="mute">Opening the places\u2026</p></div>`;
@@ -1068,7 +1068,7 @@
       if (!host.isConnected) return;
       host.innerHTML = '';
       const o = { city: placesTown || String(store.get('city', 'Essaouira')).toLowerCase(), go: (id, town) => { placesTown = town || ''; location.hash = '#/places' + (id ? '/' + id : ''); },
-        onReady: () => { const h = $('#pl-host h1'); if (h && mine) { mine.name = h.textContent; document.title = h.textContent + ' | Altair'; } } }; // a card's title comes with its data
+        onReady: () => { const h = $('#pl-host h1'); if (h && mine) { mine.name = h.textContent; document.title = h.textContent + ' | Altair'; if (speak && document.activeElement === document.body) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } } }; // a card's title comes with its data
       if (tab) o.view = tab; else if (at) { o.card = at; o.h1 = true; }
       widget = window.PocketWidgets.places.mount(host, o) || null;
     }).catch(() => { if (host.isConnected) host.innerHTML = '<p class="mute">The places could not start. Everything else works without them.</p>'; });

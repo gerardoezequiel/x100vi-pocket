@@ -420,6 +420,7 @@ details.chap > summary > .bdg { margin-right: -4px; }   /* the 16 px gap plus th
 
 /* ---- 2c. lesson player: "More detail" (DESIGN.md 12.3). The chevron turns 90 degrees in 160 ms, the content fades in with a 4 px rise in 240 ms; height is not animated. */
 details.more { margin: 24px 0 0; box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+#l-out { margin-bottom: 0; } #l-out + details.more { margin-top: 0; box-shadow: inset 0 -1px 0 var(--hair); } #l-out + details.more > summary::after { width: 8px; height: 8px; margin-right: 4px; } /* one rule between the two, and their arrows in line */
 details.more > summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 2px;
   font-family: var(--f-eng); font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--ink);
