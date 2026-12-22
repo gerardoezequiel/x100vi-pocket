@@ -791,10 +791,10 @@
   {
    "id": "blue-thing",
    "sense": "lose",
-   "line": "Follow the first blue thing you see until it leaves you.",
+   "line": "Walk to the first blue door, boat or wall you see, then look for the next.",
    "how": [
-    "A door, a boat, a jacket on a line.",
-    "When it ends, wait for the next blue thing to choose.",
+    "A shutter, a tiled step or a chair counts too.",
+    "From there, let the next one choose the way.",
     "Stop after five. Photograph the last."
    ],
    "keep": "photo",

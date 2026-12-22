@@ -85,7 +85,7 @@
 
 /* moment */
 .w-iphone-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 12px; }
-.w-iphone-strip button { padding: 0; min-height: 0; background: none; border-radius: 4px; outline: 2px solid transparent; outline-offset: 0; }
+.w-iphone-strip button { padding: 0; min-height: 44px; background: none; border-radius: 4px; outline: 2px solid transparent; outline-offset: 0; }
 .w-iphone-strip button svg { display: block; width: 100%; height: auto; border-radius: 4px; }
 .w-iphone-strip button[aria-pressed="true"] { outline-color: var(--w-iphone-ink); }
 .w-iphone-strip button.good[aria-pressed="true"] { outline-color: var(--w-iphone-ok); }
