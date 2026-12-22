@@ -444,6 +444,94 @@
      "see_also": [
       "cam-six"
      ]
+    },
+    {
+     "id": "st-to-phone",
+     "title": "Tonight: three photos to your phone",
+     "level": 1,
+     "minutes": 5,
+     "idea": "PLAY, MENU/OK, TRANSFER IMAGE TO SMARTPHONE: mark three, then START TRANSFER.",
+     "body": [
+      "The camera sends photos to FUJIFILM XApp on your phone. It sends JPEGs only. To copy a RAW file, use XApp itself.",
+      "No link tonight? Use the cable. Note two settings first: USB POWER SUPPLY/COMM SETTING goes to POWER SUPPLY OFF/COMM ON, CONNECTION MODE to USB CARD READER. Connect and open Photos on the iPhone. Then put both back, or loading looks and restoring settings over USB will not work."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Open XApp on your phone, next to the camera."
+       },
+       {
+        "text": "First time only: press PLAY, hold DISP/BACK, choose Bluetooth, then PAIRING. Check that the code is the same on both screens."
+       },
+       {
+        "text": "Press PLAY, then MENU/OK. Choose TRANSFER IMAGE TO SMARTPHONE, then SELECT IMAGE & TRANSFER."
+       },
+       {
+        "text": "Highlight a photo and press MENU/OK to mark it. Mark three."
+       },
+       {
+        "text": "Press DISP/BACK and choose START TRANSFER. Wait with XApp open until they arrive."
+       }
+      ]
+     },
+     "success": "Three photos from today are on your phone, ready for the Journal.",
+     "mistake": "Looking for the RAW files after a transfer. The camera does not send them; XApp can copy them from the card.",
+     "check": [
+      {
+       "q": "How many photos can one transfer order hold?",
+       "a": "Up to 999. Three is better."
+      }
+     ],
+     "see_also": [
+      "st-evening-edit"
+     ],
+     "source": [
+      "FACTS 13",
+      "FACTS 13a",
+      "manual connections__usage_smartphone_app.txt",
+      "manual playback__menu_playback.txt"
+     ]
+    },
+    {
+     "id": "st-charge",
+     "title": "Tonight: charge with the camera off",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Camera OFF, then the cable. Switched on, it stops charging.",
+     "body": [
+      "The battery charges inside the camera over USB, but only while the camera is off. Switch it on to look at photos and the charge stops.",
+      "One charge gives about 320 photos with the screen and 450 with the optical finder, fewer in the cold. The finder you choose is a battery choice too."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Switch the camera OFF. In a cold room, warm the camera and battery first: charging needs 5 C or more."
+       },
+       {
+        "text": "Connect the USB cable to a wall adapter of 7.5 W or more."
+       },
+       {
+        "text": "Check the indicator lamp: on means charging, blinking means an error. Leave it about five hours."
+       },
+       {
+        "text": "In the morning the lamp is off: charged. Spare battery in an inside pocket."
+       }
+      ]
+     },
+     "success": "In the morning the lamp is off and the battery shows full.",
+     "mistake": "Looking through the day's photos while it charges. Switched on, the camera stops charging.",
+     "check": [
+      {
+       "q": "The lamp blinks while charging. What does it mean?",
+       "a": "A charging error. Unplug and connect again."
+      }
+     ],
+     "source": [
+      "FACTS 14",
+      "manual first_step__battery_charge.txt"
+     ]
     }
    ],
    "step": 3
@@ -684,13 +772,13 @@
     },
     {
      "id": "st-silhouette",
-     "title": "Silhouette: let the person go black",
+     "title": "Silhouette: let the person become a shape",
      "level": 2,
      "minutes": 2,
      "letter": "E",
      "idea": "Bright sky behind, dial down to -1 or lower, arms and legs apart.",
      "body": [
-      "The camera reads the bright sky, so a lower dial keeps the sky's colour and the person falls to black. On a plain day E is 0; for a silhouette you turn it down to -1 or lower."
+      "The camera reads the bright sky, so a lower dial keeps the sky's colour and the person becomes a dark shape. On a plain day E is 0; for a silhouette you turn it down to -1 or lower."
      ],
      "photo": "ph-silhouette-alt",
      "figure": "widgets/street/img/con-comp-03.svg",
@@ -713,7 +801,7 @@
        }
       ]
      },
-     "success": "Person black, sky still blue.",
+     "success": "A clean dark shape, and the sky still has its colour.",
      "mistake": "The person stays grey, or the sky goes white. Person grey: go lower. Sky white: go higher. Keep arms and legs apart so the shape reads.",
      "check": [
       {
@@ -2012,6 +2100,42 @@
      "manual_page": 77
     },
     {
+     "id": "st-rate",
+     "title": "Stars on the camera: mark the keepers",
+     "level": 2,
+     "minutes": 3,
+     "idea": "PLAY, MENU/OK, RATING. Front dial picks the photo, rear dial gives the stars.",
+     "body": [
+      "Stars keep your choice on the card and delete nothing. The evening edit then starts from the starred frames, not from three hundred."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "In the evening, press PLAY, then MENU/OK, and choose RATING."
+       },
+       {
+        "text": "Turn the front dial to move from photo to photo."
+       },
+       {
+        "text": "Turn the rear dial to give stars: one for maybe, three for yes."
+       },
+       {
+        "text": "Rate the day in one quick pass, then press DISP/BACK."
+       }
+      ]
+     },
+     "success": "Today's keepers carry stars, and nothing was deleted.",
+     "mistake": "Rating on the street, while you still feel the moment. Wait for the evening.",
+     "see_also": [
+      "st-evening-edit",
+      "st-to-phone"
+     ],
+     "source": [
+      "manual playback__menu_playback.txt"
+     ]
+    },
+    {
      "id": "st-evening-edit",
      "title": "Each evening: choose, do not delete",
      "level": 2,
@@ -2051,6 +2175,45 @@
       "pages/10-street.html"
      ],
      "manual_page": 78
+    },
+    {
+     "id": "st-crop",
+     "title": "Crop a copy, keep the original",
+     "level": 2,
+     "minutes": 3,
+     "idea": "PLAY, MENU/OK, CROP: zoom with the rear dial, move with the stick. The original stays.",
+     "body": [
+      "Sometimes the photo is inside the photo: a hand on a door, a face in a window. CROP saves a new copy and leaves the original as it was. Every copy is 3:2.",
+      "The further you zoom in, the fewer pixels the copy keeps."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Press PLAY and find a photo with a smaller photo inside it."
+       },
+       {
+        "text": "Press MENU/OK and choose CROP."
+       },
+       {
+        "text": "Turn the rear dial to zoom in, and move with the focus stick until only that part is left."
+       },
+       {
+        "text": "Press MENU/OK, then MENU/OK again to save the copy."
+       },
+       {
+        "text": "Send the copy to your phone, as in Tonight: three photos to your phone."
+       }
+      ]
+     },
+     "success": "A new 3:2 copy sits next to the original, which is unchanged.",
+     "mistake": "Zooming in too far. The copy keeps few pixels and looks soft on a big screen.",
+     "see_also": [
+      "st-to-phone"
+     ],
+     "source": [
+      "manual playback__menu_playback.txt"
+     ]
     },
     {
      "id": "st-ch-series-rules",
@@ -2161,6 +2324,99 @@
     }
    ],
    "step": 11
+  },
+  {
+   "id": "st-beyond",
+   "title": "After the trip: a sequence and a project",
+   "level": 3,
+   "intro": "Turn a day into a series, then keep one subject going at home.",
+   "badge": {
+    "name": "Your project",
+    "line": "You can turn forty frames into nine that read, and keep one subject going."
+   },
+   "step": 17.7,
+   "lessons": [
+    {
+     "id": "st-sequence",
+     "title": "Forty frames to nine: put a day in order",
+     "level": 3,
+     "minutes": 10,
+     "idea": "Nine from forty: an opening that says where, a middle that moves, a quiet last frame.",
+     "body": [
+      "A series is read in order. The first photo says where we are, the middle brings people and moments, the last lets the viewer go. The order changes the meaning more than any single frame (opinion).",
+      "Do it with stars, never by deleting."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "From one day, give your forty best one star with RATING."
+       },
+       {
+        "text": "Choose the opener: wide, the place, the light."
+       },
+       {
+        "text": "Choose the closer: quiet, a back, a door, the light going."
+       },
+       {
+        "text": "Fill the middle with seven that move from near to far or from busy to calm. No two alike."
+       },
+       {
+        "text": "Give the nine three stars and write one line that names the series."
+       }
+      ]
+     },
+     "success": "Nine frames that read as one walk, and one line that names it.",
+     "mistake": "Nine best single photos. A series needs a quiet frame or two between the strong ones.",
+     "see_also": [
+      "st-rate",
+      "st-ch-series-rules"
+     ],
+     "source": [
+      "opinion: practice method",
+      "manual playback__menu_playback.txt"
+     ]
+    },
+    {
+     "id": "st-project",
+     "title": "One subject, long after the trip",
+     "level": 3,
+     "minutes": 5,
+     "idea": "Pick one subject you can find anywhere, and photograph it every week.",
+     "body": [
+      "A trip gives you a hundred subjects. A project keeps one: doors, people waiting, hands at work, your street at seven. Over months the photos begin to answer each other (opinion).",
+      "Choose something you will still meet at home on a Tuesday."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Look through the trip for the subject you kept photographing without meaning to: three frames or more."
+       },
+       {
+        "text": "Name it in four words or fewer."
+       },
+       {
+        "text": "Start a Project with that name in the Journal."
+       },
+       {
+        "text": "Choose one day a week for it, and keep one photo each time."
+       },
+       {
+        "text": "After four weeks, put the four side by side."
+       }
+      ]
+     },
+     "success": "A named project, its first photos, and a day of the week that belongs to it.",
+     "mistake": "A subject that needs a plane ticket. Choose one you can find at home.",
+     "see_also": [
+      "st-sequence"
+     ],
+     "source": [
+      "opinion: practice method"
+     ]
+    }
+   ]
   }
  ]
 }

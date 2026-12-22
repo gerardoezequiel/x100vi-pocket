@@ -465,7 +465,7 @@
   function learnShell(tab, inner) {
     const find = tab === 'hub' || tab === 'lessons';
     view.innerHTML = `<h1>Learn</h1>${find ? finder() : ''}<div class="seg" role="group" aria-label="Learn">
-      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k === 'hub' ? '#/learn' : '#/learn/' + k}" aria-current="${tab === k ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
+      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k === 'hub' ? '#/learn' : '#/learn/' + k}" aria-current="${tab === k || (k === 'hub' && tab === 'lessons') ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
     if (find) bindFinder();
   }
   const deckCards = (deck) => (deck === 'due' ? dueCards() : D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck));
@@ -821,7 +821,7 @@
       ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
       ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
       ${l.life ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
-      <section class="card action" id="l-do"><h2>${esc(heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
+      <section class="card action" id="l-do"><h2>${esc(d.head || heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
       <p class="pass"><span class="lbl">You should see:</span> ${esc(l.success)}</p>
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
       <details class="more"><summary>More detail</summary>

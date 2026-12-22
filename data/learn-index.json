@@ -4,5 +4,6 @@
   {"path": "data/lessons-settings.json", "replaces": []},
   {"path": "data/lessons-street.json", "replaces": ["Street photography"]},
   {"path": "data/lessons-phrases.json", "replaces": []},
-  {"path": "data/lessons-masters.json", "replaces": []}
+  {"path": "data/lessons-masters.json", "replaces": []},
+  {"path": "data/lessons-look-listen.json", "replaces": []}
 ], "recipes": "data/recipes.json"}

@@ -325,6 +325,51 @@
             "pages/02-camera.html#press"
           ],
           "manual_page": 21
+        },
+        {
+          "id": "cam-sharp",
+          "title": "Is it sharp? Zoom into the last photo",
+          "level": 1,
+          "minutes": 2,
+          "idea": "PLAY, then turn the rear dial right. Sharp only shows when you zoom in.",
+          "body": [
+            "The camera does not show each photo after you take it (IMAGE DISP. is OFF), so nothing slows you down. Check when the street pauses, not after every frame.",
+            "On the small screen almost everything looks sharp. Zoom in on what matters: an eye, a hand, the letters of a sign."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Take one photo of fine detail: a sign, a door handle, your own hand."
+              },
+              {
+                "text": "Press PLAY. The last photo fills the screen."
+              },
+              {
+                "text": "Turn the rear dial right: medium zoom, then maximum. Left zooms out again."
+              },
+              {
+                "text": "Move around the photo with the focus stick. Look at the edges of letters or lashes."
+              },
+              {
+                "text": "Press DISP/BACK to leave the zoom, then half-press the shutter button to shoot again."
+              }
+            ]
+          },
+          "success": "At maximum zoom the edges of the letters are crisp, and you are back to shooting with one half-press.",
+          "mistake": "Judging at full view. A soft photo looks sharp on a small screen: zoom in before you walk on.",
+          "check": [
+            {
+              "q": "Which way does the rear dial zoom in?",
+              "a": "Right. Left zooms out, then shows nine photos."
+            }
+          ],
+          "source": [
+            "FACTS 7",
+            "manual playback__viewing_pictures.txt",
+            "manual basic_photo__photo_view.txt",
+            "manual first_step__turn_on-off.txt"
+          ]
         }
       ],
       "step": 1
@@ -583,6 +628,157 @@
         }
       ],
       "step": 2
+    },
+    {
+      "id": "cam-moments",
+      "title": "Burst, flash and lamplight",
+      "level": 2,
+      "intro": "Three tools for the street after dark and for moments you cannot time. Each ends with the camera back as it was.",
+      "badge": {
+        "name": "After dark",
+        "line": "You can catch a moment in a burst, light a face with a yes and fix orange skin."
+      },
+      "step": 6.5,
+      "lessons": [
+        {
+          "id": "cam-burst",
+          "title": "Burst: for the moment you cannot time",
+          "level": 2,
+          "minutes": 3,
+          "idea": "DRIVE/DELETE, LOW SPEED BURST. Hold through the moment, then back to STILL IMAGE.",
+          "body": [
+            "A jump, a pigeon, bread thrown in the air: you cannot time it. A short burst gives you several frames to choose from in the evening.",
+            "On M the focus stays where you set it, so zone focus and burst work together. On C the camera follows a moving person from frame to frame."
+          ],
+          "life": {
+            "A": "f/8",
+            "L": "C1",
+            "I": "AUTO3",
+            "F": "M",
+            "E": "0"
+          },
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Press DRIVE/DELETE and choose LOW SPEED BURST. Pick the frame rate it offers and press MENU/OK."
+              },
+              {
+                "text": "Find something that repeats: a door that opens, a cyclist on a corner, a seller lifting bread."
+              },
+              {
+                "text": "Hold the shutter button down through the moment, then let go."
+              },
+              {
+                "text": "Press PLAY and turn the rear dial left to see the frames side by side."
+              },
+              {
+                "text": "Press DRIVE/DELETE and choose STILL IMAGE again."
+              }
+            ]
+          },
+          "success": "One frame holds the moment, the foot off the ground or the bread in the air, and the screen no longer shows the burst sign.",
+          "mistake": "Leaving burst on. Every press becomes several frames and the card fills; the burst sign on the screen tells you.",
+          "check": [
+            {
+              "q": "Zone focus on M: does burst refocus between frames?",
+              "a": "No, it keeps your distance. C follows a moving person."
+            }
+          ],
+          "source": [
+            "FACTS 9",
+            "manual taking_photo__continuous.txt",
+            "manual playback__viewing_pictures.txt"
+          ]
+        },
+        {
+          "id": "cam-flash",
+          "title": "Flash at night: small, and only with a yes",
+          "level": 2,
+          "minutes": 4,
+          "idea": "Ask first. FLASH FUNCTION SETTING to TTL, take one, then back to OFF.",
+          "body": [
+            "Flash makes the near person bright and the street behind dark. Use it on a friend at dinner, or on someone who said yes. Never on children, at prayer, or at performers who have not agreed.",
+            "The flash fires only with SOUND & FLASH ON and the mechanical shutter, so a quiet setup stops it. In TTL it may fire more than once for one photo: hold still until it is done."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Ask first. A yes, not a shrug."
+              },
+              {
+                "text": "MENU/OK > FLASH SETTING > FLASH FUNCTION SETTING. Set TTL, flash mode STANDARD, then press DISP/BACK."
+              },
+              {
+                "text": "Check MENU/OK > SET UP > USER SETTING > SOUND & FLASH is ON."
+              },
+              {
+                "text": "Step close, take one photo, and hold still until the flash is done."
+              },
+              {
+                "text": "Show them the photo. Then set FLASH FUNCTION SETTING back to OFF."
+              }
+            ]
+          },
+          "success": "The face is lit, the person has seen the photo, and the flash is OFF again.",
+          "mistake": "Leaving the flash on and firing it at the next stranger. Back to OFF straight after.",
+          "see_also": [
+            "cam-q-light",
+            "ms-sty-flash"
+          ],
+          "source": [
+            "FACTS 8",
+            "FACTS 14",
+            "manual taking_photo__flash.txt",
+            "manual menu_setup__user_setting.txt"
+          ]
+        },
+        {
+          "id": "cam-lamps",
+          "title": "Orange faces under lamps",
+          "level": 2,
+          "minutes": 4,
+          "letter": "L",
+          "idea": "Skin too orange under bulbs: switch to C1, or set AUTO WHITE PRIORITY.",
+          "body": [
+            "Bulbs are warmer than daylight. C1 sets white balance by itself. C3, the souk look, keeps a fixed 5200K, so under bulbs it stays warm. Often that warmth is the place.",
+            "When skin looks wrong, not just warm, change one thing. AUTO WHITE PRIORITY makes whites whiter under bulbs; AMBIENCE PRIORITY keeps more of the warmth."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Under a string of bulbs, on C3, photograph your own hand or a face that agreed."
+              },
+              {
+                "text": "Press Fn1, pick C1, and take the same photo."
+              },
+              {
+                "text": "Pick C3 again. MENU/OK > IMAGE QUALITY SETTING > WHITE BALANCE > AUTO WHITE PRIORITY, then DISP/BACK to skip fine-tuning. Take it once more."
+              },
+              {
+                "text": "Press PLAY and compare the three. Keep the one where skin looks like skin."
+              },
+              {
+                "text": "Press Fn1 and pick C3: the look's own white balance comes back."
+              }
+            ]
+          },
+          "success": "Three frames side by side, and you know which fix suits which light.",
+          "mistake": "Fixing warmth that belongs to the place. Change it only when skin looks wrong to you.",
+          "see_also": [
+            "cam-q-look"
+          ],
+          "source": [
+            "FACTS 5",
+            "FACTS 7",
+            "FACTS 8",
+            "FACTS 9",
+            "manual menu_shooting__image_quality_setting.txt"
+          ]
+        }
+      ]
     },
     {
       "id": "cam-tour",
@@ -1497,6 +1693,314 @@
         }
       ],
       "step": 14
+    },
+    {
+      "id": "cam-frames",
+      "title": "Drive modes: more than one frame",
+      "level": 3,
+      "intro": "Four ways to get more from one press. Each ends back on STILL IMAGE.",
+      "badge": {
+        "name": "Drive modes",
+        "line": "You can bracket three looks, join sun and shade, layer two moments and sweep a valley."
+      },
+      "step": 17.5,
+      "lessons": [
+        {
+          "id": "cam-fsbkt",
+          "title": "Three looks from one press",
+          "level": 3,
+          "minutes": 3,
+          "letter": "L",
+          "idea": "DRIVE/DELETE, FILM SIMULATION BKT: one press, three film simulations to compare.",
+          "body": [
+            "The camera takes one frame and saves it three times, each with a different film simulation. You choose the three once, in the menu.",
+            "Use it on a scene you will not see again, when you cannot decide between colour and black and white."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "MENU/OK > SHOOTING SETTING > FILM SIMULATION BKT. Choose three, for example REALA ACE, CLASSIC CHROME and ACROS."
+              },
+              {
+                "text": "Press DRIVE/DELETE and choose FILM SIMULATION BKT."
+              },
+              {
+                "text": "Take one photo of colour and shape: a blue door with a hard shadow."
+              },
+              {
+                "text": "Press PLAY and turn the rear dial left to see the three side by side."
+              },
+              {
+                "text": "Press DRIVE/DELETE and choose STILL IMAGE."
+              }
+            ]
+          },
+          "success": "Three versions of one moment, and you know which film simulation the scene wanted.",
+          "mistake": "Leaving it on. Every frame becomes three and the card fills three times as fast.",
+          "source": [
+            "FACTS 5",
+            "manual taking_photo__bracketing.txt",
+            "manual menu_shooting__shooting_setting.txt"
+          ]
+        },
+        {
+          "id": "cam-hdr",
+          "title": "Sun and deep shade: HDR, when nothing moves",
+          "level": 3,
+          "minutes": 3,
+          "idea": "DRIVE/DELETE, HDR: three exposures joined in one, for a still scene of sun and shade.",
+          "body": [
+            "A bright courtyard seen through a dark arch: one frame loses the sky or the shadow. HDR takes three shots at different brightness and joins them, so both keep detail.",
+            "It needs stillness. Anything that moves during the three shots can come out wrong, and the flash does not fire."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Find a still scene with sun and deep shade: an arch, a doorway into a bright courtyard."
+              },
+              {
+                "text": "Press DRIVE/DELETE and choose HDR, then HDR AUTO."
+              },
+              {
+                "text": "Rest your elbows or the camera on something and take one photo. Hold still while it takes three."
+              },
+              {
+                "text": "Press DRIVE/DELETE, choose STILL IMAGE, and take the same frame."
+              },
+              {
+                "text": "Compare the two in PLAY."
+              }
+            ]
+          },
+          "success": "In the HDR frame the sky and the shade under the arch both keep detail. Compare what the single frame kept.",
+          "mistake": "Using it on a busy lane. People walking through the three shots break the join.",
+          "source": [
+            "manual taking_photo__hdr.txt",
+            "manual playback__viewing_pictures.txt"
+          ]
+        },
+        {
+          "id": "cam-multi",
+          "title": "Two moments in one frame",
+          "level": 3,
+          "minutes": 4,
+          "idea": "DRIVE/DELETE, MULTIPLE EXPOSURE: the first shot stays on the screen to guide the second.",
+          "body": [
+            "A palm over a tiled wall, a face in a window over the street: two frames become one. On the screen or in the electronic finder, the first photo shows faintly while you frame the second.",
+            "AVERAGE keeps the brightness right by itself. One photo can hold up to nine exposures."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Press DRIVE/DELETE, choose MULTIPLE EXPOSURE, then AVERAGE."
+              },
+              {
+                "text": "Take the first shot: one strong shape, like a palm against the sky. Press MENU/OK."
+              },
+              {
+                "text": "On the screen, frame a texture over it: a wall, a crowd, leaves. Take it and press MENU/OK."
+              },
+              {
+                "text": "Press DISP/BACK. The camera makes the combined photo."
+              },
+              {
+                "text": "Press DRIVE/DELETE and choose STILL IMAGE."
+              }
+            ]
+          },
+          "success": "One photo where both frames can be read, and neither drowns the other.",
+          "mistake": "Two busy frames. One simple shape and one texture read well; two crowds make mud.",
+          "source": [
+            "manual taking_photo__multi-exp.txt"
+          ]
+        },
+        {
+          "id": "cam-pano",
+          "title": "A valley in one sweep: panorama",
+          "level": 3,
+          "minutes": 4,
+          "idea": "DRIVE/DELETE, Adv., PANORAMA: one press, then turn slowly and steadily with the arrow.",
+          "body": [
+            "The camera takes frames as you turn and joins them. It works on still, distant things: a valley, a skyline, a long beach. People walking, close things and waves can break the join.",
+            "In the mountain, only at a rest stop and with your guide's yes."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Press DRIVE/DELETE, choose Adv., then PANORAMA."
+              },
+              {
+                "text": "Press the focus stick left to choose the size, right to choose the direction. MENU/OK each time."
+              },
+              {
+                "text": "Elbows against your sides. Press the shutter button all the way once and let go."
+              },
+              {
+                "text": "Turn slowly, at a steady speed, the way the arrow points, until the guide ends."
+              },
+              {
+                "text": "Press PLAY, then the focus stick down to watch it scroll. Then DRIVE/DELETE and STILL IMAGE."
+              }
+            ]
+          },
+          "success": "One long photo, horizon level, with no break in it.",
+          "mistake": "Turning too fast, or pressing the shutter again before the end: the panorama stops short.",
+          "places": [
+            "Toubkal",
+            "Essaouira"
+          ],
+          "source": [
+            "FACTS 14",
+            "manual taking_photo__panorama.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cam-night",
+      "title": "Night, expert: slow and steady",
+      "level": 3,
+      "intro": "Slow shutters at night, steadied by what the street gives you: a wall, a flash, a table.",
+      "badge": {
+        "name": "Slow night",
+        "line": "You can rest the camera on a wall, end a trail with flash and time a square."
+      },
+      "step": 17.6,
+      "lessons": [
+        {
+          "id": "cam-wall",
+          "title": "Night with no tripod: use a wall",
+          "level": 3,
+          "minutes": 4,
+          "idea": "Camera on a wall, shutter dial to 2, SELF-TIMER 2 SEC: your finger cannot shake it.",
+          "body": [
+            "In the dark your ISO mode keeps the shutter fast and raises ISO. Rested on something still, the camera can use a slow shutter and a lower ISO instead: walls stay sharp, people walking become soft trails.",
+            "On the dial, 2 is half a second and 1 is a full second, for longer trails. The two-second timer means your finger is off the camera when the shutter opens."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Find a wall or a ledge at chest height, out of everyone's way, and set the camera on it."
+              },
+              {
+                "text": "f/5.6, C1, focus switch on S. Turn the shutter speed dial to 2: half a second."
+              },
+              {
+                "text": "MENU/OK > SHOOTING SETTING > SELF-TIMER > 2 SEC."
+              },
+              {
+                "text": "Press the shutter button all the way and take your hand off. Wait for the shot. Too bright? Turn the aperture to f/11 and try again."
+              },
+              {
+                "text": "Back: shutter speed dial to A, SELF-TIMER to OFF, aperture to f/2."
+              }
+            ]
+          },
+          "success": "Walls and signs are sharp; people who walked through are soft trails.",
+          "mistake": "Leaving the dial on 2. The next street in daylight comes out far too bright: back to A.",
+          "check": [
+            {
+              "q": "In half a second, how far does a person walking move?",
+              "a": "About 70 cm. Enough for a soft trail, while the wall stays sharp."
+            }
+          ],
+          "source": [
+            "FACTS 2",
+            "FACTS 4",
+            "FACTS 9",
+            "FACTS 11",
+            "manual menu_shooting__shooting_setting.txt"
+          ]
+        },
+        {
+          "id": "cam-curtain",
+          "title": "A trail that ends sharp: slow flash",
+          "level": 3,
+          "minutes": 4,
+          "idea": "TTL, SLOW SYNC, 2ND CURTAIN: the lamps trail first, the flash freezes the end.",
+          "body": [
+            "SLOW SYNC keeps the shutter open long enough for the lamps behind. 2ND CURTAIN fires the flash at the end, so the movement trails behind the sharp moment.",
+            "Flash at people only with a yes: a friend walking past the lights. Never at strangers, children or prayer."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Ask a friend to walk slowly past a row of lights."
+              },
+              {
+                "text": "MENU/OK > FLASH SETTING > FLASH FUNCTION SETTING: TTL, flash mode SLOW SYNC, sync 2ND CURTAIN. Press DISP/BACK."
+              },
+              {
+                "text": "Check SOUND & FLASH is ON and the shutter speed dial is on A."
+              },
+              {
+                "text": "Take the photo as they pass, and hold the camera still until the flash is done."
+              },
+              {
+                "text": "Back: sync to 1ST CURTAIN, FLASH FUNCTION SETTING to OFF."
+              }
+            ]
+          },
+          "success": "Your friend is sharp at the end of a soft trail, with the lamps behind them lit.",
+          "mistake": "Forgetting the way back. The next flash photo fires late: sync to 1ST CURTAIN and flash OFF.",
+          "see_also": [
+            "cam-flash"
+          ],
+          "source": [
+            "FACTS 8",
+            "FACTS 14",
+            "manual taking_photo__flash.txt",
+            "manual menu_setup__user_setting.txt"
+          ]
+        },
+        {
+          "id": "cam-interval",
+          "title": "A square in thirty frames: the interval timer",
+          "level": 3,
+          "minutes": 5,
+          "idea": "INTERVAL TIMER SHOOTING: the camera shoots by itself while you stay beside it.",
+          "body": [
+            "From a café table or a ledge, a square changes: the light falls, stalls open, the crowd thickens. The camera takes a frame at each interval while you watch.",
+            "Never leave it alone. Check the battery first: the screen goes dark between shots and lights just before each one."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
+              {
+                "text": "Set the camera on a table or a ledge with a view of the square. Stay with it."
+              },
+              {
+                "text": "MENU/OK > SHOOTING SETTING > INTERVAL TIMER SHOOTING > WITH IN-CAMERA TIMER."
+              },
+              {
+                "text": "With the focus stick, choose the interval and the number of shots: one every 30 seconds, 30 shots, is fifteen minutes. Press MENU/OK."
+              },
+              {
+                "text": "Choose the start time and press MENU/OK. Shooting starts by itself."
+              },
+              {
+                "text": "Afterwards, go through the frames in PLAY, one after another."
+              }
+            ]
+          },
+          "success": "Thirty frames of the same square, and the light or the crowd changes across them.",
+          "mistake": "Walking off for a minute. A camera alone on a ledge in a busy square: stay with it.",
+          "places": [
+            "Marrakesh",
+            "Essaouira"
+          ],
+          "source": [
+            "FACTS 14",
+            "manual menu_shooting__shooting_setting.txt"
+          ]
+        }
+      ]
     }
   ]
 }
