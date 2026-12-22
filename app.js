@@ -787,7 +787,7 @@
 
   // new-format lessons (LESSON-FORMAT.md)
   const assets = {};
-  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera|journal|stories)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
+  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera|journal|stories|studio)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
   function loadOnce(kind, url) {
     if (assets[url]) return assets[url];
     assets[url] = new Promise((res, rej) => {
@@ -953,6 +953,7 @@
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
       <li><a href="#/journey">Your roll: what you did, day by day</a></li>
+      ${D.meta.journal ? '<li><a href="#/make">Make something: posts, a film, posters</a></li>' : ''}
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
       <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
       <li><a href="#/travel">Flight and battery</a></li>
@@ -1107,6 +1108,8 @@
     const n = (location.hash.match(/^#\/journal\/projects\/(\d+)$/) || [])[1]; // from a mission: land on its series
     if (n) { let k = 0; const at = location.hash, find = () => { const e = view.querySelector(`[data-series="${n}"]`); if (location.hash !== at) return; if (e) { e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } else if (k++ < 50) setTimeout(find, 100); }; setTimeout(find, 60); }
   }
+  let studio = null; // the make studio (studio/): reads the Journal, writes nothing in it
+  function renderMake(p) { openModule('studio/studio.js', '', 'Make something', () => { studio = window.PocketStudio.mount(view, { path: p || '', base: '#/make', sun: window.PocketSun }); }); }
   function renderStory(id) {
     const x = STORIES.find((s) => s.id === id) || STORIES[0], b = backTo('#/learn', 'Learn');
     openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', x.title, () => { story = window.PocketStories.mount(view, { story: x.id, back: b.href, backName: b.name.length > 22 ? 'Back' : b.name, go: b.go, onDone: () => activity() }); });
@@ -1179,7 +1182,7 @@
   const SCREENS = [
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
     ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Missions in every place, drills and bingo', '#/trip', 'ideas challenge'],
-    ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+    ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
   ];
   let index = null, indexFull = false;
   function buildIndex() {
@@ -1287,9 +1290,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
+    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory,
   };
-  const TAB_OF = { invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1301,6 +1304,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(tabTick, () => {});
   function doRoute() {
     unmountDo(); nowOff();
+    if (studio) { try { studio.destroy(); } catch (e) { /* gone */ } studio = null; }
     if (story) { try { story.destroy(); } catch (e) { /* gone */ } story = null; }
     if (window.PocketJournal && !/^#\/journal/.test(location.hash)) { try { window.PocketJournal.unmount(); } catch (e) { /* already gone */ } }
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
@@ -1314,7 +1318,7 @@
     if (name === 'lesson') { renderLesson(parts[1]); }
     else if (name === 'recipes' && !(D.learn && D.learn.recipes)) { location.hash = '#/looks'; return; }
     else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
-    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1], parts[2]); }
+    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'make' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1], parts[2]); }
     const tab = TAB_OF[name] || name;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     tabTick();

@@ -1,0 +1,80 @@
+/* Altair, make studio. Everything is st-. Tokens come from design.css; the fallbacks are the Night values. */
+.st { --st-ink: var(--ink, #F3EFE6); --st-bg: var(--bg, #100F0E); --st-mute: var(--mute, #B5AEA2); --st-edge: var(--edge, #746D62); --st-eng: var(--f-eng, "Plex Cond", "Arial Narrow", sans-serif); --st-red: #FF5F3F; }
+[data-theme="day"] .st { --st-red: #C22B14; }
+.st h1 { font-family: var(--st-eng); }
+.st-back { display: inline-flex; align-items: center; min-height: 48px; color: var(--st-mute); }
+.st button, .st select, .st input { font: 600 17px/1.2 var(--st-eng); color: var(--st-ink); }
+.st button { -webkit-user-select: none; user-select: none; touch-action: manipulation; cursor: pointer; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+.st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.st-days { display: flex; gap: 20px; overflow-x: auto; margin: 0 calc(-1 * var(--gut, 20px)) 16px; padding: 0 var(--gut, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
+.st-days::-webkit-scrollbar { display: none; }
+.st-days button { flex: none; min-height: 48px; color: var(--st-mute); white-space: nowrap; }
+.st-days button[aria-pressed="true"] { color: var(--st-ink); box-shadow: inset 0 -3px 0 var(--st-ink); }
+
+/* the wall: every piece in the shape it will have */
+.st-wall { columns: 2; column-gap: 12px; }
+.st-tile { display: block; break-inside: avoid; margin: 0 0 20px; text-decoration: none; color: var(--st-ink); font: 600 18px/1.2 var(--st-eng); -webkit-touch-callout: none; }
+.st-tile canvas { display: block; width: 100%; height: auto; margin-bottom: 8px; background: var(--s1, #1A1917); }
+.st-tile:active canvas { opacity: 0.8; }
+
+/* The piece stays in sight while its choices pass under it, and Share stays under the thumb. */
+.st-stage { position: sticky; z-index: 3; top: env(safe-area-inset-top, 0px); display: flex; justify-content: center; margin: 0 calc(-1 * var(--gut, 20px)); padding: 8px var(--gut, 20px); background: var(--st-bg); }
+.st-typing .st-stage { position: static; }
+.st-stage canvas { display: block; max-width: 100%; touch-action: pan-y; background: var(--s1, #1A1917); }
+.st-turn { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.st-turn[hidden] { display: none; }
+.st-turn button { width: 48px; height: 48px; font-size: 22px; }
+.st-turn button:disabled { opacity: 0.3; }
+.st-turn span { min-width: 3em; text-align: center; font: 600 17px/1 var(--st-eng); font-variant-numeric: tabular-nums; }
+
+.st .st-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border: 1px solid var(--st-edge); border-radius: var(--r-1, 4px); }
+#st-play { display: flex; margin: 12px auto 0; min-width: 120px; }
+
+.st-shapes { display: flex; justify-content: center; gap: 4px; margin: 12px 0 8px; }
+.st-shapes button { flex: 1 1 0; max-width: 76px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--st-mute); font-size: 16px; font-variant-numeric: tabular-nums; }
+.st-shapes rect { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.st-shapes button[aria-pressed="true"] { color: var(--st-ink); }
+.st-shapes button[aria-pressed="true"] rect { fill: currentColor; }
+
+.st-line { display: block; }
+.st .st-line input { width: 100%; min-height: 56px; padding: 0 14px; border: 0; border-radius: 0; background: var(--s1, #1A1917); font-size: 24px; font-weight: 700; }
+.st-line input::placeholder { color: var(--faint, #A39C90); opacity: 1; }
+.st-line input:focus { outline: none; box-shadow: inset 0 -3px 0 var(--st-ink); }
+
+.st-strip { display: flex; gap: 8px; overflow-x: auto; margin: 20px calc(-1 * var(--gut, 20px)) 0; padding: 4px var(--gut, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
+.st-strip::-webkit-scrollbar { display: none; }
+.st-strip button { flex: none; width: 90px; height: 60px; overflow: hidden; opacity: 0.4; background: var(--s2, #24221F); transition: opacity var(--t-snap, 160ms); }
+.st-strip canvas { display: block; width: 90px; height: 60px; }
+.st-strip span { display: block; padding: 6px; font-size: 16px; line-height: 1.1; overflow-wrap: anywhere; }
+.st-strip button[aria-pressed="true"] { opacity: 1; }
+[data-piece="sheet"] .st-strip button:not(.st-words) { opacity: 1; }
+[data-piece="sheet"] .st-strip button[aria-pressed="true"]:not(.st-words) { outline: 3px solid var(--st-red); outline-offset: 0; border-radius: 50%; }
+
+.st-pick { display: flex; align-items: center; gap: 12px; margin-top: 16px; font: 600 17px/1.2 var(--st-eng); }
+.st-pick select { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; background: var(--s1, #1A1917); border: 1px solid var(--st-edge); border-radius: var(--r-1, 4px); }
+
+.st-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.st-tools:empty { display: none; }
+.st-papers { display: flex; gap: 8px; }
+.st-papers button { width: 48px; height: 48px; padding: 6px; }
+.st-papers button[hidden] { display: none; }
+.st-papers canvas { display: block; width: 36px; height: 36px; box-shadow: 0 0 0 1px var(--st-edge); }
+.st-papers button[aria-pressed="true"] canvas { box-shadow: 0 0 0 2px var(--st-bg), 0 0 0 5px var(--st-ink); }
+
+.st .st-rule { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; margin-top: 16px; padding: 0 14px; text-align: left; background: var(--s1, #1A1917); }
+.st-rule b { flex: none; color: var(--st-red); }
+.st-rule[aria-pressed="true"] span { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--st-red); }
+
+.st-end { position: sticky; z-index: 4; bottom: calc(var(--tabh, 60px) + env(safe-area-inset-bottom, 0px)); margin: 24px calc(-1 * var(--gut, 20px)) -48px; padding: 8px var(--gut, 20px); background: var(--st-bg); }
+.st .st-go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 18px; background: var(--st-ink); color: var(--st-bg); border-radius: var(--r-2, 8px); font: 600 19px/1.1 var(--st-eng); text-decoration: none; }
+.st .st-go[hidden] { display: none; }
+#st-ask > div { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+#st-ask .st-btn { min-height: 56px; }
+#st-ask p { font: 600 21px/1.25 var(--st-eng); margin: 8px 0 12px; outline: none; }
+#st-say:empty { display: none; }
+#st-say { margin: 8px 0 0; color: var(--st-mute); font-size: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+.st button:focus-visible, .st a:focus-visible, .st select:focus-visible { outline: 3px solid var(--focus, #E9C46A); outline-offset: 2px; }
+@media (max-width: 359px) { .st-papers { gap: 0; } .st-tools { gap: 8px; } .st .st-tools .st-btn { padding: 0 12px; } }
+@media (min-width: 560px) { .st-wall { columns: 3; } }
+@media (prefers-reduced-motion: reduce) { .st * { transition: none; } }
