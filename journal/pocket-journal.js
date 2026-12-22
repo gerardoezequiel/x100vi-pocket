@@ -705,7 +705,7 @@
     var evening = new Date().getHours() >= 18;
     var remind = '';
     if (un.length) {
-      remind = '<section class="pj-remind' + (evening || un.length >= 12 ? ' pj-strong' : '') + '"><h2 class="pj-h3">' + plural(un.length, 'entry', 'entries') + ' only on this phone</h2>' +
+      remind = '<section class="pj-remind' + (evening || un.length >= 12 ? ' pj-strong' : '') + '"><h2 class="pj-h3">' + plural(un.length, 'entry', 'entries') + ' not exported yet</h2>' +
         '<a class="pj-btn pj-primary" href="' + href('export/new') + '">Export ' + (un.length === todayList.filter(isMine).length ? 'today' : 'what is new') + '</a></section>';
     } else if (L.length) {
       remind = '<p class="pj-quiet pj-okline">Exported' + (S.meta.lastExport ? ' ' + dayShort(dayKey(S.meta.lastExport)) + ', ' + hm(S.meta.lastExport) : '') + '</p>';
@@ -1068,7 +1068,7 @@
         if (!t0 || dt > 8000) { b.setAttribute('data-sure-at', String(Date.now())); b.textContent = 'Tap again to delete for good'; return; }
         if (dt < 700) return;
         var gone = byId(b.getAttribute('data-purge'));
-        if (isMine(gone) && S.meta.lastShare) setMeta('purged', (S.meta.purged || []).concat(gone.id).slice(-500)).catch(function () {});
+        if (isMine(gone) && wasShared(gone)) setMeta('purged', (S.meta.purged || []).concat(gone.id).slice(-500)).catch(function () {});
         dropEntry(gone).then(render);
       });
     });
@@ -1442,6 +1442,17 @@
   function goneIds() {
     return S.entries.filter(function (e) { return isMine(e) && (e.deletedAt || e.onlyMe); }).map(function (e) { return e.id; }).concat(S.meta.purged || []);
   }
+  // What was really sent: sharedIds, and goneSent (take-backs the other phone was told about). A phone that shared before these
+  // were kept (22 December) goes by dates: written before that last share counts as sent.
+  function wasShared(e) { return (S.meta.sharedIds || []).indexOf(e.id) >= 0 || (e.createdAt || 0) <= ((S.meta.sharedIds ? S.meta.sharedFrom : S.meta.lastShare) || 0); }
+  function toTakeBack() {
+    var told = S.meta.goneSent || null;
+    return goneIds().filter(function (id) {
+      if (told) { if (told.indexOf(id) >= 0) return false; }
+      var e = byId(id); if (!e) return true;                                 // deleted for good: only kept in the list if it was shared
+      return wasShared(e) && (told || (e.updatedAt || 0) > (S.meta.lastShare || 0) || (e.deletedAt || 0) > (S.meta.lastShare || 0));
+    });
+  }
   function shareTag(list) { var m = me(); return 'day-' + (slug(m && m.name) || 'my') + '-' + (list.length ? list[list.length - 1].day : dayKey(Date.now())); }
   function daysText(list) {
     var d = Object.keys(list.reduce(function (a, e) { a[e.day] = 1; return a; }, {})).sort();
@@ -1597,7 +1608,7 @@
       M.root.innerHTML = head('Who writes on this phone?', '', [href(''), 'Journal']) + '<div class="pj-who">' + whoForm(null) + '</div>';
       bindWhoForm(null); return;
     }
-    var fresh = mineScope('mine-new'), kept = L.filter(function (e) { return isMine(e) && e.onlyMe && (e.updatedAt || 0) > (S.meta.lastShare || 0); }).length;
+    var fresh = mineScope('mine-new'), back = toTakeBack(), kept = L.filter(function (e) { return isMine(e) && e.onlyMe && back.indexOf(e.id) < 0 && (e.updatedAt || 0) > (S.meta.lastShare || 0); }).length;
     var o1 = oth[0] || null, mineL = L.filter(isMine), theirL = o1 ? L.filter(function (e) { return e.author === o1.id; }) : [];
     var days = {}; L.filter(shareable).forEach(function (e) { (days[e.day] = days[e.day] || []).push(e); });
     var lastShare = S.meta.lastShare ? dayShort(dayKey(S.meta.lastShare)) + ', ' + hm(S.meta.lastShare) : '';
@@ -1605,7 +1616,7 @@
     var face1 = function (l, id, empty) { var e = l.filter(function (x) { return x.kind === 'photo'; }).pop() || l[l.length - 1]; return e ? '<a class="pj-face" href="' + href('e/' + e.id) + '" aria-label="' + esc('Last kept by ' + person(id).name) + '">' + halfInner(e) + auTag(id) + '</a>' : '<span class="pj-face pj-faceempty">' + (id ? auTag(id) : '') + (empty || '') + '</span>'; };
     M.root.innerHTML = head('Together', '', [href(''), 'Journal']) + (M.lastMerge ? mergeResult(M.lastMerge) : '') +
       '<div class="pj-sides"><section>' + face1(mineL, m.id) + '<h2 class="pj-h3">' + esc(m.name) + '</h2>' +
-      (fresh.length ? '<button type="button" class="pj-btn pj-primary" id="pj-share" disabled>Share my day</button><p class="pj-quiet" id="pj-sharestate">' + esc(counts(fresh)) + (kept ? '<br>' + kept + ' kept for you' : '') + '</p>'
+      (fresh.length || back.length ? '<button type="button" class="pj-btn pj-primary" id="pj-share" disabled>Share my day</button><p class="pj-quiet" id="pj-sharestate">' + [fresh.length ? esc(counts(fresh)) : '', back.length ? back.length + ' to take back' : ''].filter(Boolean).join('<br>') + (kept ? '<br>' + kept + ' kept for you' : '') + '</p>'
         : '<p class="pj-quiet">' + (lastShare ? 'Shared ' + esc(lastShare) : 'Nothing kept yet') + '</p>') + '</section>' +
       '<section>' + face1(theirL, o1 && o1.id) + '<h2 class="pj-h3">' + esc(o1 ? o1.name : 'The other phone') + '</h2>' + mergeInput() + (theirL.length ? '<p class="pj-quiet">' + esc(counts(theirL)) + '</p>' : '') + '</section></div>' +
       '<details class="pj-details"><summary class="pj-lbl">How to swap</summary><ol class="pj-how"><li>Tap Share my day, then AirDrop or a message to the other phone.</li><li>On that phone, save it to Files. Leave it as a ZIP.</li><li>Open Together there, tap Add their day and pick it.</li></ol></details>' +
@@ -1618,11 +1629,14 @@
     var ready = null, btn = q('#pj-share');
     var make = function (scope) {
       var at = Date.now();
-      return flush().then(function () { return buildExport(scope); }).then(function (x) { return { at: at, scope: scope, n: x.list.length, name: 'altair-' + x.tag + '.zip', zip: makeZip(x.files) }; });
+      return flush().then(function () { return buildExport(scope); }).then(function (x) { return { at: at, scope: scope, n: x.list.length, ids: x.list.map(function (e) { return e.id; }), gone: goneIds(), back: toTakeBack().length, name: 'altair-' + x.tag + '.zip', zip: makeZip(x.files) }; });
     };
     var sent = function (r) {
       M.lastMerge = null;
-      return (r.scope === 'mine-new' ? setMeta('lastShare', Math.max(S.meta.lastShare || 0, r.at)) : Promise.resolve()).then(function () { toast(plural(r.n, 'entry', 'entries') + ' shared.'); if (M.path === 'together') render(); });
+      var ids = (S.meta.sharedIds || []).concat(r.ids.filter(function (i) { return (S.meta.sharedIds || []).indexOf(i) < 0; }));
+      return (S.meta.sharedIds ? Promise.resolve() : setMeta('sharedFrom', S.meta.lastShare || 0)).then(function () { return setMeta('sharedIds', ids); }).then(function () { return setMeta('goneSent', r.gone); }).then(function () {
+        return r.scope === 'mine-new' ? setMeta('lastShare', Math.max(S.meta.lastShare || 0, r.at)) : null;
+      }).then(function () { toast(r.n || !r.back ? plural(r.n, 'entry', 'entries') + ' shared.' : r.back + ' taken back.'); if (M.path === 'together') render(); });
     };
     var send = function (r) {
       var f = window.File ? new File([r.zip], r.name, { type: 'application/zip' }) : null;
@@ -1653,8 +1667,8 @@
   }
   // The row on the home screen.
   function togetherRow() {
-    var m = me(), n = m ? mineScope('mine-new').length : 0, oth = others();
-    var line = m && n ? plural(n, 'entry', 'entries') + ' to share' + (oth.length === 1 ? ' with ' + oth[0].name : '') : '';
+    var m = me(), n = m ? mineScope('mine-new').length : 0, k = m ? toTakeBack().length : 0, oth = others();
+    var line = n ? plural(n, 'entry', 'entries') + ' to share' + (oth.length === 1 ? ' with ' + oth[0].name : '') : k ? k + ' to take back' : '';
     return '<div class="pj-rows"><a class="pj-rowlink" href="' + href('together') + '"><span class="pj-rt">Together</span>' + (line ? '<span class="pj-rs">' + esc(line) + '</span>' : '') + '</a></div>';
   }
 
@@ -2000,7 +2014,7 @@
     files: ['pocket-journal.js', 'pocket-journal.css', 'prompts.json'].map(abs),
     // For tests and the owner: counts without opening a screen.
     stats: function () { return load().then(function () { var l = live(); return { entries: l.length, photos: l.filter(function (e) { return e.kind === 'photo'; }).length, sounds: l.filter(function (e) { return e.kind === 'sound'; }).length, words: l.filter(function (e) { return e.kind === 'words'; }).length, projects: S.projects.filter(function (p) { return !p.deletedAt; }).length, unexported: unexported().length,
-      named: !!me(), toShare: me() ? mineScope('mine-new').length : 0, authors: Object.keys(l.reduce(function (a, e) { a[authorId(e)] = 1; return a; }, {})).length }; }); }
+      named: !!me(), toShare: me() ? mineScope('mine-new').length : 0, toTakeBack: me() ? toTakeBack().length : 0, authors: Object.keys(l.reduce(function (a, e) { a[authorId(e)] = 1; return a; }, {})).length }; }); }
   };
   window.PocketJournal = api;
 })();
