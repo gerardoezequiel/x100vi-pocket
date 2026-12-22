@@ -473,5 +473,77 @@
    "media": "words",
    "source": "Derive: derive/src/lib/constants.ts"
   }
+ ],
+ "duets": [
+  {
+   "id": "pduet1",
+   "title": "Two pairs of eyes",
+   "line": "One instruction a day for seven days. You each answer alone, then put the two answers side by side.",
+   "how": [
+    "Read the instruction together in the morning, then answer it alone.",
+    "Make one photo each. A sound or a sentence can join it.",
+    "Do not show each other until the evening.",
+    "In the evening, share your days with each other and open the pair. Say what you see in the other one's picture before you explain your own.",
+    "After seven days, the seven pairs are one piece. Give it a title."
+   ],
+   "days": [
+    {
+     "n": 1,
+     "title": "First light",
+     "photo": "Photograph the first light that makes you stop today.",
+     "sound": "Ten seconds of that same place.",
+     "words": "What was the light touching? One line.",
+     "evening": "Which of you stopped first, and what did the other one walk past?"
+    },
+    {
+     "n": 2,
+     "title": "The same door",
+     "photo": "Choose one door together. Photograph it apart, from the public side, each from a place the other would not choose.",
+     "sound": "The doorway, just before and just after you pass through a public one.",
+     "words": "Who is this door made for? Look at its height, its handle, its wear.",
+     "evening": "What did the other picture leave out?"
+    },
+    {
+     "n": 3,
+     "title": "Ten minutes still",
+     "photo": "Sit in one place for ten minutes without taking a photo. Then take one.",
+     "sound": "One full minute, from where you sat.",
+     "words": "Write three things you saw. Only then, write one thing you think they mean.",
+     "evening": "Read your three things aloud. Did you sit in the same place?"
+    },
+    {
+     "n": 4,
+     "title": "One table",
+     "photo": "Photograph a meal without photographing the whole plate: steam, hands, bread, what is left. Ask before you photograph anyone.",
+     "sound": "Tea being poured, or the pan before the food arrives.",
+     "words": "Name three things you tasted, and one you could not name.",
+     "evening": "Give the meal a colour each, without discussing it first."
+    },
+    {
+     "n": 5,
+     "title": "Eyes closed",
+     "photo": "Sit down together, close your eyes for two minutes, and listen. Then photograph something you heard.",
+     "sound": "The place, for one minute, while your eyes are closed.",
+     "words": "Which sound was nearest? Which was furthest?",
+     "evening": "Play the other one's sound while you look at your own photo."
+    },
+    {
+     "n": 6,
+     "title": "Each other",
+     "photo": "Photograph the other person without their face: a shadow, a hand, a step, a coat on a chair.",
+     "sound": "The other person's footsteps, or their silence.",
+     "words": "One thing they did today that they did not notice.",
+     "evening": "Read it to them."
+    },
+    {
+     "n": 7,
+     "title": "What stays",
+     "photo": "Photograph something you will remember that nobody would sell you.",
+     "sound": "The last ordinary sound of the day.",
+     "words": "Write one line to someone who lives on this street.",
+     "evening": "Look at all seven pairs, in order. Give the piece a title together."
+    }
+   ]
+  }
  ]
 }
