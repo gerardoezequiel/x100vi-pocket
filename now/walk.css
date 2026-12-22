@@ -1,0 +1,32 @@
+/* Walk: the map edge to edge, then four painted ways in the colour of the hour (values as in now.css). */
+.w-walk-map.maphost { height: auto; min-height: 0; margin: 0 0 16px; }
+.w-walk { --f: #BFE0EA; --k: #121110; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 calc(var(--gut, 20px) * -1) 24px; background: var(--k); gap: 2px; }
+.w-walk[data-light="dawn"] { --f: #F0B3A6; } .w-walk[data-light="golden"] { --f: #F5B335; }
+.w-walk[data-light="blue"] { --f: #243B8F; --k: #F4F1EA; } .w-walk[data-light="night"] { --f: #1B1836; --k: #F4F1EA; }
+.w-walk-way { display: flex; flex-direction: column; gap: 10px; min-height: 156px; padding: 16px 10px 12px 20px; background: var(--f); color: var(--k); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.w-walk-way:active { background: var(--k); color: var(--f); }
+.w-walk-way b { height: 62px; font: 700 min(34px, 8.8vw)/31px var(--f-eng); text-transform: uppercase; white-space: nowrap; }
+.w-walk-way b { transform: scaleY(2); transform-origin: 0 0; height: 31px; margin-bottom: 31px; }
+.w-walk-way span { font: 600 19px/1.18 var(--f-eng); text-wrap: balance; }
+.w-walk-way:focus-visible { outline: 3px solid var(--k); outline-offset: -6px; }
+/* the bar step (A3b): Index, top right on the first screen of a tab. "Ready offline" is quiet when all is well, and speaks when it is not. */
+.w-idx { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top) + 14px); right: 0; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px 0 16px; color: var(--ink); font: 600 19px/1.2 var(--f-eng); text-decoration: none; }
+.w-idx[hidden] { display: none; }
+body:has(.w-idx:not([hidden])) #offline { margin-right: 60px; }
+body:has(.w-idx:not([hidden])) #offline.ok { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body:has(.w-idx:not([hidden])) .pj-status { margin-right: 60px; }
+.mb { margin-bottom: 16px; }
+.w-walk-map .pm-foot-btn.pm-ok { display: none; } /* the map says when it is not saved; when it is, there is nothing to do */
+.w-walk-map .pm-foot:not(:has(.pm-foot-btn:not(.pm-ok):not([hidden]))) { display: none; }
+/* the small map: its own height, one label for each place (it opens the full map) and one round button; the rest belongs to the full map */
+html body .w-walk-map .pm-root { min-height: 0; }
+html body .w-walk-map .pm-root .pm-pin, html body .w-walk-map .pm-root .pm-photo, .w-walk-map .pm-fab:not(:first-child) { display: none; }
+html body .w-walk-map .pm-root .pm-place { display: flex; } /* stronger than the rules of both maps, live and riso */
+.w-walk-map .pm-fab { min-height: 48px; }
+/* short phones: 212 px is the least the map needs to centre on a place; the first two ways stay clear of the tab bar */
+@media (max-height: 640px) {
+  .w-walk-map .pm-root { height: 212px !important; }
+  .w-walk-map .maplibregl-ctrl-scale { display: none; }
+  .w-walk-map.maphost { margin-bottom: 8px; }
+  .w-walk-way { padding-top: 10px; gap: 4px; }
+}

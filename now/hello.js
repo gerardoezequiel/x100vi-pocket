@@ -37,8 +37,9 @@
           ? MARK + '<h1>What is in your hand?</h1><div class="w-hello-list">' + HANDS.map(function (h) { return row(h[0], h[1]); }).join('') + '</div>'
           : hand === 'phone'
             ? MARK + '<h1 class="w-hello-three"><span>One photo.</span><span>One sound.</span><span>One line.</span></h1><p class="w-hello-line">That is a whole day.</p><button type="button" class="w-hello-go" data-v="out">Go out</button>'
-            : MARK + '<h1>Five letters, then walk out</h1><div class="instrument w-hello-plate">' + (o.plate || '') + '</div><button type="button" class="w-hello-go" data-v="out">They are set</button>' +
-              (hand === 'new' ? '<a class="w-hello-more" href="#/lesson/cam-six">Show me where they are</a>' : '');
+            : MARK + '<h1>Five letters, then walk out</h1><div class="instrument w-hello-plate">' + (o.plate || '') + '</div>' + (hand === 'new' // someone who has just met the five letters needs to see them first
+              ? '<button type="button" class="w-hello-go" data-v="show">Show me where they are</button><button type="button" class="w-hello-more" data-v="out">They are set</button>'
+              : '<button type="button" class="w-hello-go" data-v="out">They are set</button>');
     el.innerHTML = '<section class="w-now w-hello w-hello-' + step + '" data-light="' + lt + '"><div class="w-hello-top">' + top + '</div>' + body + '</section>';
     root.document.documentElement.classList.add('w-hello-on');
     el.querySelectorAll('button[data-v]').forEach(function (b) {
@@ -47,6 +48,7 @@
         if (step === 1) go(2);
         else if (step === 2) { if (o.onPlace) o.onPlace(v); go(3); }
         else if (step === 3) { try { root.localStorage.setItem('now:hello', JSON.stringify({ hand: v, at: Date.now() })); } catch (e) { /* not saved: the app works the same */ } go(4); }
+        else if (v === 'show') root.location.hash = '#/lesson/cam-six'; // Back returns to this card, where They are set is waiting
         else leave('#/today');
       });
     });

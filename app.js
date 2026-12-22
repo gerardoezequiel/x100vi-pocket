@@ -165,12 +165,25 @@
   // The invitation for this place, day and light (now/pocket-now.js). If it cannot load, Today keeps the city buttons and the light line.
   let nowOn = null;
   const hasNow = () => !!(window.PocketNow && window.PocketNow.ok);
-  let rollOn = null, helloOn = null;
+  let rollOn = null, helloOn = null, walkOn = null;
+  function renderWalk() { // the map, and four ways to go out (now/walk.js)
+    if (!window.PocketWalk || !hasNow()) { location.replace('#/map'); return; }
+    const t = ticks(), M = D.missions.missions, city = store.get('city', 'Marrakesh');
+    walkOn = window.PocketWalk.mount(view, { place: city, done: M.filter((m) => t.ch[m.n]).length, total: M.length, map: (host) => {
+      if (!D.meta.map) { host.remove(); return null; }
+      host.innerHTML = '<p class="mute">Loading the map…</p>';
+      return loadMap().then(() => {
+        if (!host.isConnected) return;
+        host.innerHTML = '';
+        window.PocketMap.mount(host, { missions: M, isDone: (m) => !!ticks().ch[m.n], onMission: (m) => { location.hash = '#/trip/ch-' + m.n; }, place: CITIES.includes(city) ? city.toLowerCase() : 'all', height: '284px' });
+      }).catch(() => { if (host.isConnected) host.innerHTML = '<p>The map could not start. Everything else works without it.</p>'; });
+    } });
+  }
   const hand = () => (window.PocketHello ? window.PocketHello.hand() : null); // what they hold: 'new', 'known', 'phone' or never asked
   function renderHello(n) {
     if (!window.PocketHello) { location.replace('#/today'); return; }
     const r = startRow('Daytime street');
-    helloOn = window.PocketHello.mount(view, { step: n, base: '#/hello', plate: r ? strip(r) : '', onPlace: (p) => store.set('city', p) });
+    helloOn = window.PocketHello.mount(view, { step: n, base: '#/hello', plate: r ? strip({ ...r, F: 'M, 3 m' }) : '', onPlace: (p) => store.set('city', p) });
   }
   // The Journal's frames need its script; it is on the phone already, and without it the roll shows the rest
   const loadJournal = () => (window.PocketJournal || !D.meta.journal ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'journal/pocket-journal.js'; s.onload = s.onerror = res; document.head.appendChild(s); }));
@@ -182,7 +195,8 @@
   }
   function nowOff() {
     if (rollOn) { rollOn.destroy(); rollOn = null; }
-    if (helloOn) { helloOn.destroy(); helloOn = null; } if (nowOn) { try { nowOn.destroy(); } catch (e) { /* gone */ } nowOn = null; } }
+    if (helloOn) { helloOn.destroy(); helloOn = null; }
+    if (walkOn) { walkOn.destroy(); walkOn = null; } if (nowOn) { try { nowOn.destroy(); } catch (e) { /* gone */ } nowOn = null; } }
   function renderInvite(id) {
     if (!hasNow()) { location.replace('#/today'); return; }
     nowOn = window.PocketNow.screen(view, id, { place: store.get('city', 'Marrakesh'), back: back('#/today', 'Today'), journal: !!D.meta.journal });
@@ -927,6 +941,7 @@
   // ------------------------------------------------------------ More: map, fix, pocket, travel, about
   function renderMore() {
     view.innerHTML = `<h1>More</h1>${finder()}<ul class="links">
+      <li><a href="#/walk">Walk: the map and four ways out</a></li>
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
@@ -1265,9 +1280,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    invite: renderInvite, roll: renderRoll, hello: renderHello, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
+    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, story: renderStory,
   };
-  const TAB_OF = { invite: 'today', roll: 'today', hello: 'today', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1309,7 +1324,7 @@
     moved = true;
   }
   let moved = false;
-  const SHORT = { invite: 'Invitation', roll: 'Roll', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
+  const SHORT = { invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let routed = false;
