@@ -610,7 +610,7 @@
     let seen = {}; try { seen = JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { /* none yet */ }
     return storyList().length ? `<h2>Stories</h2>
       <ul class="looklist stories">${STORIES.map((x) => `<li><a href="#/story/${x.id}"><img src="stories/img/still-${x.id}.webp" alt="" width="112" height="75" loading="lazy">
-        <span>${seen[x.id] ? '<span class="donemark">Done</span> ' : ''}<b>${esc(x.title)}</b><br><span class="mute">${esc(x.line)} ${x.minutes}\u00a0min.</span></span></a></li>`).join('')}</ul>` : '';
+        <span>${seen[x.id] ? '<span class="donemark">Done</span> ' : ''}<b>${esc(x.title)}</b><br><span class="mute">${x.minutes}\u00a0min</span></span></a></li>`).join('')}</ul>` : '';
   }
   function buildCourse(idx, files) {
     const hidden = new Set();
@@ -656,40 +656,42 @@
     COURSE.chapters.forEach((c) => { const g = groups[groups.length - 1]; if (g && g[0].lo === c.lo) g.push(c); else groups.push([c]); });
     return groups.map((g) => {
       const n = g.filter(chapterDone).length, t = `${n} of ${g.length} chapters done`;
-      return `<details class="lvls"${g.some(open) ? ' open' : ''}><summary><h2 class="lvl">${esc(levelName(g[0].lo))}</h2><span class="lvl-meta"><span>${t}</span><progress class="segs n${g.length}" max="${g.length}" value="${n}" aria-label="${t}"></progress></span></summary>
+      return `<details class="lvls"${g.some(open) ? ' open' : ''}><summary><h2 class="lvl">${esc(levelName(g[0].lo))}</h2><span class="lvl-meta"><span>${n ? t : ''}</span><progress class="segs n${g.length}" max="${g.length}" value="${n}" aria-label="${t}"></progress></span></summary>
         ${g.map((c) => chapterBlock(c, open(c))).join('')}</details>`;
     }).join('');
   }
   function chapterBlock(c, open) { // the badge is worked out from the ticks each time, so undoing a lesson takes it back
     const n = c.lessons.filter((l) => isDone(l.id)).length, on = n === c.lessons.length, b = c.badge;
     const lv = c.lo === c.hi ? '' : `${esc(levelName(c.lo))} to ${c.hi}. `; // one level: the heading above says it
-    return `<details class="chap"${open ? ' open' : ''}><summary>${b ? `<span class="bdg${on ? '' : ' off'}" role="img" aria-label="${on ? 'Badge earned' : 'Badge not yet earned'}: ${esc(b.name)}">${BMARK}</span>` : ''}<span class="ct"><b>${esc(c.title)}</b><span class="mute">${lv}${n} of ${c.lessons.length} done${b && on ? '. Badge earned' : ''}</span></span><progress class="segs n${c.lessons.length}" max="${c.lessons.length}" value="${n}" aria-label="${n} of ${c.lessons.length} lessons done"></progress></summary>
+    return `<details class="chap"${open ? ' open' : ''}><summary>${b ? `<span class="bdg${on ? '' : ' off'}" role="img" aria-label="${on ? 'Badge earned' : 'Badge not yet earned'}: ${esc(b.name)}">${BMARK}</span>` : ''}<span class="ct"><b>${esc(c.title)}</b><span class="mute">${lv}${n ? `${n} of ${c.lessons.length} done` : ''}${b && on ? '. Badge earned' : ''}</span></span><progress class="segs n${c.lessons.length}" max="${c.lessons.length}" value="${n}" aria-label="${n} of ${c.lessons.length} lessons done"></progress></summary>
       ${b ? `<div class="bdg-row"><span class="bdg${on ? '' : ' off'}" aria-hidden="true">${BMARK}</span><p><b>${esc(b.name)}</b>${on ? `Earned. ${esc(b.line)}` : `Finish all ${c.lessons.length} lessons to earn it. ${esc(b.line)}`}</p></div>` : ''}
       ${c.intro ? `<p class="mute">${esc(c.intro)}</p>` : ''}
       <ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul></details>`;
   }
+  function hubWhere(nx) { // where the reader is, by chapter; empty when nothing in either chapter is done
+    const cs = COURSE.chapters, i = nx ? cs.findIndex((c) => c.lessons.indexOf(nx) >= 0) : -1;
+    if (i < 0) return '';
+    const got = (c) => c.lessons.filter((l) => isDone(l.id)).length;
+    const c = got(cs[i]) || !i ? cs[i] : cs[i - 1], n = got(c);
+    return n ? `${esc(c.title)}, ${n === c.lessons.length ? `all ${n}` : `${n} of ${c.lessons.length}`} done.` : ''; // titles hold colons: a comma here
+  }
   function renderHub() {
     const total = COURSE.order.length, done = COURSE.order.filter((l) => isDone(l.id)).length;
     const nx = nextLesson();
-    const lvl = nx ? nx.level : 3;
+    const due = dueCards().length;
     const nextCard = nx
       ? `<section class="next" aria-labelledby="next-t"><h2 id="next-t">${esc(nx.title)}</h2>
-          <p class="mute">Next lesson${nx.minutes ? `, ${esc(nx.minutes)} min` : ''}</p>
+          ${nx.minutes ? `<p class="mute">${esc(nx.minutes)} min</p>` : ''}
           ${lessonIdea(nx) ? `<p class="idea-sm">${esc(lessonIdea(nx))}</p>` : ''}
-          <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start the first lesson'}</a></section>`
-      : '<section class="next"><h2>All lessons done</h2><p>Open any chapter below to go again. Cards keep the facts fresh.</p></section>';
+          <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start'}</a></section>`
+      : '<section class="next"><h2>All lessons done</h2><a class="btn primary full" href="#/learn/cards">Practise with cards</a></section>';
     learnShell('hub', `${scoreRow()}
-      <p class="mute" id="hub-progress">${done} of ${total} lessons done. You are at ${esc(levelName(lvl))}.${done || points() ? ' <a href="#/journey">Your roll, day by day</a>' : ''}</p>
+      ${done || points() ? `<p class="mute" id="hub-progress" data-done="${done}">${hubWhere(nx)}${hubWhere(nx) ? ' ' : ''}<a href="#/journey">Your roll</a></p>` : ''}
       ${nextCard}
       ${storyRows()}
       ${levelGroups(nx)}
-      <h2>Practise</h2>
-      <ul class="links">
-        <li><a href="#/learn/cards"><span>Cards<br><small class="mute">${dueCards().length ? `${dueCards().length} due today` : 'Questions that come back until you know them'}</small></span></a></li>
-        <li><a href="#/learn/find"><span>Find it<br><small class="mute">Touch the control on your camera, against the clock</small></span></a></li>
-        <li><a href="#/learn/quiz"><span>Quiz<br><small class="mute">Three minutes before you land</small></span></a></li>
-      </ul>
-      <p class="mt"><a class="btn full" href="#/learn/lessons">All lessons as one list</a></p>`);
+      ${due ? `<p class="mt"><a class="btn full" href="#/learn/cards">${due} ${due === 1 ? 'card' : 'cards'} due today</a></p>` : ''}
+      <p class="mt"><a class="btn full" href="#/learn/lessons">All lessons</a></p>`);
   }
   // Your journey: one dated line for each thing done, from pocket-progress.js
   function deed(id) {
@@ -731,7 +733,7 @@
   }
   function renderLessons() {
     const n = COURSE.order.filter((l) => isDone(l.id)).length;
-    learnShell('lessons', `<p class="mute">One idea and one action each. ${n} of ${COURSE.order.length} done. The PDF page has the drawings and the detail.</p>
+    learnShell('lessons', `${n ? `<p class="mute">${n} of ${COURSE.order.length} done</p>` : ''}
       ${COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
   }
   // The lesson's action bar. Not done yet: "Skip" and "Done, next lesson" (marks it, then moves on). Done: "Done" (tap to undo) and "Next lesson".

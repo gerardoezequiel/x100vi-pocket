@@ -16,3 +16,5 @@
 /* inside the tour the shell shows the explored count, so the layers' own count is hidden (the Find it button stays) */
 .w-cameraTour-host .w-cameraBody-readout, .w-cameraTour-host .w-cameraScreen-bar { display: none; }
 .w-cameraTour-host .w-cameraBody-bar { justify-content: flex-end; }
+/* narrow phones (altair-7) */
+@media (max-width: 359px) { .w-cameraTour-seg { grid-template-columns: repeat(3, auto); } }

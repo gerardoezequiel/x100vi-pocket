@@ -103,12 +103,10 @@
 
       // progress
       el.progText = h('p', { class: 'w-recipes-prog-main' });
-      el.progSub = h('p', { class: 'w-recipes-note w-recipes-prog-sub' });
       el.fill = h('span', { class: 'w-recipes-fill' });
       var bar = h('div', { class: 'w-recipes-bar', 'aria-hidden': 'true' }, [el.fill]);
-      shell.appendChild(h('section', { class: 'w-recipes-prog', 'aria-label': 'Typing progress' }, [el.progText, bar, el.progSub]));
-
-      if (data.note) shell.appendChild(h('p', { class: 'w-recipes-note w-recipes-howto', text: data.note }));
+      el.prog = h('section', { class: 'w-recipes-prog', 'aria-label': 'Typing progress' }, [el.progText, bar]);
+      shell.appendChild(el.prog);
 
       // set picker
       var picker = h('div', { class: 'w-recipes-seg', role: 'group', 'aria-label': 'Choose a set' });
@@ -130,6 +128,20 @@
       shell.appendChild(el.setHead);
       el.slots = h('ul', { class: 'w-recipes-slots' });
       shell.appendChild(el.slots);
+      if (data.note) {
+        var howId = 'w-recipes-how' + id;
+        var howTog = h('button', { type: 'button', class: 'w-recipes-more', 'aria-expanded': 'false', 'aria-controls': howId }, [
+          h('span', { text: 'How to read a card' }), h('span', { class: 'w-recipes-chev', 'aria-hidden': 'true' })
+        ]);
+        var how = h('p', { id: howId, class: 'w-recipes-note w-recipes-howto', text: data.note });
+        how.hidden = true;
+        on(howTog, 'click', function () {
+          var now = howTog.getAttribute('aria-expanded') !== 'true';
+          howTog.setAttribute('aria-expanded', String(now)); how.hidden = !now;
+        });
+        shell.appendChild(howTog);
+        shell.appendChild(how);
+      }
 
       if (data.load && data.load.fast) shell.appendChild(buildFast());
       shell.appendChild(buildCompare());
@@ -160,7 +172,7 @@
       var s = data.sets[cur];
       el.setBtns.forEach(function (b, i) { b.setAttribute('aria-pressed', i === cur ? 'true' : 'false'); });
       el.setHead.textContent = '';
-      el.setHead.appendChild(h('h2', { class: 'w-recipes-h2', text: s.title }));
+      el.setHead.appendChild(h('h2', { class: 'w-recipes-h2', text: s.title.replace(/^Set \d+:\s*/, '') }));
       el.setHead.appendChild(h('p', { class: 'w-recipes-badge' + (s.on_camera ? '' : ' off'), text: s.on_camera ? (s.badge || 'On your camera') : 'Not on your camera' }));
       el.setHead.appendChild(h('p', { class: 'w-recipes-theme', text: s.theme }));
 
@@ -613,9 +625,8 @@
       refs.rowMarks.forEach(function (m) { m.classList.toggle('on', !!typed[m.getAttribute('data-rid')]); });
       var total = data.recipes.length;
       var n = Object.keys(typed).length;
-      var left = data.recipes.filter(function (r) { return !set1Ids[r.id] && !typed[r.id]; }).length;
+      el.prog.hidden = !n;
       el.progText.textContent = n + ' of ' + total + ' typed';
-      el.progSub.textContent = left + ' to type after Set 1';
       el.fill.style.transform = 'scaleX(' + (total ? n / total : 0) + ')';
     }
 

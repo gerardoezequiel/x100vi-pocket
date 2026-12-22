@@ -34,3 +34,6 @@
   .w-roll-develop .w-roll-film:nth-child(6) b > * { animation-delay: 800ms; }
   @keyframes w-roll-in { from { opacity: 0; } to { opacity: 1; } }
 }
+/* narrow phones (altair-7) */
+@media (max-width: 359px) { .w-roll-f .w-roll-say { max-height: 1.8em; padding: 0 1px; line-height: 0.88; } }
+@media (max-width: 379px) { .w-roll-strip .w-roll-say { max-height: 1.8em; padding: 0 1px; line-height: 0.88; } }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "How to read a recipe card: type the values top to bottom into FUJISTYLE, in this order. CLARITY is 0 in every recipe so the camera never pauses; values marked tweak differ from the author's page, with the reason. Dial is where to start the exposure dial. The why and when lines are opinion unless they quote the author.",
+ "note": "Type the values into FUJISTYLE from top to bottom. CLARITY is 0 in every recipe, so the camera never pauses. Tweak marks a value that differs from the author's page, with the reason. Dial is where to start the exposure dial. Why and when are opinion unless they quote the author.",
  "send_with_fujistyle": {
   "warning": "Only after the one-slot test passes. The test: send one slot, then look in EDIT/CHECK for CLARITY 0 and IMAGE QUALITY FINE+RAW. Sending overwrites the slot. Set 1 holds the seven looks your lessons and missions use, and there is no undo. To go back, enter the Set 1 recipe again with Fast entry.",
   "steps": [
@@ -29,7 +29,7 @@
  "sets": [
   {
    "name": "Set 1: Tonight's seven",
-   "note": "What goes onto the camera tonight, exactly as in the manual. Your base set: save it first and send it again to come back.",
+   "note": "The base set, exactly as in the manual. Save it first; send it again to come back.",
    "recipes": [
     {
      "id": "rc-easy-reala-ace",
@@ -521,44 +521,44 @@
    ],
    "id": "set-1",
    "title": "Set 1: Tonight's seven",
-   "theme": "What goes onto the camera tonight, exactly as in the manual. Your base set: save it first and send it again to come back.",
+   "theme": "The base set, exactly as in the manual. Save it first; send it again to come back.",
    "on_camera": true,
    "badge": "On your camera",
    "slots": [
     {
      "slot": "C1",
      "recipe": "easy-reala-ace",
-     "role": "Everyday, any light, day or night."
+     "role": "Any light, day or night."
     },
     {
      "slot": "C2",
      "recipe": "kodachrome-64",
-     "role": "Strong sun; first choice on snow."
+     "role": "First choice on snow."
     },
     {
      "slot": "C3",
      "recipe": "appalachian-negative",
-     "role": "Warm and mixed light, souks."
+     "role": "Mixed light and souks."
     },
     {
      "slot": "C4",
      "recipe": "tri-x-400",
-     "role": "Black and white in any light."
+     "role": "Grainy, in any light."
     },
     {
      "slot": "C5",
      "recipe": "pacific-blues",
-     "role": "Coast, in sun or cloud."
+     "role": "By the sea, in sun or cloud."
     },
     {
      "slot": "C6",
      "recipe": "fluorescent-night",
-     "role": "Lamps at night, as a special effect."
+     "role": "Lamps, as a special effect."
     },
     {
      "slot": "C7",
      "recipe": "tmax-p3200",
-     "role": "Night and dark places in black and white."
+     "role": "Dark places; high ISO, soft grain."
     }
    ]
   },
@@ -1048,19 +1048,19 @@
    ],
    "id": "set-2",
    "title": "Set 2: Warm and golden",
-   "theme": "Marrakesh by day: souks, terracotta walls, golden hour and skin. Built on the most popular Fuji X Weekly recipes.",
+   "theme": "Marrakesh by day: souks, terracotta walls, golden hour and skin. From Fuji X Weekly recipes.",
    "on_camera": false,
    "badge": "",
    "slots": [
     {
      "slot": "C1",
      "recipe": "reggies-portra",
-     "role": "Everyday warm colour for people; the most popular recipe of 2025 and 2026."
+     "role": "Warm colour for people and skin."
     },
     {
      "slot": "C2",
      "recipe": "kodak-gold-200",
-     "role": "Strong sun in the medina, golden colour."
+     "role": "Medina sun, golden colour."
     },
     {
      "slot": "C3",
@@ -1070,7 +1070,7 @@
     {
      "slot": "C4",
      "recipe": "hp5-plus-400",
-     "role": "Black and white, any weather, gritty."
+     "role": "Any weather, gritty."
     },
     {
      "slot": "C5",
@@ -1085,7 +1085,7 @@
     {
      "slot": "C7",
      "recipe": "tmax-p3200",
-     "role": "Night black and white."
+     "role": "Dark places; high ISO, soft grain."
     }
    ]
   },
@@ -1590,7 +1590,7 @@
     {
      "slot": "C1",
      "recipe": "pro-negative-160c",
-     "role": "Everyday soft colour for grey coast days and people."
+     "role": "Soft colour for grey coast days and people."
     },
     {
      "slot": "C2",
@@ -1600,17 +1600,17 @@
     {
      "slot": "C3",
      "recipe": "portra-800-v3",
-     "role": "Warm light in sun or shade on the ramparts."
+     "role": "Sun or shade on the ramparts."
     },
     {
      "slot": "C4",
      "recipe": "fp4-plus-125",
-     "role": "Black and white for hard sun, white walls and snow."
+     "role": "Hard sun, white walls and snow."
     },
     {
      "slot": "C5",
      "recipe": "pacific-blues",
-     "role": "The coast look: sea, boats and haze."
+     "role": "Sea, boats and haze."
     },
     {
      "slot": "C6",
@@ -1620,7 +1620,7 @@
     {
      "slot": "C7",
      "recipe": "tmax-p3200",
-     "role": "Night black and white."
+     "role": "Dark places; high ISO, soft grain."
     }
    ]
   },
@@ -2118,14 +2118,14 @@
    ],
    "id": "set-4",
    "title": "Set 4: Night and lamps",
-   "theme": "Jemaa el-Fnaa and the souks after dark: bulbs, smoke, neon and blue hour. C2 stays a day look for the afternoon before.",
+   "theme": "Jemaa el-Fnaa and the souks after dark: bulbs, smoke, neon, blue hour. C2 stays a day look.",
    "on_camera": false,
    "badge": "",
    "slots": [
     {
      "slot": "C1",
      "recipe": "universal-pulled-negative",
-     "role": "Everyday after dark: muted colour, open shadows."
+     "role": "After dark: muted colour, open shadows."
     },
     {
      "slot": "C2",
@@ -2135,12 +2135,12 @@
     {
      "slot": "C3",
      "recipe": "superia-xtra-400",
-     "role": "Warm colour for lanterns and stalls."
+     "role": "Lanterns and stalls."
     },
     {
      "slot": "C4",
      "recipe": "tri-x-400",
-     "role": "Black and white; the author says it looks best at ISO 1600 or higher."
+     "role": "The author says it looks best at ISO 1600 or higher."
     },
     {
      "slot": "C5",
@@ -2150,12 +2150,12 @@
     {
      "slot": "C6",
      "recipe": "cinestill-800t",
-     "role": "Night colour, cool cinematic lamps."
+     "role": "Cool, cinematic lamps."
     },
     {
      "slot": "C7",
      "recipe": "tmax-p3200",
-     "role": "Night black and white."
+     "role": "Dark places; high ISO, soft grain."
     }
    ]
   },
@@ -2659,14 +2659,14 @@
    ],
    "id": "set-5",
    "title": "Set 5: Black and white",
-   "theme": "A black and white day, with each slot keeping its role: everyday, sun and snow, soft, classic, coast, hard night, high-ISO night.",
+   "theme": "Each slot keeps its role, in black and white: everyday to high-ISO night.",
    "on_camera": false,
    "badge": "",
    "slots": [
     {
      "slot": "C1",
      "recipe": "hp5-plus-400",
-     "role": "Everyday black and white, any weather."
+     "role": "Any weather, all day."
     },
     {
      "slot": "C2",
@@ -2696,7 +2696,7 @@
     {
      "slot": "C7",
      "recipe": "tmax-p3200",
-     "role": "Night black and white at high ISO."
+     "role": "Dark places; high ISO, soft grain."
     }
    ]
   }
