@@ -690,6 +690,10 @@
       ${nextCard}
       ${storyRows()}
       ${levelGroups(nx)}
+      <ul class="links" id="hub-read">
+        <li><a href="#/inspiration"><span>Inspiration</span></a></li>
+        <li><a href="#/library"><span>My library</span></a></li>
+      </ul>
       ${due ? `<p class="mt"><a class="btn full" href="#/learn/cards">${due} ${due === 1 ? 'card' : 'cards'} due today</a></p>` : ''}
       <p class="mt"><a class="btn full" href="#/learn/lessons">All lessons</a></p>`);
   }
@@ -780,6 +784,7 @@
       ${l.photos.length ? `<div class="${l.photos.length > 1 ? 'grid3' : ''}">${l.photos.map((p) => `<figure>${photo(p)}${l.photos.length > 1 && l.captions[p] ? `<figcaption>${esc(l.captions[p])}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
       ${l.quick ? `<section class="card"><p>${esc(l.quick)}</p></section>` : ''}
       ${l.key ? `<p class="key">${esc(l.key)}</p>` : ''}
+      ${libRow(l.id)}
       ${l.read.length ? `<ul class="plain">${l.read.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${l.body.map((b) => `<p>${esc(b)}</p>`).join('')}
       ${l.life ? strip(l.life, 'Settings') : ''}
@@ -815,6 +820,13 @@
     const to = (l.see_also || []).map((id) => COURSE.byId[id]).filter(Boolean);
     return to.length ? `<h2>Related lessons</h2><ul class="links" id="l-related">${to.map((x) => `<li><a href="#/lesson/${esc(x.id)}"><span>${isDone(x.id) ? '<span class="donemark">Done</span> ' : ''}${esc(x.title)}</span></a></li>`).join('')}</ul>` : '';
   };
+  // "In your library": the user's own files linked to this lesson. widgets/library keeps this list in localStorage; the files stay in IndexedDB.
+  function libRow(id) {
+    let by = {};
+    try { by = (JSON.parse(localStorage.getItem('pocket-library-links')) || {}).by || {}; } catch (e) { /* none yet */ }
+    const fs = Array.isArray(by[id]) ? by[id].filter((f) => Array.isArray(f) && /^[\w-]+$/.test(f[0] || '')) : [];
+    return fs.length ? `<ul class="links" id="l-lib">${fs.map((f) => `<li><a href="#/library/f/${esc(f[0])}"><span>${esc(f[1])}<br><small class="mute">In your library. ${f[2] === 'video' ? 'Video' : f[2] === 'photo' ? 'Photo' : 'PDF'}</small></span></a></li>`).join('')}</ul>` : '';
+  }
   const CALM = 'This practice could not start. The idea and the steps above still work: try it on your camera, then tap Done.';
   function renderNewLesson(item) {
     const l = item.raw, d = l.do || {};
@@ -827,6 +839,7 @@
       <p class="meta">${esc(meta.join('. '))}</p>
       <p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
       ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}
+      ${libRow(l.id)}
       ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
       ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
       ${l.life && !(l.lens && window.PocketHello && window.PocketHello.hand && window.PocketHello.hand() === 'phone') ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
@@ -963,6 +976,7 @@
       ${D.derive ? '<li><a href="#/derive">Get lost</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
       <li><a href="#/journey">Your roll: what you did, day by day</a></li>
+      <li><a href="#/library">My library: your own course files, on this phone</a></li>
       ${D.quests ? '<li><a href="#/quests">Quests: a few places, one thread</a></li>' : ''}
       ${D.meta.journal ? '<li><a href="#/make">Make something: posts, a film, posters</a></li>' : ''}
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
@@ -1025,6 +1039,7 @@
         ${storyList().length ? '<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. Those pictures have the same licence.</li>' : ''}
         <li>${esc(D.looks.sample_credit)}</li></ul>
       ${D.meta.map_credits ? `<h2>Map</h2><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
+      <h2>My library</h2><p class="note">PDFs are drawn by <a href="https://mozilla.github.io/pdf.js/" rel="noopener noreferrer" target="_blank">pdf.js</a> (Mozilla, Apache-2.0).</p>
       <h2>Place names</h2><p class="note">© OpenStreetMap contributors, Open Database Licence 1.0.</p>
       <h2>Tifinagh letters</h2><p class="note">The Amazigh letters in the phrases use Noto Sans Tifinagh, under the SIL Open Font Licence 1.1. The licence text is in widgets/phrases/fonts/OFL.txt.</p>
       <h2>Light times</h2><p class="note">Sunrise, golden light and sunset are calculated on your phone, not taken from the manual. The method follows SunCalc (BSD-2-Clause, Volodymyr Agafonkin); the licence text is in LICENSE-suncalc.txt.</p>
@@ -1164,6 +1179,21 @@
     openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', x.title, () => { story = window.PocketStories.mount(view, { story: x.id, back: b.href, backName: b.name.length > 22 ? 'Back' : b.name, go: b.go, onDone: () => activity() }); });
   }
 
+  // My library (widgets/library): the user's own files, kept in IndexedDB on this phone and never uploaded; loaded when first opened
+  function renderLibrary(sub) {
+    const b = sub ? backTo('#/library', 'My library') : backTo('#/learn', 'Learn');
+    const go = () => window.PocketLibrary.mount(view, { path: location.hash.replace(/^#\/library\/?/, ''), base: '#/library', back: { href: b.href, name: b.name.length > 22 ? 'Back' : b.name, go: b.go },
+      lessons: COURSE.order.map((l) => ({ id: l.id, title: l.title, chapter: l.chapterTitle || '' })) });
+    if (window.PocketLibrary) go(); else openModule('widgets/library/library.js', 'widgets/library/library.css', 'My library', go);
+  }
+
+  // Inspiration (widgets/inspiration): the masters' links by idea, photographer and place
+  function renderInspiration() {
+    const b = backTo('#/learn', 'Learn');
+    const go = () => window.PocketInspiration.mount(view, { path: location.hash.replace(/^#\/inspiration\/?/, ''), base: '#/inspiration', back: { href: b.href, name: b.name.length > 22 ? 'Back' : b.name, go: b.go }, load: loadOnce, isDone });
+    if (window.PocketInspiration) go(); else openModule('widgets/inspiration/inspiration.js', 'widgets/inspiration/inspiration.css', 'Inspiration', go);
+  }
+
   // ------------------------------------------------------------ Get lost, and The line: the walk as one stroke (derive/)
   let line = null;
   const lineUp = () => (TAB_OF.derive === 'walk' ? back('#/walk', 'Walk') : back('#/today', 'Today'));
@@ -1194,6 +1224,8 @@
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
     ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Missions in every place, drills and bingo', '#/trip', 'ideas challenge'],
     ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Get lost', 'One card at a time. It decides the turns', '#/derive', 'derive drift ideas walk bored random'], ['The line', 'Your walk, drawn as one stroke', '#/line', 'draw trace track gpx route walk record organic maps'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+    ['Inspiration', 'The masters\' real pictures and films, by idea, photographer and place', '#/inspiration', 'masters photographers museum films videos watch examples ideas styles spots places'],
+    ['My library', 'Your own course PDFs and videos, kept on this phone', '#/library', 'course workbook pdf video files own import notes offline'],
   ];
   let index = null, indexFull = false;
   function buildIndex() {
@@ -1258,7 +1290,7 @@
   // Going back returns to that place; a back link is named after the screen it leads to.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const trail = []; let here = -1, returning = null, stamp = 0;
-  const kindOf = (hash) => { const x = hash.replace(/^#\/?/, '').split('/'); return x[0] + (x[1] && x[0] !== 'places' ? '/' : ''); }; // Places is one screen: its way back leaves it
+  const kindOf = (hash) => { const x = hash.replace(/^#\/?/, '').split('/'); return x[0] + (x[1] && x[0] !== 'places' && x[0] !== 'inspiration' ? '/' : ''); }; // Places is one screen: its way back leaves it
   function keepPlace() { const t = trail[here]; if (t) { t.y = window.scrollY; t.open = $$('details', view).map((d) => d.open); } }
   function enterPlace() {
     const k = history.state && history.state.k, at = k ? trail.findIndex((t) => t.k === k) : -1;
@@ -1298,12 +1330,14 @@
     } catch (e) { el.textContent = 'Offline unknown'; }
   }
   const ROUTES = {
+    library: renderLibrary,
+    inspiration: renderInspiration,
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
     invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
-  const TAB_OF = { quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1320,6 +1354,7 @@
     if (line) { try { line.destroy(); } catch (e) { /* gone */ } line = null; }
     if (window.PocketJournal && !/^#\/journal/.test(location.hash)) { try { window.PocketJournal.unmount(); } catch (e) { /* already gone */ } }
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
+    if (window.PocketLibrary && !/^#\/library/.test(location.hash)) { try { window.PocketLibrary.unmount(); } catch (e) { /* already gone */ } }
     if (window.PocketMap && window.PocketMap.unmount && !/^#\/map/.test(location.hash)) { try { window.PocketMap.unmount(); } catch (e) { /* already gone */ } }
     stopTimer();
     if (location.hash !== '#/learn/find') findRound = null;
@@ -1347,7 +1382,7 @@
     moved = true;
   }
   let moved = false;
-  const SHORT = { invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
+  const SHORT = { inspiration: 'Inspiration', library: 'My library', invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
   ROUTES.line = renderLine; TAB_OF.line = TAB_OF.derive; SHORT.line = 'The line'; SHORT.derive = 'Get lost';
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };

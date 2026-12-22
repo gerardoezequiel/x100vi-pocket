@@ -1,0 +1,95 @@
+/* X100VI Pocket: My library (library.js). Tokens from design.css; no inline styles anywhere (CSP).
+   The reader is a light table: the black body of an instrument, paper pages on it, a small engraved number under each,
+   like the frame numbers on the edge of a film. Text at least 16 px, targets at least 44 px, no motion of its own. */
+
+/* adding files: the real file input covers the button, so a tap always reaches it (iOS) */
+.lib-add { position: relative; overflow: hidden; margin: 24px 0 8px; }
+.lib-add input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.lib-add:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lib-prog { margin: 12px 0 0; }
+.lib-prog-t { margin: 0 0 8px; font-size: 16px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.lib-prog progress { display: block; width: 100%; height: 6px; }
+.lib-say:empty { display: none; }
+.lib-say { margin: 12px 0 0; }
+.lib-next { margin: 0 0 8px; }
+.lib-next p:not(.mute) { margin: 0 0 8px; }
+.lib-list { margin-bottom: 8px; }
+.lib-space { margin: 24px 0 8px; color: var(--mute); }
+.lib-how, .lib-about, .lib-pick { box-shadow: inset 0 -1px 0 var(--hair); margin: 0 0 8px; }
+.lib-how > summary, .lib-about > summary, .lib-pick > summary { min-height: 56px; }
+.lib-how .plain li { margin: 0 0 12px; }
+.lib-how .lib-wipe, .lib-about .lib-remove { margin: 8px 0 20px; color: var(--warn); }
+.lib-remove[data-armed], .lib-wipe[data-armed], .lib-del[data-armed] { background: var(--bad-bg); color: var(--bad-ink); }
+
+/* the reader */
+.lib-zoom { margin: 0 0 16px; }
+.lib-sheet { /* over the bar, above the tabs: the page behind stays where it is */
+  position: fixed; z-index: 5; left: 0; right: 0; bottom: calc(var(--tabh) + env(safe-area-inset-bottom, 0px));
+  max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; background: var(--s1); box-shadow: inset 0 1px 0 var(--hair); padding: 12px var(--gut) 20px;
+}
+.lib-sheet[hidden] { display: none; }
+.lib-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.lib-sheet-top h2 { margin: 0; }
+.lib-zoom button { min-height: 44px; padding: 8px 14px; }
+.lib-reader {
+  background: var(--bg); border-radius: var(--r-2); padding: 12px 12px 4px; margin: 0 calc(-1 * var(--gut) + 8px);
+  overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+}
+html[data-theme="day"] .lib-reader { --bg: #100F0E; }
+.lib-reader:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lib-pages { width: 100%; }
+.lib-pages.z15 { width: 150%; }
+.lib-pages.z2 { width: 200%; }
+.lib-pg { margin: 0 0 8px; }
+.lib-pg canvas { display: block; width: 100%; height: auto; background: #FFFDFA; border-radius: var(--r-1); box-shadow: 0 0 0 1px rgba(243, 239, 230, 0.08); }
+.lib-pg figcaption {
+  margin: 6px 2px 0; text-align: right; font-family: var(--f-num); font-weight: 600; font-size: 16px;
+  font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.04em; color: #B5AEA2;
+}
+.lib-bar { grid-template-columns: 1fr 0.8fr 1.25fr; }
+.lib-at { font-family: var(--f-num); font-variant-numeric: tabular-nums lining-nums; background: var(--s1); }
+.lib-bar button[disabled] { opacity: 0.45; }
+.lib-go { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin: 0 0 16px; }
+.lib-go label { flex: 1 0 100%; margin: 8px 0 0; }
+.lib-go input { flex: 1; min-width: 0; min-height: 48px; font: inherit; font-size: 17px; color: var(--ink); border: 0; border-radius: var(--r); padding: 12px; }
+.lib-sheet :is(textarea, input) { background: var(--bg); }
+.lib-toc button { width: 100%; justify-content: space-between; text-align: left; background: transparent; border-radius: 0; min-height: 56px; padding: 12px 2px; box-shadow: inset 0 -1px 0 var(--hair); font-family: var(--f-eng); font-size: 19px; font-weight: 600; }
+.lib-toc small { font-family: var(--f-read); font-weight: 400; }
+
+/* video and photo: also on the black body */
+.lib-player, .lib-photo { background: var(--bg); border-radius: var(--r-2); padding: 8px; margin: 0 0 8px; }
+html[data-theme="day"] :is(.lib-player, .lib-photo) { --bg: #100F0E; }
+.lib-video-el { display: block; width: 100%; max-height: 70vh; border-radius: var(--r-1); background: #000; }
+.lib-photo canvas { display: block; width: 100%; height: auto; border-radius: var(--r-1); }
+.lib-fail { background: var(--bad-bg); color: var(--bad-ink); border-radius: var(--r-2); padding: 16px; margin: 8px 0; }
+.lib-wait { min-height: 120px; }
+
+/* notes */
+.lib-note { background: var(--s1); }
+.lib-notes-s > .btn { margin: 8px 0 16px; }
+.lib-notes { list-style: none; margin: 0; padding: 0; }
+.lib-notes li { padding: 12px 2px; box-shadow: inset 0 -1px 0 var(--hair); }
+.lib-notes li:first-child { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+.lib-note-h { display: flex; gap: 12px; align-items: center; margin: 0 0 4px; font-size: 16px; }
+.lib-note-t { margin: 0 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lib-to { min-height: 44px; padding: 8px 12px; font-family: var(--f-num); font-variant-numeric: tabular-nums; background: var(--s1); }
+.lib-del { min-height: 44px; padding: 8px 12px; font-size: 16px; color: var(--mute); background: transparent; }
+
+/* lessons */
+.lib-sub { margin: 16px 0 8px; display: block; color: var(--mute); }
+.lib-q { width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--s1); border: 0; border-radius: var(--r); padding: 12px; min-height: 48px; }
+.lib-q:focus-visible, .lib-note:focus-visible, .lib-go input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.lib-choices { list-style: none; margin: 0 0 8px; padding: 0; }
+.lib-choice { width: 100%; justify-content: flex-start; text-align: left; gap: 16px; background: transparent; border-radius: 0; min-height: 64px; padding: 10px 2px; box-shadow: inset 0 -1px 0 var(--hair); font-weight: 500; line-height: 1.3; }
+.lib-choice small { font-size: 16px; }
+.lib-choice .box { flex: none; width: 28px; height: 28px; border: 2px solid var(--mute); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }
+.lib-choice[aria-pressed="true"] .box { background: var(--ok); border-color: var(--ok); }
+.lib-choice[aria-pressed="true"] .box::after { content: ""; width: 8px; height: 14px; border: solid var(--ok-deep); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -2px); }
+.lib-choice:active { transform: none; background: var(--s1); }
+
+/* about */
+.lib-facts { width: 100%; margin: 4px 0 8px; font-size: 16px; }
+.lib-facts th { text-align: left; font-weight: 600; padding: 6px 12px 6px 0; white-space: nowrap; vertical-align: top; }
+.lib-facts td { padding: 6px 0; overflow-wrap: anywhere; }
+.lib-about .btn { margin-top: 8px; }
+.lib-about .lib-gone { margin: 32px 0 0; }

@@ -1,0 +1,27 @@
+/* X100VI Pocket: Inspiration (inspiration.js). Tokens from design.css; link rows from widgets/masters/masters.css.
+   Ruled rows; one level of opening, no nested plates, no motion of its own. */
+.insp-tabs { margin-bottom: 24px; }
+.insp-tabs a.btn { padding-left: 6px; padding-right: 6px; }
+@media (max-width: 359px) { .insp-tabs { margin-inline: -8px; } .seg.insp-tabs:has(> :nth-child(4):last-child) > a.btn { font-size: 16px; letter-spacing: -0.015em; } }
+details.insp { box-shadow: inset 0 -1px 0 var(--hair); }
+h2 + details.insp, #insp-body > details.insp:first-child { box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+details.insp > summary { list-style: none; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 2px; cursor: pointer; }
+details.insp > summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 6px 0 auto; }
+details.insp[open] > summary::after { transform: rotate(-135deg); }
+.insp-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.insp-t b { font-family: var(--f-eng); font-size: 21px; font-weight: 600; line-height: 1.2; }
+.insp-t small { font-size: 16px; line-height: 1.35; }
+.insp-body { padding: 4px 0 24px; }
+.insp-idea { font-family: var(--f-eng); font-weight: 600; font-size: 21px; line-height: 1.25; margin: 0 0 16px; }
+.insp-body h3 { margin: 24px 0 8px; }
+.insp-works { margin: 0 0 16px; }
+.insp-works a { color: var(--ink); }
+.insp-facts { margin: 0 0 8px; display: grid; gap: 0; }
+.insp-facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--hair); }
+.insp-facts dt { font-family: var(--f-eng); font-weight: 600; }
+.insp-facts dd { margin: 0; }
+.insp-quote { margin: 24px 0 16px; }
+.insp-signs li { margin: 0 0 6px; }
+.insp-go { margin: 16px 0 0; }
+.insp-lib { margin: 8px 0 0; }
+.insp-spots a span, .insp-watch a span { font-size: 19px; }
