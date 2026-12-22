@@ -607,7 +607,7 @@
     "day",
     "golden"
    ],
-   "care": "In the mountain, only at a rest stop, away from edges."
+   "care": "In the mountain, only at a rest stop, with your guide and your group, away from edges."
   },
   {
    "id": "repaired",
@@ -1082,7 +1082,7 @@
     "day",
     "golden"
    ],
-   "care": "In the mountain, only at a rest stop. Never move stones that mark a path."
+   "care": "In the mountain, only at a rest stop, with your guide and your group. Never move stones that mark a path."
   },
   {
    "id": "three-frames",
