@@ -1,9 +1,1 @@
-{"files": [
-  {"path": "data/lessons-camera.json", "replaces": ["Your camera"]},
-  {"path": "data/lessons-light-focus.json", "replaces": ["Light", "Focus", "ISO modes"]},
-  {"path": "data/lessons-settings.json", "replaces": []},
-  {"path": "data/lessons-street.json", "replaces": ["Street photography"]},
-  {"path": "data/lessons-phrases.json", "replaces": []},
-  {"path": "data/lessons-masters.json", "replaces": []},
-  {"path": "data/lessons-look-listen.json", "replaces": []}
-], "recipes": "data/recipes.json"}
+{"files": [{"path": "data/lessons-camera.json", "replaces": ["Your camera"]}, {"path": "data/lessons-light-focus.json", "replaces": ["Light", "Focus", "ISO modes"]}, {"path": "data/lessons-settings.json", "replaces": []}, {"path": "data/lessons-street.json", "replaces": ["Street photography"]}, {"path": "data/lessons-phrases.json", "replaces": []}, {"path": "data/lessons-masters.json", "replaces": []}, {"path": "data/lessons-look-listen.json", "replaces": []}, {"path": "data/lenses.json", "replaces": []}], "recipes": "data/recipes.json"}

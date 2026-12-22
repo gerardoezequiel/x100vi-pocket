@@ -1,0 +1,2580 @@
+{
+ "area": "lenses",
+ "version": 1,
+ "updated": "2026-12-21",
+ "about": "One city, read six times.",
+ "chapters": [
+  {
+   "id": "ln-artist",
+   "title": "Artist",
+   "level": 1,
+   "step": 18.1,
+   "intro": "Give your whole attention to what everybody else walks past, and let the street decide where you go.",
+   "lens": "artist",
+   "way": "Nothing here is background.",
+   "reads": [
+    "Guy Debord asked people to drop “their relations, their work and leisure activities, and all their other usual motives for movement and action”, and to let the ground and the meetings on it pull them. He thought chance mattered less than you would expect: a city has “constant currents, fixed points, and vortexes”.",
+    "Georges Perec did it sitting down. For a weekend in October 1974 he wrote down, from a café on a Paris square, “what happens when nothing happens other than the weather, people, cars, and clouds”.",
+    "Hildegard Westerkamp did it by ear: “A soundwalk is any excursion whose main purpose is listening to the environment.”",
+    "And in Marrakesh, on 9 May 1969, six painters hung their work on Jemaa el-Fna for ten days, to reach people who had never entered a gallery. The street was not their subject. It was their wall."
+   ],
+   "reads_refs": [
+    "debord",
+    "nyrb",
+    "perec",
+    "tatecas",
+    "westerkamp"
+   ],
+   "gather": "sound, words, drawings",
+   "layer": {
+    "title": "The walk you can hear",
+    "line": "The recorded walk as a red line, with the contours of each sound at the place where it was kept. Where nothing was recorded, only the line.",
+    "made_from": "PocketTrace.lines() and the 72 stored loudness values. Being built as map-3."
+   },
+   "piece": {
+    "title": "How loud was the way",
+    "line": "One walk pulled into one line across the sheet. At each sound the line opens into its contours. Between two sounds it stays plain, because nobody listened there.",
+    "how": "Position is distance along the walk. The shape of a sound is its own 72 values; its size is its level, once that is stored (see Limits)."
+   },
+   "lessons": [
+    {
+     "id": "ln-art-essaouira",
+     "title": "The shore you can hear",
+     "level": 1,
+     "minutes": 30,
+     "idea": "Walk inland from the sea wall. Find the last place where you can still hear the sea.",
+     "body": [
+      "The coast on the map is where the water stops. There is a second coast in the lanes, where its sound stops, and it moves with the wind."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Start on Skala de la Ville and walk into the town at half speed."
+       },
+       {
+        "text": "Stand still at every crossing. Can you still hear the water?"
+       },
+       {
+        "text": "Where you lose it, go back to the last crossing where you had it. Keep 30 seconds of sound there."
+       },
+       {
+        "text": "Do the same along two more streets."
+       }
+      ]
+     },
+     "success": "Three sounds on the map, and you could draw a line through them.",
+     "mistake": "Listening while you walk. Your own steps cover the sea: stop, both feet.",
+     "source": [
+      "Soundwalking. Hildegard Westerkamp, 1974, revised 2001. https://www.hildegardwesterkamp.ca/writings/writings-by/?post_id=13&title=soundwalking"
+     ],
+     "places": [
+      "Essaouira"
+     ],
+     "lens": "artist",
+     "place": "essaouira",
+     "where": "From Skala de la Ville into the lanes",
+     "at": [
+      -9.7724,
+      31.5142
+     ],
+     "sense": "listen",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "sound"
+     ],
+     "art": "A second coastline, drawn through your three places and printed beside the real one. The places are solid; the line between them is broken, because you only know the points.",
+     "kind": "map",
+     "make": "sound",
+     "rule": {
+      "was": "A coastline stays where it is.",
+      "now": "Walk it again in another wind, but not when waves reach the wall, and print both shores on one map."
+     },
+     "care": "Stay off the edge and the wet stone. Stand where nobody is talking close by: you want the sea, not a conversation.",
+     "refs": [
+      "westerkamp"
+     ]
+    },
+    {
+     "id": "ln-art-marrakesh",
+     "title": "Not the show",
+     "level": 1,
+     "minutes": 15,
+     "idea": "In a square full of shows, write down only what nobody came to see.",
+     "body": [
+      "In May 1969 six painters hung their work on this square for ten days, for people who had never been in a gallery. Five years later Georges Perec sat in a Paris square and wrote down “what happens when nothing happens other than the weather, people, cars, and clouds”."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Sit or stand at the edge of the square, with your back to the nearest show."
+       },
+       {
+        "text": "Write for ten minutes, one line for each thing: a chair moved, a cup rinsed, the light changing."
+       },
+       {
+        "text": "No adjectives, no opinions, nothing a person could be recognised by."
+       },
+       {
+        "text": "Read it to each other. Underline one line."
+       }
+      ]
+     },
+     "success": "Ten lines or more, and one of them you would never have photographed.",
+     "mistake": "Writing about the musicians. They have an audience already.",
+     "source": [
+      "A detour from more traditional paths of composition, on An Attempt at Exhausting a Place in Paris by Georges Perec. Jacket2. https://jacket2.org/reviews/detour-more-traditional-paths-composition",
+      "Casablanca's Gift to Marrakech, and the Birth of Morocco's Modern Art Movement. The New York Review of Books, 2019. https://www.nybooks.com/online/2019/08/03/casablancas-gift-to-marrakech-and-the-birth-of-moroccos-modern-art-movement/",
+      "The Casablanca Art School, exhibition guide. Tate St Ives, 2023. https://www.tate.org.uk/whats-on/tate-st-ives/casablanca-art-school/exhibition-guide"
+     ],
+     "places": [
+      "Marrakesh"
+     ],
+     "lens": "artist",
+     "place": "marrakesh",
+     "where": "The edge of Jemaa el-Fna",
+     "at": [
+      -7.98892,
+      31.62583
+     ],
+     "sense": "make",
+     "light": [
+      "day",
+      "golden",
+      "blue"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "A poster made of type only: your lines one above the other, each as wide as the sheet, the underlined one largest. Hang it for ten days.",
+     "kind": "poster",
+     "make": null,
+     "rule": {
+      "was": "Perec stayed on his chair.",
+      "now": "Write one line in each of ten places along the edge, and let the list do the walking."
+     },
+     "care": "No names, no faces, no children in the list. If you stood in a circle and enjoyed it, a tip is part of it.",
+     "refs": [
+      "perec",
+      "nyrb",
+      "tatecas"
+     ]
+    },
+    {
+     "id": "ln-art-imlil",
+     "title": "A skyline by ear",
+     "level": 2,
+     "minutes": 10,
+     "idea": "Draw the valley with your ears: near sounds low on the page, far sounds high.",
+     "body": [
+      "Hildegard Westerkamp starts a soundwalk with the sounds of your own body, because they are the closest. Guy Debord thought wandering in open country “naturally depressing”. You are not wandering. You are sitting on a wall."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Sit where your guide or your host is happy for you to sit. Paper on your knee, five minutes."
+       },
+       {
+        "text": "Begin at the bottom edge with the nearest sound: your breath, your sleeve."
+       },
+       {
+        "text": "One mark for each new sound. Left is left. Further away is higher."
+       },
+       {
+        "text": "Photograph the page, then keep one minute of the same place."
+       }
+      ]
+     },
+     "success": "The highest mark on the page is something you cannot see.",
+     "mistake": "Writing the names of the sounds. Draw how each one moves: a dot, a scratch, a long line.",
+     "source": [
+      "Soundwalking. Hildegard Westerkamp, 1974, revised 2001. https://www.hildegardwesterkamp.ca/writings/writings-by/?post_id=13&title=soundwalking",
+      "Theory of the Dérive. Guy Debord, 1956, translated by Ken Knabb. https://www.bopsecrets.org/SI/2.derive.htm"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "artist",
+     "place": "imlil",
+     "where": "A wall or a terrace in Imlil",
+     "at": [
+      -7.91866,
+      31.13576
+     ],
+     "sense": "listen",
+     "light": [
+      "dawn",
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "photo",
+      "sound"
+     ],
+     "art": "Two skylines on one sheet, the same width and the same direction: the ridge as it stands, and the valley as you heard it.",
+     "kind": "print",
+     "make": "sound",
+     "rule": {
+      "was": "Loud things are drawn big.",
+      "now": "Give the loudest sound the thinnest line you can make."
+     },
+     "care": "Water, work and animals. Stop recording if people come close to talk, or when the call to prayer begins.",
+     "refs": [
+      "westerkamp",
+      "debord"
+     ]
+    },
+    {
+     "id": "ln-art-toubkal",
+     "title": "A print of silences",
+     "level": 1,
+     "minutes": 5,
+     "idea": "When the group stops, count how long the quiet lasts before somebody speaks.",
+     "body": [
+      "Nothing to carry, no gloves to take off. A walk has rests in it, as music does, and no two are the same length."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Only when your guide stops the group. Stay with them."
+       },
+       {
+        "text": "When the last zip is closed, count slowly."
+       },
+       {
+        "text": "Stop at the first word, cough or boot. Remember the number."
+       },
+       {
+        "text": "At the next long rest write the numbers in order, and what ended each silence."
+       }
+      ]
+     },
+     "success": "Four numbers in a row, and the four things that broke them.",
+     "mistake": "Asking people to be quiet. A silence made for you does not count.",
+     "source": [
+      "Soundwalking. Hildegard Westerkamp, 1974, revised 2001. https://www.hildegardwesterkamp.ca/writings/writings-by/?post_id=13&title=soundwalking"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "artist",
+     "place": "toubkal",
+     "where": "Any rest stop above Imlil, with your guide",
+     "at": null,
+     "sense": "listen",
+     "light": [
+      "dawn",
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "One line across a wide white sheet, broken once for every stop. Each gap is as long as its silence. Almost nothing is printed.",
+     "kind": "print",
+     "make": null,
+     "rule": {
+      "was": "The listener makes no sound.",
+      "now": "At the last stop, be the one who ends the quiet. Choose a quiet sound: on a mountain a shout means help."
+     },
+     "care": "Your guide decides when to stop and when to go. Never hold the group back for this.",
+     "refs": [
+      "westerkamp"
+     ]
+    },
+    {
+     "id": "ln-art-london",
+     "title": "Essaouira, in London",
+     "level": 3,
+     "minutes": 60,
+     "idea": "Repeat the turns of a walk in Essaouira, left for left, through London streets.",
+     "body": [
+      "In 1955 Debord wrote about a friend who had just wandered through the Harz region of Germany “while blindly following the directions of a map of London”. You have something better: a walk you have already made."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "At home, open a walk from Essaouira and write its turns as a list: left, left, right, straight on."
+       },
+       {
+        "text": "Go out by day. Give it an hour, and choose a station as your way back."
+       },
+       {
+        "text": "Take the turns in order at real street corners. A private road or a building does not count: take the next one."
+       },
+       {
+        "text": "Where the list ends, stop. Keep the sound, and write what should have been there."
+       }
+      ]
+     },
+     "success": "You are somewhere in London you had no reason to visit, and you know which corner of Essaouira it is.",
+     "mistake": "Skipping a dull turn. The dull ones are the reason to do it.",
+     "source": [
+      "Introduction to a Critique of Urban Geography. Guy Debord, 1955, translated by Ken Knabb. https://www.bopsecrets.org/SI/urbgeog.htm",
+      "Theory of the Dérive. Guy Debord, 1956, translated by Ken Knabb. https://www.bopsecrets.org/SI/2.derive.htm"
+     ],
+     "places": [
+      "London"
+     ],
+     "lens": "artist",
+     "place": "london",
+     "where": "From any London station",
+     "at": null,
+     "sense": "lose",
+     "light": [
+      "day"
+     ],
+     "keep": [
+      "sound",
+      "words"
+     ],
+     "art": "Two lines with the same turns, one over each city, printed side by side at one size. Under each, the sound of its last corner.",
+     "kind": "map",
+     "make": "walk",
+     "rule": {
+      "was": "A map belongs to its city.",
+      "now": "You have just broken that one. Now send your list of turns to a friend in another town."
+     },
+     "care": "By day, on public streets, eyes on the traffic and not on the list. Leave your own street out of the picture.",
+     "refs": [
+      "harz",
+      "debord"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ln-street",
+   "title": "Photographer",
+   "level": 1,
+   "step": 18.2,
+   "intro": "Find where the light is going to be, get there first, and stay.",
+   "lens": "street",
+   "way": "The light is the place. What happens in it is the minute.",
+   "reads": [
+    "Yoriyas, who photographs Casablanca, was a breakdancer before an injury in 2013. “The camera frame is the theater stage, and the people walking into the shot are like my dancers.” First the stage, then the wait.",
+    "Leila Alaoui carried a portrait studio around Morocco and stayed with the communities she photographed. She wanted to answer pictures that use the country as an exotic set and push its people into folklore. Every photo in this lens has to pass that test too.",
+    "The camera is also a light meter. With every frame it writes down aperture, shutter and ISO, so each photograph knows how much light there was. That is what this lens draws with."
+   ],
+   "reads_refs": [
+    "alaoui",
+    "facts9",
+    "yoriyas"
+   ],
+   "gather": "photos, with their time and exposure",
+   "layer": {
+    "title": "The shadow each photograph had",
+    "line": "At every photo, one stroke pointing away from the sun of that minute, as long as the shadow of a stick one metre tall. Morning strokes point north-west, evening strokes north-east, and noon is short.",
+    "made_from": "Time and place of the photo, and pocket-sun.js. One drawing scale for the whole map. A photo without a time or a place has no stroke."
+   },
+   "piece": {
+    "title": "One day of light",
+    "line": "The path of the sun over one place on one day, true to its height and direction, with every photograph hung where the sun was at that minute. Photos taken after dark hang below the horizon, where the sun had gone.",
+    "how": "The paper behind each frame gets one step darker each time the light halves, from the exposure in the file. From full sun to a dark lane is more than twelve steps."
+   },
+   "lessons": [
+    {
+     "id": "ln-str-essaouira",
+     "title": "Half past nine, quarter to four",
+     "level": 2,
+     "minutes": 20,
+     "idea": "One crossing, one frame, twice: at half past nine and at a quarter to four.",
+     "body": [
+      "The old town was drawn as a grid, and its streets run at about 45 and 135 degrees. In the last week of December the low sun shines straight down the cross streets at about 09:30, and straight down the main street at about 15:45."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "At about 09:30 stand at a crossing in the old town. Which street is the sun in?"
+       },
+       {
+        "text": "Frame a wall, a corner and some ground. Remember exactly where your feet are."
+       },
+       {
+        "text": "Take one photo with the sun in the street."
+       },
+       {
+        "text": "Come back at about 15:45. Same feet, same frame."
+       }
+      ]
+     },
+     "success": "The shadows in the two photos cross each other like the two streets.",
+     "mistake": "Looking at the sun through the optical finder. Use the screen.",
+     "source": [
+      "Evaluation of the medina of Essaouira, no. 753rev. ICOMOS for UNESCO, 2001. https://whc.unesco.org/document/154186",
+      "Street map of the medina. OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/#map=17/31.5137/-9.7695",
+      "Sun height and direction for 22 to 30 December 2026. calculated for this file (tools/sun.py) and by the app itself (SunCalc method).",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "Essaouira"
+     ],
+     "lens": "street",
+     "place": "essaouira",
+     "where": "A crossing in the straight streets",
+     "at": [
+      -9.76802,
+      31.51434
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "The two photos edge to edge, and under them the crossing in plan with both shadows drawn on it. Morning and afternoon, one corner.",
+     "kind": "print",
+     "make": "sheet",
+     "rule": {
+      "was": "Midday light is bad light.",
+      "now": "Take the same frame at about 12:40, when the sun is highest, and print that one largest."
+     },
+     "care": "If somebody looks at you, smile and wait for a nod, or lower the camera. Children are never the subject.",
+     "refs": [
+      "icomos",
+      "osm",
+      "sunapp",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "life_row": "Strong sun"
+    },
+    {
+     "id": "ln-str-marrakesh",
+     "title": "Ten frames, one doorway",
+     "level": 2,
+     "minutes": 15,
+     "idea": "Stand in one place for ten minutes. One frame a minute, and never move the camera.",
+     "body": [
+      "Souk Semmarine runs almost due north. In late December the sun lines up with it a few minutes after 13:00, and the stripes of light lie along your path instead of across it. You are going to watch the floor change."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Greet the seller whose doorway you want to stand beside, and ask if it is all right."
+       },
+       {
+        "text": "Frame the floor and the stripes, nothing above the knee."
+       },
+       {
+        "text": "One frame each minute, ten times. In between, look at the street and not at the camera."
+       },
+       {
+        "text": "Show the seller the last one."
+       }
+      ]
+     },
+     "success": "Ten photos you can flick through with a thumb, and only the light and the feet move.",
+     "mistake": "Following somebody interesting with the camera. Let them leave the frame.",
+     "source": [
+      "Marrakech souks: Semmarine, Attarine and the dyers' souk. Come Morocco, 2026. https://comemorocco.org/en/places/marrakech-souks-semmarine-dyers-souk/",
+      "Street map of the medina. OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/#map=17/31.5137/-9.7695",
+      "Sun height and direction for 22 to 30 December 2026. calculated for this file (tools/sun.py) and by the app itself (SunCalc method).",
+      "FACTS 9, starting points. the camera's own settings sheet.",
+      "FACTS 10, focus numbers. the camera's own settings sheet."
+     ],
+     "places": [
+      "Marrakesh"
+     ],
+     "lens": "street",
+     "place": "marrakesh",
+     "where": "Souk Semmarine, a little before 13:00",
+     "at": [
+      -7.98807,
+      31.628
+     ],
+     "sense": "look",
+     "light": [
+      "day"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "A film of ten frames for a story, one second each. Or a strip of ten prints on one long sheet.",
+     "kind": "sequence",
+     "make": "film",
+     "rule": {
+      "was": "A photo has to be sharp.",
+      "now": "Set f/2, press AEL/AFL on something 1.5 m away and leave it. Beyond about 1.7 m everything goes soft, and a crowd turns into colour. Look at the screen afterwards: if you can still tell who somebody is, delete it."
+     },
+     "care": "Mopeds: stand in, not out. It is somebody’s shop front, so move when a customer comes.",
+     "refs": [
+      "semm",
+      "osm",
+      "sunapp",
+      "facts9",
+      "facts10"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "life_row": "Daytime street"
+    },
+    {
+     "id": "ln-str-imlil",
+     "title": "Three empty frames",
+     "level": 1,
+     "minutes": 30,
+     "idea": "Take no photo until three people have greeted you. Then take one.",
+     "body": [
+      "Leila Alaoui stayed with the communities she photographed. This is the smallest version of that: be somewhere long enough to be greeted."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Camera in the bag. Say azul or salamu alaykum first, and wait."
+       },
+       {
+        "text": "Every greeting that comes back is one empty frame. Write down the word you heard."
+       },
+       {
+        "text": "After the third, take the camera out."
+       },
+       {
+        "text": "One photo from where you stand, of the light on the place where it happened."
+       }
+      ]
+     },
+     "success": "Three words in your note, then one photo, in that order.",
+     "mistake": "Counting the greetings you gave. Count the ones you got.",
+     "source": [
+      "Leila Alaoui, Les Marocains. Maison Européenne de la Photographie, Paris, 2015. https://www.mep-fr.org/event/leila-alaoui/",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "street",
+     "place": "imlil",
+     "where": "The main path in Imlil",
+     "at": [
+      -7.92076,
+      31.13682
+     ],
+     "sense": "look",
+     "light": [
+      "dawn",
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words",
+      "photo"
+     ],
+     "art": "A strip of four frames: three blank, each with one word in it, and then the photo. Most of the work is paper.",
+     "kind": "sequence",
+     "make": "sheet",
+     "rule": {
+      "was": "The photographer stays behind the camera.",
+      "now": "Hand it over, strap round the wrist, and let an adult who greeted you take one of you."
+     },
+     "care": "A person in the photo only after their own yes. A guide who says “it’s okay” has not answered for them. Oho means no, and no is a full answer.",
+     "refs": [
+      "alaoui",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "life_row": "Daytime street",
+     "see_also": [
+      "lang-tashelhit",
+      "st-mo-toubkal"
+     ]
+    },
+    {
+     "id": "ln-str-toubkal",
+     "title": "The same view, every stop",
+     "level": 1,
+     "minutes": 5,
+     "idea": "At every stop, the same frame up the valley. Let the light do the walking.",
+     "body": [
+      "From Imlil to the refuge the path climbs almost due south, so for much of the day the sun is ahead of you."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Only when your guide stops the group. Stand on the inner side of the path."
+       },
+       {
+        "text": "Point up the valley, the skyline at the same height each time. One frame."
+       },
+       {
+        "text": "The settings are for snow. Below the snow, exposure goes back to 0."
+       },
+       {
+        "text": "Camera back in its bag, spare battery inside your jacket. Do it at every stop, also when the view is cloud."
+       }
+      ]
+     },
+     "success": "Five or six frames in a row, and you can tell the hour from each one.",
+     "mistake": "Waiting for a better view. The dull stops hold the sequence together.",
+     "source": [
+      "Street map of the medina. OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/#map=17/31.5137/-9.7695",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "street",
+     "place": "toubkal",
+     "where": "Every rest stop between Imlil and the refuge",
+     "at": null,
+     "sense": "look",
+     "light": [
+      "dawn",
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "A column on the wall, the first stop near the floor and the last one at the top, each photo at its true height above the sea.",
+     "kind": "sequence",
+     "make": "sheet",
+     "rule": {
+      "was": "On a mountain you photograph the view.",
+      "now": "Point straight down instead: mud, stone, ice, snow. The same climb, told by the ground."
+     },
+     "care": "Cold hands? Skip a stop. Never fall behind for a photo. Facing the sun, use the screen and not the optical finder. Your guide decides.",
+     "refs": [
+      "osm",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "+2/3"
+     },
+     "life_row": "Snow",
+     "see_also": [
+      "st-mo-toubkal"
+     ]
+    },
+    {
+     "id": "ln-str-london",
+     "title": "Fifteen degrees",
+     "level": 2,
+     "minutes": 30,
+     "idea": "At noon in late December the London sun stands at fifteen degrees. Find its street.",
+     "body": [
+      "In the same week, at noon in Essaouira, it stands at thirty-five. A stick one metre tall casts a shadow of 1.4 m there and 3.7 m here."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "On a clear day, be out at noon. The sun is due south: look for a street that points at it."
+       },
+       {
+        "text": "Look for light on the ground. Many streets have none."
+       },
+       {
+        "text": "One frame along the longest shadow you can find."
+       },
+       {
+        "text": "Put it beside a midday photo from Essaouira."
+       }
+      ]
+     },
+     "success": "You can tell the two cities apart by their shadows alone.",
+     "mistake": "Leaving it for spring. By late March the same shadow is a third as long.",
+     "source": [
+      "Sun height and direction for 22 to 30 December 2026. calculated for this file (tools/sun.py) and by the app itself (SunCalc method).",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "London"
+     ],
+     "lens": "street",
+     "place": "london",
+     "where": "A London street that runs north to south, at noon",
+     "at": null,
+     "sense": "look",
+     "light": [
+      "day"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "One stick, two shadows: the two photos on one sheet, and between them two bars, one 1.4 and one 3.7 units long.",
+     "kind": "print",
+     "make": "sheet",
+     "rule": {
+      "was": "No sun, no picture.",
+      "now": "Take C4, look down, and photograph the wet road as if it were the sky."
+     },
+     "care": "Never look at the sun through the optical finder: use the screen. Stay on the pavement.",
+     "refs": [
+      "sunapp",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "life_row": "Strong sun"
+    }
+   ]
+  },
+  {
+   "id": "ln-architect",
+   "title": "Architect",
+   "level": 1,
+   "step": 18.3,
+   "intro": "Read the city with your feet and your hands: floor, wall, roof, sky, and the places where they change.",
+   "lens": "architect",
+   "way": "Look for the step where one kind of space becomes another.",
+   "reads": [
+    "Plans show rooms. Streets are made of edges. Muslim jurists in the Near East, North Africa and Spain had a word for one of them: the fina, a strip about 1 to 1.5 m wide along the outside wall, which the people of the house may use and must look after. It is where benches, plants, balconies and rooms over the street come from.",
+    "Those rooms over the street had a rule as well: high enough for a loaded animal to pass. In some regions the measure was a loaded camel.",
+    "Bernard Rudofsky showed buildings with no known architect at MoMA in 1964, and thought the wisdom in them was about “how to live and let live, how to keep peace with one’s neighbors”.",
+    "Salima Naji, architect and anthropologist in southern Morocco, builds in earth, stone and wood, with the people who will use the building. In one school near Marrakesh, damaged by the 2023 earthquake, all the masons are parents of its pupils. Material is a decision about people."
+   ],
+   "reads_refs": [
+    "hakim",
+    "naji",
+    "naji2",
+    "rudofsky"
+   ],
+   "gather": "paces, thresholds, sketches",
+   "layer": {
+    "title": "Thresholds",
+    "line": "Two short strokes across the lane, the way a door is drawn in plan, wherever they noted that one kind of space became another. The word they wrote stands beside it only when tapped.",
+    "made_from": "A words entry with a place and a pace count. Gates and covered passages that are already in OpenStreetMap appear as thin strokes; theirs are red."
+   },
+   "piece": {
+    "title": "The long section",
+    "line": "The walk cut open from end to end: one bay for each threshold, as wide as the paces they counted, with the word for what changed.",
+    "how": "Widths are their own paces. Heights are not known, so every bay has the same height, or an open top. It folds into an A5 zine."
+   },
+   "lessons": [
+    {
+     "id": "ln-arc-essaouira",
+     "title": "Paces from the sea",
+     "level": 1,
+     "minutes": 25,
+     "idea": "Count your paces from the quay to the quietest lane. Stop at every threshold.",
+     "body": [
+      "A threshold is where something changes: the light, the floor, the width, what you are allowed to do. Between the boats and a small lane there are several. The sea gate is only the first."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Start on the quay beside the sea gate. Count your paces."
+       },
+       {
+        "text": "When the space changes, stop. Write the number, and one word for what changed."
+       },
+       {
+        "text": "Go on through the square and the straight streets to the smallest public lane you find."
+       },
+       {
+        "text": "Tonight, draw it as one line: wide for the quay, narrow for the lane, a gap at each threshold."
+       }
+      ]
+     },
+     "success": "Five thresholds or more, each with its number.",
+     "mistake": "Counting only gates and doors. A new floor or a new sound is a threshold too.",
+     "source": [
+      "Discovering Mogador-Essaouira, map-guide. Junta de Andalucia and the town council of Essaouira, 2012. https://cdn.juntadeandalucia.es/sites/default/files/2021-05/60acb1574cd34-plano_guia_ingles.pdf",
+      "Evaluation of the medina of Essaouira, no. 753rev. ICOMOS for UNESCO, 2001. https://whc.unesco.org/document/154186"
+     ],
+     "places": [
+      "Essaouira"
+     ],
+     "lens": "architect",
+     "place": "essaouira",
+     "where": "From the sea gate into the old town",
+     "at": [
+      -9.77338,
+      31.50993
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "One long strip that folds into a zine: a bay for each threshold, as wide as your paces.",
+     "kind": "zine",
+     "make": "walk",
+     "rule": {
+      "was": "Architects measure in metres.",
+      "now": "Measure the same walk in smells. How many paces does the fish last, and what takes over?"
+     },
+     "care": "Public streets only. Turn round where a lane ends at people’s front doors, and do not finish at the place where you sleep.",
+     "refs": [
+      "guide",
+      "icomos"
+     ]
+    },
+    {
+     "id": "ln-arc-marrakesh",
+     "title": "The first metre",
+     "level": 2,
+     "minutes": 15,
+     "idea": "Walk fifty paces and note everything that lives in the first metre from the wall.",
+     "body": [
+      "Jurists in North Africa had a word for that strip: the fina, about 1 to 1.5 m along the outside wall. The people of the house may use it and must look after it. Benches, plants and awnings live there."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose one side of a street with people in it. Fifty paces."
+       },
+       {
+        "text": "Note what stands, hangs, leans or sleeps in the first metre: a stool, a broom, a cat. Things and cats, never a person."
+       },
+       {
+        "text": "Mark the things that are there to say something: stop, come in, mine."
+       },
+       {
+        "text": "One photo of one thing, never through a door."
+       }
+      ]
+     },
+     "success": "Twelve things or more, in the order you met them.",
+     "mistake": "Looking at the goods. Look at what holds them up, covers them, or keeps your feet out.",
+     "source": [
+      "Mediterranean urban and building codes: origins, content, impact, and lessons. Besim S. Hakim, Urban Design International, 2008. https://historiccitiesrules.com/wp-content/uploads/2011/09/hakim-udi20084a-557kb.pdf",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "Marrakesh"
+     ],
+     "lens": "architect",
+     "place": "marrakesh",
+     "where": "A busy street near Mouassine",
+     "at": [
+      -7.98927,
+      31.62988
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words",
+      "photo"
+     ],
+     "art": "A frieze: fifty paces as one long low strip, each thing small and in its place on the same ground line.",
+     "kind": "print",
+     "make": null,
+     "rule": {
+      "was": "A plan stops at head height.",
+      "now": "Do the same fifty paces for the metre above your head: wires, poles, lamps, washing, birds. Stand still, out of the way of mopeds, each time you look up."
+     },
+     "care": "All of it belongs to somebody. Do not touch or move anything, ask at a stall, and leave dead ends to the people who live there.",
+     "refs": [
+      "hakim",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/2",
+      "L": "C3",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     },
+     "life_row": "Souk, people still"
+    },
+    {
+     "id": "ln-arc-imlil",
+     "title": "The valley in one line",
+     "level": 1,
+     "minutes": 10,
+     "idea": "Draw the valley as one line, from the river to the ridge. Mark five things on it.",
+     "body": [
+      "An architect cuts through a thing to see how it works. Cut the valley. Most villages in these mountains sit above their watered terraces. Much of Imlil lies below. See which side of the water each house is on."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Stand on the path, where you can see both the river and a ridge."
+       },
+       {
+        "text": "One line, without lifting the pencil: river, fields, houses, slope, sky."
+       },
+       {
+        "text": "Mark five things where they truly stand: the road, the channel, the last tree, the highest house, the snow."
+       },
+       {
+        "text": "Photograph the page from where you drew it."
+       }
+      ]
+     },
+     "success": "Somebody else could point to your five marks in the real valley.",
+     "mistake": "Making it pretty. Get the order right and let the line shake.",
+     "source": [
+      "Rural settlement in the High Atlas: the Ait Mizane valley. Discover Ltd, teaching resource. https://www.discover.ltd.uk/downloads/teaching-resources/changing-places-a-case-study-of-imlil/rural-settlement-in-the-high-atlas.pdf"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "architect",
+     "place": "imlil",
+     "where": "A path in Imlil with the river and the ridge in view",
+     "at": [
+      -7.91866,
+      31.13576
+     ],
+     "sense": "make",
+     "light": [
+      "dawn",
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "Your line laid over the true profile of the same slope, cut from the height data behind the map. One valley measured, one looked at.",
+     "kind": "print",
+     "make": "photo",
+     "rule": {
+      "was": "The architect draws the section.",
+      "now": "Draw it again as the water would: only downhill, and only where it can run."
+     },
+     "care": "Stay on the path. The wet earth and the terraces are somebody’s work.",
+     "refs": [
+      "settle"
+     ]
+    },
+    {
+     "id": "ln-arc-toubkal",
+     "title": "Between the wind and your skin",
+     "level": 1,
+     "minutes": 10,
+     "idea": "At the refuge, count every layer between the wind and your skin.",
+     "body": [
+      "A building gets you warm in steps. Tonight you are the smallest room in it."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Before bed, begin outside, in your head: the wind, then the wall."
+       },
+       {
+        "text": "Come in one layer at a time: door, boot room, stove, blanket, jacket, wool."
+       },
+       {
+        "text": "Write each one down, with warm, cold or draughty beside it."
+       },
+       {
+        "text": "Draw each as one line, thick where it stops the wind and thin where it leaks. Photograph the page downstairs, in the light."
+       }
+      ]
+     },
+     "success": "Seven lines or more between the outside and you.",
+     "mistake": "Forgetting the air. The gap between two layers is a layer.",
+     "source": [
+      "Press release no. 87, Architecture Without Architects. The Museum of Modern Art, New York, 10 December 1964. https://www.moma.org/docs/press_archives/3348/releases/MOMA_1964_0135_1964-12-10_87.pdf",
+      "The exercise is our own."
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "architect",
+     "place": "toubkal",
+     "where": "The refuge, or any cold room in Imlil",
+     "at": [
+      -7.93756,
+      31.06349
+     ],
+     "sense": "make",
+     "light": [
+      "blue",
+      "night"
+     ],
+     "keep": [
+      "words",
+      "photo"
+     ],
+     "art": "A section of one night: a strip as long as your arm, with the wind at one end and a blank at the other, for you.",
+     "kind": "print",
+     "make": "photo",
+     "rule": {
+      "was": "Architects draw what is solid.",
+      "now": "Draw only the leaks: the keyhole, the zip, the light under the door."
+     },
+     "care": "Go to the refuge only with an accredited guide. People are trying to sleep. No torch, no flash and no photos in the dormitory. Draw the leaks, never close them: a room with a stove needs its air.",
+     "refs": [
+      "rudofsky"
+     ]
+    },
+    {
+     "id": "ln-arc-london",
+     "title": "How a street becomes a home",
+     "level": 2,
+     "minutes": 25,
+     "idea": "Count the steps a London street needs before it becomes somebody’s home.",
+     "body": [
+      "Pavement, gate, path, step, door. Every street has its own number. Rudofsky thought the hard question in building was “how to live and let live, how to keep peace with one’s neighbors”."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose a street of front doors. Stay on the pavement."
+       },
+       {
+        "text": "For one door, name everything between you and the handle: rail, gate, path, step, mat, bell."
+       },
+       {
+        "text": "Do the same in three more streets: a terrace, a block of flats, somewhere new."
+       },
+       {
+        "text": "Draw each as a row of strokes, one for every change."
+       }
+      ]
+     },
+     "success": "Four rows of strokes, and no two the same.",
+     "mistake": "Judging the houses. You are only counting how a door is reached.",
+     "source": [
+      "Press release no. 87, Architecture Without Architects. The Museum of Modern Art, New York, 10 December 1964. https://www.moma.org/docs/press_archives/3348/releases/MOMA_1964_0135_1964-12-10_87.pdf",
+      "Mediterranean urban and building codes: origins, content, impact, and lessons. Besim S. Hakim, Urban Design International, 2008. https://historiccitiesrules.com/wp-content/uploads/2011/09/hakim-udi20084a-557kb.pdf"
+     ],
+     "places": [
+      "London"
+     ],
+     "lens": "architect",
+     "place": "london",
+     "where": "Any London street with front doors",
+     "at": null,
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "Two ways of closing a door: your London strokes above and the first metre of Marrakesh below, at one scale, on one sheet.",
+     "kind": "print",
+     "make": null,
+     "rule": {
+      "was": "A home has a front door.",
+      "now": "Find a place with no threshold at all, a market, a ramp, a station, and work out what stands in for the door."
+     },
+     "care": "No photos of people’s doors, names or numbers. Strokes are enough.",
+     "refs": [
+      "rudofsky",
+      "hakim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ln-ethnographer",
+   "title": "Ethnographer",
+   "level": 1,
+   "step": 18.4,
+   "intro": "Stop, take part, write it down, and let the people who live there correct you.",
+   "lens": "ethnographer",
+   "way": "Stay long enough to be wrong about what you saw first.",
+   "reads": [
+    "Colette Pétonnet watched a Paris cemetery and called her method floating observation: to stay “vacant et disponible”, open and available, with no target, until the hidden rules of a place begin to show.",
+    "Henri Lefebvre did it with rhythm: “to grasp a rhythm it is necessary to have been grasped by it”. You need to be a little outside, and a little inside. A balcony, he says, does the job admirably.",
+    "Hassan Rachik did fieldwork in the valley above Imlil in 1983. He argues against special patience and special rules: treat the people you study by the same everyday ethics as anybody else. Social distance does not mean moral distance.",
+    "The American Anthropological Association puts one duty before the others: do no harm, and it names harm to dignity first. Watching what happens in a fully public place does not normally need consent. Working with people does."
+   ],
+   "reads_refs": [
+    "aaaeth",
+    "lefebvre",
+    "petonnet",
+    "rachik34"
+   ],
+   "gather": "words, pauses, the names of places",
+   "layer": {
+    "title": "The names we were told",
+    "line": "The printed names go, and the names people gave them come back, each at the place where it was said, in the letters it was written in. Streets nobody told them about stay blank.",
+    "made_from": "A words entry with a place, marked as a name. Names of places only, never of people. Arabic and Tifinagh only when the person wrote it, or a reader has checked it."
+   },
+   "piece": {
+    "title": "The score",
+    "line": "A walk set on time and not on distance. Walking is a row of small strokes, close together when they were quick. Every stop is a rest, as long as it lasted, and in the rest stands what they wrote there.",
+    "how": "Pace and pauses come from the recorded walk, which keeps how long they stood at each point. The phone does not count steps: strokes show pace, and the page says so."
+   },
+   "lessons": [
+    {
+     "id": "ln-eth-essaouira",
+     "title": "What do you call this corner?",
+     "level": 2,
+     "minutes": 20,
+     "idea": "Ask what this corner is called. Write it the way you hear it.",
+     "body": [
+      "The map prints one name. People who pass every day may use another, after a shop, a tree or something that happened there. Say what the name is for before you ask for it."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Buy something first: tea, bread, an orange."
+       },
+       {
+        "text": "Say what you are doing: we are drawing a map of the names people use."
+       },
+       {
+        "text": "Ask what they call this place, and why. Then ask: may we write it on our map, and print it?"
+       },
+       {
+        "text": "Write it as you hear it. Read it back and let them correct you."
+       }
+      ]
+     },
+     "success": "Two names that are not on the map, and one reason.",
+     "mistake": "Writing down who told you. Keep the name of the place, and leave the name of the person with them.",
+     "source": [
+      "Statement on Ethics: Principles of Professional Responsibility. American Anthropological Association, 2012. https://disfor.unige.it/sites/disfor.unige.it/files/pagine/Statement%20on%20ethics%20AAA2012.pdf"
+     ],
+     "places": [
+      "Essaouira"
+     ],
+     "lens": "ethnographer",
+     "place": "essaouira",
+     "where": "Any corner of the old town with a shop on it",
+     "at": [
+      -9.76802,
+      31.51434
+     ],
+     "sense": "listen",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "A plan of Essaouira with every printed name taken off and only the names you were told put back. The blank streets are the ones you have not asked about.",
+     "kind": "map",
+     "make": null,
+     "rule": {
+      "was": "A place has one name.",
+      "now": "Ask a second person about the same corner, and print both names at the same size."
+     },
+     "care": "A shrug is an answer. No recording: write. Leave out a name that points to a living person or insults somebody.",
+     "refs": [
+      "aaaeth"
+     ]
+    },
+    {
+     "id": "ln-eth-marrakesh",
+     "title": "The note you correct",
+     "level": 2,
+     "minutes": 20,
+     "idea": "Write what you think is happening. Come back later and correct it.",
+     "body": [
+      "Clifford Geertz studied the market of Sefrou, near Fez, and wrote that information there is “generally poor, scarce, maldistributed, inefficiently communicated, and intensely valued”. Buyers and sellers are all working to find things out. So are you, and you arrived an hour ago."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "From the edge of the square, watch one thing for five minutes: a sale, a delivery, a wait."
+       },
+       {
+        "text": "Write two lines: what you saw, and what you think it meant."
+       },
+       {
+        "text": "Come back at another hour and watch the same thing."
+       },
+       {
+        "text": "Cross out what was wrong, so that it can still be read, and write the better line above it."
+       }
+      ]
+     },
+     "success": "At least one line crossed out.",
+     "mistake": "Defending the first note. The crossing out is the finding.",
+     "source": [
+      "Suq: Geertz on the Market. Clifford Geertz, 1979, edited by Lawrence Rosen, HAU Books, 2022. https://haubooks.org/wp-content/uploads/2022/12/Clifford-Geertz-and-Lawrence-Rosen_2022_SUQ-Geertz-on-the-Market_HAU-Books.pdf",
+      "Rahba Kedima square. Marrakech Authority, 2026. https://marrakechauthority.com/en/attractions/place-des-epices-rahba-kedima"
+     ],
+     "places": [
+      "Marrakesh"
+     ],
+     "lens": "ethnographer",
+     "place": "marrakesh",
+     "where": "The edge of Rahba Kedima, at two different hours",
+     "at": [
+      -7.98721,
+      31.62887
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden",
+      "blue"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "The page itself as a large text poster, crossings out included, the wrong line as big as the right one.",
+     "kind": "poster",
+     "make": null,
+     "rule": {
+      "was": "The observer has the last word.",
+      "now": "After a yes, read your note to somebody who works there, and let them correct it."
+     },
+     "care": "Write what people do, not who they are. Many of the women who sell here say no to photos. This needs none.",
+     "refs": [
+      "suq",
+      "rahba"
+     ]
+    },
+    {
+     "id": "ln-eth-imlil",
+     "title": "Be bad at something",
+     "level": 1,
+     "minutes": 20,
+     "idea": "Ask your guide or your host to teach you one thing with your hands.",
+     "body": [
+      "Watching is one half; taking part is the other. Hassan Rachik, who did fieldwork in this valley, asks for the same everyday manners with the people you study as with anybody else."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose a small real job: a knot on a load, lighting the stove with your host beside you, pouring tea from a height."
+       },
+       {
+        "text": "Ask to be taught. Do it badly. Ask again."
+       },
+       {
+        "text": "Count how often they do it in a day, and how often you needed to try."
+       },
+       {
+        "text": "Write it in six steps, in their words. Read it back."
+       }
+      ]
+     },
+     "success": "They corrected you at least twice, and somebody laughed.",
+     "mistake": "Taking photos while they teach. You need both hands.",
+     "source": [
+      "De la longanimité de l'anthropologue (occidental), chapter 34 of L'esprit du terrain. Hassan Rachik, Centre Jacques-Berque, 2016. https://books.openedition.org/cjb/843",
+      "Statement on Ethics: Principles of Professional Responsibility. American Anthropological Association, 2012. https://disfor.unige.it/sites/disfor.unige.it/files/pagine/Statement%20on%20ethics%20AAA2012.pdf"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "ethnographer",
+     "place": "imlil",
+     "where": "Wherever your guide or your host is working",
+     "at": [
+      -7.91866,
+      31.13576
+     ],
+     "sense": "make",
+     "light": [
+      "dawn",
+      "day",
+      "golden",
+      "blue"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "An instruction sheet in six small drawings of the thing itself, the rope, the stove, the glass. If the teacher agrees, their name goes on it. Send them the first print.",
+     "kind": "print",
+     "make": null,
+     "rule": {
+      "was": "Local people teach and visitors learn.",
+      "now": "Teach them one thing back."
+     },
+     "care": "Their time is worth money: agree it, or thank them properly. Never block an air gap in a room with a stove.",
+     "refs": [
+      "rachik34",
+      "aaaeth"
+     ]
+    },
+    {
+     "id": "ln-eth-toubkal",
+     "title": "Somebody else’s rhythm",
+     "level": 2,
+     "minutes": 10,
+     "idea": "Walk ten minutes at your guide’s pace, step for step. Write down the rhythm.",
+     "body": [
+      "Henri Lefebvre wrote that “to grasp a rhythm it is necessary to have been grasped by it”. Your guide’s steps know this path. Borrow them."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Behind your guide, where you walk anyway, match your steps to theirs for ten minutes. No talking."
+       },
+       {
+        "text": "Count how many steps go to one breath."
+       },
+       {
+        "text": "At the next stop write it as marks: a stroke for a step, a space for a breath."
+       },
+       {
+        "text": "Under it, write your own rhythm, from when you walked your own way."
+       }
+      ]
+     },
+     "success": "Two rows of marks, and they are different.",
+     "mistake": "Writing while you walk. Wait for the stop.",
+     "source": [
+      "Rhythmanalysis, chapter 3, Seen from the Window. Henri Lefebvre, translated by Stuart Elden and Gerald Moore, 2004. https://commons.princeton.edu/eng266-s25/wp-content/uploads/sites/433/2025/01/Lefebvre-Rhythmanalysis-excerpts.pdf"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "ethnographer",
+     "place": "toubkal",
+     "where": "On the path, behind your guide",
+     "at": null,
+     "sense": "listen",
+     "light": [
+      "dawn",
+      "day"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "A piece for two pairs of hands: two lines of marks on one long sheet, clear enough for somebody at home to clap it.",
+     "kind": "sound",
+     "make": null,
+     "rule": {
+      "was": "Fieldwork is silent.",
+      "now": "At the refuge, before anybody sleeps, the two of you clap the two rows together and keep ten seconds of it."
+     },
+     "care": "Only on the easy path, never in crampons or on ice. Too fast, cold or ill? Say so at once: the silence does not count then.",
+     "refs": [
+      "lefebvre"
+     ]
+    },
+    {
+     "id": "ln-eth-london",
+     "title": "Three rules nobody told you",
+     "level": 3,
+     "minutes": 20,
+     "idea": "Sit on one bench until you can write three rules that nobody told you.",
+     "body": [
+      "Colette Pétonnet did this in a Paris cemetery. She asked the observer to stay “vacant et disponible”, open and available, until the hidden rules of the place begin to show."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose an ordinary place that you use anyway. Stay twenty minutes with nothing to look for."
+       },
+       {
+        "text": "When something happens twice, write it down."
+       },
+       {
+        "text": "When it happens a third time, write it as a rule."
+       },
+       {
+        "text": "Come back on another day and test your three rules."
+       }
+      ]
+     },
+     "success": "One of your rules turned out to be wrong.",
+     "mistake": "Arriving with a theory. Arrive with a sandwich.",
+     "source": [
+      "L'observation flottante. L'exemple d'un cimetière parisien. Colette Pétonnet, L'Homme 22 (4), 1982. https://dpearea.wordpress.com/wp-content/uploads/2012/12/1982-petonnet-observation-flottante.pdf",
+      "Statement on Ethics: Principles of Professional Responsibility. American Anthropological Association, 2012. https://disfor.unige.it/sites/disfor.unige.it/files/pagine/Statement%20on%20ethics%20AAA2012.pdf"
+     ],
+     "places": [
+      "London"
+     ],
+     "lens": "ethnographer",
+     "place": "london",
+     "where": "A bench, a bus stop or a launderette you already use",
+     "at": null,
+     "sense": "look",
+     "light": [
+      "any"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "An enamel notice: your three rules set like the by-laws of a park. Hold it up where they apply, take one photo, and carry it home.",
+     "kind": "poster",
+     "make": "photo",
+     "rule": {
+      "was": "Rules are there to be followed.",
+      "now": "Break the smallest of your three, once and kindly, and write what happened."
+     },
+     "care": "Write what people do. Nothing about who they are, none of their words, no photos of strangers.",
+     "refs": [
+      "petonnet",
+      "aaaeth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ln-urbanist",
+   "title": "Urbanist",
+   "level": 1,
+   "step": 18.5,
+   "intro": "Read what is open and what is closed, who passes and who stays, and count before you judge.",
+   "lens": "urbanist",
+   "way": "Look at the space between the buildings, and at what makes somebody stay.",
+   "reads": [
+    "Giambattista Nolli drew Rome in 1748 with private buildings dark and public places white, indoors as well as out. The white is where you can go.",
+    "Kevin Lynch asked people to talk about their cities and to draw them, and found five things that hold a city in the mind: paths, edges, districts, nodes and landmarks.",
+    "The Gehl Institute counts life. People moving are counted for ten minutes at each place, and only when they cross a line. People staying are a snapshot of one moment.",
+    "William H. Whyte watched New York’s plazas for years and wrote: “What attracts people most, it would appear, is other people.”"
+   ],
+   "reads_refs": [
+    "gehl",
+    "lynch",
+    "nolli",
+    "sdot",
+    "whyte"
+   ],
+   "gather": "counts, open and closed",
+   "layer": {
+    "title": "A guest’s Nolli",
+    "line": "The plan in black and white as they could use it: paper where they could go in, dots where a ticket or a purchase opens it, ink where it is closed to them, hatch where they could not tell.",
+    "made_from": "The medina footprint is already drawn as ink with paper lanes. Their marks change single openings along the lanes they walked; everywhere else the plan stays as it is."
+   },
+   "piece": {
+    "title": "Staying and passing",
+    "line": "One mark for each person counted. Those who passed are a stream across the sheet; those who stayed are the pool it leaves. Two hours of one square stand side by side, like low tide and high tide.",
+    "how": "One mark is one person, drawn without age, gender or origin. The total is not printed. If you want it, count the marks."
+   },
+   "lessons": [
+    {
+     "id": "ln-urb-essaouira",
+     "title": "Staying and passing",
+     "level": 1,
+     "minutes": 15,
+     "idea": "Ten minutes: one mark for everyone who crosses your line, one for everyone who stays.",
+     "body": [
+      "The Gehl Institute counts people moving for ten minutes at each place, and only when they cross the line, not when they walk along it. For people who stay it takes a snapshot of one moment."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "On Place Moulay Hassan choose an invisible line between two things: a lamp and a corner."
+       },
+       {
+        "text": "For ten minutes, one stroke on paper for everyone who crosses it."
+       },
+       {
+        "text": "Then look round once, slowly. One dot for everyone who is staying: sitting, leaning, standing."
+       },
+       {
+        "text": "Do it again at another hour."
+       }
+      ]
+     },
+     "success": "Two rows of strokes and two clouds of dots, each with its time.",
+     "mistake": "Guessing who people are. A mark has no age, no gender and no country.",
+     "source": [
+      "Using Public Life Tools: The Complete Guide. Gehl Institute. https://thinkcityinstitute.org/wp-content/uploads/2021/09/Public-Life_Complete_Guide.pdf",
+      "Public Life Study, metadata. Seattle Department of Transportation. https://www.seattle.gov/documents/Departments/SDOT/UrbanDesignProgram/public_life_metadata.pdf"
+     ],
+     "places": [
+      "Essaouira"
+     ],
+     "lens": "urbanist",
+     "place": "essaouira",
+     "where": "Place Moulay Hassan",
+     "at": [
+      -9.772,
+      31.51175
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden",
+      "blue"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "Low tide, high tide: the two counts side by side, a stream of strokes and the pools it leaves.",
+     "kind": "print",
+     "make": null,
+     "rule": {
+      "was": "Urbanists count people.",
+      "now": "Count everything else: cats, gulls, chairs, loaves of bread. Which of them runs the square?"
+     },
+     "care": "Count with a pencil, not with the camera. Stop if it makes somebody uneasy.",
+     "refs": [
+      "gehl",
+      "sdot"
+     ]
+    },
+    {
+     "id": "ln-urb-marrakesh",
+     "title": "A guest’s map",
+     "level": 2,
+     "minutes": 20,
+     "idea": "Walk one lane with one question: could I go in here?",
+     "body": [
+      "In 1748 Giambattista Nolli drew Rome with private buildings dark and public places white, indoors as well as out. Your Marrakesh needs more than two tones, because you are a guest."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose two hundred paces of a busy lane."
+       },
+       {
+        "text": "For every opening make one mark: white, open to anybody; dots, if you buy or pay; black, not for you; stripes, you cannot tell."
+       },
+       {
+        "text": "Do not try the doors. What tells you: a step, a curtain, a sign, a look?"
+       },
+       {
+        "text": "Tonight, talk about the stripes."
+       }
+      ]
+     },
+     "success": "A strip of marks in four kinds, and a reason for each black one.",
+     "mistake": "Reading black as unfriendly. A home, a school and a mosque are closed to you for good reasons.",
+     "source": [
+      "Nolli Map, in Exploring Architecture and Landscape. Ohio State University Pressbooks. https://ohiostate.pressbooks.pub/exploringarchitectureandlandscape/chapter/nolli-map/",
+      "Mouassine and Bab Doukkala. Marrakech Authority, 2026. https://marrakechauthority.com/en/articles/quartier-mouassine-guide"
+     ],
+     "places": [
+      "Marrakesh"
+     ],
+     "lens": "urbanist",
+     "place": "marrakesh",
+     "where": "Two hundred paces of a busy lane near Mouassine",
+     "at": [
+      -7.98927,
+      31.62988
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "The lane in black, white, dots and stripes, printed at the size of a street sign and hung beside Nolli’s Rome.",
+     "kind": "map",
+     "make": null,
+     "rule": {
+      "was": "A map is drawn for people.",
+      "now": "Draw the same lane for a cat. Which openings are white now?"
+     },
+     "care": "The mosque is for Muslims only. Walk past without looking in, and never photograph through a door.",
+     "refs": [
+      "nolli",
+      "mouass"
+     ]
+    },
+    {
+     "id": "ln-urb-imlil",
+     "title": "Count the greetings",
+     "level": 1,
+     "minutes": 10,
+     "idea": "Ten minutes on the main path. Count the greetings, not the people.",
+     "body": [
+      "Imlil is strung along its river and its road, so the road has to do the work of a square."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Stand where the road ends, out of the way of the mules."
+       },
+       {
+        "text": "Ten minutes. Draw one long line, and make a knot in it for every greeting: a word, a raised hand."
+       },
+       {
+        "text": "Make the knot bigger when somebody stops walking."
+       },
+       {
+        "text": "Back in London, do the same ten minutes on your own street."
+       }
+      ]
+     },
+     "success": "A line with knots in it, and you remember the biggest one.",
+     "mistake": "Counting only words. A hand on the heart is a greeting too.",
+     "source": [
+      "Rural settlement in the High Atlas: the Ait Mizane valley. Discover Ltd, teaching resource. https://www.discover.ltd.uk/downloads/teaching-resources/changing-places-a-case-study-of-imlil/rural-settlement-in-the-high-atlas.pdf",
+      "Using Public Life Tools: The Complete Guide. Gehl Institute. https://thinkcityinstitute.org/wp-content/uploads/2021/09/Public-Life_Complete_Guide.pdf"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "urbanist",
+     "place": "imlil",
+     "where": "The end of the road in Imlil",
+     "at": [
+      -7.92076,
+      31.13682
+     ],
+     "sense": "look",
+     "light": [
+      "dawn",
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words"
+     ],
+     "art": "Two threads, one above the other: ten minutes of Imlil and ten minutes of your own street, a knot for each greeting. No numbers.",
+     "kind": "print",
+     "make": null,
+     "rule": {
+      "was": "The surveyor stays out of it.",
+      "now": "Greet everybody first for ten minutes, and count what comes back."
+     },
+     "care": "Never stand behind a mule. No recording: a greeting is between two people.",
+     "refs": [
+      "settle",
+      "gehl"
+     ]
+    },
+    {
+     "id": "ln-urb-toubkal",
+     "title": "A city for one night",
+     "level": 2,
+     "minutes": 15,
+     "idea": "The refuge is a city for one night. Draw its main street, its square and its edge.",
+     "body": [
+      "Kevin Lynch asked people to draw their cities and found the same five things: paths, edges, districts, nodes and landmarks. A room full of wet boots can have all five."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "After supper, draw the refuge from memory. No measuring."
+       },
+       {
+        "text": "One line for the busiest way through. A thick one for an edge that nobody crosses."
+       },
+       {
+        "text": "A dot where people meet without planning to. A cross for what you steer by in the dark."
+       },
+       {
+        "text": "Give the main street a name. Photograph the page."
+       }
+      ]
+     },
+     "success": "Somebody at your table finds the square at once.",
+     "mistake": "Drawing the walls first. Draw the ways, and the walls will appear.",
+     "source": [
+      "The Image of the City. Kevin Lynch, MIT Press, 1960. https://www.cooldavis.org/wp-content/uploads/2022/03/THE_IMAGE_OF_THE_CITY_Kevin_Lynch.pdf",
+      "William H. Whyte. Project for Public Spaces. https://www.pps.org/article/wwhyte"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "urbanist",
+     "place": "toubkal",
+     "where": "The refuge, or your guesthouse in Imlil",
+     "at": [
+      -7.93756,
+      31.06349
+     ],
+     "sense": "make",
+     "light": [
+      "blue",
+      "night"
+     ],
+     "keep": [
+      "photo",
+      "words"
+     ],
+     "art": "A town plan as serious as any other, with street names, a square, a north arrow and one date.",
+     "kind": "map",
+     "make": "photo",
+     "rule": {
+      "was": "Squares are planned.",
+      "now": "Make one: put a bag of dates where nobody ever stops, and watch."
+     },
+     "care": "Go to the refuge only with an accredited guide. No faces and no bed numbers on the plan. Voices and lights go down when the first people go to sleep.",
+     "refs": [
+      "lynch",
+      "whyte"
+     ]
+    },
+    {
+     "id": "ln-urb-london",
+     "title": "Whose square is this?",
+     "level": 3,
+     "minutes": 20,
+     "idea": "Sit down in a London square and find out who owns it.",
+     "body": [
+      "A square can be open to everybody and still be private land. London’s charter for new public spaces says that the owner and the rules should be easy to find, on the spot and online."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose a square beside new buildings. Sit for ten minutes."
+       },
+       {
+        "text": "One dot for everyone who stays. What are they sitting on?"
+       },
+       {
+        "text": "Look for the edge: a line in the paving, a change of stone, a sign with rules."
+       },
+       {
+        "text": "Write down the owner, if you can find one, and the first rule on the sign."
+       }
+      ]
+     },
+     "success": "An owner’s name, or an honest question mark.",
+     "mistake": "Stopping at the first side. Walk all the way round.",
+     "source": [
+      "Public London Charter. Greater London Authority. https://www.london.gov.uk/publications/public-london-charter",
+      "Nolli Map, in Exploring Architecture and Landscape. Ohio State University Pressbooks. https://ohiostate.pressbooks.pub/exploringarchitectureandlandscape/chapter/nolli-map/",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "London"
+     ],
+     "lens": "urbanist",
+     "place": "london",
+     "where": "A London square beside new buildings",
+     "at": null,
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words",
+      "photo"
+     ],
+     "art": "Your square as Nolli would draw it, with one new tone between black and white: open, and owned. It hangs next to the guest’s map of Marrakesh.",
+     "kind": "map",
+     "make": "photo",
+     "rule": {
+      "was": "A list of rules says what you may not do.",
+      "now": "Do one harmless thing it forgot: peel an orange very slowly, or read each other a poem."
+     },
+     "care": "If security asks you to stop, stop, stay polite, and write down which rule it was.",
+     "refs": [
+      "charter",
+      "nolli",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "life_row": "Daytime street"
+    }
+   ]
+  },
+  {
+   "id": "ln-designer",
+   "title": "Designer",
+   "level": 1,
+   "step": 18.6,
+   "intro": "Look at the signs, the letters, the tools and the repairs, and work back from each one to the hand that made it.",
+   "lens": "designer",
+   "way": "Somebody decided this. Ask what their problem was.",
+   "reads": [
+    "Charles and Ray Eames stopped in their India Report at the lota, a water pot. They asked how it is carried, how it balances full and empty, how hot it gets, how it sounds when it is set down, and how it feels “eyes closed, eyes open”. Then they asked what it costs.",
+    "Huda Smitshuijzen AbiFarès of the Khatt Foundation photographed the letters of Marrakesh in 2015: signs in the city’s own Maghribi lettering, a barber’s glass door, a road sign in Arabic and Tifinagh.",
+    "In London, Nicolete Gray and Nicholas Biddulph built a whole archive of lettering in public places from the 1960s, much of it made by hand.",
+    "And Edward Johnston drew the Underground’s letters, first shown in February 1916, with a dot on the i that is a diamond."
+   ],
+   "reads_refs": [
+    "clr",
+    "eames",
+    "johnston",
+    "johnston2",
+    "khatt"
+   ],
+   "gather": "photos of letters and things, and their colours",
+   "layer": {
+    "title": "The colour each place kept",
+    "line": "The one layer with colour. At every photo, a small block of the two or three colours that fill most of it. Seen from far away the city turns into the colours they noticed.",
+    "made_from": "Measured on the phone from the photo they kept. They are the colours of the photograph, after the look, not the colours of the wall: compare only photos taken with the same look. Black and white photos give greys."
+   },
+   "piece": {
+    "title": "The found alphabet",
+    "line": "Letters and numerals met in the street, cut straight out of the photos, each on the two strongest colours of its own picture. It fills up as they travel, and what is missing stays an empty square.",
+    "how": "It is a working typeface for one thing only: the title, the dates and the page numbers of their own zine and exhibition."
+   },
+   "lessons": [
+    {
+     "id": "ln-des-essaouira",
+     "title": "Zero to nine",
+     "level": 1,
+     "minutes": 30,
+     "idea": "Collect the numerals 0 to 9 in the port, each one painted by a different hand.",
+     "body": [
+      "Look on boats, crates, doors and scales. Somebody had to paint each number with a brush, standing up, in the wind, and each hand solved the 2 in its own way."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Walk along the quay, off the ropes and out of the way."
+       },
+       {
+        "text": "One photo for each numeral, straight on, filling the frame."
+       },
+       {
+        "text": "One missing? Look smaller: a price, a buoy, a door."
+       }
+      ]
+     },
+     "success": "Ten photos you could dial a number with.",
+     "mistake": "Photographing the whole boat. Go close enough to lose the boat.",
+     "source": [
+      "Snapshots of Marrakech: vernacular lettering. Huda Smitshuijzen AbiFarès, Khatt Foundation, 2015. https://www.khtt.net/en/page/26133/snapshots-of-marrakech-vernacular-lettering",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "Essaouira"
+     ],
+     "lens": "designer",
+     "place": "essaouira",
+     "where": "The port",
+     "at": [
+      -9.7742,
+      31.509
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "Your own set of numerals, each on the two strongest colours of its photo. Use it for the page numbers of your zine and the dates on the wall.",
+     "kind": "zine",
+     "make": "colours",
+     "rule": {
+      "was": "Numerals are drawn.",
+      "now": "Make the missing one from what lies on the sand: rope, weed, a shadow. Then leave the beach as it was."
+     },
+     "care": "It is a workplace. Ask before you lean over somebody’s boat, and never frame guards or port controls.",
+     "refs": [
+      "khatt",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C5",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "+2/3"
+     },
+     "life_row": "Coast"
+    },
+    {
+     "id": "ln-des-marrakesh",
+     "title": "One word, five hands",
+     "level": 2,
+     "minutes": 40,
+     "idea": "Find the same word painted by five different hands.",
+     "body": [
+      "Try the word for barber, and look for signs that carry it in Arabic and in French. When Huda Smitshuijzen AbiFarès photographed the letters of Marrakesh in 2015, a barber’s glass door was one of them, beside street signs in the city’s own Maghribi lettering."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose a trade word you can recognise by its shape, never a person’s name or a religious phrase. You do not need to read it."
+       },
+       {
+        "text": "Find it five times, on five shops."
+       },
+       {
+        "text": "One straight photo each, with a little of the wall."
+       },
+       {
+        "text": "Which part of the word changes most? Which part never changes?"
+       }
+      ]
+     },
+     "success": "Five photos, one word, and you can say which hand took its time.",
+     "mistake": "Collecting pretty letters. Only the same word lets you compare.",
+     "source": [
+      "Snapshots of Marrakech: vernacular lettering. Huda Smitshuijzen AbiFarès, Khatt Foundation, 2015. https://www.khtt.net/en/page/26133/snapshots-of-marrakech-vernacular-lettering",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "Marrakesh"
+     ],
+     "lens": "designer",
+     "place": "marrakesh",
+     "where": "The lanes around Souk Semmarine",
+     "at": [
+      -7.98807,
+      31.628
+     ],
+     "sense": "look",
+     "light": [
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "A specimen sheet: the five words stacked at one width, each on the colours of its own wall.",
+     "kind": "poster",
+     "make": "colours",
+     "rule": {
+      "was": "Letters are for reading.",
+      "now": "Trace only the longest stroke of each word, lay the five on top of each other, and print the tangle."
+     },
+     "care": "Shop signs are fair game; the person under the sign gets asked. Leave the lettering on mosques and tombs alone: it is not ornament.",
+     "refs": [
+      "khatt",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     },
+     "life_row": "Daytime street"
+    },
+    {
+     "id": "ln-des-imlil",
+     "title": "Ask the kettle",
+     "level": 1,
+     "minutes": 15,
+     "idea": "Choose one thing that is used here every day. Ask it the Eames questions.",
+     "body": [
+      "In 1958 Charles and Ray Eames asked them of the lota, an Indian water pot: how it is carried, how it balances full and empty, how hot it gets, how it sounds when it is set down, how it feels “eyes closed, eyes open”."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "A kettle, a saddle, a broom, a walking stick. Ask whose it is, and if you may look closely."
+       },
+       {
+        "text": "Ask its owner five things, and do not test them: who holds it, how, how hot, how heavy when full, who mends it?"
+       },
+       {
+        "text": "Draw it twice, empty and full."
+       },
+       {
+        "text": "Keep the sound of it being put down."
+       }
+      ]
+     },
+     "success": "You found one detail that is there because of a hand.",
+     "mistake": "Choosing something because it is old. A plastic can has answers too.",
+     "source": [
+      "The India Report. Charles and Ray Eames, 1958, National Institute of Design. https://www.nid.edu/Userfiles/Eames_India_Report_NID.pdf"
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "designer",
+     "place": "imlil",
+     "where": "Your guesthouse, or beside a loaded mule",
+     "at": [
+      -7.91866,
+      31.13576
+     ],
+     "sense": "look",
+     "light": [
+      "any"
+     ],
+     "keep": [
+      "photo",
+      "sound"
+     ],
+     "art": "An object sheet: two drawings, five answers, and its one sound drawn underneath.",
+     "kind": "print",
+     "make": "sound",
+     "rule": {
+      "was": "Designers look.",
+      "now": "Only when it is cold and empty: close your eyes, hold it for a minute, then draw what your hands remember."
+     },
+     "care": "A kitchen is private: wait to be invited. Put the thing back exactly where it was. Leave a mule’s load and straps alone, and never stand behind a mule.",
+     "refs": [
+      "eames"
+     ]
+    },
+    {
+     "id": "ln-des-toubkal",
+     "title": "Signs made by feet",
+     "level": 2,
+     "minutes": 10,
+     "idea": "How does the path say “this way” when there is no sign?",
+     "body": [
+      "A path can speak without letters: a heap of stones, a polished step, a line of footprints. When the first climbers in the books reached the top of Toubkal in 1923, they found stones already piled up."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "On the way, notice what tells you where to go. Do not stop for it."
+       },
+       {
+        "text": "At the next rest, list the signs: stones, wear, colour, mule tracks."
+       },
+       {
+        "text": "Ask your guide which one would still work in fog."
+       },
+       {
+        "text": "One photo of the clearest, from the path."
+       }
+      ]
+     },
+     "success": "Five signs, and you know which ones nobody meant to make.",
+     "mistake": "Trusting your list. In snow, your guide is the sign.",
+     "source": [
+      "The story of the first ascent of Toubkal. Much Better Adventures, 2023. https://www.muchbetteradventures.com/magazine/toubkal-first-ascent-segonzac/",
+      "Le Toubkal et les villages de l'Atlas. La Balaguère, 2023. https://www.labalaguere.com/le-mag/rencontres/le-toubkal-et-les-villages-de-latlas",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "Toubkal"
+     ],
+     "lens": "designer",
+     "place": "toubkal",
+     "where": "The path above Imlil, with your guide",
+     "at": null,
+     "sense": "look",
+     "light": [
+      "dawn",
+      "day",
+      "golden"
+     ],
+     "keep": [
+      "words",
+      "photo"
+     ],
+     "art": "A set of five plain symbols, drawn from your five signs and printed like the ones in an airport.",
+     "kind": "poster",
+     "make": "sheet",
+     "rule": {
+      "was": "A sign needs a designer.",
+      "now": "Design the one this path is missing, without words, and leave it in your notebook."
+     },
+     "care": "Never build, move or take apart a pile of stones: somebody may need it. Stay with the group.",
+     "refs": [
+      "first",
+      "cairn",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "+2/3"
+     },
+     "life_row": "Snow"
+    },
+    {
+     "id": "ln-des-london",
+     "title": "The diamond on the i",
+     "level": 1,
+     "minutes": 30,
+     "idea": "Look at the dots. On the Underground’s letters, the dot on the i is a diamond.",
+     "body": [
+      "Edward Johnston drew these letters for the Underground, and showed the first of them in February 1916. Once you have seen the diamond, you will spot every sign that is only pretending."
+     ],
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "In one station find the diamond five times: a platform, a map, a notice, a door, something old."
+       },
+       {
+        "text": "One letter from each, close and straight."
+       },
+       {
+        "text": "On the way home find the same letter painted by hand: a van, a market, a wall."
+       },
+       {
+        "text": "Put a London letter beside one from Marrakesh or Essaouira."
+       }
+      ]
+     },
+     "success": "Two letters side by side, and you can say what each maker cared about.",
+     "mistake": "Photographing the whole sign. The dot is enough.",
+     "source": [
+      "Edward Johnston: the man behind London's lettering. London Transport Museum. https://www.ltmuseum.co.uk/collections/stories/people/edward-johnston-man-behind-londons-lettering",
+      "Johnston font, activity sheet. London Transport Museum. https://www.ltmuseum.co.uk/media/93195/download",
+      "Into the Central Lettering Record. Central Saint Martins, University of the Arts London. https://www.arts.ac.uk/students/library-services/special-collections-and-archives/stories/into-the-central-lettering-record",
+      "FACTS 9, starting points. the camera's own settings sheet."
+     ],
+     "places": [
+      "London"
+     ],
+     "lens": "designer",
+     "place": "london",
+     "where": "Any Underground station, then the way home",
+     "at": null,
+     "sense": "look",
+     "light": [
+      "any"
+     ],
+     "keep": [
+      "photo"
+     ],
+     "art": "The found alphabet, finished: letters and numerals from four places, each on its own colours, spelling the title of your zine.",
+     "kind": "zine",
+     "make": "colours",
+     "rule": {
+      "was": "A letter has to be readable.",
+      "now": "Go so close that it stops being a letter, and print that."
+     },
+     "care": "No flash and no tripod on a platform, and stay behind the yellow line.",
+     "refs": [
+      "johnston",
+      "johnston2",
+      "clr",
+      "facts9"
+     ],
+     "life": {
+      "A": "f/2",
+      "L": "C1",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     },
+     "life_row": "Night, people still"
+    }
+   ]
+  }
+ ],
+ "pair": {
+  "title": "Same corner, two lenses",
+  "line": "Each of you takes a different lens. Twenty minutes on one corner, no talking. Then swap notes.",
+  "after": "What did the other lens see that yours could not?",
+  "art": "Two sheets of the same corner, the same size, side by side. Nobody is told which one is right."
+ },
+ "all": {
+  "title": "The walk, unrolled",
+  "line": "One walk pulled straight, read by all six at once.",
+  "bands": [
+   [
+    "artist",
+    "sound, as contours above the ground line"
+   ],
+   [
+    "street",
+    "sun and shade on the ground, at the minute it was walked"
+   ],
+   [
+    "architect",
+    "a bay for each threshold they noted"
+   ],
+   [
+    "ethnographer",
+    "stops, as long as they lasted, with the words written there"
+   ],
+   [
+    "urbanist",
+    "the marks of a count, where it was made"
+   ],
+   [
+    "designer",
+    "a slab of colour under the line for each photograph"
+   ]
+  ],
+  "blank": "A band with nothing in it stays paper. The sheet shows how they looked, and also where they did not."
+ },
+ "never": [
+  "No axes, no totals, no scores, no league of the two people.",
+  "One mark is one thing they gathered. Nothing is invented to fill a gap.",
+  "Paper means nothing was gathered. Hatch or a broken line means not sure.",
+  "No drawn human figures. A person who was counted is a mark.",
+  "Every piece carries one sentence they wrote, its place and its date, and nothing else."
+ ],
+ "tags": {
+  "invitations": {
+   "artist": [
+    "altair",
+    "hear-the-sea",
+    "five-sounds",
+    "quietest-place",
+    "what-wind-moves",
+    "water-rest",
+    "steps-change",
+    "last-sound",
+    "first-minute",
+    "follow-a-siren",
+    "valley-quiet",
+    "ten-breaths",
+    "half-closed",
+    "square-metre",
+    "nobody-travels",
+    "room-comes-back",
+    "quieter-street",
+    "smell-changes",
+    "half-speed",
+    "draw-what-you-hear",
+    "sound-and-place",
+    "five-stones"
+   ],
+   "street": [
+    "patch-of-sun",
+    "own-shadow",
+    "edge-of-shade",
+    "lamp-and-sky",
+    "one-lamp",
+    "first-touch",
+    "small-and-big",
+    "upside-down",
+    "shadow-climbs",
+    "towards-the-light",
+    "three-frames"
+   ],
+   "architect": [
+    "threshold",
+    "the-gap",
+    "look-above",
+    "left-at-arches"
+   ],
+   "ethnographer": [
+    "work-rhythm",
+    "tea-ears",
+    "ask-the-way",
+    "seven-words",
+    "card-for-someone",
+    "three-things"
+   ],
+   "urbanist": [
+    "two-streets",
+    "opening-closing",
+    "bridge-ears",
+    "where-it-changes",
+    "first-bus",
+    "walk-from-memory"
+   ],
+   "designer": [
+    "one-colour",
+    "repaired",
+    "blue-thing",
+    "nine-surfaces",
+    "one-to-print"
+   ]
+  },
+  "missions": {
+   "artist": [],
+   "street": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    14,
+    18,
+    21
+   ],
+   "architect": [
+    5,
+    16,
+    17,
+    20
+   ],
+   "ethnographer": [
+    7,
+    12,
+    15,
+    22,
+    24
+   ],
+   "urbanist": [
+    13
+   ],
+   "designer": [
+    1,
+    11,
+    19,
+    23
+   ]
+  }
+ },
+ "sources": {
+  "aaaeth": {
+   "title": "Statement on Ethics: Principles of Professional Responsibility",
+   "by": "American Anthropological Association, 2012",
+   "url": "https://disfor.unige.it/sites/disfor.unige.it/files/pagine/Statement%20on%20ethics%20AAA2012.pdf",
+   "read": "opened"
+  },
+  "alaoui": {
+   "title": "Leila Alaoui, Les Marocains",
+   "by": "Maison Européenne de la Photographie, Paris, 2015",
+   "url": "https://www.mep-fr.org/event/leila-alaoui/",
+   "read": "opened"
+  },
+  "cairn": {
+   "title": "Le Toubkal et les villages de l'Atlas",
+   "by": "La Balaguère, 2023",
+   "url": "https://www.labalaguere.com/le-mag/rencontres/le-toubkal-et-les-villages-de-latlas",
+   "read": "places lane"
+  },
+  "charter": {
+   "title": "Public London Charter",
+   "by": "Greater London Authority",
+   "url": "https://www.london.gov.uk/publications/public-london-charter",
+   "read": "opened"
+  },
+  "clr": {
+   "title": "Into the Central Lettering Record",
+   "by": "Central Saint Martins, University of the Arts London",
+   "url": "https://www.arts.ac.uk/students/library-services/special-collections-and-archives/stories/into-the-central-lettering-record",
+   "read": "read through a fetch tool"
+  },
+  "debord": {
+   "title": "Theory of the Dérive",
+   "by": "Guy Debord, 1956, translated by Ken Knabb",
+   "url": "https://www.bopsecrets.org/SI/2.derive.htm",
+   "read": "opened"
+  },
+  "eames": {
+   "title": "The India Report",
+   "by": "Charles and Ray Eames, 1958, National Institute of Design",
+   "url": "https://www.nid.edu/Userfiles/Eames_India_Report_NID.pdf",
+   "read": "opened"
+  },
+  "facts10": {
+   "title": "FACTS 10, focus numbers",
+   "by": "the camera's own settings sheet",
+   "url": "",
+   "read": "FACTS.md"
+  },
+  "facts9": {
+   "title": "FACTS 9, starting points",
+   "by": "the camera's own settings sheet",
+   "url": "",
+   "read": "FACTS.md"
+  },
+  "first": {
+   "title": "The story of the first ascent of Toubkal",
+   "by": "Much Better Adventures, 2023",
+   "url": "https://www.muchbetteradventures.com/magazine/toubkal-first-ascent-segonzac/",
+   "read": "places lane"
+  },
+  "gehl": {
+   "title": "Using Public Life Tools: The Complete Guide",
+   "by": "Gehl Institute",
+   "url": "https://thinkcityinstitute.org/wp-content/uploads/2021/09/Public-Life_Complete_Guide.pdf",
+   "read": "opened"
+  },
+  "guide": {
+   "title": "Discovering Mogador-Essaouira, map-guide",
+   "by": "Junta de Andalucia and the town council of Essaouira, 2012",
+   "url": "https://cdn.juntadeandalucia.es/sites/default/files/2021-05/60acb1574cd34-plano_guia_ingles.pdf",
+   "read": "places lane"
+  },
+  "hakim": {
+   "title": "Mediterranean urban and building codes: origins, content, impact, and lessons",
+   "by": "Besim S. Hakim, Urban Design International, 2008",
+   "url": "https://historiccitiesrules.com/wp-content/uploads/2011/09/hakim-udi20084a-557kb.pdf",
+   "read": "opened"
+  },
+  "harz": {
+   "title": "Introduction to a Critique of Urban Geography",
+   "by": "Guy Debord, 1955, translated by Ken Knabb",
+   "url": "https://www.bopsecrets.org/SI/urbgeog.htm",
+   "read": "opened"
+  },
+  "icomos": {
+   "title": "Evaluation of the medina of Essaouira, no. 753rev",
+   "by": "ICOMOS for UNESCO, 2001",
+   "url": "https://whc.unesco.org/document/154186",
+   "read": "places lane"
+  },
+  "johnston": {
+   "title": "Edward Johnston: the man behind London's lettering",
+   "by": "London Transport Museum",
+   "url": "https://www.ltmuseum.co.uk/collections/stories/people/edward-johnston-man-behind-londons-lettering",
+   "read": "read as a search extract; the page blocks automated reading"
+  },
+  "johnston2": {
+   "title": "Johnston font, activity sheet",
+   "by": "London Transport Museum",
+   "url": "https://www.ltmuseum.co.uk/media/93195/download",
+   "read": "read as a search extract"
+  },
+  "khatt": {
+   "title": "Snapshots of Marrakech: vernacular lettering",
+   "by": "Huda Smitshuijzen AbiFarès, Khatt Foundation, 2015",
+   "url": "https://www.khtt.net/en/page/26133/snapshots-of-marrakech-vernacular-lettering",
+   "read": "read through a fetch tool, all six captions"
+  },
+  "lefebvre": {
+   "title": "Rhythmanalysis, chapter 3, Seen from the Window",
+   "by": "Henri Lefebvre, translated by Stuart Elden and Gerald Moore, 2004",
+   "url": "https://commons.princeton.edu/eng266-s25/wp-content/uploads/sites/433/2025/01/Lefebvre-Rhythmanalysis-excerpts.pdf",
+   "read": "opened"
+  },
+  "lynch": {
+   "title": "The Image of the City",
+   "by": "Kevin Lynch, MIT Press, 1960",
+   "url": "https://www.cooldavis.org/wp-content/uploads/2022/03/THE_IMAGE_OF_THE_CITY_Kevin_Lynch.pdf",
+   "read": "opened"
+  },
+  "mouass": {
+   "title": "Mouassine and Bab Doukkala",
+   "by": "Marrakech Authority, 2026",
+   "url": "https://marrakechauthority.com/en/articles/quartier-mouassine-guide",
+   "read": "places lane"
+  },
+  "naji": {
+   "title": "Salima Naji's Quest to Preserve Culture Through Architecture",
+   "by": "Metropolis",
+   "url": "https://metropolismag.com/profiles/salima-najis-quest-to-preserve-culture-through-architecture/",
+   "read": "opened"
+  },
+  "naji2": {
+   "title": "Meet the shortlist: Salima Naji",
+   "by": "Tamayouz Excellence Award, 2026",
+   "url": "https://tamayouz-award.com/meet-the-shortlist-2026-salima-naji/",
+   "read": "opened"
+  },
+  "nolli": {
+   "title": "Nolli Map, in Exploring Architecture and Landscape",
+   "by": "Ohio State University Pressbooks",
+   "url": "https://ohiostate.pressbooks.pub/exploringarchitectureandlandscape/chapter/nolli-map/",
+   "read": "opened"
+  },
+  "nyrb": {
+   "title": "Casablanca's Gift to Marrakech, and the Birth of Morocco's Modern Art Movement",
+   "by": "The New York Review of Books, 2019",
+   "url": "https://www.nybooks.com/online/2019/08/03/casablancas-gift-to-marrakech-and-the-birth-of-moroccos-modern-art-movement/",
+   "read": "opened"
+  },
+  "osm": {
+   "title": "Street map of the medina",
+   "by": "OpenStreetMap contributors, ODbL",
+   "url": "https://www.openstreetmap.org/#map=17/31.5137/-9.7695",
+   "read": "places lane"
+  },
+  "perec": {
+   "title": "A detour from more traditional paths of composition, on An Attempt at Exhausting a Place in Paris by Georges Perec",
+   "by": "Jacket2",
+   "url": "https://jacket2.org/reviews/detour-more-traditional-paths-composition",
+   "read": "opened (a review that quotes the book)"
+  },
+  "petonnet": {
+   "title": "L'observation flottante. L'exemple d'un cimetière parisien",
+   "by": "Colette Pétonnet, L'Homme 22 (4), 1982",
+   "url": "https://dpearea.wordpress.com/wp-content/uploads/2012/12/1982-petonnet-observation-flottante.pdf",
+   "read": "opened"
+  },
+  "rachik34": {
+   "title": "De la longanimité de l'anthropologue (occidental), chapter 34 of L'esprit du terrain",
+   "by": "Hassan Rachik, Centre Jacques-Berque, 2016",
+   "url": "https://books.openedition.org/cjb/843",
+   "read": "read through a fetch tool, paragraphs 14 to 16"
+  },
+  "rahba": {
+   "title": "Rahba Kedima square",
+   "by": "Marrakech Authority, 2026",
+   "url": "https://marrakechauthority.com/en/attractions/place-des-epices-rahba-kedima",
+   "read": "places lane"
+  },
+  "rudofsky": {
+   "title": "Press release no. 87, Architecture Without Architects",
+   "by": "The Museum of Modern Art, New York, 10 December 1964",
+   "url": "https://www.moma.org/docs/press_archives/3348/releases/MOMA_1964_0135_1964-12-10_87.pdf",
+   "read": "opened"
+  },
+  "sdot": {
+   "title": "Public Life Study, metadata",
+   "by": "Seattle Department of Transportation",
+   "url": "https://www.seattle.gov/documents/Departments/SDOT/UrbanDesignProgram/public_life_metadata.pdf",
+   "read": "opened"
+  },
+  "semm": {
+   "title": "Marrakech souks: Semmarine, Attarine and the dyers' souk",
+   "by": "Come Morocco, 2026",
+   "url": "https://comemorocco.org/en/places/marrakech-souks-semmarine-dyers-souk/",
+   "read": "places lane"
+  },
+  "settle": {
+   "title": "Rural settlement in the High Atlas: the Ait Mizane valley",
+   "by": "Discover Ltd, teaching resource",
+   "url": "https://www.discover.ltd.uk/downloads/teaching-resources/changing-places-a-case-study-of-imlil/rural-settlement-in-the-high-atlas.pdf",
+   "read": "places lane"
+  },
+  "sunapp": {
+   "title": "Sun height and direction for 22 to 30 December 2026",
+   "by": "calculated for this file (tools/sun.py) and by the app itself (SunCalc method)",
+   "url": "",
+   "read": "calculated"
+  },
+  "suq": {
+   "title": "Suq: Geertz on the Market",
+   "by": "Clifford Geertz, 1979, edited by Lawrence Rosen, HAU Books, 2022",
+   "url": "https://haubooks.org/wp-content/uploads/2022/12/Clifford-Geertz-and-Lawrence-Rosen_2022_SUQ-Geertz-on-the-Market_HAU-Books.pdf",
+   "read": "opened"
+  },
+  "tatecas": {
+   "title": "The Casablanca Art School, exhibition guide",
+   "by": "Tate St Ives, 2023",
+   "url": "https://www.tate.org.uk/whats-on/tate-st-ives/casablanca-art-school/exhibition-guide",
+   "read": "opened"
+  },
+  "westerkamp": {
+   "title": "Soundwalking",
+   "by": "Hildegard Westerkamp, 1974, revised 2001",
+   "url": "https://www.hildegardwesterkamp.ca/writings/writings-by/?post_id=13&title=soundwalking",
+   "read": "opened"
+  },
+  "whyte": {
+   "title": "William H. Whyte",
+   "by": "Project for Public Spaces",
+   "url": "https://www.pps.org/article/wwhyte",
+   "read": "opened"
+  },
+  "yoriyas": {
+   "title": "Yassine Alaoui Ismaili (Yoriyas)",
+   "by": "WePresent",
+   "url": "https://wepresent.wetransfer.com/artists/yassine-alaoui-ismaili",
+   "read": "opened"
+  }
+ }
+}

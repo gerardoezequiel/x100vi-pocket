@@ -1506,13 +1506,14 @@
      "id": "st-mo-toubkal",
      "title": "Toubkal: snow that stays white",
      "level": 2,
-     "minutes": 2,
+     "minutes": 3,
      "idea": "Snow: C2 at +2/3. Grey? More plus. Blinking? One click back.",
      "body": [
       "Snow fools the meter like a white wall. Start at +2/3. Add plus if grey, go back a click if it blinks.",
       "Around Imlil many people speak Tashelhit (Berber). Ask the person yourself: \"Yat tswira?\" (one photo?). Yes is Ya, no is Oho, please is Afek, thank you is Tenmirdt (or shukran). Spellings vary. A guide may ask for you, but make sure they really ask the person: \"it's okay, take a picture\" is not a yes.",
-      "Past Aroumd (Aremd), go only with an accredited guide, and carry your passport. Local authorities require a guide for every climb of Toubkal and have checkpoints on the way (maroc.ma, August 2025). One local website says this includes the day walk to Sidi Chamharouch. We found no written decree; GOV.UK advises a guide but does not say you must have one.",
-      "In winter, hard snow and ice can turn a slip into a long fall, and fresh snow can bring avalanches. A guide cannot take that risk away. Before you leave Imlil, ask your guide about the forecast, the snow, crampons and an ice axe. If the guide turns back, turn back."
+      "Past Aroumd (Aremd), go only with an accredited guide, and carry your passport. Local authorities require a guide for every climb of Toubkal and have checkpoints on the way (maroc.ma, August 2025). One local commercial website says this includes the day walk to Sidi Chamharouch. We found no written decree; GOV.UK advises a guide but does not say you must have one.",
+      "In winter, hard snow and ice can turn a slip into a long fall, and fresh snow can bring avalanches. A guide cannot take that risk away. Before you leave Imlil, ask your guide about the forecast, the snow, crampons and an ice axe. If the guide turns back, turn back.",
+      "The refuges are at about 3,200 m and the summit at 4,167 m. Altitude sickness is a risk above about 2,500 m, usually 6 to 10 hours after you get there: headache, dizziness, feeling sick, no appetite, tiredness. Tell your guide and go no higher until you feel better. If it gets worse, or is no better after a day, go down. Confusion, loss of balance, or short of breath even at rest: get medical help at once, and go lower straight away if you can (NHS)."
      ],
      "photo": "ph-toubkal-snow",
      "life": {
@@ -1541,7 +1542,7 @@
       ]
      },
      "success": "Snow looks white and the people are small on a huge slope, which gives the mountain its size. Tracks make lines. For harder contrast take C4 in black and white, dial still at +2/3.",
-     "mistake": "Lagging behind the group for a photo. Or trusting the dial over the blinking: in glare, trust the blinking.",
+     "mistake": "Walking past Aroumd without an accredited guide, or lagging behind the group for a photo. In winter, ice and avalanches are a risk even with a guide. On the dial: in glare, trust the blinking.",
      "check": [
       {
        "q": "Snow looks grey. What do you do?",
@@ -1564,6 +1565,8 @@
       "delta.md A10",
       "delta.md A11",
       "maroc.ma, 12 Aug 2025: checkpoints on the routes to the summit, accredited guide required for every climb: https://www.maroc.ma/ar/الأخبار/السياحة-الجبلية-قطاع-واعد-في-خدمة-الاقتصاد-المحلي-بإقليم-الحوز",
+      "NHS, altitude sickness, read 22 Dec 2026: https://www.nhs.uk/conditions/altitude-sickness/",
+      "Heights of the refuges (3,207 m) and the summit (4,167 m): https://en.wikipedia.org/wiki/Toubkal",
       "Al Omk, 25 Jan 2019: accredited guide, ID card or passport at four checkpoints: https://al3omk.com/376835.html",
       "imlilvillage.ma (local commercial site): the day walk to Sidi Chamharouch, checks after Aremd, passport, no written text: https://imlilvillage.ma/toubkal-sans-guide/",
       "GOV.UK, Morocco, safety and security: advises a professional guide: https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security",

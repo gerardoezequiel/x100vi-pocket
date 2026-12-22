@@ -624,7 +624,7 @@
     });
     const groups = files.map((f, i) => ({ replaces: (idx.files[i] || {}).replaces || [], chapters: (f.chapters || []).map((ch) => {
       const ls = (ch.lessons || []).map((l) => ({ id: l.id, title: l.title, level: l.level, minutes: l.minutes, raw: l, chapter: ch.title }));
-      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls, step: Number(ch.step) || 0, badge: ch.badge || null };
+      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls, step: Number(ch.step) || 0, badge: ch.badge || null, lens: !!ch.lens };
     }), done: false }));
     const out = [];
     const emit = (g) => { // a file that replaces nothing follows the file listed before it
@@ -653,10 +653,10 @@
   // The course by level, with how many of its chapters are done
   function levelGroups(nx) { // one closed group for each level; the one with the next lesson is open, and in it that chapter
     const open = (c) => !!nx && c.lessons.indexOf(nx) >= 0, groups = [];
-    COURSE.chapters.forEach((c) => { const g = groups[groups.length - 1]; if (g && g[0].lo === c.lo) g.push(c); else groups.push([c]); });
+    COURSE.chapters.forEach((c) => { const g = groups[groups.length - 1]; if (g && g[0].lo === c.lo && g[0].lens === c.lens) g.push(c); else groups.push([c]); });
     return groups.map((g) => {
       const n = g.filter(chapterDone).length, t = `${n} of ${g.length} chapters done`;
-      return `<details class="lvls"${g.some(open) ? ' open' : ''}><summary><h2 class="lvl">${esc(levelName(g[0].lo))}</h2><span class="lvl-meta"><span>${n ? t : ''}</span><progress class="segs n${g.length}" max="${g.length}" value="${n}" aria-label="${t}"></progress></span></summary>
+      return `<details class="lvls"${g.some(open) ? ' open' : ''}><summary><h2 class="lvl">${g[0].lens ? 'Six ways to look' : esc(levelName(g[0].lo))}</h2><span class="lvl-meta"><span>${n ? t : ''}</span><progress class="segs n${g.length}" max="${g.length}" value="${n}" aria-label="${t}"></progress></span></summary>
         ${g.map((c) => chapterBlock(c, open(c))).join('')}</details>`;
     }).join('');
   }
@@ -810,7 +810,8 @@
   const CALM = 'This practice could not start. The idea and the steps above still work: try it on your camera, then tap Done.';
   function renderNewLesson(item) {
     const l = item.raw, d = l.do || {};
-    const meta = [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
+    const town = l.place ? l.place[0].toUpperCase() + l.place.slice(1) : '';
+    const meta = l.lens && l.where ? [item.chapterTitle, `${l.minutes} min`].concat(l.where.includes(town) ? [] : [town], [l.where]) : [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
     const ph = l.photo && D.photos.photos[l.photo];
     const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
     view.innerHTML = `${back('#/learn', 'Learn')}
@@ -820,10 +821,13 @@
       ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}
       ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
       ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
-      ${l.life ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
-      <section class="card action" id="l-do"><h2>${esc(d.head || heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
+      ${l.life && !(l.lens && window.PocketHello && window.PocketHello.hand && window.PocketHello.hand() === 'phone') ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
+      <section class="card action" id="l-do"><h2>${esc(l.lens ? 'Do this' : d.head || heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
+      ${l.care ? `<p class="stretch care"><span class="lbl">Take care:</span> ${esc(l.care)}</p>` : ''}
       <p class="pass"><span class="lbl">You should see:</span> ${esc(l.success)}</p>
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
+      ${l.lens && l.art ? `<p class="lens-art"><span class="lbl">On the wall:</span> ${esc(l.art)}</p>` : ''}
+      ${l.lens && l.rule ? `<p class="lens-rule"><span class="lbl">Break a rule:</span> ${esc(l.rule.was)} ${esc(l.rule.now)}</p>` : ''}
       <details class="more"><summary>More detail</summary>
         ${(l.body || []).map((b) => `<p>${esc(b)}</p>`).join('')}
         ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
@@ -1358,6 +1362,9 @@
       });
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
     }).catch(() => {});
+    // a first save that broke off leaves nothing registered: go on when the line is back, without waiting for the next opening
+    const goOn = () => { if (document.visibilityState === 'visible') navigator.serviceWorker.getRegistration().then((r) => { if (!r) return navigator.serviceWorker.register('sw.js'); }).catch(() => {}); };
+    window.addEventListener('online', goOn); document.addEventListener('visibilitychange', goOn);
     navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'cached') checkOffline(); });
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (wantReload) { wantReload = false; location.reload(); } else checkOffline(); });
   }

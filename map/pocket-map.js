@@ -798,9 +798,9 @@
       self.openSheet([
         h('p', { class: 'pm-kicker', text: 'Toubkal' }),
         h('h3', { class: 'pm-title', text: 'Imlil to the summit' }),
-        h('p', { text: 'The usual way up: Imlil, Aroumd, Sidi Chamharouch, the refuges, then the summit. Drawn from OpenStreetMap paths; your guide decides the route on the day.' }),
-        h('p', { text: 'Past Aroumd (Aremd), go only with an accredited guide, and carry your passport: local authorities require a guide for every climb and have checkpoints on the way. We found no written decree.' }),
+        h('p', { text: 'Past Aroumd (Aremd), go only with an accredited guide, and carry your passport: local authorities require a guide for every climb and have checkpoints on the way.' }),
         h('p', { text: 'In winter, ice and avalanches are a risk even with a guide.' }),
+        h('p', { text: 'The usual way up: Imlil, Aroumd, Sidi Chamharouch, the refuges, then the summit. Drawn from OpenStreetMap paths; your guide decides the route on the day.' }),
         h('p', { class: 'pm-where', text: 'Shoot when the group stops, not while you climb.' })
       ], 'Imlil to the summit');
     });
