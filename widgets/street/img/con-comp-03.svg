@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 716" id="con-comp-03" role="img" aria-labelledby="con-comp-03-title con-comp-03-desc" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
-<title id="con-comp-03-title">Silhouette: turn E towards minus until the person goes black</title>
+<title id="con-comp-03-title">Silhouette: turn E towards minus until the person becomes a dark shape</title>
 <desc id="con-comp-03-desc">A dark archway interior fills the edges of the picture. Through the arch opening the street is bright. One person stands in the opening completely black, with arms and legs clearly separate. A badge E with an arrow towards a minus sign shows which way to turn E.</desc>
 <defs><clipPath id="con-comp-03-clip1"><rect x="0" y="0" width="860" height="573" rx="10"/></clipPath></defs>
 <g transform="translate(0 0)" >
@@ -25,5 +25,5 @@
 <circle cx="30" cy="628" r="26" fill="#BE123C" stroke="none" stroke-width="3"/>
 <text x="30" y="640.6" font-size="35.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">E</text>
 <text x="72" y="640" font-size="34" font-weight="500" fill="#111827" text-anchor="start">Turn E towards minus until</text>
-<text x="72" y="698" font-size="34" font-weight="500" fill="#111827" text-anchor="start">the person goes black.</text>
+<text x="72" y="698" font-size="34" font-weight="500" fill="#111827" text-anchor="start">the person is a dark shape.</text>
 </svg>

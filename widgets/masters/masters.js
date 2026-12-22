@@ -335,13 +335,15 @@
 
   function extras(o) {
     var M = window.PocketMasters, h = M.kit.h;
-    var works = o.works && h('section', { class: 'w-ms-look' }, [h('h3', { class: 'w-ms-h', text: 'The real pictures' }), h('ul', { class: 'w-ms-links' }, o.works.map(function (w) {
+    var works = o.works && h('section', { class: 'w-ms-look' }, [h('ul', { class: 'w-ms-links' }, o.works.map(function (w) {
       return h('li', null, [h('a', { href: w.url, target: '_blank', rel: 'noopener noreferrer' }, [h('b', { text: w.title + (w.year ? ', ' + w.year : '') }), h('span', { text: 'Open at ' + w.where }), h('small', { text: 'Opens on the web, needs a connection.' })]), h('p', { class: 'w-ms-note', text: w.see }), h('p', { class: 'w-ms-note', text: 'Settings: ' + (w.settings || 'not recorded.') })]);
     }))]);
-    var tryit = o.tryit && h('section', null, [h('h3', { class: 'w-ms-h', text: 'A way to try it on your X100VI' }), h('p', { class: 'w-ms-note', text: 'Opinion: a starting point, not their settings.' }), h('ul', { class: 'w-ms-try' }, o.tryit.map(function (t) { return h('li', { text: t }); }))]);
+    var tryit = o.tryit && h('details', { class: 'qa w-ms-fold' }, [h('summary', { text: 'A way to try it on your X100VI' }), h('p', { class: 'w-ms-note', text: 'Opinion: a starting point, not their settings.' }), h('ul', { class: 'w-ms-try' }, o.tryit.map(function (t) { return h('li', { text: t }); }))]);
     var care = o.care && h('section', { class: 'w-ms-care' }, [h('h3', { class: 'w-ms-h', text: 'Leave this behind' }), h('p', { text: o.care })]);
     var quote = o.quote && h('figure', { class: 'w-ms-quote' }, [h('blockquote', { text: o.quote.text }), h('figcaption', { text: o.quote.source })]);
-    return [works, quote, tryit, M.field(o.field, o.id), care];
+    // The exercise and Now outside stay open; the way to try it, the real pictures and the quote wait behind one tap each, so no lesson page runs past 3,000 px (critic round 4, fix 8).
+    var fold = (works || quote) && h('details', { class: 'qa w-ms-fold' }, [h('summary', { text: works ? 'The real pictures' : 'In their words' }), works, quote]);
+    return [tryit, M.field(o.field, o.id), care, fold];
   }
 
   W.mastersMaster = { mount: function (el, o) {

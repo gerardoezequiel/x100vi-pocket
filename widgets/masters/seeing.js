@@ -161,7 +161,7 @@
 
   S.silhouette = {
     name: 'Silhouette', alt: 'A person walks along a wall by the sea in front of a bright evening sky.',
-    task: 'Turn the exposure dial down until the person goes black, then wait until the legs are apart.',
+    task: 'Turn the exposure dial down until the person becomes a dark shape, then wait until the legs are apart.',
     controls: [{ label: 'Exposure dial', a: '+1', b: '-2', start: 1 / 3, n: 9 }, { label: 'Wait for the step', a: 'Earlier', b: 'Later', start: 0, n: 60, play: 4000 }], best: [7 / 9, 0.375],
     ev: function (t) { return Math.round(3 - 9 * t); }, a: function (t) { return Math.abs(Math.sin(t * Math.PI * 4)) * 25; },
     evText: function (n) { var a = Math.abs(n), w = Math.floor(a / 3), f = ['', '1/3', '2/3'][a % 3]; return n === 0 ? '0' : (n > 0 ? '+' : '-') + (w || '') + (w && f ? ' ' : '') + f; },
@@ -178,7 +178,7 @@
     },
     valueText: function (q, i) { return i === 0 ? this.evText(this.ev(q[0])) : null; },
     judge: function (q) { if (this.ev(q[0]) > -3) return [0, 'Dial at ' + this.evText(this.ev(q[0])) + '. The coat still shows: go to -1 or lower.']; if (this.a(q[1]) < 15) return [0, 'The legs are one block. Wait until they open.']; return [1, 'Kept. A shape you can read without a face.']; },
-    why: ['The head is clear of everything, with bright sky around it.', 'Legs and arms are apart, so the shape says: walking.', 'The dial at -1 or lower keeps colour in the sky and lets the person go black.']
+    why: ['The head is clear of everything, with bright sky around it.', 'Legs and arms are apart, so the shape says: walking.', 'The dial at -1 or lower keeps colour in the sky and turns the person into a dark shape.']
   };
 
   S.colour = {

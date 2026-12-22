@@ -55,23 +55,22 @@
 
     root.classList.add(P + 'root');
     root.innerHTML = '<div class="' + P + 'seg" role="tablist" aria-label="Camera tour">' + LAYERS.map(function (l) {
-      return '<button type="button" role="tab" data-layer="' + l.id + '"><span>' + l.name + '</span><b data-count="' + l.id + '">\u2013</b></button>';
-    }).join('') + '</div><p class="' + P + 'intro" aria-live="polite"></p><div class="' + P + 'host"><p class="' + P + 'wait">Loading\u2026</p></div>';
+      return '<button type="button" role="tab" data-layer="' + l.id + '"><span>' + l.name + '</span><b data-count="' + l.id + '"></b></button>';
+    }).join('') + '</div><div class="' + P + 'host"><p class="' + P + 'wait">Loading\u2026</p></div>';
     var host = root.querySelector('.' + P + 'host');
-    var intro = root.querySelector('.' + P + 'intro');
 
     function counts() {
       if (dead) return; // a part that loads after the reader has left
       LAYERS.forEach(function (l) {
         var w = window.PocketWidgets && window.PocketWidgets[l.widget];
         var el = root.querySelector('[data-count="' + l.id + '"]');
-        if (w && w.total && w.key) el.textContent = pad(seenCount(w.key)) + '/' + w.total();
+        var n = w && w.total && w.key ? seenCount(w.key) : 0;
+        el.textContent = n ? pad(n) + '/' + w.total() : '';
       });
     }
     function show(layer) {
       cur = layer;
       root.querySelectorAll('[data-layer]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.layer === layer.id)); });
-      intro.textContent = layer.intro;
       if (inner) { inner.destroy(); inner = null; }
       host.innerHTML = '<p class="' + P + 'wait">Loading\u2026</p>';
       Promise.all([load('css', layer.file), load('js', layer.file)]).then(function () {

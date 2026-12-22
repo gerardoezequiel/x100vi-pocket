@@ -431,7 +431,7 @@
    "letter": "",
    "q": "Bright light behind a person. What do you do?",
    "a": "Dial -1 or lower",
-   "hook": "Bright behind, go black",
+   "hook": "Bright behind, dark shape in front",
    "sheet_key": "Focus first. Take three frames; go closer."
   },
   {

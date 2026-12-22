@@ -281,9 +281,9 @@
     const p = store.get('pick', {});
     const q = (key, title, opts) => `<h2>${title}</h2><div class="choices" role="group" aria-label="${esc(title)}">${opts.map(([v, l]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${p[key] === v}">${esc(l)}</button>`).join('')}</div>`;
     let html = '<h1>Pick the settings</h1>';
-    html += q('light', '1. What is the light?', LIGHT);
-    if (p.light) html += q('move', '2. How do people move?', MOVE);
-    if (p.light && p.move) html += q('people', '3. Who is in the photo?', PEOPLE);
+    html += q('light', 'What is the light?', LIGHT);
+    if (p.light) html += q('move', 'How do people move?', MOVE);
+    if (p.light && p.move) html += q('people', 'Who is in the photo?', PEOPLE);
     if (p.light && p.move && p.people) html += pickResult(p);
     html += `<hr><h2>All nine starting points</h2>${startsTable()}<p class="note">${esc(D.starts.bw.split('. ')[0])}.</p>`;
     view.innerHTML = html;
@@ -311,7 +311,6 @@
     const li = (L, val, body) => `<li>${badge(L)}<div><span class="mute">${esc(thing(L).thing)}</span><br><span class="val">${esc(val)}</span><br>${body}</div></li>`;
     return `<section class="card" id="result" tabindex="-1">
       <h2>${esc(r.main)}</h2>
-      <p class="eyebrow">Your starting point</p>
       ${strip(life, r.main)}
       <ul class="alist">
         ${li('A', life.A, `<span class="note">${nt.A ? esc(/^f\//.test(nt.A) ? nt.A : cap(nt.A)) + '. ' : ''}${esc(thing('A').control)}.</span>`)}
@@ -392,11 +391,12 @@
     const t = ticks();
     const M = D.missions;
     const nB = Object.keys(t.bingo).filter((k) => M.bingo[k] && !M.bingo[k].free).length;
-    const bar = (label, n, of) => `<div class="prog"><p><span>${label}</span><span>${n} of ${of}</span></p><progress class="segs n${of}" max="${of}" value="${n}" aria-label="${label}: ${n} of ${of}"></progress></div>`;
+    const nC = Object.keys(t.ch).length, nD = Object.keys(t.dr).length;
+    const done = [nC && `${nC} of ${M.missions.length} missions`, nD && `${nD} of ${M.eye_drills.length} eye drills`, nB && `${nB} bingo ${nB === 1 ? 'square' : 'squares'}`].filter(Boolean);
     let body = '';
     if (tab === 'ch') {
       const ci = M.intro;
-      body = `<details class="card"><summary class="lbl">How it works</summary><ul class="plain">${ci.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p class="key">${esc(ci.key)}</p><p class="note">${esc(ci.try)}</p></details>`;
+      body = '';
       CITIES.forEach((city) => {
         body += `<h2>${city}</h2>`;
         cityMissions(city).forEach((c) => {
@@ -406,6 +406,7 @@
             <button type="button" class="full" data-tick="st" data-id="${c.n}" aria-pressed="${!!t.st[c.n]}">${t.st[c.n] ? 'Stretch done. Tap to undo' : 'Stretch done'}</button>`);
         });
       });
+      body += `<details class="card"><summary class="lbl">How it works</summary><ul class="plain">${ci.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p class="key">${esc(ci.key)}</p><p class="note">${esc(ci.try)}</p></details>`;
     } else if (tab === 'dr') {
       body = `<p class="note">${esc(M.intro.try)}</p><h2>Without the camera</h2>`;
       M.eye_drills.forEach((d, i) => {
@@ -419,7 +420,7 @@
     }
     view.innerHTML = `${back('#/today', 'Today')}<h1>Trip missions</h1>
       ${scoreRow()}
-      ${bar('Missions', Object.keys(t.ch).length, M.missions.length)}${bar('Eye drills', Object.keys(t.dr).length, M.eye_drills.length)}${bar('Bingo squares', nB, M.bingo.filter((b) => !b.free).length)}
+      ${done.length ? `<p class="mute" id="trip-done">${done.join(', ')}.</p>` : ''}
       <div class="seg" role="group" aria-label="Show">
         ${[['ch', 'Missions'], ['dr', 'Drills'], ['bingo', 'Bingo']].map(([k, l]) => `<button type="button" data-trip="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}
       </div>${body}
@@ -1052,16 +1053,16 @@
   }
   const CAM_MODES = [['explore', 'Explore'], ['drill', 'Drill'], ['simulator', 'Simulator']];
   // the Camera tab: the Camera tour first (controls, screen, settings), then looks and recipes, then the top-plate model
-  const CAM_NOTE = { explore: 'The top plate: tap a control to see your setting', drill: 'Find the control, rounds of eight', simulator: 'Change A LIFE and watch the photo change' };
+  const CAM_ROW = { explore: 'Explore the top plate', drill: 'Find the control, eight at a time', simulator: 'Change A LIFE, watch the photo' };
   const TOUR = ['controls', 'screen', 'settings'];
   function renderCameraHome(layer, open) { // #/camera, and #/tour/<layer>/<item> for a direct link
     view.innerHTML = `<h1>Your camera</h1>${finder()}
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
       <h2>Looks and recipes</h2>
       <ul class="links"><li><a href="#/looks"><span>The seven looks</span></a></li>
-        ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes<br><small class="mute">25 looks with a sample photo, how to load them, Fast entry</small></span></a></li>' : ''}</ul>
+        ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes</span></a></li>' : ''}</ul>
       <h2>Practise on the model</h2>
-      <ul class="links">${CAM_MODES.map(([k, l]) => `<li><a href="#/camera/${k}"><span>${l}<br><small class="mute">${CAM_NOTE[k]}</small></span></a></li>`).join('')}</ul>`;
+      <ul class="links">${CAM_MODES.map(([k, l]) => `<li><a href="#/camera/${k}"><span>${CAM_ROW[k]}</span></a></li>`).join('')}</ul>`;
     bindFinder();
     const th = $('#tour-host');
     Promise.all([loadOnce('css', 'widgets/camera/camera-tour.css').catch(() => null), loadOnce('js', 'widgets/camera/camera-tour.js')]).then(() => {
