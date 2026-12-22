@@ -43,6 +43,10 @@
   {
    "path": "data/lenses.json",
    "replaces": []
+  },
+  {
+   "path": "data/lessons-iphone.json",
+   "replaces": []
   }
  ],
  "recipes": "data/recipes.json"

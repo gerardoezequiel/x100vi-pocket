@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" id="ip-hold" role="img" aria-labelledby="ip-hold-t ip-hold-d" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title id="ip-hold-t">Hold the phone like a camera</title>
+<desc id="ip-hold-d">Two photos of the same blue door. Left, taken with the arm out: every edge is doubled by shake. Right, taken with the elbows in: every edge is sharp. The right one is marked with a green tick.</desc>
+<rect width="860" height="420" fill="#F4F1EA"/>
+<defs><clipPath id="ip-hold-c"><rect width="380" height="232" rx="6"/></clipPath><g id="ip-hold-a"><path d="M130 196V96a60 60 0 0 1 120 0v100Z" fill="#2B211A"/><path d="M142 196V98a48 48 0 0 1 96 0v98Z" fill="#2F6F73"/><path d="M190 50V196M142 122H238" stroke="#1F4A4D" stroke-width="4"/><circle cx="202" cy="140" r="5" fill="#F3C566"/><path d="M52 60v50M52 84h26M302 60v50M302 84h26" stroke="#8A5A30" stroke-width="6" stroke-linecap="round"/></g></defs>
+<rect width="420" height="330" rx="10" fill="#EAE3D3"/><rect x="440" width="420" height="330" rx="10" fill="#EAE3D3"/>
+<g transform="translate(20 49)" clip-path="url(#ip-hold-c)"><rect width="380" height="232" fill="#D9A86C"/><rect y="196" width="380" height="36" fill="#B98A55"/><use href="#ip-hold-a" x="-15" y="-7" opacity=".34"/><use href="#ip-hold-a" x="-5" y="-2" opacity=".34"/><use href="#ip-hold-a" x="6" y="3" opacity=".34"/><use href="#ip-hold-a" x="16" y="8" opacity=".34"/></g>
+<g transform="translate(460 49)" clip-path="url(#ip-hold-c)"><rect width="380" height="232" fill="#D9A86C"/><rect y="196" width="380" height="36" fill="#B98A55"/><use href="#ip-hold-a"/></g>
+<circle cx="40" cy="382" r="22" fill="#6B7280"/><path d="M32 374l16 16M32 390l16-16" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><text x="80" y="394" font-size="34" font-weight="700" fill="#111827">Arm out</text><circle cx="480" cy="382" r="22" fill="#047857"/><path d="M470 382l7.7 8 12.8-15.9" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><text x="520" y="394" font-size="34" font-weight="700" fill="#111827">Elbows in</text>
+</svg>

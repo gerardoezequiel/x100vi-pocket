@@ -1,0 +1,299 @@
+{
+ "area": "iphone",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "ip-start",
+   "title": "iPhone: first frames",
+   "level": 1,
+   "step": 18.9,
+   "badge": {
+    "name": "Steady phone",
+    "line": "You can hold the phone still, tap where the photo is, lock it and brighten white walls."
+   },
+   "lessons": [
+    {
+     "id": "ip-which",
+     "title": "Which iPhone is in your hand?",
+     "level": 1,
+     "minutes": 1,
+     "idea": "Settings, General, About: that is your iPhone.",
+     "body": [
+      "Lenses, Night mode, Photographic Styles and Apple ProRAW depend on the model. Lessons that need a certain iPhone say so in their steps.",
+      "Your choice stays on this phone, so the lens lesson shows your own lenses."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "iphoneModel",
+      "script": "widgets/iphone/phone.js",
+      "css": "widgets/iphone/iphone.css",
+      "options": {}
+     },
+     "success": "Your lenses and what your phone can do appear under its name.",
+     "mistake": "Guessing the model from memory. The name in About is the one that counts.",
+     "check": [
+      {
+       "q": "Where does the iPhone tell you which model it is?",
+       "a": "Settings, General, About."
+      }
+     ],
+     "source": [
+      "Apple Support, Identify your iPhone model: https://support.apple.com/en-gb/106343",
+      "Apple tech specs pages (iPhone 11 to iPhone Duo) and the iOS 27 guide's lists of supported models (Dual or Triple camera systems, Night mode, macro, Action button, Camera Control, 24 mm Main lens); Photographic Styles generations from https://www.apple.com/uk/iphone/compare/; ProRAW models from https://support.apple.com/en-gb/119916"
+     ]
+    },
+    {
+     "id": "ip-clean",
+     "title": "Wipe the lens first",
+     "level": 1,
+     "minutes": 1,
+     "idea": "A smudge puts a haze round every light.",
+     "figure": "widgets/iphone/img/ip-clean.svg",
+     "figure_alt": "Drawing: a lamp in a lane at dusk. Through a smudged lens it has a wide haze and a streak; after a wipe it is a clean shape.",
+     "body": [
+      "Apple's first fix for blurry photos: take off any case, film or clip-on lens that covers the camera, then clean the lenses with a microfibre cloth.",
+      "On supported models the phone notices a smudge and suggests cleaning it."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Take the phone out of its case if the case edge covers a lens."
+       },
+       {
+        "text": "Wipe the lenses on the back, and the front one, with a soft, lint-free cloth: a lens cloth or a microfibre cloth."
+       },
+       {
+        "text": "Photograph a lamp or a bright window. Look at it at full size."
+       }
+      ]
+     },
+     "success": "The lamp is a clean shape, with no haze or streak around it.",
+     "mistake": "Wiping with a shirt, a tissue or a spray. A soft, slightly damp, lint-free cloth; no cleaning products, no compressed air.",
+     "check": [
+      {
+       "q": "What does Apple say to wipe the lens with?",
+       "a": "A soft, lint-free cloth, such as a lens cloth or a microfibre cloth."
+      }
+     ],
+     "see_also": [
+      "st-mo-camera-care"
+     ],
+     "source": [
+      "Apple Support, How to clean your iPhone: https://support.apple.com/en-gb/108765",
+      "Apple Support, If your iPhone camera isn't working or photos are blurry: https://support.apple.com/en-gb/102514",
+      "Apple, iPhone User Guide (iOS 27), Change advanced camera settings (Lens Cleaning Hints): https://support.apple.com/en-gb/guide/iphone/iphb362b394e/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-hold",
+     "title": "Hold it like a camera",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Two hands, elbows in, then a volume button.",
+     "figure": "widgets/iphone/img/ip-hold.svg",
+     "figure_alt": "Drawing: two photos of the same door. With the arm out every edge is doubled by shake; with the elbows in every edge is sharp.",
+     "body": [
+      "Tap the Shutter button or press either volume button to take a photo. On models with the Camera Control (iPhone 16 and later, not 16e or 17e), a click on it takes the photo too.",
+      "Two hands and tucked elbows are the old camera grip (opinion)."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Open Camera and turn the phone sideways."
+       },
+       {
+        "text": "Hold it with both hands, fingers on the edges and clear of the lenses. Tuck your elbows against your body."
+       },
+       {
+        "text": "Breathe out, then press a volume button."
+       },
+       {
+        "text": "Take five photos this way and look at each at full size."
+       }
+      ]
+     },
+     "success": "Five sharp photos, and no finger in any corner.",
+     "mistake": "A soft blur in a corner: a finger over a lens. Slide your fingers to the edges of the phone.",
+     "check": [
+      {
+       "q": "Which buttons take a photo, besides the one on the screen?",
+       "a": "Either volume button."
+      }
+     ],
+     "see_also": [
+      "cam-press"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), iPhone camera basics: https://support.apple.com/en-gb/guide/iphone/iph263472f78/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Use the Camera Control: https://support.apple.com/en-gb/guide/iphone/iph0c397b154/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-grid",
+     "title": "Grid on, walls straight",
+     "level": 1,
+     "minutes": 2,
+     "idea": "Line up one edge with a grid line, then press.",
+     "figure": "widgets/iphone/img/ip-grid.svg",
+     "figure_alt": "Drawing: a wall with a door and a pole. Tilted on the left; on the right the grid divides the frame in thirds and the door and pole run along its lines.",
+     "body": [
+      "Grid and Level are switches in Settings: set them once.",
+      "The same lines show thirds: a door on one line, a person on another."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Open Settings, tap Camera, then turn on Grid and Level."
+       },
+       {
+        "text": "Open Camera and find a door, a wall edge or a pole."
+       },
+       {
+        "text": "Turn the phone until that edge runs along a grid line, then press."
+       }
+      ]
+     },
+     "success": "In the photo, the door or wall edge runs parallel to a grid line.",
+     "mistake": "It still leans: in Photos, tap Edit, then Crop. Buttons below the frame straighten and tilt it.",
+     "check": [
+      {
+       "q": "Where do you turn on the grid?",
+       "a": "Settings, Camera, Grid."
+      }
+     ],
+     "see_also": [
+      "st-frame",
+      "st-lines"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Use iPhone camera tools: https://support.apple.com/en-gb/guide/iphone/iph3dc593597/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Crop, rotate and straighten photos: https://support.apple.com/en-gb/guide/iphone/iph0f3ebb1dd/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-focus",
+     "title": "Tap where the photo is",
+     "level": 1,
+     "minutes": 2,
+     "letter": "F",
+     "idea": "Tap the person: focus and brightness go there.",
+     "body": [
+      "Tap where the photo is. The focus area moves there, and the brightness follows.",
+      "In a medina lane, sun and shade sit side by side. Tap the one that matters to the photo."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "iphoneFinder",
+      "script": "widgets/iphone/finder.js",
+      "css": "widgets/iphone/iphone.css",
+      "options": {
+       "mode": "focus"
+      }
+     },
+     "success": "Tap the doorway and it opens up; tap the sunlit wall and the doorway goes dark.",
+     "mistake": "Tapping the bright wall when the person is in the shade: they turn black. Tap the person, or where they will stand.",
+     "check": [
+      {
+       "q": "A person stands in a dark doorway on a sunny lane. Where do you tap?",
+       "a": "On the person, or on the doorway."
+      }
+     ],
+     "see_also": [
+      "lf-spot",
+      "st-light-patch"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Use iPhone camera tools: https://support.apple.com/en-gb/guide/iphone/iph3dc593597/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-lock",
+     "title": "Lock it, then wait for the person",
+     "level": 1,
+     "minutes": 3,
+     "letter": "F",
+     "idea": "Touch and hold until AE/AF Lock. Then wait.",
+     "body": [
+      "Find the stage, lock it, then wait for someone to walk into it.",
+      "Touch and hold the focus area until you see AE/AF Lock; tap the screen to unlock. With a Camera Control, turn on Lock Focus and Exposure in Settings, Camera, Camera Control, then press it lightly and hold."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "iphoneFinder",
+      "script": "widgets/iphone/finder.js",
+      "css": "widgets/iphone/iphone.css",
+      "options": {
+       "mode": "lock",
+       "lockLabel": "AE/AF Lock"
+      }
+     },
+     "success": "The person is in the doorway, sharp and bright, and AE/AF Lock is still on.",
+     "mistake": "A tap anywhere on the screen unlocks it. Touch and hold the doorway again.",
+     "check": [
+      {
+       "q": "How do you unlock AE/AF Lock?",
+       "a": "Tap the screen."
+      }
+     ],
+     "see_also": [
+      "st-stage",
+      "cam-ael"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Use iPhone camera tools: https://support.apple.com/en-gb/guide/iphone/iph3dc593597/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Use the Camera Control: https://support.apple.com/en-gb/guide/iphone/iph0c397b154/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-exposure",
+     "title": "White walls: drag the brightness up",
+     "level": 1,
+     "minutes": 2,
+     "letter": "E",
+     "places": [
+      "Essaouira"
+     ],
+     "idea": "Grey wall? Drag up next to the focus area.",
+     "body": [
+      "After a tap, drag up next to the focus area. Or swipe up from the camera modes, tap Exposure and drag the slider: that one stays until you next open Camera.",
+      "To keep it, turn on Exposure Adjustment in Settings, Camera, Preserve Settings."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "iphoneFinder",
+      "script": "widgets/iphone/finder.js",
+      "css": "widgets/iphone/iphone.css",
+      "options": {
+       "mode": "exposure",
+       "exposureLabel": "Exposure"
+      }
+     },
+     "success": "The wall is white and its cracks still show.",
+     "mistake": "Too far: the wall goes blank and the cracks vanish. Drag back down a little.",
+     "check": [
+      {
+       "q": "You want a silhouette against a bright sky. Which way do you drag?",
+       "a": "Down, darker."
+      }
+     ],
+     "see_also": [
+      "lf-dial",
+      "st-mo-essaouira",
+      "st-silhouette"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Use iPhone camera tools: https://support.apple.com/en-gb/guide/iphone/iph3dc593597/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Save camera settings: https://support.apple.com/en-gb/guide/iphone/iph62000de98/27/ios/27"
+     ]
+    }
+   ],
+   "set": "iPhone"
+  }
+ ]
+}
