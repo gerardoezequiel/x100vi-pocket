@@ -589,7 +589,7 @@ h1.vt-title { view-transition-name: lesson-title; }
 @media (prefers-reduced-motion: reduce) {
   .seg::before, .tabs::after { transition: none !important; animation: none !important; }
   .seg > :is(button, a.btn) { transition: none !important; }
-  html body :is(button, .btn, .links li a, .links a, .looklist a, .card .looklist a, .choices button, details > summary):active { transform: none !important; }
+  html body :is(button, .btn, .links li a, .links a, .looklist a, .card .looklist a, .choices button, details > summary):not(.maplibregl-marker):active { transform: none !important; }
   .nudge, .roll .rd.go .in, .roll .rd.go .out { animation: none !important; }
   .roll .rd .out { display: none; }
   ::view-transition-group(lesson-title), ::view-transition-old(lesson-title), ::view-transition-new(lesson-title) { animation: none !important; }
@@ -653,3 +653,8 @@ details.lvls[open] > summary::after { transform: rotate(-135deg); }
 details.lvls > summary .lvl-meta { margin: 4px 0 0; }
 /* narrow phones (altair-7) */
 @media (max-width: 359px) { .seg:has(> :nth-child(4):last-child) { grid-auto-columns: auto; } .seg:has(> :nth-child(4):last-child)::before { display: none; } .seg:has(> :nth-child(4):last-child) > :is(button, a.btn) { padding-inline: 0; letter-spacing: 0; } .seg:has(> :nth-child(4):last-child) > :is([aria-pressed="true"], [aria-current="true"]) { background: var(--ink); } }
+
+/* Quests: a source is a full finger tall and its author stays on the same line; the fact stands clear of the button */
+.w-quests-src a { padding: 12px 0; overflow-wrap: anywhere; }
+ul.plain:is(.w-quests-src > ul) li { margin-bottom: 26px; }
+.w-quests-end { margin-bottom: 24px; }

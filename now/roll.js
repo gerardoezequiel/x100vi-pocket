@@ -11,7 +11,7 @@
 (function (root) {
   'use strict';
   var N = 36, HOUR = { dawn: 1, day: 1, golden: 1, blue: 1, night: 1 }, WORD = { look: 'Look', listen: 'Listen', lose: 'Lost', make: 'Make' };
-  var DEED = { ch: '', st: '', ls: 'Learn', dr: 'Eye', bingo: 'Bingo', dv: 'Walk', story: 'Story' };
+  var DEED = { ch: '', st: '', ls: 'Learn', dr: 'Eye', bingo: 'Bingo', dv: 'Walk', story: 'Story', qs: 'Quest' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function read(k) { try { return JSON.parse(root.localStorage.getItem(k)); } catch (e) { return null; } }
   function write(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* full or blocked */ } }

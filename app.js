@@ -702,6 +702,7 @@
     if (kind === 'dr') { const d = M.eye_drills.find((x) => x.id === ref); if (d) return { kind: 'Eye drill', many: 'eye drills', title: d.title, sub: '', href: `#/trip/dr-${ref}` }; }
     if (kind === 'bingo' && M.bingo[ref]) return { kind: 'Bingo square', many: 'bingo squares', title: M.bingo[ref].text, sub: '', href: '#/trip' };
     if (kind === 'dv') return { kind: 'Got lost', many: 'walks with no destination', title: 'A walk with no destination', sub: '', href: '#/derive' };
+    if (kind === 'qs') { const p = ref.split('/'), q = D.quests && D.quests.quests.find((x) => x.id === p[0]), s = q && q.stops.find((x) => x.id === p[1]); if (s) return { kind: 'Quest', many: 'quest stops', title: s.name, sub: q.title, href: `#/quests/${ref}` }; }
     if (kind === 'story') { const s = STORIES.find((x) => x.id === ref); if (s) return { kind: 'Story', many: 'stories', title: s.title, sub: '', href: `#/story/${ref}` }; }
     return null;
   }
@@ -962,6 +963,7 @@
       ${D.derive ? '<li><a href="#/derive">Get lost</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
       <li><a href="#/journey">Your roll: what you did, day by day</a></li>
+      ${D.quests ? '<li><a href="#/quests">Quests: a few places, one thread</a></li>' : ''}
       ${D.meta.journal ? '<li><a href="#/make">Make something: posts, a film, posters</a></li>' : ''}
       <li><a href="#/fix">Fix it: something looks wrong</a></li>
       <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
@@ -1073,6 +1075,22 @@
       if (tab) o.view = tab; else if (at) { o.card = at; o.h1 = true; }
       widget = window.PocketWidgets.places.mount(host, o) || null;
     }).catch(() => { if (host.isConnected) host.innerHTML = '<p class="mute">The places could not start. Everything else works without them.</p>'; });
+  }
+
+  // Quests (widgets/quests): #/quests, #/quests/<quest>, #/quests/<quest>/<stop>
+  function renderQuests(id, at) {
+    const q = D.quests && id ? D.quests.quests.find((x) => x.id === id) : null, s = q && at ? q.stops.find((x) => x.id === at) : null;
+    if ((id && !q) || (at && !s)) { location.replace(q ? '#/quests/' + q.id : '#/quests'); return; }
+    // one step up, from a stop to its quest: back() skips every screen of the same kind. Opened from the roll or the map, back leads there
+    const was = here > 0 ? trail[here - 1] : null, inside = !was || /^#\/quests/.test(was.hash);
+    const up = (href, name) => (inside ? `<a class="back" href="${esc(href)}"${was && was.hash === href ? ' data-go="-1"' : ''}>${esc(name)}</a>` : back(href, name));
+    view.innerHTML = `${s ? up('#/quests/' + q.id, q.title) : q ? up('#/quests', 'Quests') : back('#/more', 'More')}<h1>${esc(s ? s.line : q ? q.title : 'Quests')}</h1><div id="qs-host"></div>`;
+    const host = $('#qs-host');
+    loadOnce('js', 'widgets/quests/quests.js').then(() => {
+      if (!host.isConnected) return;
+      window.PocketQuests.use(D.quests);
+      widget = window.PocketWidgets.quests.mount(host, { quest: id, stop: at, city: store.get('city', 'Marrakesh'), tick: (ref, on) => setTick('qs', ref, on), strip, journal: !!D.meta.journal, phone: hand() === 'phone' });
+    }).catch(() => { if (host.isConnected) host.innerHTML = '<p>The quests could not start. Everything else works without them.</p>'; });
   }
 
   // ------------------------------------------------------------ Camera (module in camera/)
@@ -1283,9 +1301,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, places: renderPlaces,
+    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
-  const TAB_OF = { places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1388,7 +1406,7 @@
   Promise.all(FILES.map(getJSON).concat(kept)).then((arr) => {
     D = {};
     FILES.forEach((f, i) => { D[f === 'starting-points' ? 'starts' : f] = arr[i]; });
-    D.places = null; return Promise.resolve(window.PocketNow && window.PocketNow.ready).then(loadLearn); // ready never fails: without the invitations Today works as before
+    D.places = null; return Promise.resolve(window.PocketNow && window.PocketNow.ready).then(loadLearn).then(() => getJSON('quests').catch(() => null)).then((q) => { D.quests = q && Array.isArray(q.quests) ? q : null; }); // ready never fails: without the invitations Today works as before
   }).then(() => {
     window.addEventListener('hashchange', route);
     const start = /^(#\/?(today)?)?$/.test(location.hash) && window.PocketHello ? Promise.race([window.PocketHello.fresh(), new Promise((r) => setTimeout(r, 800, false))]) : Promise.resolve(false); // a slow database never holds the app back

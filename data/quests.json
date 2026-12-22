@@ -1,0 +1,1708 @@
+{
+ "version": 1,
+ "updated": "2026-12-22",
+ "about": "Quests: a few public places with one thread, and one photo, sound or line at each. The instructions are our own; every fact names its source. Points and plan lines: OpenStreetMap contributors, ODbL.",
+ "rules": "Any order, any number of days. A no is a full answer. No sleeping people, no prayer, no private talk.",
+ "verdicts": {
+  "true": "True",
+  "mixed": "It's complicated",
+  "legend": "Legend"
+ },
+ "sources": {
+  "guide": {
+   "title": "Discovering Mogador-Essaouira, map-guide with texts by historian Mina El Mghari",
+   "by": "Junta de Andalucia and the town council of Essaouira, 2012",
+   "url": "https://cdn.juntadeandalucia.es/sites/default/files/2021-05/60acb1574cd34-plano_guia_ingles.pdf",
+   "kind": "official"
+  },
+  "marea": {
+   "title": "Essaouira's coastal heritage",
+   "by": "MarEA project, University of Southampton, 2020",
+   "url": "https://marea.soton.ac.uk/2020/09/01/essaouiras-maritime-cultural-heritage-morocco/",
+   "kind": "research"
+  },
+  "fossil": {
+   "title": "Fossil brachiopods from the Roman site on Mogador Island",
+   "by": "Journal of Island and Coastal Archaeology, 2025",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15564894.2025.2485939",
+   "kind": "research"
+  },
+  "grepom": {
+   "title": "Yearly count of Eleonora's falcons at Mogador",
+   "by": "GREPOM/BirdLife Morocco, 2021",
+   "url": "https://www.grepom.org/suivi-faucon-eleonore/",
+   "kind": "research"
+  },
+  "magor": {
+   "title": "Eleonora's Falcon: World's largest colony at risk?",
+   "by": "Aziz Benhoussa, MaghrebOrnitho, 2026",
+   "url": "https://magornitho.org/2026/10/eleonoras-falcon-mogador-risk/",
+   "kind": "research"
+  },
+  "ewind": {
+   "title": "Weather and wind",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/weather-wind",
+   "kind": "guide"
+  },
+  "edec": {
+   "title": "Weather and wind in December (normals 1991 to 2020)",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/weather-wind/december",
+   "kind": "guide"
+  },
+  "blue1": {
+   "title": "The blue history of Essaouira",
+   "by": "The Oregonian, 2013",
+   "url": "https://www.oregonlive.com/travel/2013/07/the_blue_history_of_essaouira.html",
+   "kind": "press"
+  },
+  "blue2": {
+   "title": "How to book an Essaouira day trip",
+   "by": "Tourist Tube, 2026",
+   "url": "https://www.touristtube.com/how-to-book-essaouira-day-trip-from-marrakech/",
+   "kind": "guide"
+  },
+  "ucla": {
+   "title": "Gnawa and Moroccan mystical musics",
+   "by": "UCLA International Institute",
+   "url": "https://web.international.ucla.edu/institute/article/120461",
+   "kind": "research"
+  },
+  "osm": {
+   "title": "Street map of the medina",
+   "by": "OpenStreetMap contributors, ODbL",
+   "url": "https://www.openstreetmap.org/#map=17/31.5137/-9.7695",
+   "kind": "map"
+  },
+  "built": {
+   "title": "The medina of Essaouira: planned town, manjour stone",
+   "by": "Built Morocco, quoting UNESCO, 2026",
+   "url": "https://builtmorocco.com/en/guide/medina-of-essaouira-planned-town-safeguarding-plan/",
+   "kind": "guide"
+  },
+  "kutub2": {
+   "title": "The Koutoubia Mosque",
+   "by": "Travel History",
+   "url": "https://travelhistory.net/place/521",
+   "kind": "guide"
+  },
+  "semm": {
+   "title": "Marrakech souks: Semmarine, Attarine and the dyers' souk",
+   "by": "Come Morocco, 2026",
+   "url": "https://comemorocco.org/en/places/marrakech-souks-semmarine-dyers-souk/",
+   "kind": "guide"
+  },
+  "mouass": {
+   "title": "Mouassine and Bab Doukkala",
+   "by": "Marrakech Authority, 2026",
+   "url": "https://marrakechauthority.com/en/articles/quartier-mouassine-guide",
+   "kind": "guide"
+  },
+  "water": {
+   "title": "Hydraulics and hydrology in the Maghrib",
+   "by": "Dumbarton Oaks on Archnet",
+   "url": "https://www.archnet.org/pages/hydraulicsinmaghrib",
+   "kind": "research"
+  },
+  "mmellah": {
+   "title": "The Mellah of Marrakech",
+   "by": "Gateway2Morocco, 2026",
+   "url": "https://www.gateway2morocco.com/jewish-heritage-morocco/mellah-of-marrakech",
+   "kind": "guide"
+  },
+  "mmw": {
+   "title": "Mellah of Marrakesh",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Mellah_of_Marrakesh",
+   "kind": "reference"
+  },
+  "rachik": {
+   "title": "Collective action and irrigation in Imlil",
+   "by": "Hassan Rachik, L'esprit du terrain, Centre Jacques-Berque",
+   "url": "https://books.openedition.org/cjb/815",
+   "kind": "research"
+  },
+  "settle": {
+   "title": "Rural settlement in the High Atlas: the Ait Mizane valley",
+   "by": "Discover Ltd, teaching resource",
+   "url": "https://www.discover.ltd.uk/downloads/teaching-resources/changing-places-a-case-study-of-imlil/rural-settlement-in-the-high-atlas.pdf",
+   "kind": "research"
+  },
+  "agri": {
+   "title": "Agriculture in the High Atlas: the Ait Mizane valley",
+   "by": "Discover Ltd, teaching resource, 2015",
+   "url": "https://www.discover.ltd.uk/downloads/teaching-resources/changing-places-a-case-study-of-imlil/agriculture-in-the-high-atlas.pdf",
+   "kind": "research"
+  },
+  "quake": {
+   "title": "The Atlas Mountains after the 2023 earthquake",
+   "by": "Dune Trek Tours, 2026, with official figures",
+   "url": "https://dunetrektours.com/blog/atlas-mountains-after-the-earthquake/",
+   "kind": "guide"
+  },
+  "mules": {
+   "title": "The history and welfare of working mules in the valleys of the Toubkal massif",
+   "by": "Frontiers in Veterinary Science, 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613475/",
+   "kind": "research"
+  },
+  "jinn": {
+   "title": "King of the Jinn",
+   "by": "Erik Davis, Burning Shore, 2023",
+   "url": "https://www.burningshore.com/p/king-of-the-jinn",
+   "kind": "press"
+  },
+  "jinn2": {
+   "title": "Sidi Chamharouch hike",
+   "by": "Bewildered in Morocco, 2026, citing the anthropologist Hassan Rachik",
+   "url": "https://bewilderedinmorocco.com/sidi-chamharouch-king-of-the-jinn-morocco/",
+   "kind": "guide"
+  },
+  "shrine": {
+   "title": "Sidi Chamharouch from Imlil",
+   "by": "Imlil Adventures, 2026",
+   "url": "https://imliladventures.com/guides/sidi-chamharouch/",
+   "kind": "guide"
+  },
+  "plans": {
+   "title": "The story of the Kasbah du Toubkal",
+   "by": "Derek Workman, Reasonable Plans, second edition",
+   "url": "https://www.kasbahdutoubkal.com/downloads/pdf/ReasonablePlansSecondAddition.pdf",
+   "kind": "official"
+  },
+  "tiwizi": {
+   "title": "High Atlas cultural practices",
+   "by": "IUCN and Global Diversity Foundation, 2023",
+   "url": "https://iucn.org/sites/default/files/2023-05/site_e.high-atlas_final.pdf",
+   "kind": "research"
+  },
+  "maroc": {
+   "title": "Mountain tourism in Al Haouz: checkpoints and accredited guides",
+   "by": "Maroc.ma, 12 August 2025 (in Arabic)",
+   "url": "https://www.maroc.ma/ar/الأخبار/السياحة-الجبلية-قطاع-واعد-في-خدمة-الاقتصاد-المحلي-بإقليم-الحوز",
+   "kind": "official"
+  },
+  "omk": {
+   "title": "Climbing Toubkal: guide and papers at the checkpoints",
+   "by": "Al Omk, 25 January 2019 (in Arabic)",
+   "url": "https://al3omk.com/376835.html",
+   "kind": "press"
+  },
+  "ice": {
+   "title": "Toubkal safety tips: snow, ice, avalanche",
+   "by": "Experiu Morocco, commercial",
+   "url": "https://experiumorocco.com/en/toubkal-safety-tips/",
+   "kind": "guide"
+  },
+  "canary": {
+   "title": "Oceanography and fisheries of the Canary Current and Iberian region",
+   "by": "The Sea, volume 14, chapter 23",
+   "url": "https://www.researchgate.net/publication/39703868_Chapter_23_oceanography_and_fisheries_of_the_Canary_currentIberian_region_of_the_eastern_North_Atlantic_18aE",
+   "kind": "research"
+  },
+  "taros1": {
+   "title": "Essaouira, city of the wind",
+   "by": "Sphere",
+   "url": "https://sphere-art.com/en/life/288",
+   "kind": "press"
+  },
+  "taros2": {
+   "title": "Taros, Place Moulay Hassan",
+   "by": "Made in Essaouira",
+   "url": "https://www.madein.city/essaouira/en/places/taros-les-terrasses-by-taros-and-le-club-n499qbkkdikm0d26l28ysrfo/",
+   "kind": "guide"
+  },
+  "gates": {
+   "title": "Ramparts and gates of Marrakech",
+   "by": "Marrakech Authority, 2026",
+   "url": "https://marrakechauthority.com/en/attractions/remparts-et-portes-de-marrakech",
+   "kind": "guide"
+  },
+  "agnaou": {
+   "title": "Archaeological research at Bab Agnaou in Marrakech",
+   "by": "Hesperis-Tamuda 58, 2023",
+   "url": "https://www.hesperis-tamuda.com/Downloads/2020-2029/2023/Fascicule-1/03.pdf",
+   "kind": "research"
+  },
+  "fond": {
+   "title": "Fondouks of Marrakech",
+   "by": "Marrakech Authority, 2026",
+   "url": "https://marrakechauthority.com/en/attractions/fondouks-de-marrakech",
+   "kind": "guide"
+  },
+  "door": {
+   "title": "Ben Youssef Madrasa",
+   "by": "History Hit",
+   "url": "https://www.historyhit.com/locations/ben-youssef-madrasa/",
+   "kind": "guide"
+  },
+  "qubbaw": {
+   "title": "Almoravid Qubba",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Almoravid_Qubba",
+   "kind": "reference"
+  },
+  "qubbar": {
+   "title": "Almoravid Koubba: seen through the railings",
+   "by": "Places to Tour",
+   "url": "https://placestotour.com/tour/almoravid-koubba-marrakech-morocco/",
+   "kind": "guide"
+  },
+  "shrob": {
+   "title": "Shrob ou Shouf Fountain",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Shrob_ou_Shouf_Fountain",
+   "kind": "reference"
+  },
+  "mt101": {
+   "title": "Where to stay in Imlil",
+   "by": "Morocco Travel 101",
+   "url": "https://www.moroccotravel101.com/destinations/imlil/where-to-stay-in-imlil/",
+   "kind": "guide"
+  }
+ },
+ "plans": {
+  "Essaouira": {
+   "box": [
+    -9.792,
+    31.492,
+    -9.758,
+    31.518
+   ],
+   "lines": [
+    [
+     "coast",
+     [
+      [-9.792,31.4965],[-9.79113,31.4968],[-9.79125,31.49724],[-9.79104,31.49774],[-9.79175,31.49773],[-9.792,31.49687]
+     ]
+    ],
+    [
+     "coast",
+     [
+      [-9.7654,31.518],[-9.76674,31.51708],[-9.76846,31.51685],[-9.76914,31.5159],[-9.76969,31.51561],[-9.77085,31.5162],[-9.77032,31.51726],[-9.7708,31.51669],[-9.77136,31.5168],[-9.77177,31.51586],[-9.77237,31.51565],[-9.77278,31.51508],[-9.77266,31.51295],[-9.7729,31.51269],[-9.77256,31.51199],[-9.77275,31.51154],[-9.77343,31.51057],[-9.77449,31.51041],[-9.77435,31.5102],[-9.77463,31.50971],[-9.77502,31.50952],[-9.77548,31.50839],[-9.77553,31.50665],[-9.77522,31.50576],[-9.7752,31.50833],[-9.7749,31.50882],[-9.7746,31.50869],[-9.77394,31.50977],[-9.77319,31.50931],[-9.77376,31.50837],[-9.77406,31.5085],[-9.77448,31.50781],[-9.77444,31.50757],[-9.77413,31.50761],[-9.77442,31.50749],[-9.77406,31.50716],[-9.77319,31.50754],[-9.77164,31.50951],[-9.76893,31.50863],[-9.76733,31.50737],[-9.76672,31.50646],[-9.76555,31.5036],[-9.7652,31.50182],[-9.76523,31.49973],[-9.76543,31.49807],[-9.76618,31.49609],[-9.76707,31.49465],[-9.76844,31.49326],[-9.7708,31.492]
+     ]
+    ],
+    [
+     "coast",
+     [
+      [-9.7898,31.49869],[-9.7894,31.49905],[-9.78944,31.49982],[-9.78982,31.49917],[-9.7898,31.49869]
+     ]
+    ],
+    [
+     "coast",
+     [
+      [-9.78363,31.50178],[-9.78421,31.50161],[-9.78425,31.50069],[-9.78409,31.50044],[-9.78268,31.50016],[-9.78227,31.50135],[-9.78239,31.50173],[-9.78242,31.50136],[-9.78275,31.50106],[-9.783,31.50147],[-9.78363,31.50178]
+     ]
+    ],
+    [
+     "coast",
+     [
+      [-9.78294,31.49861],[-9.78266,31.49934],[-9.78275,31.49972],[-9.78326,31.49943],[-9.78404,31.49944],[-9.78405,31.49892],[-9.78542,31.4985],[-9.78562,31.49799],[-9.7867,31.49763],[-9.78684,31.49815],[-9.78775,31.49871],[-9.7871,31.49931],[-9.78728,31.49984],[-9.78731,31.49952],[-9.7877,31.49952],[-9.7882,31.4989],[-9.78856,31.49796],[-9.78935,31.49808],[-9.7895,31.49837],[-9.78979,31.49842],[-9.78987,31.49809],[-9.78935,31.49706],[-9.78966,31.49556],[-9.78957,31.49479],[-9.78884,31.4947],[-9.78886,31.49445],[-9.78866,31.49457],[-9.78826,31.49413],[-9.78764,31.49439],[-9.78688,31.49381],[-9.78683,31.49347],[-9.78645,31.49357],[-9.78668,31.49387],[-9.78644,31.49425],[-9.78536,31.49447],[-9.78493,31.4953],[-9.78467,31.4954],[-9.78294,31.49861]
+     ]
+    ],
+    [
+     "coast",
+     [
+      [-9.77858,31.50963],[-9.77875,31.50915],[-9.77866,31.50902],[-9.77823,31.50944],[-9.77836,31.51022],[-9.77858,31.50963]
+     ]
+    ],
+    [
+     "coast",
+     [
+      [-9.7775,31.50862],[-9.77724,31.50902],[-9.77675,31.50912],[-9.77658,31.50892],[-9.77634,31.50915],[-9.7762,31.50986],[-9.77679,31.51036],[-9.77679,31.51087],[-9.77726,31.51071],[-9.77775,31.50972],[-9.7775,31.50862]
+     ]
+    ]
+   ]
+  },
+  "Marrakesh": {
+   "box": [
+    -8.006,
+    31.612,
+    -7.974,
+    31.639
+   ],
+   "lines": [
+    [
+     "wall",
+     [
+      [-8.00093,31.62816],[-8.00196,31.62768],[-7.99883,31.62192]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.9948,31.639],[-7.99744,31.63659],[-8.00062,31.63123],[-7.99878,31.62908],[-8.0004,31.62838]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.99864,31.6217],[-7.99645,31.61735],[-7.99573,31.61745]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.99573,31.61745],[-7.99146,31.61801],[-7.99127,31.61712],[-7.99109,31.61694],[-7.99309,31.61377],[-7.99327,31.61373],[-7.99508,31.61503],[-7.99587,31.61686],[-7.99573,31.61745]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.99091,31.61865],[-7.99059,31.61717]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.99059,31.61717],[-7.98956,31.61342],[-7.98925,31.61285],[-7.98953,31.61279],[-7.98927,31.612]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98987,31.6222],[-7.99076,31.62045],[-7.98964,31.62046]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98572,31.612],[-7.98606,31.61306],[-7.98425,31.61348],[-7.98377,31.612]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98401,31.61302],[-7.98309,31.61322]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98342,31.61233],[-7.98172,31.61272]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98293,31.61325],[-7.98201,31.61344]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.974,31.63075],[-7.97463,31.63191],[-7.97676,31.63234],[-7.97861,31.63396],[-7.97852,31.63404],[-7.98079,31.63614],[-7.98015,31.63683],[-7.98127,31.63845],[-7.98168,31.63823],[-7.98239,31.639]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98197,31.61347],[-7.98229,31.61452],[-7.97993,31.61507],[-7.9793,31.61325]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98172,31.61272],[-7.98193,31.61342]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.98172,31.61272],[-7.9793,31.61325]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.9793,31.61325],[-7.97609,31.61396]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.9785,31.62127],[-7.97873,31.62188],[-7.97498,31.62366],[-7.97489,31.62354],[-7.97469,31.6237],[-7.97476,31.62379],[-7.974,31.62414]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.97609,31.61396],[-7.97637,31.61488]
+     ]
+    ],
+    [
+     "wall",
+     [
+      [-7.97545,31.612],[-7.97609,31.61396]
+     ]
+    ]
+   ]
+  },
+  "Toubkal": {
+   "box": [
+    -7.93,
+    31.12,
+    -7.908,
+    31.141
+   ],
+   "lines": [
+    [
+     "water",
+     [
+      [-7.93,31.1332],[-7.92903,31.13411],[-7.92888,31.13446],[-7.92816,31.13497],[-7.92706,31.13529],[-7.92657,31.13591],[-7.9253,31.13618],[-7.92418,31.13677],[-7.92394,31.13756],[-7.92215,31.13843],[-7.92077,31.1396],[-7.92068,31.14003]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.92132,31.12],[-7.92024,31.12386],[-7.91947,31.12457],[-7.91913,31.12541],[-7.91912,31.12576],[-7.91939,31.12599],[-7.91952,31.1265],[-7.91934,31.12725],[-7.91987,31.12883],[-7.9193,31.12899],[-7.919,31.12928],[-7.91847,31.1307],[-7.91841,31.13135],[-7.91786,31.13237]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.92068,31.14003],[-7.92049,31.141]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.91751,31.13356],[-7.91801,31.1346],[-7.91863,31.13487],[-7.91884,31.13532],[-7.91921,31.13565],[-7.91919,31.13635],[-7.91981,31.13682],[-7.92028,31.138],[-7.92068,31.14003]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.91931,31.1399],[-7.9198,31.141]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.90846,31.13947],[-7.9091,31.1391],[-7.90992,31.13892],[-7.91227,31.1376],[-7.91322,31.13776],[-7.91556,31.137],[-7.91594,31.137],[-7.91683,31.13761],[-7.91746,31.13769],[-7.91774,31.13787],[-7.91931,31.1399]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.91597,31.14081],[-7.91637,31.14061],[-7.91692,31.14063],[-7.9175,31.14045],[-7.91776,31.1402],[-7.9188,31.13977],[-7.91931,31.1399]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.91786,31.13237],[-7.91749,31.1331],[-7.91751,31.13356]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.908,31.12764],[-7.90833,31.12756],[-7.90878,31.12722],[-7.91092,31.12783],[-7.91142,31.12775],[-7.91196,31.12822],[-7.91339,31.12856],[-7.91449,31.1295],[-7.91472,31.12954],[-7.91532,31.12935],[-7.91591,31.12959],[-7.91612,31.13004],[-7.91586,31.13051],[-7.91595,31.13084],[-7.91781,31.13197],[-7.91786,31.13237]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.91549,31.13221],[-7.91702,31.13336],[-7.91751,31.13356]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.91506,31.141],[-7.91531,31.14082],[-7.91597,31.14081]
+     ]
+    ],
+    [
+     "water",
+     [
+      [-7.908,31.14013],[-7.90842,31.13972],[-7.90846,31.13947]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.9277,31.13651],[-7.92869,31.13691],[-7.92885,31.13759],[-7.92813,31.13744],[-7.9276,31.13753],[-7.92685,31.13815],[-7.92671,31.1388],[-7.92596,31.13911],[-7.92506,31.13912],[-7.92408,31.13972],[-7.92398,31.14002],[-7.92399,31.13948],[-7.92377,31.13958],[-7.92352,31.1404],[-7.92424,31.141]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.92414,31.13341],[-7.92261,31.13374],[-7.92215,31.13361],[-7.92282,31.1334],[-7.92435,31.13216],[-7.92351,31.13253],[-7.92262,31.13273],[-7.922,31.13266],[-7.92211,31.13177],[-7.92188,31.13115],[-7.92119,31.13032],[-7.92138,31.13001],[-7.92118,31.12935],[-7.92073,31.12903],[-7.92036,31.1277],[-7.91995,31.12752],[-7.91957,31.12713],[-7.91989,31.12622],[-7.91942,31.12545],[-7.91947,31.12507]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.92068,31.13372],[-7.92127,31.13416],[-7.92255,31.13413],[-7.92414,31.13341]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91957,31.13566],[-7.92034,31.13524],[-7.91996,31.13493],[-7.92045,31.13514],[-7.92247,31.13541],[-7.92348,31.13503],[-7.92472,31.13482],[-7.92717,31.13408],[-7.92859,31.13413],[-7.92766,31.1335],[-7.92662,31.13325],[-7.92484,31.13312],[-7.92414,31.13341]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.92333,31.141],[-7.92257,31.14071],[-7.92273,31.13993]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.92208,31.12],[-7.92175,31.12005],[-7.92117,31.12265]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.92147,31.141],[-7.9216,31.13966],[-7.92146,31.13917],[-7.92115,31.13877],[-7.92114,31.13797],[-7.92058,31.13724],[-7.92053,31.13653],[-7.91957,31.13566]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91947,31.12507],[-7.9197,31.12469],[-7.92041,31.12439],[-7.92075,31.12382],[-7.92141,31.12318],[-7.92142,31.12297],[-7.92117,31.12265]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.92117,31.12265],[-7.92035,31.12236],[-7.91975,31.12243],[-7.91927,31.12309],[-7.91916,31.12367]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91957,31.13566],[-7.91905,31.13584],[-7.91895,31.13636],[-7.918,31.13598],[-7.91796,31.13651],[-7.91769,31.13666],[-7.91723,31.13658],[-7.91684,31.13601],[-7.91626,31.13568],[-7.91531,31.1358],[-7.91425,31.13648],[-7.91284,31.13684],[-7.91241,31.1373],[-7.91006,31.138],[-7.90891,31.13872]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91947,31.12507],[-7.91933,31.1254],[-7.91929,31.12525],[-7.91903,31.12522],[-7.91874,31.12535],[-7.91852,31.12587],[-7.91873,31.12644],[-7.91831,31.12716]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91916,31.12367],[-7.91887,31.12382],[-7.91887,31.1242],[-7.9181,31.12449],[-7.91759,31.12451],[-7.91643,31.12501]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91916,31.12367],[-7.91904,31.12445],[-7.91871,31.12477]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91604,31.12678],[-7.9157,31.12677],[-7.91523,31.12708],[-7.91593,31.12701],[-7.91722,31.12719],[-7.91639,31.12731],[-7.91753,31.12762],[-7.91831,31.12716]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91831,31.12716],[-7.91808,31.12793]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.90847,31.13897],[-7.90858,31.13824],[-7.90898,31.13765],[-7.91031,31.13704],[-7.91078,31.13703],[-7.91112,31.13674],[-7.91131,31.13632],[-7.91207,31.1362],[-7.91289,31.13526],[-7.91436,31.13442],[-7.91495,31.1332],[-7.91417,31.13265],[-7.91352,31.1324],[-7.91387,31.13191],[-7.91454,31.13135],[-7.91472,31.13082],[-7.9148,31.13],[-7.91422,31.1298],[-7.91411,31.12952],[-7.91426,31.12941]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.91179,31.14084],[-7.91074,31.14089],[-7.9104,31.14066],[-7.90988,31.14094],[-7.91031,31.14088],[-7.91038,31.141]
+     ]
+    ],
+    [
+     "road",
+     [
+      [-7.90861,31.13944],[-7.90848,31.13925],[-7.90891,31.13872]
+     ]
+    ]
+   ]
+  }
+ },
+ "quests": [
+  {
+   "id": "wind",
+   "place": "Essaouira",
+   "title": "What the wind moved",
+   "line": "You cannot photograph the wind. You can photograph what it has moved.",
+   "stops": [
+    {
+     "id": "port",
+     "name": "The port",
+     "at": [-9.7742,31.509],
+     "keep": "sound",
+     "line": "The wind brought the fish. Follow one rope with your ears until it stops.",
+     "how": [
+      "Back to the wind, and shield the phone with your body.",
+      "Keep one minute."
+     ],
+     "fact": {
+      "t": "The trade wind pushes the surface water out to sea, and cold water rises from below. Researchers tie the sardine catch here to that wind.",
+      "v": "true",
+      "src": [
+       "ewind",
+       "canary"
+      ]
+     },
+     "care": [
+      "People are working and carrying weight. Keep off the ropes. Stay back from the edge of the quay.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "essaouira-port",
+     "lens": "ethnographer"
+    },
+    {
+     "id": "stone",
+     "name": "Skala de la Ville",
+     "at": [-9.7724,31.5142],
+     "keep": "photo",
+     "line": "Photograph a stone that the wind and the salt have eaten.",
+     "how": [
+      "Look for holes and edges that have gone round.",
+      "Close to it, press AEL/AFL to focus on it. If nothing happens, set the focus switch to S and half-press. Afterwards, focus on something 3 m away, with the switch on M."
+     ],
+     "fact": {
+      "t": "It is a soft sandstone, cut from old dunes nearby. Salt and spray eat it quickly.",
+      "v": "true",
+      "src": [
+       "built"
+      ]
+     },
+     "care": [
+      "Stay off the edge and the wet stone.",
+      "Late in the day the sun is in front of you. Use the screen, not the optical finder."
+     ],
+     "card": "essaouira-ramparts",
+     "lens": "architect",
+     "life": {
+      "A": "f/8",
+      "L": "C5",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "+2/3 to +1"
+     }
+    },
+    {
+     "id": "corner",
+     "name": "The straight streets",
+     "at": [-9.76802,31.51434],
+     "keep": "words",
+     "line": "Stand at a crossing. Which street has the wind?",
+     "how": [
+      "Hold up a thread, or the end of your scarf.",
+      "Try three crossings. Write down the one that wins."
+     ],
+     "fact": {
+      "t": "The streets run at 45 and 135 degrees on the compass: we measured them on the map. In December the wind comes mostly from the north-east, straight down half of them.",
+      "v": "true",
+      "src": [
+       "osm",
+       "edec"
+      ]
+     },
+     "care": [
+      "Stand at the side, out of people's way."
+     ],
+     "card": "essaouira-medina",
+     "lens": "urbanist"
+    },
+    {
+     "id": "bay",
+     "name": "The bay",
+     "at": [-9.764,31.506],
+     "keep": "photo",
+     "line": "Make the wind visible without showing the sea.",
+     "how": [
+      "Crouch, and look along the sand.",
+      "No wind today? Photograph what it left: a ripple, a drift."
+     ],
+     "fact": {
+      "t": "At 15 knots the sand starts to run and a hat still stays on. At 20 it stings your shins at low tide.",
+      "v": "true",
+      "src": [
+       "ewind"
+      ]
+     },
+     "care": [
+      "Cover the camera between shots. Agree a price before you photograph a camel or a horse.",
+      "Late in the day the sun is in front of you. Use the screen, not the optical finder."
+     ],
+     "card": "essaouira-beach",
+     "lens": "artist",
+     "life": {
+      "A": "f/8",
+      "L": "C5",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "+2/3 to +1"
+     }
+    },
+    {
+     "id": "island",
+     "name": "The island, from the beach",
+     "at": [-9.764,31.506],
+     "keep": "photo",
+     "line": "The falcons are in Madagascar. Photograph the place they left.",
+     "how": [
+      "Find the island from the sand.",
+      "Make it a thin line: two thirds sky, or two thirds sea."
+     ],
+     "fact": {
+      "t": "In 2026, 1,875 nests of Eleonora's falcons were counted there, against 677 in 2010. The birds spend the winter in Madagascar.",
+      "v": "true",
+      "src": [
+       "magor",
+       "grepom"
+      ]
+     },
+     "care": [
+      "A reserve since 1980: no landing, no drone.",
+      "In the afternoon the sun stands over the island. Use the screen, not the optical finder."
+     ],
+     "card": "essaouira-island",
+     "lens": "artist",
+     "life": {
+      "A": "f/8",
+      "L": "C5",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "+2/3 to +1"
+     }
+    },
+    {
+     "id": "knot",
+     "name": "Place Moulay Hassan",
+     "at": [-9.772,31.51175],
+     "keep": "photo",
+     "line": "Find something that is tied down because of the wind.",
+     "how": [
+      "A knot, a stone on a cloth, a clip.",
+      "Close to it, press AEL/AFL to focus on it. If nothing happens, set the focus switch to S and half-press. Afterwards, focus on something 3 m away, with the switch on M."
+     ],
+     "fact": {
+      "t": "Taros is the Amazigh name of the trade wind. The cafe above this square is named after it.",
+      "v": "true",
+      "src": [
+       "taros1",
+       "taros2"
+      ]
+     },
+     "care": [
+      "If it belongs to a stall or a table, ask first."
+     ],
+     "card": "essaouira-moulay-hassan",
+     "lens": "designer",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "place": "Marrakesh",
+   "title": "Follow the water",
+   "line": "It came from the hills through tunnels. Here is where it came up.",
+   "stops": [
+    {
+     "id": "fountain",
+     "name": "Mouassine fountain",
+     "at": [-7.98927,31.62988],
+     "keep": "sound",
+     "line": "The fountain is dry. Keep the sound that took the water's place.",
+     "how": [
+      "Stand close to the wood and face the lane.",
+      "Keep one minute."
+     ],
+     "fact": {
+      "t": "People drew water under the carved cedar roof. Donkeys and mules drank under the three plain arches beside it.",
+      "v": "true",
+      "src": [
+       "mouass"
+      ]
+     },
+     "care": [
+      "Leave the lane free: mopeds.",
+      "No photos through the doors of the mosque.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "marrakesh-medina",
+     "lens": "urbanist"
+    },
+    {
+     "id": "tap",
+     "name": "Where you sleep",
+     "at": null,
+     "keep": "words",
+     "line": "Turn on a tap. Count until the water comes. Turn it off.",
+     "how": [
+      "Do it at night, when the street is quiet.",
+      "Remember the number."
+     ],
+     "fact": {
+      "t": "A khettara is a tunnel with a very gentle slope. It starts near the hills and lets the water run to the city by itself.",
+      "v": "true",
+      "src": [
+       "water"
+      ]
+     },
+     "care": [
+      "Water is precious here. Use little."
+     ],
+     "card": "mk-water",
+     "private": true,
+     "lens": "ethnographer"
+    },
+    {
+     "id": "dyers",
+     "name": "The dyers' souk",
+     "at": [-7.98858,31.63037],
+     "keep": "photo",
+     "line": "Follow the drips on the floor. One colour only.",
+     "how": [
+      "Look at the ground before you look up.",
+      "Fill the frame with that colour, edge to edge."
+     ],
+     "fact": {
+      "t": "Wool and thread are dyed in vats and hung on poles across the lane to dry.",
+      "v": "true",
+      "src": [
+       "semm"
+      ]
+     },
+     "care": [
+      "It is a workplace: ask first. Agree a tip before you go up to a roof."
+     ],
+     "card": "marrakesh-dyers",
+     "lens": "artist",
+     "life": {
+      "A": "f/2",
+      "L": "C3",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     }
+    },
+    {
+     "id": "drink",
+     "name": "Shrob ou Shouf",
+     "at": [-7.98768,31.63351],
+     "keep": "photo",
+     "line": "Drink from your own bottle. Look up for as long as the drink lasts. Then one frame.",
+     "how": [
+      "Step out of the lane first.",
+      "One frame, not two."
+     ],
+     "fact": {
+      "t": "The name of this fountain means drink and look. The canopy is carved palm wood, from around 1600.",
+      "v": "true",
+      "src": [
+       "shrob"
+      ]
+     },
+     "care": [
+      "Mopeds: keep your back to a wall."
+     ],
+     "lens": "street",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    },
+    {
+     "id": "under",
+     "name": "The Almoravid Qubba",
+     "at": [-7.98716,31.63146],
+     "keep": "words",
+     "line": "Look down through the railing. What might be under your own street?",
+     "how": [
+      "Stay outside: the railing is enough, and free.",
+      "Write one line."
+     ],
+     "fact": {
+      "t": "More than half of it was under seven to eight metres of rubble when French scholars recorded it in 1947. People are thought to have washed here before prayer.",
+      "v": "true",
+      "src": [
+       "qubbaw",
+       "qubbar"
+      ]
+     },
+     "care": [
+      "Leave the way free for people going to the mosque."
+     ],
+     "lens": "urbanist"
+    },
+    {
+     "id": "cisterns",
+     "name": "Beside the Koutoubia",
+     "at": [-7.99336,31.62375],
+     "keep": "photo",
+     "line": "Look for the place where the water was kept.",
+     "how": [
+      "Walk along the north side of the mosque, outside.",
+      "Stumps of columns in rows: the water was under them."
+     ],
+     "fact": {
+      "t": "These are the feet of the columns of the first mosque, dug out from 1923, with its cisterns below.",
+      "v": "true",
+      "src": [
+       "kutub2"
+      ]
+     },
+     "care": [
+      "Camera down when people pray outside."
+     ],
+     "card": "marrakesh-koutoubia",
+     "lens": "architect",
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stone",
+   "place": "Toubkal",
+   "title": "Stone",
+   "line": "A valley made by hand, one stone at a time.",
+   "stops": [
+    {
+     "id": "wall",
+     "name": "The fields of Imlil",
+     "at": [-7.91866,31.13576],
+     "keep": "photo",
+     "line": "Find a wall with no mortar that holds up a field one bed wide.",
+     "how": [
+      "Stay on the path and let the wall fill the frame.",
+      "Look for the one stone that carries the others."
+     ],
+     "fact": {
+      "t": "Most villages in these mountains sit above their watered terraces. Much of Imlil lies below.",
+      "v": "true",
+      "src": [
+       "settle"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Do not step on the wet earth or take fruit."
+     ],
+     "card": "imlil",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "architect",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    },
+    {
+     "id": "gate",
+     "name": "The channel, Imlil",
+     "at": [-7.91866,31.13576],
+     "keep": "sound",
+     "line": "A stone and a rag is a gate. Find where the note of the water changes.",
+     "how": [
+      "Take a few slow steps beside the channel, listening down.",
+      "Keep one minute at the place where it changes."
+     ],
+     "fact": {
+      "t": "Each household has a share of this water, inside a turn of seven days. When your time comes, you open your gate.",
+      "v": "true",
+      "src": [
+       "rachik"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "There can be ice in the morning.",
+      "Never touch a gate. You may be taking somebody's hour.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "tb-water",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "urbanist"
+    },
+    {
+     "id": "newwall",
+     "name": "Aroumd",
+     "at": [-7.91715,31.1257],
+     "keep": "photo",
+     "line": "Put a new wall and an old one in the same frame.",
+     "how": [
+      "Stone and earth on one side, concrete on the other.",
+      "Walls only."
+     ],
+     "fact": {
+      "t": "After the earthquake of 2023 many families rebuilt in concrete.",
+      "v": "true",
+      "src": [
+       "quake"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "No windows and no building sites. The paths pass close to doors."
+     ],
+     "card": "toubkal-aroumd",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "architect",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    },
+    {
+     "id": "hooves",
+     "name": "The end of the road, Imlil",
+     "at": [-7.92076,31.13682],
+     "keep": "sound",
+     "line": "Hooves on stone, then on earth. Keep the step where it changes.",
+     "how": [
+      "Stand on the inner side of the path and let the mules pass.",
+      "Keep one minute."
+     ],
+     "fact": {
+      "t": "Mules carry bricks, straw, shopping and your bag.",
+      "v": "true",
+      "src": [
+       "mules"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Never stand behind a mule, and never on the edge of the path. Cars turn here.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "tb-mules",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "ethnographer"
+    },
+    {
+     "id": "shoes",
+     "name": "Sidi Chamharouch",
+     "at": [-7.91189,31.09776],
+     "keep": "words",
+     "line": "Two kinds of shoes on one path. Write what your own pair came for.",
+     "how": [
+      "From your tea, without asking anybody."
+     ],
+     "fact": {
+      "t": "Pilgrims and walkers have different reasons to be on this path. Both drink their tea at the same stalls.",
+      "v": "true",
+      "src": [
+       "jinn",
+       "shrine"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Never a photo or a sound of pilgrims. Do not cross the bridge unless you are Muslim."
+     ],
+     "card": "toubkal-trail",
+     "extra": true,
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "ethnographer"
+    }
+   ],
+   "always": "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide."
+  },
+  {
+   "id": "blue",
+   "place": "Essaouira",
+   "title": "Blue",
+   "line": "Two people wrote down why the boats are blue. They do not agree.",
+   "stops": [
+    {
+     "id": "boats",
+     "name": "The port",
+     "at": [-9.7742,31.509],
+     "keep": "photo",
+     "line": "Find one blue at three ages: fresh, faded, flaking.",
+     "how": [
+      "Three boats or one, but the same blue.",
+      "Close to it, press AEL/AFL to focus on it. If nothing happens, set the focus switch to S and half-press. Afterwards, focus on something 3 m away, with the switch on M."
+     ],
+     "fact": {
+      "t": "One writer says the blue is an ancient dye. Another says it is a port rule. Neither shows a document.",
+      "v": "mixed",
+      "src": [
+       "blue1",
+       "blue2"
+      ]
+     },
+     "care": [
+      "People are working and carrying weight. Keep off the ropes. Stay back from the edge of the quay.",
+      "Late in the day the sun is in front of you. Use the screen, not the optical finder."
+     ],
+     "card": "essaouira-port",
+     "lens": "designer",
+     "life": {
+      "A": "f/8",
+      "L": "C5",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "+2/3 to +1"
+     }
+    },
+    {
+     "id": "twin",
+     "name": "The straight streets",
+     "at": [-9.76802,31.51434],
+     "keep": "photo",
+     "line": "Find a blue door. Then look beside it for its twin.",
+     "how": [
+      "Both doors in one frame, straight on."
+     ],
+     "fact": {
+      "t": "A merchant's house often had two matching doors: one to the family rooms, one to a courtyard for goods.",
+      "v": "true",
+      "src": [
+       "guide"
+      ]
+     },
+     "care": [
+      "Closed doors only."
+     ],
+     "card": "essaouira-medina",
+     "lens": "architect",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    },
+    {
+     "id": "hour",
+     "name": "Skala de la Ville",
+     "at": [-9.7724,31.5142],
+     "keep": "photo",
+     "line": "Wait for the minute when the sea and the sky are the same blue.",
+     "how": [
+      "Be there when the sun has gone. The blue comes a little later.",
+      "Lean your back on the inner wall, breathe out, press."
+     ],
+     "fact": {
+      "t": "This wall faces west-north-west: we measured it on the map.",
+      "v": "true",
+      "src": [
+       "osm"
+      ]
+     },
+     "care": [
+      "Stay off the edge and the wet stone. No opening hours are published: it may be closed.",
+      "Go with someone: it is dark on the way back."
+     ],
+     "card": "essaouira-ramparts",
+     "when": "blue",
+     "lens": "artist",
+     "life": {
+      "A": "f/2",
+      "L": "C1",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     }
+    },
+    {
+     "id": "low",
+     "name": "Place Moulay Hassan",
+     "at": [-9.772,31.51175],
+     "keep": "words",
+     "line": "Listen for the lowest sound here. What colour is it?",
+     "how": [
+      "Eyes on the ground, one minute.",
+      "Write the sound and the colour, nothing else."
+     ],
+     "fact": {
+      "t": "The Gnawa night ceremony has seven parts, each with its colour. Two of them are blue: one light, one dark.",
+      "v": "true",
+      "src": [
+       "ucla"
+      ]
+     },
+     "care": [
+      "If musicians play, a tip is part of it. Ask before any photo or recording."
+     ],
+     "card": "essaouira-moulay-hassan",
+     "lens": "artist"
+    },
+    {
+     "id": "count",
+     "name": "The bay",
+     "at": [-9.764,31.506],
+     "keep": "words",
+     "line": "Count the blues between your feet and the island.",
+     "how": [
+      "Start at your shoes and go out slowly.",
+      "Give each blue a name of your own."
+     ],
+     "fact": {
+      "t": "The Roman writer Pliny says a king made purple dye here. The heaps of shells that dyers leave have not been found.",
+      "v": "mixed",
+      "src": [
+       "marea",
+       "fossil"
+      ]
+     },
+     "care": [
+      "In the afternoon the sun stands over the island. Do not look into it."
+     ],
+     "card": "essaouira-island",
+     "lens": "artist"
+    }
+   ]
+  },
+  {
+   "id": "doors",
+   "place": "Marrakesh",
+   "title": "Six doors",
+   "line": "Six ways in, and what each one wanted from you.",
+   "stops": [
+    {
+     "id": "agnaou",
+     "name": "Bab Agnaou",
+     "at": [-7.99068,31.61754],
+     "keep": "photo",
+     "line": "Photograph the gate with somebody walking in.",
+     "how": [
+      "Stand well back and wait.",
+      "Small in the frame, and from behind."
+     ],
+     "fact": {
+      "t": "The writing round the arch is from the Quran, 15:46 to 48: enter here in peace and safety. The same verse is on a door of the great mosque of Seville.",
+      "v": "true",
+      "src": [
+       "agnaou"
+      ]
+     },
+     "care": [
+      "Vehicles use this road.",
+      "The royal palace is close by. No guards, no palace gates.",
+      "If the sun is behind the gate: use the screen, not the optical finder."
+     ],
+     "card": "marrakesh-bab-agnaou",
+     "lens": "street",
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    },
+    {
+     "id": "doukkala",
+     "name": "Bab Doukkala",
+     "at": [-7.99934,31.63344],
+     "keep": "sound",
+     "line": "Stand where the road becomes a lane. Which sound stops first?",
+     "how": [
+      "Walk in through the gate with your ears, then stand still.",
+      "Keep one minute."
+     ],
+     "fact": {
+      "t": "The old passage turns twice at right angles, to slow down attackers.",
+      "v": "true",
+      "src": [
+       "gates"
+      ]
+     },
+     "care": [
+      "Mopeds: keep your back to a wall.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "lens": "urbanist"
+    },
+    {
+     "id": "fondouk",
+     "name": "A fondouk on Rue Mouassine",
+     "at": [-7.98921,31.63129],
+     "keep": "photo",
+     "line": "Stand in the middle of the courtyard and look up.",
+     "how": [
+      "Greet, and ask if you may come in.",
+      "The gallery makes a frame. Put the sky in it."
+     ],
+     "fact": {
+      "t": "A fondouk was an inn for merchants: goods and animals below, rooms for the travellers above.",
+      "v": "true",
+      "src": [
+       "fond"
+      ]
+     },
+     "care": [
+      "People work here. Stay in the courtyard, and ask before you photograph a person or a workshop.",
+      "Free by day. A closed door is an answer."
+     ],
+     "lens": "architect",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    },
+    {
+     "id": "wish",
+     "name": "The door of Ben Youssef",
+     "at": [-7.98604,31.63199],
+     "keep": "words",
+     "line": "Write the line you would carve over your own door.",
+     "how": [
+      "Stay in the street: you do not need a ticket.",
+      "One line, short enough to carve."
+     ],
+     "fact": {
+      "t": "Over this one: \"You who enter my door, may your highest hopes be exceeded.\"",
+      "v": "true",
+      "src": [
+       "door"
+      ]
+     },
+     "care": [
+      "Let people pass."
+     ],
+     "card": "marrakesh-ben-youssef",
+     "lens": "designer"
+    },
+    {
+     "id": "trades",
+     "name": "Souk Semmarine",
+     "at": [-7.98807,31.628],
+     "keep": "sound",
+     "line": "Find the line between two trades and stand on it.",
+     "how": [
+      "Walk until the sound changes, then go back one step.",
+      "Keep one minute."
+     ],
+     "fact": {
+      "t": "Between the two branches of this street is a block of small lanes that could be locked at night.",
+      "v": "true",
+      "src": [
+       "semm"
+      ]
+     },
+     "care": [
+      "Step into a doorway: mopeds. Greet the seller first.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "marrakesh-souks",
+     "lens": "urbanist"
+    },
+    {
+     "id": "nails",
+     "name": "The mellah",
+     "at": [-7.9823,31.62007],
+     "keep": "photo",
+     "line": "Find a closed door that shows its age: nails, hinges, paint.",
+     "how": [
+      "Straight on, as if you had knocked.",
+      "Close to it, press AEL/AFL to focus on it. If nothing happens, set the focus switch to S and half-press. Afterwards, focus on something 3 m away, with the switch on M."
+     ],
+     "fact": {
+      "t": "This quarter was walled, and its gates were closed at night.",
+      "v": "true",
+      "src": [
+       "mmellah",
+       "mmw"
+      ]
+     },
+     "care": [
+      "People lost homes here in 2023. Closed doors only, no photos into houses."
+     ],
+     "card": "marrakesh-mellah",
+     "lens": "designer",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M",
+      "E": "0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "valley",
+   "place": "Toubkal",
+   "title": "What the valley sounds like",
+   "line": "Five sounds between the road and the roofs.",
+   "stops": [
+    {
+     "id": "channel",
+     "name": "The channel, Imlil",
+     "at": [-7.91866,31.13576],
+     "keep": "sound",
+     "line": "Find the channel by ear. Keep its note.",
+     "how": [
+      "Stop, and turn slowly until you have it.",
+      "Keep one minute, close to the water."
+     ],
+     "fact": {
+      "t": "The channel is called a targa. Once a year men from each house clean it together.",
+      "v": "true",
+      "src": [
+       "rachik",
+       "tiwizi"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Never touch a gate.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "tb-water",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "urbanist"
+    },
+    {
+     "id": "road",
+     "name": "The end of the road, Imlil",
+     "at": [-7.92076,31.13682],
+     "keep": "sound",
+     "line": "Hooves, engines, a strap pulled tight. Keep the place where the road ends.",
+     "how": [
+      "Stand back from the loading.",
+      "Keep one minute."
+     ],
+     "fact": {
+      "t": "The tarmac ends here. A mule takes the bags to most of the houses above.",
+      "v": "true",
+      "src": [
+       "mt101"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Never stand behind a mule.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "tb-mules",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "ethnographer"
+    },
+    {
+     "id": "river",
+     "name": "The river, Imlil",
+     "at": [-7.92031,31.13475],
+     "keep": "sound",
+     "line": "One minute of the river, from the path.",
+     "how": [
+      "Listen for the stones as well as the water."
+     ],
+     "fact": {
+      "t": "In August 1995 a flood took many of the walnut trees. Families planted apples, which pay back sooner.",
+      "v": "true",
+      "src": [
+       "agri"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Stay on the path: the stones can be icy.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "imlil",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "artist"
+    },
+    {
+     "id": "voice",
+     "name": "The path below the kasbah",
+     "at": [-7.91903,31.13257],
+     "keep": "words",
+     "line": "Be quiet until a voice reaches you from across the valley. Where from?",
+     "how": [
+      "Nobody talks for one minute.",
+      "Write where it came from, not what it said."
+     ],
+     "fact": {
+      "t": "A local chief built the kasbah as a summer house in the 1930s. In 1996 it played a Tibetan monastery in the film Kundun.",
+      "v": "true",
+      "src": [
+       "plans"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "It is a hotel now. The path is enough."
+     ],
+     "card": "toubkal-kasbah",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "artist"
+    },
+    {
+     "id": "first",
+     "name": "Aroumd",
+     "at": [-7.91715,31.1257],
+     "keep": "words",
+     "line": "What is the first sound of the village? Write it before you look.",
+     "how": [
+      "Stop at the first houses, eyes on the ground.",
+      "One sound, one line."
+     ],
+     "fact": {
+      "t": "The old houses have thick walls of stone and earth, and flat roofs on wooden beams.",
+      "v": "true",
+      "src": [
+       "settle"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "The paths pass close to doors. Look at the walls, not through the windows."
+     ],
+     "card": "toubkal-aroumd",
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "ethnographer"
+    },
+    {
+     "id": "hush",
+     "name": "Sidi Chamharouch",
+     "at": [-7.91189,31.09776],
+     "keep": "words",
+     "line": "Where on the path do the voices drop?",
+     "how": [
+      "Only listen. Write it down later."
+     ],
+     "fact": {
+      "t": "Chamharouch is known as a king of the jinn, the spirits named in the Quran. People come to ask him for justice or healing.",
+      "v": "true",
+      "src": [
+       "jinn",
+       "jinn2"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Never a photo or a sound of pilgrims. Do not cross the bridge unless you are Muslim."
+     ],
+     "card": "toubkal-trail",
+     "extra": true,
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "ethnographer"
+    },
+    {
+     "id": "door",
+     "name": "The refuge",
+     "at": [-7.93756,31.06349],
+     "keep": "sound",
+     "line": "The wind from the door, before anybody sleeps.",
+     "how": [
+      "Put your jacket on.",
+      "One step outside, with your back to the wall.",
+      "Keep one minute."
+     ],
+     "fact": {
+      "t": "The guides cleared the paths within two weeks of the earthquake in September 2023. By December people slept here again.",
+      "v": "true",
+      "src": [
+       "quake"
+      ]
+     },
+     "care": [
+      "Only when the group has stopped. Stay with your guide.",
+      "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+      "Never in the dormitory, and never when people sleep.",
+      "Point the phone at the work and the place, not at people talking. If the call to prayer begins, stop and only listen."
+     ],
+     "card": "toubkal-refuges",
+     "extra": true,
+     "care_src": [
+      "maroc",
+      "omk",
+      "ice"
+     ],
+     "lens": "artist"
+    }
+   ],
+   "always": "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide."
+  }
+ ]
+}
