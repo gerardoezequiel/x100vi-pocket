@@ -1,0 +1,1135 @@
+{
+ "area": "places",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "pl-build",
+   "title": "Read a building",
+   "level": 2,
+   "intro": "Four short lessons to read a wall, a gate, a door and a plan, then photograph what you understood.",
+   "lessons": [
+    {
+     "id": "pl-grid",
+     "title": "A street that points at the sun",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Essaouira"
+     ],
+     "letter": "E",
+     "idea": "In a town drawn with a ruler, the low sun lines up with the streets.",
+     "figure": "widgets/places/img/grid.svg",
+     "figure_alt": "Line drawing: a grid of streets turned by 45 degrees inside a town wall, with a dashed line from the sun along one street.",
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "In late December, be on Avenue de l'Istiqlal at about 15:40, or on a cross street such as Rue Laâlouj at about 09:25. Places shows today's times."
+       },
+       {
+        "b": "A",
+        "text": "Aperture ring on f/8."
+       },
+       {
+        "b": "F",
+        "text": "Switch on M. Press AEL/AFL once on something about 3 m away."
+       },
+       {
+        "b": "E",
+        "text": "Exposure dial on 0. If the street goes black and you want detail, one click up."
+       },
+       {
+        "text": "Switch to the electronic finder or the rear screen: never look at the sun through the optical finder. Stand at the side of the street, face the sun, and wait for one person to walk between you and the light."
+       },
+       {
+        "text": "Turn round. Photograph the same street lit from behind you."
+       }
+      ]
+     },
+     "success": "Two frames of one street: shadows towards you in the first, a fully lit street in the second.",
+     "mistake": "The sun is a white hole in the picture. Hide it behind a wall, a sign or a head.",
+     "body": [
+      "ICOMOS, the body that advises UNESCO, describes a checkerboard plan inside a wall. A sultan ordered it in the 1760s.",
+      "We measured it on the open map: the streets run at almost exactly 45 and 135 degrees. In late December the sun passes 135 degrees at about 09:30 and 225 degrees at about 15:45. That is why it works twice a day.",
+      "It works in London too. Stand in any straight street, read the compass on your phone, and look for the time when the sun has the same direction."
+     ],
+     "check": [
+      {
+       "q": "Why does this not work in the souks of Marrakesh?",
+       "a": "Those lanes bend. No straight line, no long shaft of sun."
+      }
+     ],
+     "see_also": [
+      "pl-doors"
+     ],
+     "source": [
+      "ICOMOS evaluation 753rev, 2001",
+      "OpenStreetMap street bearings, measured 21 Dec 2026",
+      "Sun direction calculated (SunCalc method)",
+      "FACTS 9"
+     ]
+    },
+    {
+     "id": "pl-gate",
+     "title": "Read a gate like a sentence",
+     "level": 1,
+     "minutes": 3,
+     "places": [
+      "Essaouira"
+     ],
+     "letter": "F",
+     "idea": "Shape says who built it. Signs say who paid. The date says when.",
+     "figure": "widgets/places/img/gate.svg",
+     "figure_alt": "Line drawing of the sea gate: a round arch between two half columns, a triangle above with a round medallion, and three half moons.",
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Shape: stand back until the whole triangle fits. One frame, level."
+       },
+       {
+        "text": "Sign: find the date, a half moon or the rose. One frame, close."
+       },
+       {
+        "b": "F",
+        "text": "Scale: focus at 3 m, wait for one person under the arch. One frame."
+       },
+       {
+        "text": "Say it in one sentence: who, what, when."
+       }
+      ]
+     },
+     "success": "Three frames that a stranger can put in order, and one sentence that is true.",
+     "mistake": "The gate leans backwards. Step back and hold the camera level instead of pointing it up.",
+     "body": [
+      "The triangle and the half columns are European, almost Greek. The date is 1184 in the Islamic calendar, about 1770. The side that faces the town has a green tiled roof in the Moroccan style.",
+      "A French engineer planned the port and was dismissed in 1767. Ahmed el-Alj, a European who had converted to Islam, finished the gate.",
+      "Try the same three frames on any gate at home: shape, sign, scale."
+     ],
+     "check": [
+      {
+       "q": "What was new about the way the date is written?",
+       "a": "It is in numbers. Earlier Moroccan monuments spelled it in letters."
+      }
+     ],
+     "see_also": [
+      "pl-stone"
+     ],
+     "source": [
+      "Discovering Mogador-Essaouira map-guide, 2012",
+      "FACTS 9, 10"
+     ]
+    },
+    {
+     "id": "pl-doors",
+     "title": "Two doors, two lives",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Essaouira"
+     ],
+     "letter": "L",
+     "idea": "A merchant's house had one door for the family and one for the goods.",
+     "figure": "widgets/places/img/doors.svg",
+     "figure_alt": "Line drawing: two matching arched doors side by side, with a dashed plan behind them of small rooms on one side and a courtyard on the other.",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Find two matching doors side by side in the kasbah lanes."
+       },
+       {
+        "b": "L",
+        "text": "Fn1, pick C1. Keep it for the whole set."
+       },
+       {
+        "text": "Frame both doors flat, straight on, from the same height."
+       },
+       {
+        "text": "Choose one door. Three details: knocker, stone, hinge."
+       },
+       {
+        "text": "Guess which door was for the family. Write your reason, then doubt it."
+       }
+      ]
+     },
+     "success": "Four frames that belong together, and one honest guess.",
+     "mistake": "An open door is not an invitation. Never photograph into a home.",
+     "body": [
+      "The town's guide describes large houses with two doors, often with the same carving and the same knockers. One led to rooms around a gallery, the other to a courtyard where goods were stored and sold.",
+      "The courtyard was not a private garden. It was a warehouse and a shop.",
+      "The rose and the six-pointed star are carved on city gates and worked in silver. You may find them on doors too. A sign alone does not tell you the religion of the owner."
+     ],
+     "check": [
+      {
+       "q": "What did the second door open on to?",
+       "a": "The courtyard: a place for goods and business."
+      }
+     ],
+     "see_also": [
+      "pl-gate"
+     ],
+     "source": [
+      "Discovering Mogador-Essaouira map-guide, 2012",
+      "FACTS 9"
+     ]
+    },
+    {
+     "id": "pl-stone",
+     "title": "Stone that the wind eats",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Essaouira"
+     ],
+     "letter": "L",
+     "idea": "Side light makes texture. Front light makes it disappear.",
+     "figure": "widgets/places/img/stone.svg",
+     "figure_alt": "Line drawing: one block wall drawn twice, flat with the light in front, and full of hollows with the light from the side.",
+     "life": {
+      "A": "f/8",
+      "L": "C4",
+      "I": "AUTO1",
+      "F": "M, 1.5 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "b": "L",
+        "text": "Fn1, pick C4, black and white."
+       },
+       {
+        "text": "Find a worn block. Look where its shadow falls: is the sun beside you or behind you?"
+       },
+       {
+        "b": "F",
+        "text": "Focus at 1.5 m, then stand 1.5 m away."
+       },
+       {
+        "text": "One frame with the light from the side, one with the light behind you."
+       },
+       {
+        "text": "Touch the wall. Write three words for it."
+       }
+      ]
+     },
+     "success": "In one frame you can almost feel the wall. In the other it looks like paper.",
+     "mistake": "Too close: the X100VI needs you to focus again when you move in. Press AEL/AFL again.",
+     "body": [
+      "The town is built of manjour, a soft sandstone made of old dunes. It is easy to cut and quick to wear in salt and spray.",
+      "UNESCO counts the stone as part of what makes the town authentic. It is also what makes it hard to keep."
+     ],
+     "check": [
+      {
+       "q": "Where must the sun be to show texture?",
+       "a": "To the side of you, so every hollow throws a shadow."
+      }
+     ],
+     "see_also": [
+      "pl-gate"
+     ],
+     "source": [
+      "Built Morocco, quoting UNESCO",
+      "FACTS 5, 9, 10"
+     ]
+    },
+    {
+     "id": "pl-bands",
+     "title": "Tile, plaster, cedar",
+     "level": 1,
+     "minutes": 3,
+     "places": [
+      "Marrakesh"
+     ],
+     "letter": "F",
+     "idea": "A Moroccan wall has an order: hard below, soft above, wood on top.",
+     "figure": "widgets/places/img/zellij.svg",
+     "figure_alt": "Line drawing: a wall in three bands, with star tiles at the bottom, carved leaves in the middle and wooden brackets on top.",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Stand in front of one wall at the madrasa or a palace. Name the three materials from the floor up."
+       },
+       {
+        "b": "F",
+        "text": "Focus at 3 m, stand 3 m away, hold the camera level."
+       },
+       {
+        "text": "Frame one: all three bands, with the borders straight."
+       },
+       {
+        "text": "Frame two: only the line where tile meets plaster."
+       },
+       {
+        "text": "Touch the tile with your eyes: find one piece that was cut by a tired hand."
+       }
+      ]
+     },
+     "success": "The borders are level and the eye climbs from the floor to the roof.",
+     "mistake": "Pointing the camera up. The lines fall over. Step back instead.",
+     "body": [
+      "Cut tile, called zellij, takes the knocks and the wet near the floor. Carved plaster sits above it, out of reach. Cedar, which can bear weight and weather, is at the top.",
+      "It is beauty, and it is also maintenance."
+     ],
+     "check": [
+      {
+       "q": "Why is the plaster not at the bottom?",
+       "a": "It is soft. Shoulders, water and brooms would destroy it."
+      }
+     ],
+     "see_also": [
+      "pl-pise"
+     ],
+     "source": [
+      "Ben Youssef Madrasa, Wikipedia, 2026 (order of materials)",
+      "The reasons are our reading (opinion)",
+      "FACTS 9, 10"
+     ]
+    },
+    {
+     "id": "pl-pise",
+     "title": "The wall with holes",
+     "level": 2,
+     "minutes": 2,
+     "places": [
+      "Marrakesh",
+      "Toubkal"
+     ],
+     "letter": "L",
+     "idea": "The holes are not damage. They are how the wall was built.",
+     "figure": "widgets/places/img/pise.svg",
+     "figure_alt": "Line drawing: a wall of rammed earth in layers with rows of small holes, and beside it two boards held by bars.",
+     "life": {
+      "A": "f/8",
+      "L": "C2",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Find a stretch of old rampart. Count the layers up to your own height."
+       },
+       {
+        "b": "L",
+        "text": "Fn1, pick C2 for the red. Then try C4 and compare."
+       },
+       {
+        "text": "Wait for side light: your shadow runs along the wall, not on to it."
+       },
+       {
+        "text": "One frame with no sky and no ground. Only wall."
+       },
+       {
+        "text": "Look for a repair. New earth has a different colour."
+       }
+      ]
+     },
+     "success": "You can see the layers, the holes and one repair.",
+     "mistake": "A red wall can turn orange and too bright. Turn the exposure dial one click down.",
+     "body": [
+      "Damp earth is rammed between two boards. Bars hold the boards apart. When the layer is dry the boards move up, and the bars leave their holes.",
+      "The same method builds houses in the Atlas villages. Look again in Imlil."
+     ],
+     "check": [
+      {
+       "q": "What made the holes?",
+       "a": "The wooden bars that held the boards."
+      }
+     ],
+     "see_also": [
+      "pl-stone"
+     ],
+     "source": [
+      "Archnet, Walls and gates of Marrakech",
+      "FACTS 5, 9"
+     ]
+    },
+    {
+     "id": "pl-four",
+     "title": "A garden in four",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Marrakesh"
+     ],
+     "letter": "F",
+     "idea": "Stand on the axis. Then let one thing break it.",
+     "figure": "widgets/places/img/garden.svg",
+     "figure_alt": "Line drawing: a square garden seen from above, cut in four by two paths that cross at a basin.",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "In a riad or garden, find the crossing of the paths."
+       },
+       {
+        "text": "Stand exactly on the line. Move your feet, not the zoom you do not have."
+       },
+       {
+        "text": "Frame one: left and right match."
+       },
+       {
+        "text": "Frame two: wait for a cat, a leaf or a person to break the order."
+       },
+       {
+        "text": "Look down into the water and photograph the sky."
+       }
+      ]
+     },
+     "success": "The first frame is calm. The second is alive.",
+     "mistake": "Almost on the axis looks like an accident. Be exact, or be clearly off.",
+     "body": [
+      "A riad is a house around a garden. Two raised paths make four beds, and the basin sits where they cross. The plan recalls the rivers of paradise.",
+      "The beds are lower than the paths, so water runs to the roots and you walk at the height of the branches."
+     ],
+     "check": [
+      {
+       "q": "What stands where the paths cross?",
+       "a": "Water: a basin or a fountain."
+      }
+     ],
+     "see_also": [
+      "pl-bands"
+     ],
+     "source": [
+      "Le Jardin Secret, garden design, 2026",
+      "FACTS 9"
+     ]
+    },
+    {
+     "id": "pl-slope",
+     "title": "Read a slope",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Toubkal"
+     ],
+     "letter": "F",
+     "idea": "Green below the channel, brown above it. Which side is each house on?",
+     "figure": "widgets/places/img/terrace.svg",
+     "figure_alt": "Line drawing: a mountain slope with a water channel across it, terraced fields with bare trees below and flat-roofed houses above.",
+     "life": {
+      "A": "f/8",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Past Aroumd, go only with an accredited guide. When the group stops, look across the valley at a village. Find the channel: a line where green turns to brown."
+       },
+       {
+        "b": "F",
+        "text": "f/8, focus at 5 m: sharp from about 2 m to the horizon."
+       },
+       {
+        "text": "Frame one: the whole slope, with the channel as a line through it."
+       },
+       {
+        "text": "Frame two: one stone wall and the field it holds."
+       },
+       {
+        "b": "E",
+        "text": "Snow in the frame? Exposure dial to +2/3."
+       },
+       {
+        "text": "Say which side of the water each house is on."
+       }
+      ]
+     },
+     "success": "Somebody who was never there can explain the village from your picture.",
+     "mistake": "Only the peak is in the picture. Tilt down: the story is on the slope.",
+     "body": [
+      "Stone walls hold narrow fields. A channel, the targa, brings river water along the slope. Most villages in these mountains sit above their watered terraces. Much of Imlil lies below.",
+      "In Imlil the water is shared by the hour, in a turn of seven days."
+     ],
+     "check": [
+      {
+       "q": "Where do most villages here sit?",
+       "a": "Above their watered terraces. Much of Imlil lies below."
+      }
+     ],
+     "see_also": [
+      "pl-pise"
+     ],
+     "source": [
+      "Hassan Rachik, Centre Jacques-Berque",
+      "Discover Ltd, Rural settlement in the High Atlas: the Ait Mizane valley",
+      "FACTS 9, 10"
+     ]
+    }
+   ],
+   "set": "Places"
+  },
+  {
+   "id": "pl-eat",
+   "title": "Eat with your eyes",
+   "level": 1,
+   "intro": "Four lessons at the table and on the way to it. Taste first, then photograph what you tasted.",
+   "lessons": [
+    {
+     "id": "pl-sardine",
+     "title": "One sardine, five frames",
+     "level": 1,
+     "minutes": 3,
+     "places": [
+      "Essaouira"
+     ],
+     "letter": "L",
+     "idea": "A meal is a story: boat, net, crate, fire, hand.",
+     "figure": "widgets/places/img/sardine.svg",
+     "figure_alt": "Line drawing: five small frames in a row with a boat, a net, a crate of fish, a grill, and a fish with bread.",
+     "life": {
+      "A": "f/8",
+      "L": "C5",
+      "I": "AUTO1",
+      "F": "M, 3 m",
+      "E": "+2/3 to +1"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Boat: one bow, close, with its painted name."
+       },
+       {
+        "text": "Net or crate: a pattern that fills the frame."
+       },
+       {
+        "text": "Ask the seller for a photo. Take the hands and the scales."
+       },
+       {
+        "text": "Fire: smoke with something dark behind it."
+       },
+       {
+        "text": "Last frame: an empty plate or a hand with bread."
+       }
+      ]
+     },
+     "success": "Somebody who was not there can tell you what you ate.",
+     "mistake": "Five pictures of fish. Each frame needs a different distance: far, near, very near.",
+     "body": [
+      "The trade wind pushes the warm surface water out to sea, and cold, rich water comes up from below. That is why the sardines are here.",
+      "In 1968 nearly 30,000 tons of sardines were landed here. Cooks here also mince them with herbs, roll them into balls and cook them in tomato sauce: ask for sardine balls, boulettes de sardines.",
+      "At the grills you choose the fish, see it weighed and agree the price before it goes on the fire."
+     ],
+     "check": [
+      {
+       "q": "Which frame gives the story its end?",
+       "a": "The hand or the empty plate. It tells you that the meal happened."
+      }
+     ],
+     "see_also": [
+      "pl-chermoula"
+     ],
+     "source": [
+      "essaouira.org weather and port pages, 2026",
+      "The marine fisheries of Morocco, 1970",
+      "FACTS 9"
+     ]
+    },
+    {
+     "id": "pl-chermoula",
+     "title": "A palette you can eat",
+     "level": 1,
+     "minutes": 2,
+     "places": [
+      "Essaouira",
+      "Marrakesh"
+     ],
+     "letter": "L",
+     "idea": "Garlic, oil and fresh herbs. The rest is a family secret.",
+     "figure": "widgets/places/img/bowl.svg",
+     "figure_alt": "Line drawing: a bowl in the middle and six small things around it: garlic, oil, coriander, cumin, paprika and lemon.",
+     "life": {
+      "A": "f/2",
+      "L": "C3",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Taste it. Name three things before you look at the list."
+       },
+       {
+        "text": "At a spice stall, buy a little, then ask for a photo."
+       },
+       {
+        "b": "L",
+        "text": "Fn1, pick C3, for warm and mixed light."
+       },
+       {
+        "text": "Three frames, one colour each: red, green, yellow."
+       },
+       {
+        "text": "Ask the cook or the seller: what do you put in yours?"
+       }
+      ]
+     },
+     "success": "Three frames that look like one set, and one family recipe in your notes.",
+     "mistake": "The perfect cones of spice are the shop window. The better picture is the spoon, the paper and the hand.",
+     "body": [
+      "Chermoula is the marinade of the coast. A cook from Casablanca explains the name: it comes from a verb for rubbing or marinating with spices.",
+      "Cooks agree on garlic, olive oil and a lot of coriander or parsley. Cumin, paprika, chilli and lemon come and go."
+     ],
+     "check": [
+      {
+       "q": "Which three things are always there?",
+       "a": "Garlic, olive oil, and plenty of fresh herbs."
+      }
+     ],
+     "see_also": [
+      "pl-sardine"
+     ],
+     "source": [
+      "Felicity Cloake, The Guardian, 14 Aug 2024",
+      "FACTS 5, 9"
+     ]
+    },
+    {
+     "id": "pl-argan",
+     "title": "Seven tasks, seven frames",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Essaouira"
+     ],
+     "letter": "A",
+     "idea": "Harvest, dry, pulp, grind, sort, mill, mix: photograph the hands.",
+     "figure": "widgets/places/img/argan.svg",
+     "figure_alt": "Line drawing: an argan branch with fruit, a stone hand mill, and seven numbered dots in a row.",
+     "life": {
+      "A": "f/2",
+      "L": "C3",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "In a cooperative, watch the whole cycle once without the camera."
+       },
+       {
+        "text": "Ask the women, not only the person at the till. Accept a no."
+       },
+       {
+        "b": "A",
+        "text": "f/2 indoors, focus switch on S, half-press on the hands."
+       },
+       {
+        "text": "One frame for each task you can see. Same distance every time."
+       },
+       {
+        "text": "Smell both oils: roasted for food, not roasted for skin."
+       }
+      ]
+     },
+     "success": "The frames show the order of the work, and nobody's face was taken without a yes.",
+     "mistake": "Paying for a photo of goats standing on platforms in a tree. That is a show, and a hard one for the goats.",
+     "body": [
+      "UNESCO put the knowledge on its list in 2014. Mostly women do the work, and mothers teach daughters. The last task, adding warm water, is done by feel.",
+      "Goats really do climb the trees for the fruit, and spread the seeds by spitting them out. The ones on wooden platforms beside the road were put there."
+     ],
+     "check": [
+      {
+       "q": "Which oil goes into amlou?",
+       "a": "The roasted one, for the kitchen, with ground almonds and honey."
+      }
+     ],
+     "see_also": [
+      "pl-tea"
+     ],
+     "source": [
+      "UNESCO, Argan, 2014",
+      "National Geographic, 2022",
+      "Delibes and others, 2017",
+      "FACTS 9"
+     ]
+    },
+    {
+     "id": "pl-tea",
+     "title": "The pour: one hand, two times",
+     "level": 2,
+     "minutes": 4,
+     "places": [
+      "Essaouira",
+      "Marrakesh",
+      "Toubkal"
+     ],
+     "letter": "I",
+     "idea": "A fast shutter shows drops. A slow one shows a silver line.",
+     "figure": "widgets/places/img/tea.svg",
+     "figure_alt": "Line drawing: a teapot held high over a small glass, with the stream drawn as drops on the left and as one line on the right.",
+     "life": {
+      "A": "f/4",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "b": "I",
+        "text": "Fast: AUTO1. It aims for 1/250 or faster. Focus on the glass, shoot during the pour."
+       },
+       {
+        "text": "Slow: turn the shutter speed dial from A to 15. Rest your elbows on the table."
+       },
+       {
+        "b": "A",
+        "text": "If it is too bright, close the aperture to f/8 or more."
+       },
+       {
+        "text": "Ask for a second glass. Shoot the pour again."
+       },
+       {
+        "text": "Put the shutter speed dial back on A."
+       }
+      ]
+     },
+     "success": "Same hand, same glass: drops in one frame, a line in the other.",
+     "mistake": "Everything is blurred in the slow one. Lean on something and shoot three in a row.",
+     "body": [
+      "Tea was a rarity of the court until a treaty with Britain in 1856 cut the duties. From 1857 to the end of the century, the tea landed at Mogador each year grew twenty-five times.",
+      "You will hear that the Crimean War started it. The historian Graham Cornwell found that nobody who says so gives a source.",
+      "The slow setting is a starting point (opinion). At 1/15 a walking person moves about 9 cm, so poured tea becomes a line."
+     ],
+     "check": [
+      {
+       "q": "What must you do after the slow shot?",
+       "a": "Turn the shutter speed dial back to A."
+      }
+     ],
+     "see_also": [
+      "pl-sardine"
+     ],
+     "source": [
+      "Graham Cornwell, Georgetown University, 2018",
+      "FACTS 2, 4, 9, 11"
+     ]
+    },
+    {
+     "id": "pl-tanjia",
+     "title": "Follow one pot",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Marrakesh"
+     ],
+     "letter": "I",
+     "idea": "One jar, four places: butcher, street, fire, table.",
+     "figure": "widgets/places/img/tanjia.svg",
+     "figure_alt": "Line drawing: a clay jar with a paper lid tied with string, half buried in hot ash.",
+     "life": {
+      "A": "f/2",
+      "L": "C1",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Ask your riad for a butcher who prepares tanjia and a bathhouse that cooks it."
+       },
+       {
+        "b": "I",
+        "text": "Dark and people still: AUTO2, f/2, focus switch on S."
+       },
+       {
+        "text": "Ask the man at the furnace for one frame of the ash and the jars."
+       },
+       {
+        "text": "Keep the jar in every frame, always at a different size."
+       },
+       {
+        "text": "Last frame: the lid comes off."
+       }
+      ]
+     },
+     "success": "Four frames, one hero, and the hero is a pot.",
+     "mistake": "The fire is a white hole. Point at the jar, half-press, hold, then frame again.",
+     "body": [
+      "The jar and the stew have the same name. It cooks for hours in the ash of the fire that heats the public baths, so one fire warms the water and makes the dinner.",
+      "It has been known since the 1600s, and people call it the daughter of ashes."
+     ],
+     "check": [
+      {
+       "q": "What is the difference between a tanjia and a tajine?",
+       "a": "A tanjia is a tall jar cooked in ash, a tajine is a flat dish with a cone, cooked over charcoal."
+      }
+     ],
+     "see_also": [
+      "pl-square"
+     ],
+     "source": [
+      "Smithsonian Magazine, 10 Jun 2026",
+      "Yabiladi, 3 Sep 2025",
+      "FACTS 4, 9"
+     ]
+    },
+    {
+     "id": "pl-square",
+     "title": "Eat first, shoot second",
+     "level": 1,
+     "minutes": 3,
+     "places": [
+      "Marrakesh"
+     ],
+     "letter": "A",
+     "idea": "A bowl of soup buys you ten minutes of good light and good company.",
+     "figure": "widgets/places/img/square.svg",
+     "figure_alt": "Line drawing: a food stall at night with a hanging lamp, rising steam and an empty bench.",
+     "life": {
+      "A": "f/2",
+      "L": "C1",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Choose the stall where people from the town are eating. Ask the price, sit, order."
+       },
+       {
+        "text": "Eat half of it. Watch where the lamp falls."
+       },
+       {
+        "text": "Ask the cook with the camera in your hand, not at your eye."
+       },
+       {
+        "b": "A",
+        "text": "f/2, half-press on the eye or the ladle."
+       },
+       {
+        "text": "Three frames: hands, steam, one face that said yes."
+       }
+      ]
+     },
+     "success": "The cook asks to see the picture.",
+     "mistake": "Green or orange faces under mixed lamps. C4, black and white, forgives everything.",
+     "body": [
+      "Each stall does one thing. Try harira, the soup of tomato, lentils and chickpeas, then a small bowl of snails: toothpick first, broth last.",
+      "The drink from the copper urns is khoudenjal: galangal, cinnamon and cloves, with no tea in it."
+     ],
+     "check": [
+      {
+       "q": "Which look rescues mixed lamps?",
+       "a": "C4, black and white."
+      }
+     ],
+     "see_also": [
+      "pl-tanjia"
+     ],
+     "source": [
+      "Dune Trek Tours, food stalls guide, 2026",
+      "FACTS 5, 9"
+     ]
+    },
+    {
+     "id": "pl-bread",
+     "title": "Bread, fire, hands",
+     "level": 1,
+     "minutes": 2,
+     "places": [
+      "Toubkal"
+     ],
+     "letter": "I",
+     "idea": "Be a guest first. The picture is what you are given.",
+     "figure": "widgets/places/img/bread.svg",
+     "figure_alt": "Line drawing: a clay oven sunk in the ground with flames, a round flat bread and three walnuts.",
+     "life": {
+      "A": "f/2",
+      "L": "C3",
+      "I": "AUTO2",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "If a family or a guesthouse invites you to the oven, put the camera in your lap and watch one whole bread."
+       },
+       {
+        "text": "Ask each person. A no from one is a no for the frame."
+       },
+       {
+        "b": "I",
+        "text": "AUTO2 and f/2, elbows on your knees, focus switch on S."
+       },
+       {
+        "text": "Three frames: fire, dough, hand."
+       },
+       {
+        "text": "Eat the bread with a walnut. Then offer to send the pictures, and do it."
+       }
+      ]
+     },
+     "success": "You were asked to come back.",
+     "mistake": "Shooting while somebody waits for you to eat. Eat. The light will still be there.",
+     "body": [
+      "Tafarnout is a flat bread baked in a clay oven sunk in the ground, or on hot stones. It is the start of most meals here.",
+      "Winter mornings also have barley soup, thin and hot."
+     ],
+     "check": [
+      {
+       "q": "What comes first, the bread or the picture?",
+       "a": "The bread."
+      }
+     ],
+     "see_also": [
+      "pl-tea"
+     ],
+     "source": [
+      "National Geographic, 2 Feb 2026",
+      "Le Mouflon, Ouirgane, 2026",
+      "FACTS 4, 9, 14"
+     ]
+    }
+   ],
+   "set": "Places"
+  },
+  {
+   "id": "pl-field",
+   "title": "Look, listen, doubt",
+   "level": 2,
+   "intro": "Three habits of people who study places: doubt the good story, write what you saw before what you think, and listen.",
+   "lessons": [
+    {
+     "id": "pl-claims",
+     "title": "True, or just a good story?",
+     "level": 1,
+     "minutes": 5,
+     "places": [
+      "Essaouira"
+     ],
+     "idea": "Every port sells stories. Ask each one for its papers.",
+     "do": {
+      "type": "widget",
+      "widget": "places",
+      "script": "widgets/places/places.js",
+      "css": "widgets/places/places.css",
+      "options": {
+       "view": "claims",
+       "city": "essaouira",
+       "compact": true
+      }
+     },
+     "success": "You have judged every claim and you can name one legend and what is wrong with it.",
+     "mistake": "Correcting people. If somebody tells you the legend, enjoy it, then ask how they heard it.",
+     "body": [
+      "A legend is worth keeping, as a legend. It tells you what a town likes to believe about itself.",
+      "Each answer names its source, so you can check us too."
+     ],
+     "check": [
+      {
+       "q": "What is the quickest test for the Hendrix story?",
+       "a": "The dates. The song is from 1967, the visit from 1969."
+      }
+     ],
+     "see_also": [
+      "pl-notes"
+     ],
+     "source": [
+      "Sources are listed under each answer"
+     ]
+    },
+    {
+     "id": "pl-notes",
+     "title": "First what you saw, then what you think",
+     "level": 2,
+     "minutes": 6,
+     "places": [
+      "Essaouira"
+     ],
+     "idea": "Observe, describe, interpret. In that order, and never only one reading.",
+     "do": {
+      "type": "widget",
+      "widget": "places",
+      "script": "widgets/places/places.js",
+      "css": "widgets/places/places.css",
+      "options": {
+       "view": "notes",
+       "city": "essaouira",
+       "compact": true
+      }
+     },
+     "success": "One scene, described so that a friend could draw it, and two different explanations for it.",
+     "mistake": "Writing \"he was angry\". Write what you saw: \"he put the crate down hard and did not look up\".",
+     "body": [
+      "Anthropologists keep what they saw apart from what they make of it. A good description also gives the setting, so that others can judge the reading.",
+      "Two rules come first: do no harm, and ask. People are not material.",
+      "Always write a second explanation that also fits. If you cannot find one, look again."
+     ],
+     "check": [
+      {
+       "q": "\"The seller was friendly.\" Is that a description?",
+       "a": "No, it is a reading. What did the seller do or say?"
+      }
+     ],
+     "see_also": [
+      "pl-soundmap"
+     ],
+     "source": [
+      "American Anthropological Association, Perspectives, 2020"
+     ]
+    },
+    {
+     "id": "pl-soundmap",
+     "title": "Draw what you hear",
+     "level": 1,
+     "minutes": 5,
+     "places": [
+      "Essaouira"
+     ],
+     "idea": "You are the dot in the middle. Put every sound where it comes from.",
+     "do": {
+      "type": "widget",
+      "widget": "places",
+      "script": "widgets/places/places.js",
+      "css": "widgets/places/places.css",
+      "options": {
+       "view": "sounds",
+       "city": "essaouira",
+       "compact": true
+      }
+     },
+     "success": "A map with at least four sounds on it. Somebody who knows the place could guess where you stood.",
+     "mistake": "Drawing what you see. Sit down first, and look at nothing in particular for one minute.",
+     "body": [
+      "The composer R. Murray Schafer gave names to three kinds of sound. The keynote is always there, like the wind here. A signal asks for attention, like a horn. A soundmark belongs to one place only.",
+      "Make one map in each town, then one in your own street in London. Compare them."
+     ],
+     "check": [
+      {
+       "q": "Is the wind here a keynote or a signal?",
+       "a": "A keynote: it is under everything, and people stop noticing it."
+      }
+     ],
+     "see_also": [
+      "pl-notes"
+     ],
+     "source": [
+      "R. Murray Schafer, The Soundscape"
+     ]
+    },
+    {
+     "id": "pl-halqa",
+     "title": "The circle is the picture",
+     "level": 2,
+     "minutes": 3,
+     "places": [
+      "Marrakesh"
+     ],
+     "letter": "F",
+     "idea": "Turn your back on the show. The faces tell it better.",
+     "figure": "widgets/places/img/halqa.svg",
+     "figure_alt": "Line drawing from above: a ring of dots around a small circle, with two dashed lines from the camera to the far side of the ring.",
+     "life": {
+      "A": "f/2",
+      "L": "C1",
+      "I": "AUTO1",
+      "F": "S",
+      "E": "0"
+     },
+     "do": {
+      "type": "steps",
+      "steps": [
+       {
+        "text": "Join a circle and stay for one whole piece. Put something in the hat."
+       },
+       {
+        "text": "Ask the performer with a look and a hand on the camera. Agree the tip."
+       },
+       {
+        "text": "Walk round to where you see the audience."
+       },
+       {
+        "text": "Meet an eye, smile, and wait for a nod. Then wait for the funny or frightening moment. Adults only; if a hand goes up, lower the camera."
+       },
+       {
+        "text": "One last frame when the circle breaks."
+       }
+      ]
+     },
+     "success": "Somebody who sees the picture asks what they were looking at.",
+     "mistake": "Children in the front row are easy pictures. They are not yours to take.",
+     "body": [
+      "A halqa is a ring of people around one performer. There is no stage: the people are the building.",
+      "UNESCO's list of living heritage began with the campaign to protect this square."
+     ],
+     "check": [
+      {
+       "q": "What does the word halqa mean?",
+       "a": "Circle or ring."
+      }
+     ],
+     "see_also": [
+      "pl-notes"
+     ],
+     "source": [
+      "UNESCO, Jemaa el-Fna, 2008",
+      "The UNESCO Courier",
+      "FACTS 9, 14"
+     ]
+    }
+   ],
+   "set": "Places"
+  }
+ ]
+}

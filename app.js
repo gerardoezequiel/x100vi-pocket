@@ -624,7 +624,7 @@
     });
     const groups = files.map((f, i) => ({ replaces: (idx.files[i] || {}).replaces || [], chapters: (f.chapters || []).map((ch) => {
       const ls = (ch.lessons || []).map((l) => ({ id: l.id, title: l.title, level: l.level, minutes: l.minutes, raw: l, chapter: ch.title }));
-      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls, step: Number(ch.step) || 0, badge: ch.badge || null, lens: !!ch.lens };
+      return { id: ch.id, title: ch.title, intro: ch.intro || '', lo: Number(ch.level) || 1, hi: Number(ch.level) || 1, lessons: ls, step: Number(ch.step) || 0, badge: ch.badge || null, set: ch.lens ? 'Six ways to look' : ch.set || '' };
     }), done: false }));
     const out = [];
     const emit = (g) => { // a file that replaces nothing follows the file listed before it
@@ -653,10 +653,10 @@
   // The course by level, with how many of its chapters are done
   function levelGroups(nx) { // one closed group for each level; the one with the next lesson is open, and in it that chapter
     const open = (c) => !!nx && c.lessons.indexOf(nx) >= 0, groups = [];
-    COURSE.chapters.forEach((c) => { const g = groups[groups.length - 1]; if (g && g[0].lo === c.lo && g[0].lens === c.lens) g.push(c); else groups.push([c]); });
+    COURSE.chapters.forEach((c) => { const g = groups[groups.length - 1]; if (g && g[0].set === c.set && (c.set || g[0].lo === c.lo)) g.push(c); else groups.push([c]); });
     return groups.map((g) => {
       const n = g.filter(chapterDone).length, t = `${n} of ${g.length} chapters done`;
-      return `<details class="lvls"${g.some(open) ? ' open' : ''}><summary><h2 class="lvl">${g[0].lens ? 'Six ways to look' : esc(levelName(g[0].lo))}</h2><span class="lvl-meta"><span>${n ? t : ''}</span><progress class="segs n${g.length}" max="${g.length}" value="${n}" aria-label="${t}"></progress></span></summary>
+      return `<details class="lvls"${g.some(open) ? ' open' : ''}><summary><h2 class="lvl">${esc(g[0].set || levelName(g[0].lo))}</h2><span class="lvl-meta"><span>${n ? t : ''}</span><progress class="segs n${g.length}" max="${g.length}" value="${n}" aria-label="${t}"></progress></span></summary>
         ${g.map((c) => chapterBlock(c, open(c))).join('')}</details>`;
     }).join('');
   }
@@ -950,6 +950,7 @@
     view.innerHTML = `<h1>More</h1>${finder()}<ul class="links">
       <li><a href="#/walk">Walk: the map and four ways out</a></li>
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
+      <li><a href="#/places">Places: history, food, legends and field notes</a></li>
       ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
       <li><a href="#/journey">Your roll: what you did, day by day</a></li>
@@ -1044,6 +1045,21 @@
       if (arg && /^\d+$/.test(arg)) opts.focus = { mission: Number(arg) };
       window.PocketMap.mount(host, opts);
     }).catch(() => { host.innerHTML = '<p>The map could not start. Everything else works without it.</p>'; });
+  }
+
+  // Places (widgets/places): #/places, #/places/culture, /claims, /field, #/places/<card id>
+  const placesReady = () => Promise.all([loadOnce('css', 'widgets/places/places.css'), loadOnce('js', 'widgets/places/places.js')]);
+  function renderPlaces(at) {
+    const tab = /^(culture|claims|field)$/.test(at || '') ? at : '';
+    view.innerHTML = `${at && !tab ? '' : back('#/more', 'More') + '<h1>Places</h1>'}<div id="pl-host"><p class="mute">Opening the places\u2026</p></div>`;
+    const host = $('#pl-host');
+    placesReady().then(() => {
+      if (!host.isConnected) return;
+      host.innerHTML = '';
+      const o = { city: String(store.get('city', 'Essaouira')).toLowerCase(), go: (id) => { location.hash = '#/places' + (id ? '/' + id : ''); } };
+      if (tab) o.view = tab; else if (at) { o.card = at; o.h1 = true; }
+      widget = window.PocketWidgets.places.mount(host, o) || null;
+    }).catch(() => { if (host.isConnected) host.innerHTML = '<p class="mute">The places could not start. Everything else works without them.</p>'; });
   }
 
   // ------------------------------------------------------------ Camera (module in camera/)
@@ -1290,9 +1306,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
-    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory,
+    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, places: renderPlaces,
   };
-  const TAB_OF = { make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;

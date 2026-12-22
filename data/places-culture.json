@@ -1,0 +1,4366 @@
+{
+ "version": 1,
+ "updated": "2026-12-21",
+ "about": "Places and culture: short, sourced stories to read on the spot. Each story says whether it is true, disputed or a legend, and names its source. Prompts and photo exercises are our own.",
+ "verdicts": {
+  "true": "True",
+  "mixed": "It's complicated",
+  "legend": "Legend"
+ },
+ "sources": {
+  "icomos": {
+   "title": "Evaluation of the medina of Essaouira, no. 753rev",
+   "by": "ICOMOS for UNESCO, 2001",
+   "url": "https://whc.unesco.org/document/154186",
+   "kind": "official"
+  },
+  "whc": {
+   "title": "Medina of Essaouira (formerly Mogador), World Heritage page",
+   "by": "UNESCO",
+   "url": "https://whc.unesco.org/fr/list/753/",
+   "kind": "official"
+  },
+  "guide": {
+   "title": "Discovering Mogador-Essaouira, map-guide with texts by historian Mina El Mghari",
+   "by": "Junta de Andalucia and the town council of Essaouira, 2012",
+   "url": "https://cdn.juntadeandalucia.es/sites/default/files/2021-05/60acb1574cd34-plano_guia_ingles.pdf",
+   "kind": "official"
+  },
+  "mghari": {
+   "title": "Presence juive a Mogador/Essaouira (1760-1873)",
+   "by": "Mina El Mghari, Hesperis-Tamuda 51, 2016",
+   "url": "https://hesperis-tamuda.com/Downloads/2010-2019/2016/fascicule-2/18.pdf",
+   "kind": "research"
+  },
+  "jvl": {
+   "title": "Mogador",
+   "by": "Jewish Virtual Library (Encyclopaedia Judaica)",
+   "url": "https://jewishvirtuallibrary.org/mogador",
+   "kind": "reference"
+  },
+  "dai": {
+   "title": "Mogador, a Phoenician outpost on the Atlantic coast",
+   "by": "D. Marzoli and A. El Khayari, German Archaeological Institute, 2018",
+   "url": "https://publications.dainst.org/journals/efb/article/view/2115",
+   "kind": "research"
+  },
+  "marea": {
+   "title": "Essaouira's coastal heritage",
+   "by": "MarEA project, University of Southampton, 2020",
+   "url": "https://marea.soton.ac.uk/2020/09/01/essaouiras-maritime-cultural-heritage-morocco/",
+   "kind": "research"
+  },
+  "fossil": {
+   "title": "Fossil brachiopods from the Roman site on Mogador Island",
+   "by": "Journal of Island and Coastal Archaeology, 2025",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15564894.2025.2485939",
+   "kind": "research"
+  },
+  "grepom": {
+   "title": "Yearly count of Eleonora's falcons at Mogador",
+   "by": "GREPOM/BirdLife Morocco, 2021",
+   "url": "https://www.grepom.org/suivi-faucon-eleonore/",
+   "kind": "research"
+  },
+  "magor": {
+   "title": "Eleonora's Falcon: World's largest colony at risk?",
+   "by": "Aziz Benhoussa, MaghrebOrnitho, 2026",
+   "url": "https://magornitho.org/2026/10/eleonoras-falcon-mogador-risk/",
+   "kind": "research"
+  },
+  "ramsar": {
+   "title": "Ramsar wetlands of Morocco",
+   "by": "GREPOM/BirdLife Morocco",
+   "url": "https://www.grepom.org/sites-ramsar-marocains/",
+   "kind": "research"
+  },
+  "kba": {
+   "title": "Archipel d'Essaouira, site 6506",
+   "by": "Key Biodiversity Areas",
+   "url": "https://www.keybiodiversityareas.org/en/site/factsheet/6506",
+   "kind": "research"
+  },
+  "fortmed": {
+   "title": "The kasbah of Essaouira, a fortified naval base",
+   "by": "FORTMED conference paper, University of Florence repository",
+   "url": "https://flore.unifi.it/retrieve/4ef36870-5256-4b67-90ef-861730ef791e/FORTMED%202026.pdf",
+   "kind": "research"
+  },
+  "medal": {
+   "title": "Medal commemorating the bombardment of Mogador, 1844",
+   "by": "Royal Museums Greenwich",
+   "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-38236",
+   "kind": "museum"
+  },
+  "ticket": {
+   "title": "The Sqala du Port, tickets",
+   "by": "Ministry of Culture, Morocco",
+   "url": "https://e-services.minculture.gov.ma/en/tickets/la-sqala-du-port",
+   "kind": "official"
+  },
+  "eskala": {
+   "title": "Skala de la Ville",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/visit/landmarks/skala-de-la-ville",
+   "kind": "guide"
+  },
+  "eport": {
+   "title": "Fishing port of Essaouira",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/visit/landmarks/fishing-port",
+   "kind": "guide"
+  },
+  "ewind": {
+   "title": "Weather and wind",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/weather-wind",
+   "kind": "guide"
+  },
+  "edec": {
+   "title": "Weather and wind in December (normals 1991 to 2020)",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/weather-wind/december",
+   "kind": "guide"
+  },
+  "eslat": {
+   "title": "Slat Lkahal synagogue",
+   "by": "essaouira.org, citing the restoring association, 2026",
+   "url": "https://essaouira.org/en/visit/landmarks/slat-lkahal-synagogue",
+   "kind": "guide"
+  },
+  "edakira": {
+   "title": "Bayt Dakira, House of Memory",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/visit/museums-galleries/bayt-dakira",
+   "kind": "guide"
+  },
+  "ediabat": {
+   "title": "Diabat village and ruined fort",
+   "by": "essaouira.org, 2026",
+   "url": "https://essaouira.org/en/visit/landmarks/diabat-village-and-fort",
+   "kind": "guide"
+  },
+  "wmf": {
+   "title": "Jewish Quarter of Essaouira",
+   "by": "World Monuments Fund, 2018",
+   "url": "https://www.wmf.org/projects/jewish-quarter-essaouira",
+   "kind": "museum"
+  },
+  "nmfs": {
+   "title": "The marine fisheries of Morocco",
+   "by": "US National Marine Fisheries Service, 1970",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr3224.pdf",
+   "kind": "official"
+  },
+  "blue1": {
+   "title": "The blue history of Essaouira",
+   "by": "The Oregonian, 2013",
+   "url": "https://www.oregonlive.com/travel/2013/07/the_blue_history_of_essaouira.html",
+   "kind": "press"
+  },
+  "blue2": {
+   "title": "How to book an Essaouira day trip",
+   "by": "Tourist Tube, 2026",
+   "url": "https://www.touristtube.com/how-to-book-essaouira-day-trip-from-marrakech/",
+   "kind": "guide"
+  },
+  "afi": {
+   "title": "Othello, catalogue entry",
+   "by": "American Film Institute",
+   "url": "http://catalog.afi.com/Catalog/MovieDetailsPrintView/51610",
+   "kind": "museum"
+  },
+  "cannes": {
+   "title": "The Tragedy of Othello: The Moor of Venice",
+   "by": "Festival de Cannes",
+   "url": "https://www.festival-cannes.com/en/f/the-tragedy-of-othello-the-moor-of-venice/",
+   "kind": "official"
+  },
+  "nyt": {
+   "title": "Welles's Othello made chaos into an art form",
+   "by": "The New York Times, 1992",
+   "url": "https://www.nytimes.com/1992/03/01/movies/film-welles-s-othello-made-chaos-into-an-art-form.html",
+   "kind": "press"
+  },
+  "foto": {
+   "title": "Orson Welles en Mogador",
+   "by": "Fotoaleph",
+   "url": "http://www.fotoaleph.com/coleccion-texto.php/ver/amor-a-mogador/id/30/texto/orson-welles-en-mogador/idt/70",
+   "kind": "press"
+  },
+  "indep": {
+   "title": "How Essaouira came to the rescue of a Hollywood legend",
+   "by": "The Independent, 2003",
+   "url": "https://www.independent.co.uk/travel/africa/how-essaouira-came-to-the-rescue-of-a-hollywood-legend-590439.html",
+   "kind": "press"
+  },
+  "screen": {
+   "title": "Why travellers are following films to Morocco",
+   "by": "Men's Journal in the Miami Herald, 2026",
+   "url": "https://www.miamiherald.com/living/article318251920.html",
+   "kind": "press"
+  },
+  "hendrix": {
+   "title": "Jimi Hendrix legends and myths live on in Moroccan village",
+   "by": "AFP on Africanews, 2020",
+   "url": "https://www.africanews.com/2020/09/17/jimi-hendrix-legends-and-myths-live-on-in-moroccan-village/",
+   "kind": "press"
+  },
+  "wiki": {
+   "title": "Essaouira",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Essaouira",
+   "kind": "reference"
+  },
+  "gnawa": {
+   "title": "Gnawa, Representative List of Intangible Heritage",
+   "by": "UNESCO, 2019",
+   "url": "https://ich.unesco.org/en/RL/gnawa-01170",
+   "kind": "official"
+  },
+  "sum": {
+   "title": "Music of the Gnawa of Morocco: evolving spaces and times",
+   "by": "Maisie Sum, PhD thesis, University of British Columbia",
+   "url": "https://collectionscanada.gc.ca/obj/thesescanada/vol2/BVAU/TC-BVAU-42171.pdf",
+   "kind": "research"
+  },
+  "ucla": {
+   "title": "Gnawa and Moroccan mystical musics",
+   "by": "UCLA International Institute",
+   "url": "https://web.international.ucla.edu/institute/article/120461",
+   "kind": "research"
+  },
+  "city": {
+   "title": "Essaouira, Creative City of Music",
+   "by": "UNESCO, member since 2019",
+   "url": "https://www.unesco.org/en/creative-cities/essaouira",
+   "kind": "official"
+  },
+  "fest": {
+   "title": "The festival and the city of Essaouira",
+   "by": "Gnaoua and World Music Festival",
+   "url": "https://www.festival-gnaoua.net/en/the-festival-and-the-city-of-essaouira/",
+   "kind": "official"
+  },
+  "argan": {
+   "title": "Argan, practices and know-how concerning the argan tree",
+   "by": "UNESCO, 2014",
+   "url": "https://ich.unesco.org/en/RL/argan-practices-and-know-how-concerning-the-argan-tree-00955",
+   "kind": "official"
+  },
+  "goats": {
+   "title": "The real story behind Morocco's tree-climbing goats",
+   "by": "National Geographic, 2022",
+   "url": "https://www.nationalgeographic.com/animals/article/moroccos-tree-climbing-goats",
+   "kind": "press"
+  },
+  "goats2": {
+   "title": "Tree-climbing goats disperse seeds during rumination",
+   "by": "Delibes and others, Frontiers in Ecology and the Environment, 2017",
+   "url": "https://esa.org/blog/2017/05/24/goats-climb-argan-trees-spit-seeds/",
+   "kind": "research"
+  },
+  "amlou": {
+   "title": "What is amlou?",
+   "by": "Argan.com, 2026",
+   "url": "https://www.argan.com/blogs/articles/what-is-amlou",
+   "kind": "guide"
+  },
+  "kent": {
+   "title": "The cultural significance of thuya: an ethnographic study of the woodworking craft",
+   "by": "Rachel Kaleta, PhD thesis, University of Kent, 2008",
+   "url": "https://kar.kent.ac.uk/94452/",
+   "kind": "research"
+  },
+  "wood": {
+   "title": "The marquetry artists of Essaouira",
+   "by": "Fine Woodworking, 2008",
+   "url": "https://www.finewoodworking.com/2008/02/25/the-marquetry-artists-of-essaouira",
+   "kind": "press"
+  },
+  "thuya": {
+   "title": "Preserver le thuya de Berberie",
+   "by": "Aujourd'hui le Maroc, 2003",
+   "url": "https://aujourdhui.ma/societe/preserver-le-thuya-de-berberie-30338",
+   "kind": "press"
+  },
+  "tea": {
+   "title": "Sweetening the pot: a history of tea and sugar in Morocco, 1850-1960",
+   "by": "Graham Cornwell, PhD thesis, Georgetown University, 2018",
+   "url": "https://gwern.net/doc/tea/2018-cornwell.pdf",
+   "kind": "research"
+  },
+  "cherm": {
+   "title": "How to make the perfect chermoula fish",
+   "by": "Felicity Cloake, The Guardian, 2024",
+   "url": "https://www.theguardian.com/food/article/2024/aug/14/how-to-make-the-perfect-chermoula-fish-recipe-felicity-cloake",
+   "kind": "press"
+  },
+  "table": {
+   "title": "Food in Essaouira",
+   "by": "Mogador Conciergerie, 2025",
+   "url": "https://www.mogador-conciergerie.com/en/journal/gastronomie-essaouira",
+   "kind": "guide"
+  },
+  "dishes": {
+   "title": "Twelve specialities to taste in Essaouira",
+   "by": "Enjoy Essaouira, 2026",
+   "url": "https://enjoyessaouira.com/fr/blog/specialites-culinaires-essaouira-12-plats",
+   "kind": "guide"
+  },
+  "couscous": {
+   "title": "Couscous: knowledge, know-how and practices",
+   "by": "UNESCO, 2020",
+   "url": "https://ich.unesco.org/en/RL/knowledge-know-how-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602",
+   "kind": "official"
+  },
+  "osm": {
+   "title": "Street map of the medina",
+   "by": "OpenStreetMap contributors, ODbL",
+   "url": "https://www.openstreetmap.org/#map=17/31.5137/-9.7695",
+   "kind": "map"
+  },
+  "sun": {
+   "title": "Sun directions and times",
+   "by": "Calculated on your phone (SunCalc method); not from a guide",
+   "url": "",
+   "kind": "calculated"
+  },
+  "built": {
+   "title": "The medina of Essaouira: planned town, manjour stone",
+   "by": "Built Morocco, quoting UNESCO, 2026",
+   "url": "https://builtmorocco.com/en/guide/medina-of-essaouira-planned-town-safeguarding-plan/",
+   "kind": "guide"
+  },
+  "schafer": {
+   "title": "The soundscape: our sonic environment and the tuning of the world",
+   "by": "R. Murray Schafer",
+   "url": "https://monoskop.org/images/d/d4/Schafer_R_Murray_The_Soundscape_Our_Sonic_Environment_and_the_Tuning_of_the_World_1994.pdf",
+   "kind": "research"
+  },
+  "aaa": {
+   "title": "Perspectives, an open introduction to cultural anthropology: fieldwork",
+   "by": "American Anthropological Association, 2020",
+   "url": "https://perspectives.americananthro.org/Chapters/Fieldwork.pdf",
+   "kind": "research"
+  },
+  "mkicomos": {
+   "title": "Evaluation of the medina of Marrakesh, no. 331",
+   "by": "ICOMOS for UNESCO, 1985",
+   "url": "https://whc.unesco.org/document/153207",
+   "kind": "official"
+  },
+  "mksoc": {
+   "title": "State of conservation, Medina of Marrakesh, 2026",
+   "by": "UNESCO World Heritage Centre",
+   "url": "http://whc.unesco.org/en/soc/4905/",
+   "kind": "official"
+  },
+  "mkwalls": {
+   "title": "Walls and gates of Marrakech",
+   "by": "Archnet",
+   "url": "https://www.archnet.org/sites/8055",
+   "kind": "research"
+  },
+  "mkred": {
+   "title": "Why Marrakech is red and Fez is ochre",
+   "by": "Exhibo, 2026",
+   "url": "https://exhibo.art/magazine/mena/morocco/marrakech/why-marrakech-is-red-and-fez-is-ochre",
+   "kind": "press"
+  },
+  "jemaa": {
+   "title": "Cultural space of Jemaa el-Fna Square",
+   "by": "UNESCO, proclaimed 2001, listed 2008",
+   "url": "https://ich.unesco.org/en/RL/jemaa-el-fna-square-00014",
+   "kind": "official"
+  },
+  "courier": {
+   "title": "UNESCO to the rescue of the halaquis",
+   "by": "The UNESCO Courier",
+   "url": "https://courier.unesco.org/en/articles/unesco-rescue-halaquis",
+   "kind": "official"
+  },
+  "jname": {
+   "title": "Jemaa el-Fnaa",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Jemaa_el-Fnaa",
+   "kind": "reference"
+  },
+  "stalls": {
+   "title": "Jemaa el-Fna food stalls: how the night market works",
+   "by": "Dune Trek Tours, 2026",
+   "url": "https://dunetrektours.com/blog/jemaa-el-fna-food-stalls/",
+   "kind": "guide"
+  },
+  "edible": {
+   "title": "The edible square",
+   "by": "Lorenzino on the road, 2026",
+   "url": "https://lorenzinoontheroad.com/jemaa-el-fna-en/?from_cat=233",
+   "kind": "guide"
+  },
+  "macaque": {
+   "title": "Using endangered Barbary macaques as photo props",
+   "by": "Edinburgh Napier University",
+   "url": "https://www.napier.ac.uk/about-us/news/barbary-macaques-research",
+   "kind": "research"
+  },
+  "bornfree": {
+   "title": "Investigation: Jemaa el-Fna Square 2025",
+   "by": "Born Free",
+   "url": "https://www.bornfree.org.uk/raise-the-red-flag/investigation-jemaa-el-fna-square-2025/",
+   "kind": "press"
+  },
+  "kutub": {
+   "title": "Jami' al-Kutubiyya",
+   "by": "Archnet",
+   "url": "https://www.archnet.org/sites/1741",
+   "kind": "research"
+  },
+  "kutub2": {
+   "title": "The Koutoubia Mosque",
+   "by": "Travel History",
+   "url": "https://travelhistory.net/place/521",
+   "kind": "guide"
+  },
+  "semm": {
+   "title": "Marrakech souks: Semmarine, Attarine and the dyers' souk",
+   "by": "Come Morocco, 2026",
+   "url": "https://comemorocco.org/en/places/marrakech-souks-semmarine-dyers-souk/",
+   "kind": "guide"
+  },
+  "slave": {
+   "title": "Markets in Marrakech",
+   "by": "Frommer's",
+   "url": "https://www.frommers.com/destinations/marrakech/things-to-do/markets/",
+   "kind": "guide"
+  },
+  "rahba": {
+   "title": "Rahba Kedima square",
+   "by": "Marrakech Authority, 2026",
+   "url": "https://marrakechauthority.com/en/attractions/place-des-epices-rahba-kedima",
+   "kind": "guide"
+  },
+  "mouass": {
+   "title": "Mouassine and Bab Doukkala",
+   "by": "Marrakech Authority, 2026",
+   "url": "https://marrakechauthority.com/en/articles/quartier-mouassine-guide",
+   "kind": "guide"
+  },
+  "mouassw": {
+   "title": "Mouassine Mosque",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Mouassine_Mosque",
+   "kind": "reference"
+  },
+  "by": {
+   "title": "Ben Youssef Madrasa",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Ben_Youssef_Madrasa",
+   "kind": "reference"
+  },
+  "secretw": {
+   "title": "Water",
+   "by": "Le Jardin Secret",
+   "url": "https://www.lejardinsecretmarrakech.com/en/element/l-eau/6/",
+   "kind": "official"
+  },
+  "secret": {
+   "title": "Garden design and Islamic philosophy",
+   "by": "Le Jardin Secret, 2026",
+   "url": "https://www.lejardinsecretmarrakech.com/en/blog/the-link-between-garden-design-and-islamic-philosophy/94/",
+   "kind": "official"
+  },
+  "tss": {
+   "title": "Tom Stuart-Smith on Le Jardin Secret",
+   "by": "Gardens Illustrated, 2019",
+   "url": "https://www.gardensillustrated.com/gardens/international/tom-stuart-smith-le-jardin-secret-marrakech",
+   "kind": "press"
+  },
+  "water": {
+   "title": "Hydraulics and hydrology in the Maghrib",
+   "by": "Dumbarton Oaks on Archnet",
+   "url": "https://www.archnet.org/pages/hydraulicsinmaghrib",
+   "kind": "research"
+  },
+  "tan": {
+   "title": "Leather and tanneries of Marrakech, the dbagh project",
+   "by": "Hesperis-Tamuda 59, 2024",
+   "url": "https://hesperis-tamuda.com/Downloads/2020-2029/2024/Fascicule-2/12.pdf",
+   "kind": "research"
+  },
+  "tan2": {
+   "title": "The Marrakech tanneries at Bab Debbagh",
+   "by": "Marrakech Guidebook, 2026",
+   "url": "https://marrakechguidebook.com/tanneries/",
+   "kind": "guide"
+  },
+  "mmellah": {
+   "title": "The Mellah of Marrakech",
+   "by": "Gateway2Morocco, 2026",
+   "url": "https://www.gateway2morocco.com/jewish-heritage-morocco/mellah-of-marrakech",
+   "kind": "guide"
+  },
+  "mmw": {
+   "title": "Mellah of Marrakesh",
+   "by": "Wikipedia, read 21 Dec 2026",
+   "url": "https://en.wikipedia.org/wiki/Mellah_of_Marrakesh",
+   "kind": "reference"
+  },
+  "bahia": {
+   "title": "Bahia Palace",
+   "by": "Archnet",
+   "url": "https://next.archnet.org/sites/2843",
+   "kind": "research"
+  },
+  "bahiat": {
+   "title": "The Bahia Palace, tickets",
+   "by": "Ministry of Culture, Morocco",
+   "url": "https://e-services.minculture.gov.ma/en/tickets/palais-bahia",
+   "kind": "official"
+  },
+  "tanjia": {
+   "title": "How tanjia shaped Marrakesh's social life",
+   "by": "Smithsonian Magazine, 2026",
+   "url": "https://www.smithsonianmag.com/travel/how-tanjia-a-meat-stew-slow-cooked-in-bathhouses-shaped-marrekeshs-social-life-180988921/",
+   "kind": "press"
+  },
+  "tanjia2": {
+   "title": "Tanjia, in the same 17th century tradition",
+   "by": "Yabiladi, 2025",
+   "url": "https://en.yabiladi.com/articles/details/175647/tanjia-marrakech-dish-made-same.html",
+   "kind": "press"
+  },
+  "tadel": {
+   "title": "Moroccan tadelakt: history and manufacture",
+   "by": "Walls & Ceilings, 2020",
+   "url": "https://www.wconline.com/articles/93113-moroccan-tadelakt-history-manufacture",
+   "kind": "press"
+  },
+  "rachik": {
+   "title": "Collective action and irrigation in Imlil",
+   "by": "Hassan Rachik, L'esprit du terrain, Centre Jacques-Berque",
+   "url": "https://books.openedition.org/cjb/815",
+   "kind": "research"
+  },
+  "settle": {
+   "title": "Rural settlement in the High Atlas: the Ait Mizane valley",
+   "by": "Discover Ltd, teaching resource",
+   "url": "https://www.discover.ltd.uk/downloads/teaching-resources/changing-places-a-case-study-of-imlil/rural-settlement-in-the-high-atlas.pdf",
+   "kind": "research"
+  },
+  "agri": {
+   "title": "Agriculture in the High Atlas: the Ait Mizane valley",
+   "by": "Discover Ltd, teaching resource, 2015",
+   "url": "https://www.discover.ltd.uk/downloads/teaching-resources/changing-places-a-case-study-of-imlil/agriculture-in-the-high-atlas.pdf",
+   "kind": "research"
+  },
+  "imlil": {
+   "title": "Imlil, the village below Toubkal",
+   "by": "Lahbabi Guide, 2026",
+   "url": "https://lahbabiguide.com/imlil-morocco/",
+   "kind": "guide"
+  },
+  "quake": {
+   "title": "The Atlas Mountains after the 2023 earthquake",
+   "by": "Dune Trek Tours, 2026, with official figures",
+   "url": "https://dunetrektours.com/blog/atlas-mountains-after-the-earthquake/",
+   "kind": "guide"
+  },
+  "mules": {
+   "title": "The history and welfare of working mules in the valleys of the Toubkal massif",
+   "by": "Frontiers in Veterinary Science, 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613475/",
+   "kind": "research"
+  },
+  "jinn": {
+   "title": "King of the Jinn",
+   "by": "Erik Davis, Burning Shore, 2023",
+   "url": "https://www.burningshore.com/p/king-of-the-jinn",
+   "kind": "press"
+  },
+  "jinn2": {
+   "title": "Sidi Chamharouch hike",
+   "by": "Bewildered in Morocco, 2026, citing the anthropologist Hassan Rachik",
+   "url": "https://bewilderedinmorocco.com/sidi-chamharouch-king-of-the-jinn-morocco/",
+   "kind": "guide"
+  },
+  "shrine": {
+   "title": "Sidi Chamharouch from Imlil",
+   "by": "Imlil Adventures, 2026",
+   "url": "https://imliladventures.com/guides/sidi-chamharouch/",
+   "kind": "guide"
+  },
+  "first": {
+   "title": "The story of the first ascent of Toubkal",
+   "by": "Much Better Adventures, 2023",
+   "url": "https://www.muchbetteradventures.com/magazine/toubkal-first-ascent-segonzac/",
+   "kind": "press"
+  },
+  "cairn": {
+   "title": "Le Toubkal et les villages de l'Atlas",
+   "by": "La Balaguere, 2023",
+   "url": "https://www.labalaguere.com/le-mag/rencontres/le-toubkal-et-les-villages-de-latlas",
+   "kind": "guide"
+  },
+  "tname": {
+   "title": "Jbel Toubkal",
+   "by": "Pick a Peak",
+   "url": "https://pickapeak.com/mountain/jbel-toubkal",
+   "kind": "reference"
+  },
+  "tname2": {
+   "title": "Djebel Toubkal",
+   "by": "Whympr",
+   "url": "https://whympr.com/en/summit/16079-djebel-toubkal-morocco",
+   "kind": "reference"
+  },
+  "guide19": {
+   "title": "Mount Toubkal trek: guide rules",
+   "by": "Mount-toubkal-trek.com, 2026",
+   "url": "https://www.mount-toubkal-trek.com/",
+   "kind": "guide"
+  },
+  "winter": {
+   "title": "Travelling to the Atlas after the 2023 earthquake",
+   "by": "Come Morocco, 2026",
+   "url": "https://comemorocco.org/en/guides/atlas-mountains-after-al-haouz-earthquake/",
+   "kind": "guide"
+  },
+  "plans": {
+   "title": "The story of the Kasbah du Toubkal",
+   "by": "Derek Workman, Reasonable Plans, second edition",
+   "url": "https://www.kasbahdutoubkal.com/downloads/pdf/ReasonablePlansSecondAddition.pdf",
+   "kind": "official"
+  },
+  "gstc": {
+   "title": "Secrets of the Kasbah",
+   "by": "Global Sustainable Tourism Council, 2025",
+   "url": "https://knowledge.gstc.org/secrets-of-the-kasbah/",
+   "kind": "press"
+  },
+  "efa": {
+   "title": "Impact report 2025 to 2026",
+   "by": "Education For All Morocco",
+   "url": "https://www.kasbahdutoubkal.com/downloads/pdf/EducationForAllMoroccoImpactReport2025-2026.pdf",
+   "kind": "official"
+  },
+  "agdal": {
+   "title": "Tradition and modernity in the Oukaimeden valley",
+   "by": "Complutum, Universidad Complutense de Madrid",
+   "url": "https://revistas.ucm.es/index.php/CMPL/en/article/download/47347/44391/78601",
+   "kind": "research"
+  },
+  "tiwizi": {
+   "title": "High Atlas cultural practices",
+   "by": "IUCN and Global Diversity Foundation, 2023",
+   "url": "https://iucn.org/sites/default/files/2023-05/site_e.high-atlas_final.pdf",
+   "kind": "research"
+  },
+  "natgeo": {
+   "title": "Taste tagines and traditions in Morocco's Atlas Mountains",
+   "by": "National Geographic, 2026",
+   "url": "https://www.nationalgeographic.com/travel/article/taste-tagines-and-traditions-in-moroccos-atlas-mountains",
+   "kind": "press"
+  },
+  "mfood": {
+   "title": "Berber food: the dishes to try in the High Atlas",
+   "by": "Le Mouflon, Ouirgane, 2026",
+   "url": "https://ouirganelemouflon.com/en/blog/berber-food-atlas-dishes",
+   "kind": "guide"
+  },
+  "bsoup": {
+   "title": "Amazigh cuisine of the Atlas",
+   "by": "Moroccan Food Tour, 2026",
+   "url": "https://moroccanfoodtour.com/amazigh-berber-cuisine-of-the-atlas-the-food-of-the-mountains/",
+   "kind": "guide"
+  },
+  "nut": {
+   "title": "Local dishes to try in the Atlas",
+   "by": "Imlil Trek, 2026",
+   "url": "https://imliltrek.com/best-local-foods-to-try/",
+   "kind": "guide"
+  },
+  "amaz": {
+   "title": "Amazigh culture in Morocco",
+   "by": "Culture Bladi, 2025",
+   "url": "https://culturebladi.ma/en/amazigh-culture-morocco/",
+   "kind": "reference"
+  },
+  "ahwach": {
+   "title": "Ahwach, ahidous and the rways",
+   "by": "Wakha",
+   "url": "https://wakhatrip.com/amazigh/music/",
+   "kind": "guide"
+  },
+  "maroc": {
+   "title": "Mountain tourism in Al Haouz: checkpoints and accredited guides",
+   "by": "Maroc.ma, 12 August 2025 (in Arabic)",
+   "url": "https://www.maroc.ma/ar/الأخبار/السياحة-الجبلية-قطاع-واعد-في-خدمة-الاقتصاد-المحلي-بإقليم-الحوز",
+   "kind": "official"
+  },
+  "omk": {
+   "title": "Climbing Toubkal: guide and papers at the checkpoints",
+   "by": "Al Omk, 25 January 2019 (in Arabic)",
+   "url": "https://al3omk.com/376835.html",
+   "kind": "press"
+  }
+ },
+ "method": {
+  "notes": [
+   "aaa"
+  ],
+  "sounds": [
+   "schafer"
+  ]
+ },
+ "cities": [
+  {
+   "id": "essaouira",
+   "name": "Essaouira",
+   "status": "complete",
+   "lat": 31.5137,
+   "lon": -9.7695,
+   "line": "A town drawn on paper first, then handed to the wind.",
+   "intro": "In the 1760s a sultan wanted a port that would open Morocco to the Atlantic trade. A French engineer drew straight streets, a convert finished the sea gate, Jewish and Muslim merchants ran the business, and caravans came in from Timbuktu. You can still read all of that on foot, in an hour.",
+   "src": [
+    "icomos",
+    "guide"
+   ],
+   "light": "In late December the sun stays low all day: 35 degrees at its highest, about 12:40. Shadows are always longer than you are tall.",
+   "care": [
+    "Ask before a close portrait, and accept a no. Never make children the subject.",
+    "No police, guards, checkpoints or port controls in the frame.",
+    "Mosques, zaouias, prayer and funerals are private. Leave the cemeteries out of the frame too.",
+    "Workshops and quays are workplaces: stand clear, ask, and buy something if you stay long."
+   ]
+  },
+  {
+   "id": "marrakesh",
+   "name": "Marrakesh",
+   "status": "complete",
+   "lat": 31.628,
+   "lon": -7.988,
+   "line": "A city of red earth, fed by water nobody sees.",
+   "intro": "Marrakesh began as a camp in the 1070s and became the capital of an empire that reached into Spain. Its walls are rammed earth from the plain, its water came down tunnels from the mountains, and its trades still sit street by street. In September 2023 an earthquake shook it hard, and the repairs are part of what you will see.",
+   "src": [
+    "mkicomos",
+    "water",
+    "mksoc"
+   ],
+   "light": "In late December the noon sun stands 35 degrees high in the south. Narrow lanes get direct sun only when it lines up with them.",
+   "care": [
+    "Performers in the square live from the circle around them. If you watch, give something; if you photograph, agree first.",
+    "No photos with monkeys or snakes. Using wild macaques this way is illegal, and it keeps the trade alive.",
+    "Mosques are for prayer: non-Muslims stay outside. No photos of people praying.",
+    "Mopeds share the lanes. Stop at the side, never in the middle, and keep the strap on.",
+    "No police, soldiers, palaces in use or checkpoints in the frame."
+   ]
+  },
+  {
+   "id": "toubkal",
+   "name": "Toubkal",
+   "status": "complete",
+   "lat": 31.1358,
+   "lon": -7.9187,
+   "line": "A valley that shares its water by the hour.",
+   "intro": "Imlil is a cluster of Amazigh villages at about 1,740 m, among walnut and apple terraces. People here speak Tashelhit, farm shelves of soil held up by stone, and guide walkers to the highest mountain in North Africa. The 2023 earthquake began not far away. You will see new walls beside old ones.",
+   "src": [
+    "imlil",
+    "quake"
+   ],
+   "always": "Past Aroumd, go only with an accredited guide and carry your passport. In winter, snow, ice and avalanches are a risk even with a guide. Photograph only when the group has stopped.",
+   "light": "Ridges on all sides: the peaks get the first and the last light, and the valley floor gets the least.",
+   "care": [
+    "Past Aroumd, go only with an accredited guide, and carry your passport: there are checkpoints on the way.",
+    "Homes and building sites are not scenery. Ask before you photograph a house, a wall or a person.",
+    "Sidi Chamharouch is a holy place. Non-Muslims do not cross the bridge, and photography at the shrine is forbidden.",
+    "Never make children the subject, even when they ask. Say hello and put the camera down.",
+    "In winter, snow, ice and avalanches are a risk even with a guide. If your guide turns back, turn back."
+   ]
+  }
+ ],
+ "lesson_titles": {
+  "pl-grid": "A street that points at the sun",
+  "pl-gate": "Read a gate like a sentence",
+  "pl-doors": "Two doors, two lives",
+  "pl-stone": "Stone that the wind eats",
+  "pl-bands": "Tile, plaster, cedar",
+  "pl-pise": "The wall with holes",
+  "pl-four": "A garden in four",
+  "pl-slope": "Read a slope",
+  "pl-sardine": "One sardine, five frames",
+  "pl-chermoula": "A palette you can eat",
+  "pl-argan": "Seven tasks, seven frames",
+  "pl-tea": "The pour: one hand, two times",
+  "pl-tanjia": "Follow one pot",
+  "pl-square": "Eat first, shoot second",
+  "pl-bread": "Bread, fire, hands",
+  "pl-claims": "True, or just a good story?",
+  "pl-notes": "First what you saw, then what you think",
+  "pl-soundmap": "Draw what you hear",
+  "pl-halqa": "The circle is the picture"
+ },
+ "cards": [
+  {
+   "id": "essaouira-skala-port",
+   "kind": "place",
+   "title": "The sea gate and the harbour bastion",
+   "also": "Skala du Port, Bab el-Marsa, Porte de la Marine",
+   "when": "1184 in the Islamic calendar, about 1770",
+   "art": "gate",
+   "line": "A gate like a Greek temple, with an Islamic date in the middle.",
+   "story": [
+    {
+     "t": "The sultan hired a French engineer, Théodore Cornut, to build his port, and dismissed him in 1767. Ahmed el-Alj, a European who had converted to Islam, finished the gate.",
+     "v": "true",
+     "src": [
+      "guide"
+     ]
+    },
+    {
+     "t": "Look up: a triangle, two thick half columns, and a round medallion with the date in numbers. The town's map-guide calls that a novelty. Earlier Moroccan monuments spelled the date out in letters.",
+     "v": "true",
+     "src": [
+      "guide"
+     ]
+    },
+    {
+     "t": "Three half moons, diamonds and a rose are carved in the stone. The guide reads the moons as a pirate emblem. That is one historian's reading, not a proven fact.",
+     "v": "mixed",
+     "src": [
+      "guide"
+     ]
+    }
+   ],
+   "look": [
+    "The date 1184 in the medallion",
+    "The rose of Mogador, also used by the town's silversmiths",
+    "The stone bridge with five arches",
+    "The round Borj el-Barmil, the barrel tower"
+   ],
+   "photo": {
+    "goal": "The gate three ways: the whole of it, one carved sign, one person walking through.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Three frames that a stranger could put in order."
+   },
+   "light": "From the bastion the island lies to the south-west. The low sun stands above it in mid-afternoon: boats and people turn into silhouettes. Use the screen, not the optical finder.",
+   "align": [
+    {
+     "az": 219.7,
+     "text": "Sun straight above the island, seen from the bastion"
+    }
+   ],
+   "listen": "Under the gate, stand still. The harbour is on one side and the town on the other: which one is louder?",
+   "care": "Ticket for the bastion: 60 dirhams for a foreign adult, 09:00 to 17:00 on the ministry's page. Never frame guards or port controls.",
+   "care_src": [
+    "ticket"
+   ],
+   "missions": [
+    13
+   ],
+   "lessons": [
+    "pl-gate"
+   ],
+   "name": "The sea gate",
+   "city": "essaouira",
+   "at": [
+    -9.77338,
+    31.50993
+   ]
+  },
+  {
+   "id": "essaouira-port",
+   "kind": "place",
+   "title": "The port: a cold current and a lot of sardines",
+   "also": "Port de pêche",
+   "when": "Opened under the sultan in 1764",
+   "art": "sardine",
+   "line": "The fish are here because the wind pushes the warm water away.",
+   "story": [
+    {
+     "t": "The trade wind drives the surface water out to sea, and cold, rich water rises from below. That feeds the sardines, and it keeps the sea cool even in August.",
+     "v": "true",
+     "src": [
+      "ewind"
+     ]
+    },
+    {
+     "t": "In 1968 nearly 30,000 tons of sardines came ashore here and the town had seven canneries. In the first ten months of 2025 the whole port landed 14,098 tonnes of fish of every kind.",
+     "v": "true",
+     "src": [
+      "nmfs",
+      "eport"
+     ]
+    },
+    {
+     "t": "In 2012 the town's guide said ships of 20 to 25 m were still made here by hand, in teak or eucalyptus. We found no recent source that confirms it. Look for a bare hull, and ask.",
+     "v": "mixed",
+     "src": [
+      "guide",
+      "eport"
+     ]
+    },
+    {
+     "t": "Why are the boats blue? One writer says an ancient dye, another says a port rule. Neither shows a document. Ask a fisherman: that answer is worth more than ours.",
+     "v": "mixed",
+     "src": [
+      "blue1",
+      "blue2"
+     ]
+    }
+   ],
+   "look": [
+    "Names and numbers painted on the bows",
+    "The same blue at three ages: fresh, faded, flaking",
+    "Hands mending nets",
+    "Gulls that know the time of the landing"
+   ],
+   "photo": {
+    "goal": "One sardine's journey in five frames: boat, net, crate, ice, grill.",
+    "life": {
+     "A": "f/8",
+     "L": "C5",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3 to +1"
+    },
+    "pass": "Five frames in the right order, with no face needed."
+   },
+   "light": "In the morning the sun is behind you when you face the sea, and it rakes the hulls from the side. Late in the day it is in front of you, over the water. Use the screen, not the optical finder.",
+   "listen": "Ropes, ice, gulls, engines, voices. Pick one and follow it until it stops.",
+   "care": "People are working and carrying weight. Keep off the ropes, ask before a portrait, and agree the price of the fish before it goes on the grill.",
+   "missions": [
+    1
+   ],
+   "lessons": [
+    "pl-sardine",
+    "pl-chermoula"
+   ],
+   "name": "The port",
+   "city": "essaouira",
+   "at": [
+    -9.7742,
+    31.509
+   ]
+  },
+  {
+   "id": "essaouira-ramparts",
+   "kind": "place",
+   "title": "Skala de la Ville: cannons towards the ocean",
+   "also": "Skala of the Kasbah",
+   "when": "1760s",
+   "art": "skala",
+   "line": "European military design, built for a Moroccan sultan.",
+   "story": [
+    {
+     "t": "UNESCO lists the town as an exceptional example of a fortified port of the late 1700s, built by European military rules in a North African setting. The idea travelled; the town is Moroccan.",
+     "v": "true",
+     "src": [
+      "whc",
+      "icomos"
+     ]
+    },
+    {
+     "t": "Most of the guns are Spanish bronze, cast in Seville and Barcelona between 1743 and 1782, according to a university study of the kasbah.",
+     "v": "true",
+     "src": [
+      "fortmed"
+     ]
+    },
+    {
+     "t": "On 15 August 1844 a French fleet bombarded the town and took the island. A French medal boasted that the fleet \"crushes the town\". One copy is in the museum collection at Greenwich, in London, though not on show.",
+     "v": "true",
+     "src": [
+      "medal"
+     ]
+    },
+    {
+     "t": "The stone is manjour, a soft sandstone cut from old dunes nearby. It is easy to carve, and salt and spray eat it quickly.",
+     "v": "true",
+     "src": [
+      "built"
+     ]
+    },
+    {
+     "t": "Game of Thrones used these sea walls as the city of Astapor.",
+     "v": "true",
+     "src": [
+      "screen"
+     ]
+    }
+   ],
+   "look": [
+    "Crests and dates cast into the barrels",
+    "The vaults below: once the garrison's stores, now workshops",
+    "Salt eating the stone, one hollow at a time"
+   ],
+   "photo": {
+    "goal": "One barrel, one horizon, one person far away.",
+    "life": {
+     "A": "f/8",
+     "L": "C5",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3 to +1"
+    },
+    "pass": "Near, middle and far are all in the frame, and the horizon is level."
+   },
+   "light": "The wall faces west-north-west, so its sea side is in shade all morning and catches the sun from early afternoon. At sunset the sun goes down to the left of the guns. Use the screen, not the optical finder.",
+   "align": [
+    {
+     "az": 199,
+     "text": "The sun reaches the sea side of the wall"
+    }
+   ],
+   "listen": "Waves below, wood being tapped in the vaults behind you. Turn your head until you hear only one.",
+   "care": "Stay off the edge and the wet stone. No official opening hours or price are published for this terrace.",
+   "care_src": [
+    "eskala"
+   ],
+   "missions": [
+    3,
+    16
+   ],
+   "lessons": [
+    "pl-stone"
+   ],
+   "name": "The ramparts",
+   "city": "essaouira",
+   "at": [
+    -9.7724,
+    31.5142
+   ]
+  },
+  {
+   "id": "essaouira-thuya",
+   "kind": "place",
+   "title": "Thuya workshops under the guns",
+   "also": "Marquetry in the old stores by Bab Skala",
+   "when": "Famous for it since about 1900",
+   "art": "thuya",
+   "line": "The best pattern is the part of the tree that grew underground.",
+   "story": [
+    {
+     "t": "The prized wood is the burl, a knotted growth near the root of the Barbary thuya, a slow conifer. Lemon wood, walnut, mother-of-pearl and metal thread are let in by hand.",
+     "v": "true",
+     "src": [
+      "wood"
+     ]
+    },
+    {
+     "t": "An ancient craft? A PhD from the University of Kent calls it \"a recently invented tradition\", shaped by demand from outside, that the town has made truly its own.",
+     "v": "mixed",
+     "src": [
+      "kent"
+     ]
+    },
+    {
+     "t": "The tree is under pressure. A study reported in 2003 found that 75 per cent of the town's craft work was thuya, and that 26 per cent of the planks came from illegal cutting.",
+     "v": "true",
+     "src": [
+      "thuya"
+     ]
+    }
+   ],
+   "look": [
+    "The groove, empty, before the inlay goes in",
+    "Dust of two colours on one bench",
+    "The first piece an apprentice was allowed to keep"
+   ],
+   "photo": {
+    "goal": "Hands and wood, no face: the tool, the groove, the finished edge.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "You can tell what the hands are doing without a caption."
+   },
+   "light": "The vaults open on one side only. Stand so the doorway light crosses the bench.",
+   "listen": "The mallet. Count the taps between two pauses.",
+   "care": "Ask first. To buy well, ask where the wood comes from, prefer a cooperative, and choose one good small piece over three cheap ones.",
+   "missions": [],
+   "lessons": [],
+   "name": "Thuya workshops",
+   "city": "essaouira",
+   "lat": 31.51365,
+   "lon": -9.77248,
+   "pin_src": "OpenStreetMap, Bab Skala",
+   "pin": "Thuya workshops",
+   "at": [
+    -9.77248,
+    31.51365
+   ]
+  },
+  {
+   "id": "essaouira-moulay-hassan",
+   "kind": "place",
+   "title": "The square where visitors met power",
+   "also": "Place Moulay Hassan and the Menzeh",
+   "when": "1760s; the gate beside it is dated 1870",
+   "art": "menzeh",
+   "line": "Once a court for dignitaries, now a court for coffee.",
+   "story": [
+    {
+     "t": "This was the open court of the royal quarter, where dignitaries and important visitors were received.",
+     "v": "true",
+     "src": [
+      "guide"
+     ]
+    },
+    {
+     "t": "Above the three arches of the Menzeh runs one long room. The women of the royal household watched the audiences and shows from up there.",
+     "v": "true",
+     "src": [
+      "guide"
+     ]
+    },
+    {
+     "t": "Orson Welles filmed much of Othello in this town, starting in 1949. When the costumes did not come, he moved a murder to a steam bath, so the actors needed only towels.",
+     "v": "true",
+     "src": [
+      "afi",
+      "nyt"
+     ]
+    },
+    {
+     "t": "Which bath? The New York Times says a fish market here, dressed up as one. Another account says the cistern of El Jadida, up the coast.",
+     "v": "mixed",
+     "src": [
+      "nyt",
+      "foto"
+     ]
+    }
+   ],
+   "look": [
+    "The long room over the arches",
+    "Who takes the sunny chairs, and who takes the shade",
+    "Place Orson Welles, just outside the walls"
+   ],
+   "photo": {
+    "goal": "Choose one patch of light and let the square walk into it.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "One frame where a stranger's shadow does the work."
+   },
+   "light": "An open square with a low sun: long shadows cross it from mid-afternoon.",
+   "listen": "Cups, chairs, three or four languages. Which language is used for the order, and which for the joke?",
+   "care": "Performers and musicians expect a tip if you film or photograph. Ask, and agree first.",
+   "missions": [
+    14
+   ],
+   "lessons": [],
+   "name": "The square",
+   "city": "essaouira",
+   "at": [
+    -9.772,
+    31.51175
+   ]
+  },
+  {
+   "id": "essaouira-medina",
+   "kind": "place",
+   "title": "Straight streets, and a market with a corner for coffee",
+   "also": "Souk Jdid, Avenue de l'Istiqlal",
+   "when": "Laid out in the 1760s",
+   "art": "grid",
+   "line": "Twice a day in winter, the sun shines straight down the streets.",
+   "story": [
+    {
+     "t": "Most old Moroccan towns grew lane by lane. This one was drawn first: ICOMOS describes a checkerboard plan inside a wall.",
+     "v": "true",
+     "src": [
+      "icomos"
+     ]
+    },
+    {
+     "t": "We measured the plan. The streets run at almost exactly 45 and 135 degrees on the compass, so in late December the low sun lines up with the cross streets at about 09:30 and with the main street at about 15:45.",
+     "v": "true",
+     "src": [
+      "osm",
+      "sun"
+     ]
+    },
+    {
+     "t": "Tea, coffee and sugar came in through the port, and the market had its own corner of coffee sellers. Meeting every day in a cafe became a habit here early.",
+     "v": "true",
+     "src": [
+      "guide",
+      "mghari"
+     ]
+    },
+    {
+     "t": "A merchant's house often had two matching doors: one to the family rooms, one to a courtyard where goods were stored and sold.",
+     "v": "true",
+     "src": [
+      "guide"
+     ]
+    }
+   ],
+   "look": [
+    "Two doors side by side with the same carving",
+    "The arched gate of Souk Jdid",
+    "Stone frames under the whitewash, yellow to grey",
+    "Signs in two or three alphabets"
+   ],
+   "photo": {
+    "goal": "Stand in the middle of a straight street when the sun lines up. Wait for one long shadow.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "The shadow leads the eye all the way down the street."
+   },
+   "light": "Between the two moments one side of each street is bright and the other is in open shade: soft light for a portrait, once you have a yes. Facing the sun, use the screen, not the optical finder.",
+   "align": [
+    {
+     "az": 135,
+     "text": "Sun down the cross streets, such as Rue Laâlouj"
+    },
+    {
+     "az": 225,
+     "text": "Sun down the main street, Avenue de l'Istiqlal and Avenue Zerktouni"
+    }
+   ],
+   "listen": "Stand with your back to a wall by the gate of Souk Jdid. Name five trades by sound alone.",
+   "care": "A stall is somebody's workplace. Greet, ask, then photograph.",
+   "missions": [
+    15
+   ],
+   "lessons": [
+    "pl-grid",
+    "pl-doors",
+    "pl-tea"
+   ],
+   "name": "The straight streets",
+   "city": "essaouira",
+   "at": [
+    -9.76802,
+    31.51434
+   ]
+  },
+  {
+   "id": "essaouira-bayt-dakira",
+   "kind": "place",
+   "title": "Bayt Dakira, the house of memory",
+   "also": "Former Slat Attia synagogue, Rue Ziry Ibn Atiyah",
+   "when": "Opened in its new form in January 2020",
+   "art": "doors",
+   "line": "At times, more than half of this town was Jewish.",
+   "story": [
+    {
+     "t": "The sultan chose ten or twelve Jewish families as his merchants, gave them houses by the port and let them deal with Europe. A small group of Muslim merchants held the same title.",
+     "v": "true",
+     "src": [
+      "jvl",
+      "mghari"
+     ]
+    },
+    {
+     "t": "At certain times Jews were 50 to 60 per cent of the population, writes the historian Mina El Mghari.",
+     "v": "true",
+     "src": [
+      "mghari"
+     ]
+    },
+    {
+     "t": "About 12,000 Jews lived here in 1912. By 2005 the community had all but disappeared.",
+     "v": "true",
+     "src": [
+      "jvl"
+     ]
+    },
+    {
+     "t": "The king visited the restored house on 15 January 2020. It keeps objects, films and photographs of birth, marriage and death in the community.",
+     "v": "true",
+     "src": [
+      "edakira"
+     ]
+    }
+   ],
+   "look": [
+    "Stars, roses and hands carved over doors nearby",
+    "The women's gallery, one floor up"
+   ],
+   "photo": {
+    "goal": "One detail that two religions could share.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "A friend cannot say at once which community it belongs to."
+   },
+   "light": "Indoor light, soft and low. Ask before you photograph inside.",
+   "listen": "Your own footsteps. Then nothing, for one minute.",
+   "care": "It is a place of memory. No official hours or price are published, so ask at the door.",
+   "care_src": [
+    "edakira"
+   ],
+   "missions": [],
+   "lessons": [
+    "pl-doors"
+   ],
+   "name": "House of memory",
+   "city": "essaouira",
+   "lat": 31.51347,
+   "lon": -9.77116,
+   "pin_src": "OpenStreetMap, synagogue on Rue Ziry Ibn Atiyah",
+   "pin": "Bayt Dakira",
+   "at": [
+    -9.77116,
+    31.51347
+   ]
+  },
+  {
+   "id": "essaouira-mellah",
+   "kind": "place",
+   "title": "Bab Doukkala and the mellah",
+   "also": "The Jewish quarter behind the northern gate",
+   "when": "Ordered in 1804",
+   "art": "vault",
+   "line": "A synagogue was built over the street, because no land was left.",
+   "story": [
+    {
+     "t": "In 1804 Sultan Moulay Slimane ordered a separate quarter for the Jews of the town. Most were forced to leave their homes. The rich merchants could stay by the port.",
+     "v": "true",
+     "src": [
+      "mghari",
+      "guide"
+     ]
+    },
+    {
+     "t": "It was full within decades. So Slat Lkahal, the community's synagogue, was built on a vault over the main street, with stones laid in 1850 and paid for with money collected at funerals.",
+     "v": "true",
+     "src": [
+      "eslat"
+     ]
+    },
+    {
+     "t": "Much of the quarter is in ruins. The World Monuments Fund put it on its Watch list for 2018 and recorded the memories of the people who lived here.",
+     "v": "true",
+     "src": [
+      "wmf"
+     ]
+    }
+   ],
+   "look": [
+    "The gate's huge stone arch",
+    "The covered street under the synagogue",
+    "A small slanted hollow in a door frame, where a mezuzah may have been"
+   ],
+   "photo": {
+    "goal": "What is left: one arch, one repaired wall, one window that is lived in.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "The frames show a place, not a pity."
+   },
+   "light": "Narrow lanes: open shade for most of the day, soft and even.",
+   "listen": "The sea is right behind the wall. Find the corner where you hear it best.",
+   "care": "Families live among the ruins. Do not photograph into homes, and leave the cemeteries beyond the gate out of the frame.",
+   "missions": [],
+   "lessons": [],
+   "name": "The mellah",
+   "city": "essaouira",
+   "lat": 31.51613,
+   "lon": -9.76585,
+   "pin_src": "OpenStreetMap, Bab Doukkala",
+   "pin": "Bab Doukkala and the mellah",
+   "at": [
+    -9.76585,
+    31.51613
+   ]
+  },
+  {
+   "id": "essaouira-bab-marrakech",
+   "kind": "place",
+   "title": "Bab Marrakech: the end of the caravan road",
+   "also": "Marrakech Gate and its round bastion",
+   "when": "1700s",
+   "art": "arch",
+   "line": "Camels from Timbuktu came in here, and tea went back out.",
+   "story": [
+    {
+     "t": "Caravans from Timbuktu entered by this gate and wound their way to Souk Jdid, says the town's map-guide.",
+     "v": "true",
+     "src": [
+      "guide"
+     ]
+    },
+    {
+     "t": "The bastion beside it is a drum of stone 35 m wide with 11 matching chambers inside. It was a powder store; by 2012 it was an art gallery.",
+     "v": "true",
+     "src": [
+      "guide"
+     ]
+    },
+    {
+     "t": "In the 1800s almost all the green tea for north-west Africa landed in Moroccan ports, and the tea that crossed the Sahara nearly always started from Mogador.",
+     "v": "true",
+     "src": [
+      "tea"
+     ]
+    }
+   ],
+   "look": [
+    "The curve of the wall against the straight streets",
+    "Carts and mopeds doing the camels' old job"
+   ],
+   "photo": {
+    "goal": "Arrivals: ten minutes in one spot, only people coming in.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Three frames that show what people carry into a town."
+   },
+   "light": "The gate looks inland, to the east: go in the morning.",
+   "listen": "Wheels. How many kinds can you count in five minutes?",
+   "care": "Watch for carts. Ask before a close portrait.",
+   "missions": [],
+   "lessons": [
+    "pl-tea"
+   ],
+   "name": "The caravan gate",
+   "city": "essaouira",
+   "lat": 31.51192,
+   "lon": -9.76592,
+   "pin_src": "OpenStreetMap, Bab Marrakech",
+   "pin": "Bab Marrakech",
+   "at": [
+    -9.76592,
+    31.51192
+   ]
+  },
+  {
+   "id": "essaouira-beach",
+   "kind": "place",
+   "title": "The bay: wind, kites and a wooden horse",
+   "also": "Essaouira beach",
+   "when": "",
+   "art": "wind",
+   "line": "In 2025 a film crew left a Trojan horse on this sand.",
+   "story": [
+    {
+     "t": "Christopher Nolan filmed the discovery of the Trojan horse for The Odyssey here. The film opened in July 2026.",
+     "v": "true",
+     "src": [
+      "screen"
+     ]
+    },
+    {
+     "t": "December is calmer than the town's reputation. The wind passes 15 knots on about 8 days, against 12 in an average month, and blows mostly from the north-east.",
+     "v": "true",
+     "src": [
+      "edec"
+     ]
+    },
+    {
+     "t": "The bay is part of an internationally protected wetland, with the dunes and the islands.",
+     "v": "true",
+     "src": [
+      "ramsar"
+     ]
+    }
+   ],
+   "look": [
+    "Footprints, hoof prints and kite lines on wet sand",
+    "The town, white and flat, behind you"
+   ],
+   "photo": {
+    "goal": "Make the wind visible without showing the sea.",
+    "life": {
+     "A": "f/8",
+     "L": "C5",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3 to +1"
+    },
+    "pass": "Hair, sand, cloth or a kite: something in the frame is pulled sideways."
+   },
+   "light": "Wet sand is a mirror at both ends of the day. In the last hour the sun is over the bay and the island. Use the screen, not the optical finder.",
+   "listen": "Put your back to the wind, then your face. Two different places.",
+   "care": "Camels and horses are businesses: agree a price before a photo. Keep the camera covered between shots, because the sand gets everywhere.",
+   "missions": [
+    2
+   ],
+   "lessons": [],
+   "name": "The bay",
+   "city": "essaouira",
+   "at": [
+    -9.764,
+    31.506
+   ]
+  },
+  {
+   "id": "essaouira-island",
+   "kind": "place",
+   "title": "The island: traders, a prison and falcons",
+   "also": "Mogador island. Look from the shore: landing is forbidden",
+   "when": "Used since the 600s BC",
+   "art": "falcon",
+   "line": "More Eleonora's falcons breed here than anywhere else on earth.",
+   "story": [
+    {
+     "t": "Phoenician traders camped here from the middle of the 600s BC. German and Moroccan archaeologists call it the outermost Phoenician settlement they know.",
+     "v": "true",
+     "src": [
+      "dai"
+     ]
+    },
+    {
+     "t": "Did King Juba II make purple dye here? The Roman writer Pliny says so. But the great heaps of broken shells that dyers leave behind have not been found, and a 2025 paper says the evidence speaks against it.",
+     "v": "mixed",
+     "src": [
+      "marea",
+      "fossil"
+     ]
+    },
+    {
+     "t": "There were 60 pairs of Eleonora's falcons in 1980, when landing was banned. In 2026, 1,875 nests were counted, against 677 in 2010. Do not look for them now: they spend the winter in Madagascar.",
+     "v": "true",
+     "src": [
+      "grepom",
+      "ramsar",
+      "magor"
+     ]
+    },
+    {
+     "t": "In 1844 the island held a mosque, a prison and a few forts.",
+     "v": "true",
+     "src": [
+      "wiki"
+     ]
+    }
+   ],
+   "look": [
+    "The line of the prison walls through the haze",
+    "Two islands, one behind the other"
+   ],
+   "photo": {
+    "goal": "The island as a thin line: two thirds sky, or two thirds sea. Choose, and do not split it in half.",
+    "life": {
+     "A": "f/8",
+     "L": "C5",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3 to +1"
+    },
+    "pass": "The empty part of the frame is the subject."
+   },
+   "light": "It lies south-west of the town. The low winter sun passes right above it in the afternoon. Use the screen, not the optical finder.",
+   "listen": "You cannot hear it. Write down what you imagine instead.",
+   "care": "A biological reserve since 1980. No landing, and no drone.",
+   "care_src": [
+    "kba",
+    "grepom"
+   ],
+   "missions": [],
+   "lessons": [],
+   "name": "The island",
+   "city": "essaouira",
+   "lat": 31.49665,
+   "lon": -9.78627,
+   "pin_src": "OpenStreetMap, Mogador island",
+   "pin": "Mogador island (from the shore)",
+   "at": [
+    -9.78627,
+    31.49665
+   ]
+  },
+  {
+   "id": "essaouira-borj",
+   "kind": "place",
+   "title": "Borj el-Baroud, and the song that came first",
+   "also": "Ruined fort on the sand near Diabat",
+   "when": "1700s",
+   "art": "ruin",
+   "line": "The castle is made of sand. The song is about something else.",
+   "story": [
+    {
+     "t": "Locals and guides say Jimi Hendrix wrote Castles Made of Sand about the ruins here. The song came out in 1967. He visited Morocco in 1969.",
+     "v": "legend",
+     "src": [
+      "hendrix"
+     ]
+    },
+    {
+     "t": "He did stop briefly in Essaouira that summer. His biographer says he never went to Diabat, and villagers say they saw him.",
+     "v": "mixed",
+     "src": [
+      "hendrix",
+      "ediabat"
+     ]
+    }
+   ],
+   "look": [
+    "Which blocks still stand, and which have become beach",
+    "The town across the bay, very small"
+   ],
+   "photo": {
+    "goal": "One ruin, two scales: fill the frame, then make it tiny.",
+    "life": {
+     "A": "f/8",
+     "L": "C5",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3 to +1"
+    },
+    "pass": "The two frames feel like two different places."
+   },
+   "light": "Open sky and no shade. Late sun comes from the sea side. Use the screen, not the optical finder.",
+   "listen": "Play the song afterwards, not before. Then write one line of your own about the ruin.",
+   "care": "A long walk on sand with no path for the last 600 m. Check the tide, take water, go with somebody. Turn back in good time before dark.",
+   "care_src": [
+    "ediabat"
+   ],
+   "missions": [],
+   "lessons": [],
+   "name": "The ruin in the sand",
+   "city": "essaouira",
+   "lat": 31.48793,
+   "lon": -9.77763,
+   "pin_src": "OpenStreetMap, Borj El baroud",
+   "pin": "Borj el-Baroud",
+   "at": [
+    -9.77763,
+    31.48793
+   ]
+  },
+  {
+   "id": "ess-gnawa",
+   "kind": "culture",
+   "title": "Gnawa: music with a memory",
+   "also": "Guembri, qraqeb and voices",
+   "when": "On the UNESCO list since 2019",
+   "art": "guembri",
+   "line": "A music of healing, carried by the descendants of enslaved people.",
+   "story": [
+    {
+     "t": "UNESCO describes Gnawa as Sufi brotherhood music that goes back to slavery and the slave trade, at least to the 1500s. It mixes African, Arab-Muslim and Amazigh practice.",
+     "v": "true",
+     "src": [
+      "gnawa"
+     ]
+    },
+    {
+     "t": "The guembri is a three-string bass lute: wood, camel skin, gut strings. The metal castanets are the qraqeb. By tradition the guembri was played only after dark, because it calls the spirits.",
+     "v": "true",
+     "src": [
+      "sum"
+     ]
+    },
+    {
+     "t": "The lila, the night ceremony, has seven parts. Each has its colour and its spirits: white, light blue, dark blue, red, green, black and yellow.",
+     "v": "true",
+     "src": [
+      "ucla"
+     ]
+    },
+    {
+     "t": "The town has held a Gnawa festival since 1998, and UNESCO named it a Creative City of Music in 2019.",
+     "v": "true",
+     "src": [
+      "fest",
+      "city"
+     ]
+    }
+   ],
+   "look": [
+    "Cowrie shells sewn on caps",
+    "The metal rattle at the end of the guembri's neck"
+   ],
+   "photo": {
+    "goal": "Put the camera away for the first song. Then ask, and make one frame of hands.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "You could show it to the musician with pride."
+   },
+   "light": "Lamps and doorways. f/2, and wait for the pause between two songs.",
+   "listen": "Find the lowest string. Follow only that line for one whole song.",
+   "care": "A lila is a healing ritual, not a show. Go only if you are invited, and do not record unless the maalem, the master, says yes. In the street, a tip is part of the deal.",
+   "missions": [],
+   "lessons": [
+    "pl-soundmap"
+   ],
+   "name": "Gnawa",
+   "city": "essaouira"
+  },
+  {
+   "id": "ess-argan",
+   "kind": "culture",
+   "title": "Argan: seven tasks for one oil",
+   "also": "The tree, the women, the goats",
+   "when": "On the UNESCO list since 2014",
+   "art": "argan",
+   "line": "Harvest, dry, pulp, grind, sort, mill, mix. Then you may taste.",
+   "story": [
+    {
+     "t": "The argan tree grows wild in south-west Morocco. Mostly women make the oil, and mothers teach daughters. UNESCO lists seven tasks, and the last is adding warm water by feel.",
+     "v": "true",
+     "src": [
+      "argan"
+     ]
+    },
+    {
+     "t": "Oil for the kitchen comes from roasted kernels and smells of hazelnut. Oil for the skin is not roasted. They are not the same bottle.",
+     "v": "true",
+     "src": [
+      "amlou"
+     ]
+    },
+    {
+     "t": "Goats do climb argan trees for the fruit, and they spit out the nuts and spread the seeds. But many of the goats you see from the road to Marrakesh were put there on wooden platforms, for tips.",
+     "v": "mixed",
+     "src": [
+      "goats2",
+      "goats"
+     ]
+    },
+    {
+     "t": "Amlou is ground roasted almonds, argan oil and honey, eaten with warm bread.",
+     "v": "true",
+     "src": [
+      "amlou"
+     ]
+    }
+   ],
+   "look": [
+    "The stone hand mill, worn to a shine",
+    "Two bottles side by side: amber and pale gold"
+   ],
+   "photo": {
+    "goal": "Seven tasks, seven frames, and hands in every one.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "Somebody could learn the order from your pictures."
+   },
+   "light": "Find the window or the door, and work with the light crossing the hands.",
+   "listen": "Stone on nut. Every woman has her own rhythm.",
+   "care": "Do not pay for goats standing on platforms. In a cooperative, ask the women, not only the person at the till.",
+   "missions": [],
+   "lessons": [
+    "pl-argan"
+   ],
+   "name": "Argan",
+   "city": "essaouira"
+  },
+  {
+   "id": "ess-tea",
+   "kind": "culture",
+   "title": "Tea: how a Chinese leaf became Moroccan",
+   "also": "Atay",
+   "when": "Cheap and common only after 1856",
+   "art": "tea",
+   "line": "The national drink is younger than the walls of this town.",
+   "story": [
+    {
+     "t": "Tea was a rarity of the court until a trade treaty with Britain in 1856 cut the duties. From 1857 to the end of the century, the tea landed at Mogador each year grew twenty-five times.",
+     "v": "true",
+     "src": [
+      "tea"
+     ]
+    },
+    {
+     "t": "You will hear that British ships dumped tea here when the Crimean War closed the Baltic. The historian Graham Cornwell looked: nobody who tells the story gives a source.",
+     "v": "legend",
+     "src": [
+      "tea"
+     ]
+    },
+    {
+     "t": "Sugar and tea had their own street here. The great sugar warehouse in Souk al-Attarine was run by a rabbi.",
+     "v": "true",
+     "src": [
+      "mghari"
+     ]
+    }
+   ],
+   "look": [
+    "Foam on the glass",
+    "The first glass poured back into the pot",
+    "The height of the arm"
+   ],
+   "photo": {
+    "goal": "The pour: once sharp, once as a silver line.",
+    "life": {
+     "A": "f/4",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "C, Fn2 on",
+     "E": "0"
+    },
+    "pass": "Two frames, same hand, two different feelings."
+   },
+   "light": "Sit so the window is behind the glass, not behind you.",
+   "listen": "The note rises as the glass fills. Stop when you can predict the end.",
+   "care": "Being offered tea is not always a sale. Taking time for it is good manners; you can still say no to the carpet.",
+   "missions": [
+    22
+   ],
+   "lessons": [
+    "pl-tea"
+   ],
+   "name": "Tea",
+   "city": "essaouira"
+  },
+  {
+   "id": "ess-table",
+   "kind": "culture",
+   "title": "At the table: what to taste here",
+   "also": "Sardine, maize, argan and orange blossom",
+   "when": "",
+   "art": "bowl",
+   "line": "The cheapest fish in the port became the town's best dish.",
+   "story": [
+    {
+     "t": "Sardines: grilled at the port, or minced with coriander, cumin and garlic, rolled into balls and cooked in tomato sauce.",
+     "v": "true",
+     "src": [
+      "dishes",
+      "table"
+     ]
+    },
+    {
+     "t": "Chermoula is the marinade. The name comes from a verb for rubbing with spices, says a cook from Casablanca. Garlic, oil and a lot of fresh herbs are always in it; the rest is a family matter.",
+     "v": "true",
+     "src": [
+      "cherm"
+     ]
+    },
+    {
+     "t": "Baddaz is a couscous made of maize, often served here with fish. Local guides say it is coming back.",
+     "v": "true",
+     "src": [
+      "table"
+     ]
+    },
+    {
+     "t": "Couscous is on the UNESCO list for four countries together: Algeria, Mauritania, Morocco and Tunisia. Friday is its day.",
+     "v": "true",
+     "src": [
+      "couscous",
+      "dishes"
+     ]
+    }
+   ],
+   "look": [
+    "One dish, many hands: who eats from which side?",
+    "Steam against a dark door"
+   ],
+   "photo": {
+    "goal": "A meal without the plate: the hands, the bread, the empty dish.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "It makes somebody hungry without showing the food."
+   },
+   "light": "Sit by the door or the window, at right angles to the light.",
+   "listen": "Fat on charcoal. Then the silence when the food arrives.",
+   "care": "Fish is sold by weight: ask the price per kilo and see it weighed. Eat with the right hand from a shared dish.",
+   "missions": [],
+   "lessons": [
+    "pl-sardine",
+    "pl-chermoula",
+    "pl-argan"
+   ],
+   "name": "At the table",
+   "city": "essaouira"
+  },
+  {
+   "id": "ess-name",
+   "kind": "culture",
+   "title": "One town, two names",
+   "also": "Mogador and Essaouira",
+   "when": "",
+   "art": "names",
+   "line": "Both names may mean the same thing: a wall.",
+   "story": [
+    {
+     "t": "UNESCO traces Mogador to the Phoenician migdol, a small fortress. Others think it is a worn form of Amegdul, a name written down in the 1000s.",
+     "v": "mixed",
+     "src": [
+      "whc",
+      "wiki"
+     ]
+    },
+    {
+     "t": "The Arabic name sounds like as-Swira here. One reading is \"the little rampart\". Another, often told, is \"the well drawn\". Both would suit a town that began as a plan.",
+     "v": "mixed",
+     "src": [
+      "wiki"
+     ]
+    }
+   ],
+   "look": [
+    "Old signs that still say Mogador",
+    "Souira, Swira, Essaouira: count the spellings in one day"
+   ],
+   "photo": {
+    "goal": "Collect the name: five spellings, five surfaces.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "A grid of five that works as one picture."
+   },
+   "light": "Any light. Side light shows the brush marks in painted letters.",
+   "listen": "Ask three people to say the name of the town. Write what you hear, not what you read.",
+   "care": "Shop signs are fair game; the person under the sign gets asked.",
+   "missions": [],
+   "lessons": [],
+   "name": "Two names",
+   "city": "essaouira"
+  },
+  {
+   "id": "jemaa-el-fnaa",
+   "kind": "place",
+   "title": "Jemaa el-Fnaa: a theatre with no building",
+   "also": "The square, Place Jemaa el-Fna",
+   "when": "As old as the city",
+   "art": "square",
+   "line": "The world's idea of living heritage was born here.",
+   "story": [
+    {
+     "t": "Storytellers, musicians and healers work inside a halqa, a circle of people. There is no stage and no ticket. When the circle breaks, the show is over.",
+     "v": "true",
+     "src": [
+      "jemaa",
+      "courier"
+     ]
+    },
+    {
+     "t": "In the 1990s a building project threatened the square. The Spanish writer Juan Goytisolo, who lived nearby, asked UNESCO to protect what people do, not only stones. The square was on the first list, in 2001.",
+     "v": "true",
+     "src": [
+      "courier",
+      "jemaa"
+     ]
+    },
+    {
+     "t": "Its name is often translated as \"the assembly of the dead\". It may instead come from a great mosque that was never finished, or simply mean the mosque with the open court. Nobody can prove one of them.",
+     "v": "mixed",
+     "src": [
+      "jname"
+     ]
+    },
+    {
+     "t": "The square has been under repair since 2025, and the minaret of the small Kharbouch mosque beside it was nearly destroyed in the 2023 earthquake.",
+     "v": "true",
+     "src": [
+      "stalls",
+      "mksoc"
+     ]
+    }
+   ],
+   "look": [
+    "How a circle starts: who stops first?",
+    "The hat or the plate, and the moment it goes round",
+    "Smoke lit from below",
+    "Numbered stalls and the men who recite the menu"
+   ],
+   "photo": {
+    "goal": "The circle, not the performer: faces lit by what they are watching. Ask with a look first.",
+    "life": {
+     "A": "f/2",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "You can guess the show from the faces."
+   },
+   "light": "Hard and flat by day. Best from sunset to an hour after: blue sky, warm lamps, smoke between them.",
+   "listen": "Stand between two circles. Turn your head until you hear both at the same strength.",
+   "care": "Agree a price before a photo of a performer. Never pay for a photo with an animal.",
+   "care_src": [
+    "macaque",
+    "bornfree"
+   ],
+   "missions": [
+    8
+   ],
+   "lessons": [
+    "pl-halqa",
+    "pl-square"
+   ],
+   "name": "Jemaa el-Fnaa",
+   "city": "marrakesh",
+   "at": [
+    -7.98892,
+    31.62583
+   ]
+  },
+  {
+   "id": "marrakesh-koutoubia",
+   "kind": "place",
+   "title": "Koutoubia: the tower that taught Seville",
+   "also": "The booksellers' mosque, 77 m",
+   "when": "Begun 1147, finished about 1195",
+   "art": "koutoubia",
+   "line": "Two mosques were built here, one against the other.",
+   "story": [
+    {
+     "t": "The 77 m minaret is a square tower with a smaller one on top. The same dynasty built its sisters: the Giralda in Seville and the unfinished Hassan Tower in Rabat.",
+     "v": "true",
+     "src": [
+      "kutub"
+     ]
+    },
+    {
+     "t": "The mosque was built twice within a few years. The usual story is that the first one faced the wrong way. But the second faces even further from Mecca, so the true reason is open.",
+     "v": "mixed",
+     "src": [
+      "kutub",
+      "kutub2"
+     ]
+    },
+    {
+     "t": "The balls on top are copper, not gold. The tale of a queen who melted her jewels for them was first told about another mosque in town.",
+     "v": "legend",
+     "src": [
+      "kutub2"
+     ]
+    },
+    {
+     "t": "The 2023 earthquake cracked the tower. It has been repaired.",
+     "v": "true",
+     "src": [
+      "mksoc"
+     ]
+    }
+   ],
+   "look": [
+    "Each of the four sides has its own pattern",
+    "The stumps of the first mosque's columns, beside the present one",
+    "A band of turquoise tiles near the top"
+   ],
+   "photo": {
+    "goal": "The tower as a small thing: put it behind something ordinary.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "The everyday thing is the subject, and the tower says where we are."
+   },
+   "light": "One side of the tower faces west-south-west. In the last hour and a half the low sun hits it nearly straight on. Stand in the gardens on that side.",
+   "align": [
+    {
+     "az": 232,
+     "text": "The low sun reaches the garden side of the tower"
+    }
+   ],
+   "listen": "The call to prayer starts at one tower and is answered by others. Which one is last?",
+   "care": "Non-Muslims do not go in. Camera down when people pray outside.",
+   "missions": [
+    17
+   ],
+   "lessons": [],
+   "name": "Koutoubia",
+   "city": "marrakesh",
+   "at": [
+    -7.99336,
+    31.62375
+   ]
+  },
+  {
+   "id": "marrakesh-souks",
+   "kind": "place",
+   "title": "Souk Semmarine: a street with a roof of stripes",
+   "also": "The spine of the souks",
+   "when": "A market for centuries",
+   "art": "souk",
+   "line": "Just after one o'clock, the sun looks straight down the street.",
+   "story": [
+    {
+     "t": "The souks were divided by trade: cloth here, slippers there, then dyers, smiths and leather workers. The order still roughly holds.",
+     "v": "true",
+     "src": [
+      "semm"
+     ]
+    },
+    {
+     "t": "We measured the street: it runs almost due north. In late December the sun lines up with it a few minutes after 13:00, and the stripes of light lie along your path instead of across it.",
+     "v": "true",
+     "src": [
+      "osm",
+      "sun"
+     ]
+    },
+    {
+     "t": "Between its two branches is a kissaria, a closed block of small lanes that could be locked at night, probably from the 1100s or 1200s.",
+     "v": "true",
+     "src": [
+      "semm"
+     ]
+    }
+   ],
+   "look": [
+    "Stripes that climb over people and goods",
+    "The change of smell where one trade ends",
+    "Prices that are never written"
+   ],
+   "photo": {
+    "goal": "One stripe of light, and whoever walks into it.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "The stripe is sharp and bright, the rest is almost black."
+   },
+   "light": "Slatted roofs cut the sun into stripes around midday. In the morning and late afternoon the lanes are in deep, even shade.",
+   "align": [
+    {
+     "az": 189.7,
+     "text": "Sun straight down Souk Semmarine"
+    }
+   ],
+   "listen": "Stop in a doorway for two minutes, then move on to the next one. What told you that the trade had changed, the nose or the ear?",
+   "care": "Mopeds. Step aside to shoot. Greet the seller first, and do not photograph the goods as if nobody owned them.",
+   "missions": [
+    4,
+    7
+   ],
+   "lessons": [],
+   "name": "Souk Semmarine",
+   "city": "marrakesh",
+   "at": [
+    -7.98807,
+    31.628
+   ]
+  },
+  {
+   "id": "marrakesh-rahba-kedima",
+   "kind": "place",
+   "title": "Rahba Kedima: the old square",
+   "also": "Place des Épices",
+   "when": "",
+   "art": "basket",
+   "line": "People were sold here. Now it is spices and baskets.",
+   "story": [
+    {
+     "t": "Wool and carpets were auctioned here, and until about 1912 so were enslaved people, most of them kidnapped in West Africa. The auction yard is the carpet souk next door, La Criée Berbère.",
+     "v": "true",
+     "src": [
+      "slave",
+      "rahba"
+     ]
+    },
+    {
+     "t": "Gnawa music carries that memory. If you hear it tonight, remember this square.",
+     "v": "true",
+     "src": [
+      "gnawa"
+     ]
+    }
+   ],
+   "look": [
+    "Women who sell baskets and hats, and how they set out their few metres",
+    "Colours made for tourists and colours made for cooking"
+   ],
+   "photo": {
+    "goal": "A quiet frame in a loud place.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "It feels still, and nobody was asked to pose."
+   },
+   "light": "One of the few open skies in the souks: hard in the middle at noon, striped shade under the awnings.",
+   "listen": "What does an auction sound like? Listen for the last voice that still calls out a price.",
+   "care": "Ask the women who sell here. Many say no, and that is the answer. Buying something is not a licence.",
+   "missions": [
+    18
+   ],
+   "lessons": [
+    "pl-chermoula"
+   ],
+   "name": "The old square",
+   "city": "marrakesh",
+   "at": [
+    -7.98721,
+    31.62887
+   ]
+  },
+  {
+   "id": "marrakesh-medina",
+   "kind": "place",
+   "title": "Mouassine: a fountain for people and donkeys",
+   "also": "Mouassine fountain and quarter",
+   "when": "1562 to 1573",
+   "art": "fountain",
+   "line": "A sultan drew a model quarter: mosque, school, bath, water.",
+   "story": [
+    {
+     "t": "The fountain is about 18 m long. People drew water under the carved cedar roof on one side. Donkeys and mules drank under the three plain arches beside it.",
+     "v": "true",
+     "src": [
+      "mouass"
+     ]
+    },
+    {
+     "t": "The sultan first moved the Jewish families of this area to a new quarter by the palace. The mosque was built on their old cemetery, and some of them avoided walking near it. One account says some Muslims stayed away too.",
+     "v": "mixed",
+     "src": [
+      "mouassw"
+     ]
+    },
+    {
+     "t": "The water came from a khettara, a tunnel from the hills.",
+     "v": "true",
+     "src": [
+      "mouass",
+      "water"
+     ]
+    }
+   ],
+   "look": [
+    "Rich arch for people, plain arches for animals",
+    "Cedar carved like lace, under the dust"
+   ],
+   "photo": {
+    "goal": "A frame inside a frame: an arch, and then somebody in it.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Two arches or more, one person, no crowd."
+   },
+   "light": "Narrow lanes: open shade for most of the day, soft on faces.",
+   "listen": "There is no water now. Listen for what replaced it.",
+   "care": "The mosque is for Muslims only. Do not photograph through its doors.",
+   "missions": [
+    5,
+    6,
+    9
+   ],
+   "lessons": [],
+   "name": "Mouassine",
+   "city": "marrakesh",
+   "at": [
+    -7.98927,
+    31.62988
+   ]
+  },
+  {
+   "id": "marrakesh-dyers",
+   "kind": "place",
+   "title": "The dyers' souk",
+   "also": "Souk des Teinturiers, Sebbaghine",
+   "when": "",
+   "art": "wool",
+   "line": "The street dries its colours over your head.",
+   "story": [
+    {
+     "t": "Wool and thread are dyed in vats and hung on poles across the lane to dry. It is one of the few souks where the making still happens on the spot.",
+     "v": "true",
+     "src": [
+      "semm"
+     ]
+    },
+    {
+     "t": "The brightest corners are also set up for photos. The wet floor and the stained hands are the real sign.",
+     "v": "mixed",
+     "src": [
+      "semm"
+     ]
+    }
+   ],
+   "look": [
+    "Hands: which colour is today's?",
+    "Drips on the floor under the poles",
+    "Steam in a doorway"
+   ],
+   "photo": {
+    "goal": "One colour only, from edge to edge.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "Three frames in three single colours."
+   },
+   "light": "Mostly shade, with colour filtering down from above. The wool tints the light on faces.",
+   "listen": "Water poured from a height. A lid. A pole knocking on a wall.",
+   "care": "It is a workplace: ask, and agree the tip before you go up to a roof.",
+   "missions": [
+    19
+   ],
+   "lessons": [],
+   "name": "The dyers",
+   "city": "marrakesh",
+   "at": [
+    -7.98858,
+    31.63037
+   ]
+  },
+  {
+   "id": "marrakesh-jardin-secret",
+   "kind": "place",
+   "title": "Le Jardin Secret: a garden in four parts",
+   "also": "121 Rue Mouassine, with a ticket",
+   "when": "1500s, rebuilt in the 1800s, opened in 2016",
+   "art": "garden",
+   "line": "Two paths cross at the water. That is a picture of paradise.",
+   "story": [
+    {
+     "t": "A riad is a house built round a garden. Two raised paths cross in the middle at a basin and cut the garden into four, like the rivers of paradise. The beds lie lower, so they are easy to water.",
+     "v": "true",
+     "src": [
+      "secret",
+      "secretw"
+     ]
+    },
+    {
+     "t": "To have your own water in the medina was a sign of great wealth. You can still see the old pipes and tanks.",
+     "v": "true",
+     "src": [
+      "secretw"
+     ]
+    },
+    {
+     "t": "Diggers found a garden from the 1500s under the later one. The British designer Tom Stuart-Smith planted the new one.",
+     "v": "true",
+     "src": [
+      "tss"
+     ]
+    }
+   ],
+   "look": [
+    "Eyes at the height of the branches",
+    "The channel, no wider than a hand",
+    "The other garden, with plants from everywhere"
+   ],
+   "photo": {
+    "goal": "Find the axis: stand exactly on the line and use the water as a mirror.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Left and right match, and one small thing breaks the order."
+   },
+   "light": "High walls: the garden floor gets the sun around midday in winter.",
+   "listen": "Sit by the basin until you no longer hear the street. How long did it take?",
+   "care": "People come here for quiet. No tripod in the paths.",
+   "missions": [],
+   "lessons": [
+    "pl-four"
+   ],
+   "name": "The secret garden",
+   "city": "marrakesh",
+   "at": [
+    -7.99005,
+    31.63088
+   ]
+  },
+  {
+   "id": "marrakesh-ben-youssef",
+   "kind": "place",
+   "title": "Ben Youssef Madrasa: a wall you can read",
+   "also": "A college for students of the Quran, with a ticket",
+   "when": "Finished in 1564 to 1565",
+   "art": "zellij",
+   "line": "Tile where you touch, plaster where you look, cedar where it rains.",
+   "story": [
+    {
+     "t": "Every wall has the same order from the floor up: cut tile, a line of writing, carved plaster, then cedar wood under the roof.",
+     "v": "true",
+     "src": [
+      "by"
+     ]
+    },
+    {
+     "t": "About 130 small bare rooms sit behind the rich courtyard. Up to 800 students are said to have lived in them, until 1960.",
+     "v": "true",
+     "src": [
+      "by"
+     ]
+    },
+    {
+     "t": "It closed for repairs in 2018 and opened again in 2022.",
+     "v": "true",
+     "src": [
+      "by"
+     ]
+    }
+   ],
+   "look": [
+    "Where the tile stops: about the height of a shoulder",
+    "Pine cones carved in the plaster",
+    "The window of a student's room, and what it looks on to"
+   ],
+   "photo": {
+    "goal": "Three materials in one frame, then one student's window.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "The borders between the three are level, and the eye climbs."
+   },
+   "light": "An open court with a pool: soft light from above. The rooms are dark, so expose for the window.",
+   "listen": "Clap once, softly, in the court, then in a cell. Two different buildings.",
+   "care": "Be quick in narrow stairs and rooms. Let people finish their photo, then ask them to finish yours.",
+   "missions": [
+    20
+   ],
+   "lessons": [
+    "pl-bands"
+   ],
+   "name": "The madrasa",
+   "city": "marrakesh",
+   "at": [
+    -7.98604,
+    31.63199
+   ]
+  },
+  {
+   "id": "marrakesh-tanneries",
+   "kind": "place",
+   "title": "The tanneries: nine hundred years of leather",
+   "also": "Bab Debbagh, the tanners' gate",
+   "when": "Since the 1000s or 1100s",
+   "art": "vats",
+   "line": "Pigeon droppings make the leather soft. It is true.",
+   "story": [
+    {
+     "t": "Skins go through lime, then a bath of pigeon droppings and water, then weeks in oak bark. Bacteria in the droppings do the softening. The breeders sell them to the masters.",
+     "v": "true",
+     "src": [
+      "tan"
+     ]
+    },
+    {
+     "t": "Tanners have worked in this part of town for almost a thousand years, near water and far from the houses of the rich.",
+     "v": "true",
+     "src": [
+      "tan",
+      "tan2"
+     ]
+    },
+    {
+     "t": "The women of tanners' families once prepared one of the tanning materials at home. The old tanners still talk about it. Today women have no part in the work.",
+     "v": "true",
+     "src": [
+      "tan"
+     ]
+    }
+   ],
+   "look": [
+    "Vats like a honeycomb",
+    "Skins laid out on roofs",
+    "Boots, or bare legs?"
+   ],
+   "photo": {
+    "goal": "The pattern of the vats, from above, with one person for scale.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "It is about geometry, not about disgust."
+   },
+   "light": "Open yards at the eastern wall: morning sun, and long shadows in the vats.",
+   "listen": "Wet skin on stone. Count the rhythm of one worker.",
+   "care": "These are private yards. Somebody will offer you mint and a tour: agree the price before you take one step. Hard work is not a spectacle, so ask the workers too.",
+   "care_src": [
+    "tan2"
+   ],
+   "missions": [],
+   "lessons": [],
+   "name": "The tanneries",
+   "city": "marrakesh",
+   "lat": 31.63371,
+   "lon": -7.97887,
+   "pin_src": "OpenStreetMap, The Tanneries of Marrakech",
+   "pin": "The tanneries",
+   "at": [
+    -7.97887,
+    31.63371
+   ]
+  },
+  {
+   "id": "marrakesh-mellah",
+   "kind": "place",
+   "title": "The mellah: a city inside the city",
+   "also": "Slat al-Azama synagogue and the Jewish quarter",
+   "when": "From 1557",
+   "art": "balcony",
+   "line": "Its gates were closed at night, for protection and for control.",
+   "story": [
+    {
+     "t": "From 1557 the sultan moved the city's Jews into a walled quarter beside his palace. It was one of the busiest trading districts in town, and foreign ambassadors liked to stay there. It was walled, and its gates were closed at night.",
+     "v": "true",
+     "src": [
+      "mmellah",
+      "mmw"
+     ]
+    },
+    {
+     "t": "The synagogue is said to go back to 1492 and the Jews expelled from Spain. The quarter itself is younger than that, so the date is a memory, not a record.",
+     "v": "mixed",
+     "src": [
+      "mmellah"
+     ]
+    },
+    {
+     "t": "The 2023 earthquake hit these old houses very hard.",
+     "v": "true",
+     "src": [
+      "mmellah",
+      "mksoc"
+     ]
+    }
+   ],
+   "look": [
+    "Balconies that look at the street, rare in the medina",
+    "Props and scaffolding, and life between them"
+   ],
+   "photo": {
+    "goal": "What holds: a beam, a hand, a neighbour who said yes.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "The picture is about care, not about ruin."
+   },
+   "light": "Tall houses and narrow lanes: open shade.",
+   "listen": "Metal workers near Place des Ferblantiers. How far can you hear the hammer?",
+   "care": "People lost homes here. No photos into houses, and ask in the synagogue before you use the camera.",
+   "missions": [],
+   "lessons": [
+    "pl-doors"
+   ],
+   "name": "The mellah",
+   "city": "marrakesh",
+   "lat": 31.62007,
+   "lon": -7.9823,
+   "pin_src": "OpenStreetMap, Synagogue Salat Al-Azama",
+   "pin": "The mellah",
+   "at": [
+    -7.9823,
+    31.62007
+   ]
+  },
+  {
+   "id": "marrakesh-bahia",
+   "kind": "place",
+   "title": "Bahia: a palace that grew by accident",
+   "also": "With a ticket",
+   "when": "1860s to 1900",
+   "art": "bahia",
+   "line": "No plan, just one more courtyard each time land came free.",
+   "story": [
+    {
+     "t": "A father and a son, both chief ministers, built it in two rounds. The son, Ba Ahmed, bought house after house and joined them. That is why you get lost.",
+     "v": "true",
+     "src": [
+      "bahia",
+      "bahiat"
+     ]
+    },
+    {
+     "t": "Hours after Ba Ahmed died in 1900, the sultan had the palace emptied. You see bare rooms because of that night.",
+     "v": "true",
+     "src": [
+      "bahia"
+     ]
+    }
+   ],
+   "look": [
+    "Painted ceilings over empty floors",
+    "Doors that do not line up"
+   ],
+   "photo": {
+    "goal": "Emptiness: a rich ceiling and nothing under it.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Somebody asks where the furniture went."
+   },
+   "light": "The marble court throws light up on to the ceilings around noon.",
+   "listen": "Your steps on tile, on marble, on wood.",
+   "care": "Some rooms are being repaired after the earthquake. Stay behind the ropes.",
+   "missions": [],
+   "lessons": [
+    "pl-bands"
+   ],
+   "name": "Bahia",
+   "city": "marrakesh",
+   "lat": 31.62164,
+   "lon": -7.98203,
+   "pin_src": "OpenStreetMap, Bahia Palace",
+   "pin": "Bahia Palace",
+   "at": [
+    -7.98203,
+    31.62164
+   ]
+  },
+  {
+   "id": "marrakesh-bab-agnaou",
+   "kind": "place",
+   "title": "The walls: earth that stands up",
+   "also": "Bab Agnaou and the ramparts",
+   "when": "First built in 1126 and 1127",
+   "art": "pise",
+   "line": "Look for the holes. They show how the wall was made.",
+   "story": [
+    {
+     "t": "Stone was slow and dear, so the builders rammed damp earth between boards, layer on layer. The rows of holes are where the wooden bars held the boards.",
+     "v": "true",
+     "src": [
+      "mkwalls",
+      "mkred"
+     ]
+    },
+    {
+     "t": "Is the city red by law? The earth of the plain is red, so the walls were red first. In the 1900s French planners made the colour a rule for new buildings too, and it stayed.",
+     "v": "mixed",
+     "src": [
+      "mkred"
+     ]
+    },
+    {
+     "t": "Three stretches of wall fell or cracked in 2023 and have been rebuilt.",
+     "v": "true",
+     "src": [
+      "mksoc"
+     ]
+    }
+   ],
+   "look": [
+    "Rows of holes, one arm apart",
+    "Birds that have moved into them",
+    "New earth beside old earth"
+   ],
+   "photo": {
+    "goal": "The wall as a page: holes, cracks and one shadow writing on it.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "No sky in the frame, and it is still about a city."
+   },
+   "light": "Side light shows every layer. Walk along the wall until your shadow runs beside you on it.",
+   "listen": "Put your ear near the wall. The traffic is softer: earth swallows sound.",
+   "care": "The royal palace is close by. No guards, no palace gates.",
+   "missions": [],
+   "lessons": [
+    "pl-pise"
+   ],
+   "name": "The red walls",
+   "city": "marrakesh",
+   "lat": 31.61754,
+   "lon": -7.99068,
+   "pin_src": "OpenStreetMap, Bab Agnaou",
+   "pin": "Bab Agnaou and the walls",
+   "at": [
+    -7.99068,
+    31.61754
+   ]
+  },
+  {
+   "id": "mk-water",
+   "kind": "culture",
+   "title": "The water nobody sees",
+   "also": "Khettaras",
+   "when": "From about 1100",
+   "art": "khettara",
+   "line": "Tunnels brought the mountain to the garden, without a pump.",
+   "story": [
+    {
+     "t": "A khettara is a tunnel with a very gentle slope. It starts under the water table near the hills and lets the water run to the city by itself. From above you see only a row of holes.",
+     "v": "true",
+     "src": [
+      "water"
+     ]
+    },
+    {
+     "t": "Mosques, baths and public fountains came first. A private house with its own share was a rich house.",
+     "v": "true",
+     "src": [
+      "secretw"
+     ]
+    },
+    {
+     "t": "The great gardens outside the walls, the Agdal and the Menara, were water stores as much as gardens.",
+     "v": "true",
+     "src": [
+      "water"
+     ]
+    }
+   ],
+   "look": [
+    "Fountains that are dry",
+    "The lowest point of a garden, and where the water goes next"
+   ],
+   "photo": {
+    "goal": "Water without water: a channel, a basin, a tap, a stain.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Four frames, no liquid, and it is clear what they are about."
+   },
+   "light": "Low side light finds the edges of channels.",
+   "listen": "Turn on a tap in the riad. Listen to how long it takes to come.",
+   "care": "Water is short here after dry years. Use little.",
+   "missions": [],
+   "lessons": [
+    "pl-four"
+   ],
+   "name": "Hidden water",
+   "city": "marrakesh"
+  },
+  {
+   "id": "mk-tanjia",
+   "kind": "culture",
+   "title": "Tanjia: dinner cooked by a bathhouse",
+   "also": "The daughter of ashes",
+   "when": "Known since the 1600s",
+   "art": "tanjia",
+   "line": "A pot goes to the butcher, then to the baths, then to the park.",
+   "story": [
+    {
+     "t": "Workers in the souks fill a clay jar at the butcher's: meat, preserved lemon, garlic, cumin, saffron. Then they leave it in the hot ash of the furnace that heats the public baths.",
+     "v": "true",
+     "src": [
+      "tanjia"
+     ]
+    },
+    {
+     "t": "A scholar of the 1600s, imam of the Mouassine mosque, wrote a poem that tells you how to seal the jar.",
+     "v": "true",
+     "src": [
+      "tanjia2"
+     ]
+    },
+    {
+     "t": "It is called a men's dish, or a bachelor's stew. The jar and the stew have the same name, and neither is a tajine.",
+     "v": "true",
+     "src": [
+      "tanjia2",
+      "tanjia"
+     ]
+    }
+   ],
+   "look": [
+    "Jars with paper lids tied with string",
+    "The man who feeds the fire, the farnatchi"
+   ],
+   "photo": {
+    "goal": "Follow one jar: butcher, street, fire, table.",
+    "life": {
+     "A": "f/2",
+     "L": "C1",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "Four frames and the jar is in every one."
+   },
+   "light": "The furnace room is nearly black. Expose for the glow and let the rest go.",
+   "listen": "Ash being raked. Then the lid coming off.",
+   "care": "Ask your riad which bathhouse still does it, and tip the man at the fire.",
+   "missions": [],
+   "lessons": [
+    "pl-tanjia"
+   ],
+   "name": "Tanjia",
+   "city": "marrakesh"
+  },
+  {
+   "id": "mk-table",
+   "kind": "culture",
+   "title": "The food of the square",
+   "also": "Snails, soup and a spiced drink",
+   "when": "Every evening from dusk",
+   "art": "bowl",
+   "line": "Choose the bench where the people of the town are sitting.",
+   "story": [
+    {
+     "t": "Each stall does one thing: snails, soup, fried fish, grills, or sheep's head. Most serve until about midnight, and by morning there is nothing left.",
+     "v": "true",
+     "src": [
+      "stalls"
+     ]
+    },
+    {
+     "t": "Snails come in a dark broth of thyme, liquorice, aniseed and more. You take them out with a toothpick and drink the broth, which people say is good for the stomach.",
+     "v": "true",
+     "src": [
+      "edible",
+      "stalls"
+     ]
+    },
+    {
+     "t": "Khoudenjal is poured from big copper urns. It has no tea in it: it is galangal, a cousin of ginger, with cinnamon and cloves.",
+     "v": "true",
+     "src": [
+      "stalls"
+     ]
+    }
+   ],
+   "look": [
+    "The first pot to be empty",
+    "Steam from below, lamp from above",
+    "The hand that wipes the table"
+   ],
+   "photo": {
+    "goal": "Steam, one lamp, one face that said yes.",
+    "life": {
+     "A": "f/2",
+     "L": "C1",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "You can almost smell it."
+   },
+   "light": "Lamps hang low over the food. Stand so a lamp is just outside the frame.",
+   "listen": "Each stall has a caller. Collect three sales lines and the languages they use.",
+   "care": "Ask the price before you sit. Bread and olives that you did not order may be on the bill.",
+   "missions": [
+    8
+   ],
+   "lessons": [
+    "pl-square"
+   ],
+   "name": "Food of the square",
+   "city": "marrakesh"
+  },
+  {
+   "id": "mk-tadelakt",
+   "kind": "culture",
+   "title": "Tadelakt: a wall polished with a stone",
+   "also": "The plaster of the baths",
+   "when": "From the 1000s or 1100s",
+   "art": "tadelakt",
+   "line": "The name means rubbed, and it keeps water in.",
+   "story": [
+    {
+     "t": "Local lime is spread on the wall, and rubbed with a smooth stone until it shines. It was first used to make cisterns hold water, then for baths.",
+     "v": "true",
+     "src": [
+      "tadel"
+     ]
+    },
+    {
+     "t": "Your riad may have it in the shower. Touch it: it should feel like skin, with no joints.",
+     "v": "true",
+     "src": [
+      "tadel"
+     ]
+    }
+   ],
+   "look": [
+    "Clouds in the colour, where the stone passed twice",
+    "Round corners: the stone cannot do a sharp one"
+   ],
+   "photo": {
+    "goal": "A colour field: one wall, one edge, no object.",
+    "life": {
+     "A": "f/2",
+     "L": "C1",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "It could hang in a gallery."
+   },
+   "light": "A lamp close to the wall, from the side, shows the marks of the stone.",
+   "listen": "Knock on it, then on an ordinary wall.",
+   "care": "It scratches. Look with the fingers, not with a ring.",
+   "missions": [],
+   "lessons": [
+    "pl-pise"
+   ],
+   "name": "Tadelakt",
+   "city": "marrakesh"
+  },
+  {
+   "id": "imlil",
+   "kind": "place",
+   "title": "Imlil: a slope you can read",
+   "also": "The centre of the Ait Mizane valley",
+   "when": "Farmed for centuries",
+   "art": "terrace",
+   "line": "One channel decides what is green.",
+   "story": [
+    {
+     "t": "Follow the highest channel with your eye. Below it the slope is green, above it brown. Most villages in these mountains sit above their watered terraces. Much of Imlil lies below.",
+     "v": "true",
+     "src": [
+      "settle"
+     ]
+    },
+    {
+     "t": "Apple trees are partly here because of a storm. In August 1995 a flood took many walnut trees. A walnut needs about 12 years to pay back, an apple 6 to 8, so families planted apples.",
+     "v": "true",
+     "src": [
+      "agri"
+     ]
+    },
+    {
+     "t": "Imlil sits in the valley bottom, strung along the river and the road, not stacked on a slope.",
+     "v": "true",
+     "src": [
+      "settle"
+     ]
+    }
+   ],
+   "look": [
+    "The line where green turns to brown",
+    "Bare walnut trees in winter, like drawings",
+    "Stone walls with no mortar, holding a field one bed wide"
+   ],
+   "photo": {
+    "goal": "The slope in three bands: water, fields, houses.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "A friend can point at the channel."
+   },
+   "light": "The sun is low in the south all day. The floor of the valley is in shade early and late, while the slopes glow.",
+   "listen": "There is always water somewhere. Turn until you have found the channel.",
+   "care": "The paths between fields are somebody's work. Do not step on the wet earth or take fruit.",
+   "missions": [
+    12,
+    24
+   ],
+   "lessons": [
+    "pl-slope"
+   ],
+   "name": "Imlil",
+   "city": "toubkal",
+   "at": [
+    -7.91866,
+    31.13576
+   ]
+  },
+  {
+   "id": "toubkal-aroumd",
+   "kind": "place",
+   "title": "Aroumd: houses that stand on each other's shoulders",
+   "also": "Aremd, an hour's walk above Imlil",
+   "when": "",
+   "art": "village",
+   "line": "One family's roof is the next family's yard.",
+   "story": [
+    {
+     "t": "The old houses have thick walls of stone and earth, and flat roofs on wooden beams. They keep out heat and cold. Their enemy is long rain, which soaks the roof.",
+     "v": "true",
+     "src": [
+      "settle"
+     ]
+    },
+    {
+     "t": "After the earthquake many families rebuilt in concrete. About 60,000 homes in the region had to be rebuilt or repaired, and by August 2026 about nine in ten were done.",
+     "v": "true",
+     "src": [
+      "quake"
+     ]
+    },
+    {
+     "t": "Is concrete a loss? For a visitor it may look like one. For a family it can mean a room that is dry and does not frighten anybody. Ask, before you decide.",
+     "v": "mixed",
+     "src": [
+      "settle",
+      "quake"
+     ]
+    }
+   ],
+   "look": [
+    "Walnuts, corn or washing on the roofs",
+    "Beam ends that stick out of a wall",
+    "A new wall against an old one"
+   ],
+   "photo": {
+    "goal": "Roofs as steps: let the eye climb the village.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "At least five levels, and one sign of life."
+   },
+   "light": "The village faces a wide stony plain. Low side light separates one wall from the next.",
+   "listen": "A village has a morning: doors, a cock, a radio, a mule. Which is first?",
+   "care": "Past the village, go only with an accredited guide and carry your passport. Paths pass very close to doors. Look at the walls, not through the windows.",
+   "missions": [
+    24
+   ],
+   "lessons": [
+    "pl-pise",
+    "pl-slope"
+   ],
+   "name": "Aroumd",
+   "city": "toubkal",
+   "lat": 31.1257,
+   "lon": -7.91715,
+   "pin_src": "OpenStreetMap, Aroumd",
+   "pin": "Aroumd",
+   "at": [
+    -7.91715,
+    31.1257
+   ],
+   "care_src": [
+    "maroc",
+    "omk"
+   ]
+  },
+  {
+   "id": "toubkal-kasbah",
+   "kind": "place",
+   "title": "The kasbah that played Tibet",
+   "also": "Kasbah du Toubkal, above Imlil",
+   "when": "1930s, rebuilt from 1995",
+   "art": "kasbah",
+   "line": "Two yaks once came here, for a film.",
+   "story": [
+    {
+     "t": "A local chief, Caid Souktani, built it as a summer house in the 1930s. He left at independence in 1956, and it fell into ruin.",
+     "v": "true",
+     "src": [
+      "plans"
+     ]
+    },
+    {
+     "t": "In 1996 Martin Scorsese dressed it as a Tibetan monastery for Kundun, his film about the Dalai Lama. The snow in the scenes was Epsom salts.",
+     "v": "true",
+     "src": [
+      "plans"
+     ]
+    },
+    {
+     "t": "A small charge on every guest's bill goes to the villages. It has paid for ambulances, a public bath and a house where girls from far villages can live while they go to school.",
+     "v": "true",
+     "src": [
+      "gstc"
+     ]
+    },
+    {
+     "t": "In the school year 2025 to 2026, 206 girls lived in such houses across the region.",
+     "v": "true",
+     "src": [
+      "efa"
+     ]
+    }
+   ],
+   "look": [
+    "Everything that was carried up by mule",
+    "The mountain behind, doing its impression of the Himalaya"
+   ],
+   "photo": {
+    "goal": "Fool a friend: make the Atlas look like somewhere else.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3"
+    },
+    "pass": "They guess the wrong country, then you show them the wider frame."
+   },
+   "light": "High on a rock, so it keeps the sun longer than the village below.",
+   "listen": "From the terrace the valley works like a bowl. Whose voice reaches you?",
+   "care": "It is a hotel. Ask for a tea on the terrace, and ask before you photograph guests or staff.",
+   "missions": [],
+   "lessons": [],
+   "name": "The kasbah",
+   "city": "toubkal"
+  },
+  {
+   "id": "toubkal-trail",
+   "kind": "place",
+   "title": "Sidi Chamharouch: a court for invisible people",
+   "also": "A shrine at about 2,350 m, on the way to Toubkal",
+   "when": "The guardians' story goes back to the 1700s",
+   "art": "bridge",
+   "line": "Pilgrims bring their quarrels here to a judge who is a spirit.",
+   "story": [
+    {
+     "t": "Chamharouch is known as a king of the jinn, the spirits named in the Quran. People who feel troubled by one come to ask for justice or healing. Thursday is the day of the court.",
+     "v": "true",
+     "src": [
+      "jinn",
+      "jinn2"
+     ]
+    },
+    {
+     "t": "The anthropologist Hassan Rachik traces the family that looks after the shrine to a man of the 1700s, who met the spirit as a black dog on seven days in a row.",
+     "v": "true",
+     "src": [
+      "jinn2"
+     ]
+    },
+    {
+     "t": "Pilgrims and walkers have different reasons to be on this path. Both drink their tea at the same stalls.",
+     "v": "true",
+     "src": [
+      "jinn",
+      "shrine"
+     ]
+    }
+   ],
+   "look": [
+    "Two kinds of shoes on one path",
+    "Oranges stacked beside a cold stream",
+    "What people carry up, and what they carry down"
+   ],
+   "photo": {
+    "goal": "The path, not the shrine: a bend, a load, a cup of tea.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3"
+    },
+    "pass": "It tells of a journey, and it shows nobody's prayer."
+   },
+   "light": "A narrow gorge: short days, deep shade, and bright snow above. Snow fools the meter.",
+   "listen": "Water under ice, and voices that drop as people reach the bridge.",
+   "care": "Go only with an accredited guide and carry your passport. Do not cross the bridge unless you are Muslim. A sign forbids photography at the shrine. People may be ill or in distress: no pictures of pilgrims at all.",
+   "care_src": [
+    "maroc",
+    "omk",
+    "jinn2",
+    "shrine"
+   ],
+   "missions": [
+    10,
+    11,
+    22
+   ],
+   "lessons": [],
+   "name": "Sidi Chamharouch",
+   "city": "toubkal",
+   "at": [
+    -7.91189,
+    31.09776
+   ]
+  },
+  {
+   "id": "toubkal-refuges",
+   "kind": "place",
+   "title": "The refuges: one stove, thirty strangers",
+   "also": "At about 3,200 m, below the summit",
+   "when": "",
+   "art": "refuge",
+   "line": "Everybody goes to bed early and nobody sleeps.",
+   "story": [
+    {
+     "t": "The guides cleared the paths within two weeks of the earthquake in September 2023. By December people slept here again.",
+     "v": "true",
+     "src": [
+      "quake"
+     ]
+    },
+    {
+     "t": "Almost every walk to the top follows the same path and sleeps here, so the room is full of people with one idea.",
+     "v": "true",
+     "src": [
+      "guide19"
+     ]
+    }
+   ],
+   "look": [
+    "Boots in a row",
+    "Steam on the windows",
+    "Torches moving in a line before dawn"
+   ],
+   "photo": {
+    "goal": "The night before: gloves, maps, soup, and a face lit by a phone, once it has said yes.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "You can feel that tomorrow matters."
+   },
+   "light": "First light touches the peaks while the refuge is still blue.",
+   "listen": "The wind outside, thirty people breathing, one zip.",
+   "care": "Go only with an accredited guide. People need sleep. No flash, no light in the dormitory. Keep the spare battery inside your jacket.",
+   "missions": [
+    21
+   ],
+   "lessons": [],
+   "name": "The refuges",
+   "city": "toubkal",
+   "at": [
+    -7.93756,
+    31.06349
+   ],
+   "care_src": [
+    "maroc"
+   ]
+  },
+  {
+   "id": "toubkal-summit",
+   "kind": "place",
+   "title": "The summit: who was here first?",
+   "also": "Jbel Toubkal, 4,167 m",
+   "when": "First recorded ascent 12 June 1923",
+   "art": "summit",
+   "line": "The first climbers in the books found stones already piled up.",
+   "story": [
+    {
+     "t": "The Marquis de Segonzac and two companions reached the top on 12 June 1923. They found cairns, so somebody had been there before and had not told the newspapers.",
+     "v": "true",
+     "src": [
+      "first",
+      "cairn"
+     ]
+    },
+    {
+     "t": "What does the name mean? One explanation is Tugg Akal, she who looks at the earth from above. It is attractive, and it is not proven.",
+     "v": "mixed",
+     "src": [
+      "tname",
+      "tname2"
+     ]
+    },
+    {
+     "t": "The metal pyramid was put up in August 1931.",
+     "v": "true",
+     "src": [
+      "first"
+     ]
+    }
+   ],
+   "look": [
+    "The shadow of the mountain, early",
+    "Stickers and names on the metal",
+    "The curve of the plain towards the Sahara"
+   ],
+   "photo": {
+    "goal": "Not the pyramid: the hands of the person who got you here.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3"
+    },
+    "pass": "It says thank you."
+   },
+   "light": "Snow, sky and thin air: very bright. Check that the snow has detail.",
+   "listen": "Stand still beside your guide for ten seconds. What is left of the world?",
+   "care": "Go only with an accredited guide, who decides, also about photographs. In winter it needs crampons and an ice axe, and avalanches are a risk even with a guide.",
+   "care_src": [
+    "maroc",
+    "winter"
+   ],
+   "missions": [
+    23
+   ],
+   "lessons": [],
+   "name": "The summit",
+   "city": "toubkal",
+   "at": [
+    -7.91494,
+    31.05983
+   ]
+  },
+  {
+   "id": "tb-water",
+   "kind": "culture",
+   "title": "The clock of water",
+   "also": "Targa, the channel, and tawala, the turn",
+   "when": "",
+   "art": "waterclock",
+   "line": "In Imlil, water has a timetable that lasts seven days.",
+   "story": [
+    {
+     "t": "The channel is a targa. Each household has a share of its water, inside a turn of seven days. When your time comes, you open your gate.",
+     "v": "true",
+     "src": [
+      "rachik"
+     ]
+    },
+    {
+     "t": "The people upstream like a leaky channel, because their walnut trees drink from it. The people downstream do not. Much of the politics of a valley is in that sentence.",
+     "v": "true",
+     "src": [
+      "rachik"
+     ]
+    },
+    {
+     "t": "Once a year men from each house clean the channel together. Working for each other like this is called tiwizi.",
+     "v": "true",
+     "src": [
+      "tiwizi"
+     ]
+    }
+   ],
+   "look": [
+    "A stone and a rag: that is a gate",
+    "Small holes in a new concrete channel, made on purpose"
+   ],
+   "photo": {
+    "goal": "Follow the channel for 100 steps. One frame each time the water has to choose.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Five frames, five decisions."
+   },
+   "light": "Water shines when the sun is in front of you. Hide the sun behind a tree. Use the screen, not the optical finder.",
+   "listen": "A channel has its own note. Find where it changes, and find out why.",
+   "care": "Never touch a gate. You may be taking somebody's hour.",
+   "missions": [],
+   "lessons": [
+    "pl-slope"
+   ],
+   "name": "The water clock",
+   "city": "toubkal"
+  },
+  {
+   "id": "tb-agdal",
+   "kind": "culture",
+   "title": "A pasture with an opening day",
+   "also": "Agdal",
+   "when": "Older than anybody can say",
+   "art": "agdal",
+   "line": "Closed on 15 March, open at dawn on 10 August.",
+   "story": [
+    {
+     "t": "An agdal is land that everybody agrees to leave alone for part of the year. At Oukaimeden, one valley to the east, the high grass is closed while it grows.",
+     "v": "true",
+     "src": [
+      "agdal",
+      "tiwizi"
+     ]
+    },
+    {
+     "t": "At first light on 10 August the families go in together. The women lead the cows, the men lead the sheep and goats.",
+     "v": "true",
+     "src": [
+      "agdal"
+     ]
+    },
+    {
+     "t": "The word agdal means to forbid, or to protect. Here they are the same thing.",
+     "v": "true",
+     "src": [
+      "tiwizi"
+     ]
+    }
+   ],
+   "look": [
+    "Stone pens high on a slope, empty in winter",
+    "Where the snow lies longest: next summer's grass"
+   ],
+   "photo": {
+    "goal": "Photograph something that is being left alone.",
+    "life": {
+     "A": "f/8",
+     "L": "C2",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "+2/3"
+    },
+    "pass": "The frame has patience in it."
+   },
+   "light": "Late light finds the walls of old pens on a white slope.",
+   "listen": "In December the high pastures are silent. Think of the bells.",
+   "care": "Keep to the path in the snow as well. There are walls and beds under it.",
+   "missions": [],
+   "lessons": [],
+   "name": "The closed pasture",
+   "city": "toubkal"
+  },
+  {
+   "id": "tb-mules",
+   "kind": "culture",
+   "title": "The mule, partner and lorry",
+   "also": "Aserdun in Tashelhit",
+   "when": "",
+   "art": "mule",
+   "line": "No mule, no village, no summit.",
+   "story": [
+    {
+     "t": "Mules carry bricks, straw, shopping and your bag. As more walkers came, the number of mules in this valley went up, not down.",
+     "v": "true",
+     "src": [
+      "mules"
+     ]
+    },
+    {
+     "t": "The fields that once grew barley now grow apples, so straw for the mules comes up by lorry. One muleteer told researchers that some owners feed them spaghetti.",
+     "v": "true",
+     "src": [
+      "mules"
+     ]
+    }
+   ],
+   "look": [
+    "The knot that holds the load",
+    "How a man and a mule agree on a corner",
+    "Blankets with colours that match nothing"
+   ],
+   "photo": {
+    "goal": "A team of two: the hand and the ear in one frame.",
+    "life": {
+     "A": "f/4",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "C, Fn2 on",
+     "E": "0"
+    },
+    "pass": "You can see who is listening to whom."
+   },
+   "light": "Dark animal, bright snow: put the mule against a shaded slope.",
+   "listen": "Hooves on stone, on earth, on snow. Three instruments.",
+   "care": "Give way on the inner side of the path, never on the edge. Ask the muleteer first, and do not overload the mule with your camera bag.",
+   "missions": [],
+   "lessons": [],
+   "name": "Mules",
+   "city": "toubkal"
+  },
+  {
+   "id": "tb-table",
+   "kind": "culture",
+   "title": "Barley, walnuts and a hole full of fire",
+   "also": "Food of the mountain",
+   "when": "",
+   "art": "bread",
+   "line": "The day starts with barley soup, before the sun.",
+   "story": [
+    {
+     "t": "Tafarnout is a flat bread baked in a clay oven sunk in the ground, or on hot stones. Eat it with a walnut from the tree outside.",
+     "v": "true",
+     "src": [
+      "natgeo",
+      "mfood"
+     ]
+    },
+    {
+     "t": "Winter mornings begin with a thin hot barley soup. In mid January many families make tagoula, a barley porridge, for the Amazigh new year.",
+     "v": "true",
+     "src": [
+      "bsoup",
+      "mfood"
+     ]
+    },
+    {
+     "t": "The walnuts you are offered were picked in September or October and dried on a roof.",
+     "v": "true",
+     "src": [
+      "nut"
+     ]
+    }
+   ],
+   "look": [
+    "A bowl of walnuts that is never empty",
+    "The hollow in the porridge where the oil goes",
+    "Which corner of the room is the warmest, and who gets it"
+   ],
+   "photo": {
+    "goal": "Fire, dough, hand. In that order, and only if you were asked in.",
+    "life": {
+     "A": "f/2",
+     "L": "C3",
+     "I": "AUTO2",
+     "F": "S",
+     "E": "0"
+    },
+    "pass": "The warmth is in the picture."
+   },
+   "light": "One small window or the fire itself. f/2, elbows on your knees.",
+   "listen": "Dough slapped flat. Wood that is still wet.",
+   "care": "A kitchen is private. Wait to be invited, ask each person, and send them the picture.",
+   "missions": [
+    22
+   ],
+   "lessons": [
+    "pl-bread"
+   ],
+   "name": "Bread and barley",
+   "city": "toubkal"
+  },
+  {
+   "id": "tb-words",
+   "kind": "culture",
+   "title": "A language you can read on the road signs",
+   "also": "Tashelhit, Tamazight, Tifinagh",
+   "when": "Official since 2011",
+   "art": "tifinagh",
+   "line": "One letter looks like a person. It stands for a people.",
+   "story": [
+    {
+     "t": "Amazigh has been an official language of Morocco since 2011. Its letters are called Tifinagh. The modern set of 33 was adopted in 2003.",
+     "v": "true",
+     "src": [
+      "amaz"
+     ]
+    },
+    {
+     "t": "The Amazigh new year, Yennayer, has been a public holiday on 14 January since 2024.",
+     "v": "true",
+     "src": [
+      "amaz"
+     ]
+    },
+    {
+     "t": "In an ahwach a whole village makes music: rows of men and women, frame drums, verses thrown back and forth, often until late.",
+     "v": "true",
+     "src": [
+      "ahwach"
+     ]
+    }
+   ],
+   "look": [
+    "Three alphabets on one school sign",
+    "The letter yaz on a wall, a ring, a car"
+   ],
+   "photo": {
+    "goal": "Collect letters: five Tifinagh signs, all the same size in the frame.",
+    "life": {
+     "A": "f/8",
+     "L": "C1",
+     "I": "AUTO1",
+     "F": "M, 3 m",
+     "E": "0"
+    },
+    "pass": "Side by side they make a word that does not exist."
+   },
+   "light": "Any. Painted letters like light from the side.",
+   "listen": "Say azul or salamu alaykum, and listen to which one comes back.",
+   "care": "Learn one phrase before you ask for one picture. The app has cards for that.",
+   "missions": [
+    12
+   ],
+   "lessons": [],
+   "name": "Tifinagh",
+   "city": "toubkal"
+  }
+ ],
+ "claims": [
+  {
+   "id": "hendrix",
+   "city": "essaouira",
+   "claim": "Jimi Hendrix wrote Castles Made of Sand about the ruins near here.",
+   "verdict": "legend",
+   "why": "The song came out in 1967. He came to Morocco in 1969.",
+   "src": [
+    "hendrix"
+   ]
+  },
+  {
+   "id": "plan",
+   "city": "essaouira",
+   "claim": "The old town was drawn on paper before it was built.",
+   "verdict": "true",
+   "why": "ICOMOS calls it unique for its design: a checkerboard made to a plan.",
+   "src": [
+    "icomos"
+   ]
+  },
+  {
+   "id": "purple",
+   "city": "essaouira",
+   "claim": "Roman purple dye was made on the island.",
+   "verdict": "mixed",
+   "why": "Pliny says so. Archaeologists have not found the great heaps of broken shells that dyers leave.",
+   "src": [
+    "marea",
+    "fossil"
+   ]
+  },
+  {
+   "id": "cannes",
+   "city": "essaouira",
+   "claim": "A film shot here won the top prize at Cannes, as a Moroccan film.",
+   "verdict": "true",
+   "why": "Othello by Orson Welles shared the Grand Prix in 1952. It was entered as a Moroccan production.",
+   "src": [
+    "cannes",
+    "afi"
+   ]
+  },
+  {
+   "id": "tea",
+   "city": "essaouira",
+   "claim": "British ships dumped tea here during the Crimean War. That is how mint tea began.",
+   "verdict": "legend",
+   "why": "Nobody who tells it gives a source. A trade treaty in 1856 made tea cheap.",
+   "src": [
+    "tea"
+   ]
+  },
+  {
+   "id": "goats",
+   "city": "essaouira",
+   "claim": "Goats climb argan trees by themselves.",
+   "verdict": "mixed",
+   "why": "They do. But many along the main road are placed there for tips.",
+   "src": [
+    "goats2",
+    "goats"
+   ]
+  },
+  {
+   "id": "half",
+   "city": "essaouira",
+   "claim": "At times, more than half of the town was Jewish.",
+   "verdict": "true",
+   "why": "Between 50 and 60 per cent in certain periods, says the historian Mina El Mghari.",
+   "src": [
+    "mghari"
+   ]
+  },
+  {
+   "id": "blue",
+   "city": "essaouira",
+   "claim": "The boats are blue because of an ancient dye.",
+   "verdict": "mixed",
+   "why": "It is a nice story with no document behind it. Others say a port rule, also with no document.",
+   "src": [
+    "blue1",
+    "blue2"
+   ]
+  },
+  {
+   "id": "falcon",
+   "city": "essaouira",
+   "claim": "The biggest colony of Eleonora's falcons in the world is on the island.",
+   "verdict": "true",
+   "why": "1,875 nests were counted in 2026. In December the falcons are in Madagascar.",
+   "src": [
+    "grepom",
+    "magor"
+   ]
+  },
+  {
+   "id": "thuya",
+   "city": "essaouira",
+   "claim": "Thuya marquetry is an ancient tradition of the town.",
+   "verdict": "mixed",
+   "why": "A PhD from Kent calls it recently invented, and now truly part of the town.",
+   "src": [
+    "kent"
+   ]
+  },
+  {
+   "id": "night",
+   "city": "essaouira",
+   "claim": "By tradition, the guembri was played only after dark.",
+   "verdict": "true",
+   "why": "Its sound was thought to attract the spirits. Today you hear it all day.",
+   "src": [
+    "sum"
+   ]
+  },
+  {
+   "id": "tins",
+   "city": "essaouira",
+   "claim": "Film armour was made here from sardine tins.",
+   "verdict": "true",
+   "why": "So says The Independent, about the tailors who dressed Othello.",
+   "src": [
+    "indep"
+   ]
+  },
+  {
+   "id": "portuguese",
+   "city": "essaouira",
+   "claim": "The Portuguese built the town you see.",
+   "verdict": "legend",
+   "why": "They built a fort in 1506. The town is from the 1760s, and the sultan ordered it.",
+   "src": [
+    "icomos",
+    "guide"
+   ]
+  },
+  {
+   "id": "horse",
+   "city": "essaouira",
+   "claim": "A Trojan horse has stood on this beach.",
+   "verdict": "true",
+   "why": "In 2025, for The Odyssey.",
+   "src": [
+    "screen"
+   ]
+  },
+  {
+   "id": "mk-gold",
+   "city": "marrakesh",
+   "claim": "The balls on top of the Koutoubia are pure gold.",
+   "verdict": "legend",
+   "why": "They are copper. The story of the queen's jewels was borrowed from another mosque.",
+   "src": [
+    "kutub2"
+   ]
+  },
+  {
+   "id": "mk-mecca",
+   "city": "marrakesh",
+   "claim": "The Koutoubia was rebuilt because the first one did not face Mecca.",
+   "verdict": "mixed",
+   "why": "It is the usual story. But the second one faces even further from Mecca.",
+   "src": [
+    "kutub"
+   ]
+  },
+  {
+   "id": "mk-dead",
+   "city": "marrakesh",
+   "claim": "Jemaa el-Fnaa means the assembly of the dead.",
+   "verdict": "mixed",
+   "why": "It is one reading. A mosque that was never finished is another.",
+   "src": [
+    "jname"
+   ]
+  },
+  {
+   "id": "mk-pigeon",
+   "city": "marrakesh",
+   "claim": "Leather here is softened with pigeon droppings.",
+   "verdict": "true",
+   "why": "The bacteria in them do the work.",
+   "src": [
+    "tan"
+   ]
+  },
+  {
+   "id": "mk-bath",
+   "city": "marrakesh",
+   "claim": "The city's own stew is cooked in the ashes of the public baths.",
+   "verdict": "true",
+   "why": "It is called tanjia, and it was already known in the 1600s.",
+   "src": [
+    "tanjia",
+    "tanjia2"
+   ]
+  },
+  {
+   "id": "mk-monkey",
+   "city": "marrakesh",
+   "claim": "A photo with a monkey is fine if you pay the owner.",
+   "verdict": "legend",
+   "why": "Keeping or selling these macaques is banned, and the species is endangered.",
+   "src": [
+    "macaque"
+   ]
+  },
+  {
+   "id": "mk-red",
+   "city": "marrakesh",
+   "claim": "Marrakesh is red because a law says so.",
+   "verdict": "mixed",
+   "why": "The earth was red first. The rule came in the 1900s and kept it that way.",
+   "src": [
+    "mkred"
+   ]
+  },
+  {
+   "id": "mk-seville",
+   "city": "marrakesh",
+   "claim": "The most famous tower in Seville is a sister of the Koutoubia.",
+   "verdict": "true",
+   "why": "The same dynasty built both.",
+   "src": [
+    "kutub"
+   ]
+  },
+  {
+   "id": "mk-slaves",
+   "city": "marrakesh",
+   "claim": "People were sold beside today's spice square.",
+   "verdict": "true",
+   "why": "Until about 1912, at auctions before sunset.",
+   "src": [
+    "slave"
+   ]
+  },
+  {
+   "id": "mk-donkey",
+   "city": "marrakesh",
+   "claim": "The great fountain of Mouassine had a place for donkeys.",
+   "verdict": "true",
+   "why": "Three plain arches with troughs, next to the carved one for people.",
+   "src": [
+    "mouass"
+   ]
+  },
+  {
+   "id": "mk-heritage",
+   "city": "marrakesh",
+   "claim": "UNESCO's list of living heritage began with a fight over this square.",
+   "verdict": "true",
+   "why": "Juan Goytisolo's campaign led to the first list, in 2001.",
+   "src": [
+    "courier"
+   ]
+  },
+  {
+   "id": "tb-first",
+   "city": "toubkal",
+   "claim": "Nobody had climbed Toubkal before the French marquis in 1923.",
+   "verdict": "legend",
+   "why": "He found cairns on the top. Somebody was there first.",
+   "src": [
+    "cairn",
+    "first"
+   ]
+  },
+  {
+   "id": "tb-kundun",
+   "city": "toubkal",
+   "claim": "A Tibetan monastery stood above Imlil.",
+   "verdict": "mixed",
+   "why": "For six weeks in 1996, for a film. The snow was Epsom salts, and two yaks were brought in.",
+   "src": [
+    "plans"
+   ]
+  },
+  {
+   "id": "tb-turn",
+   "city": "toubkal",
+   "claim": "In Imlil, families get water by the clock, in a turn of seven days.",
+   "verdict": "true",
+   "why": "The turn is called tawala.",
+   "src": [
+    "rachik"
+   ]
+  },
+  {
+   "id": "tb-alone",
+   "city": "toubkal",
+   "claim": "With a good map you may climb Toubkal alone.",
+   "verdict": "legend",
+   "why": "Every climb needs an accredited guide, and there are checkpoints on the way: carry your passport. In winter, snow, ice and avalanches are a risk even with a guide.",
+   "src": [
+    "maroc",
+    "omk"
+   ]
+  },
+  {
+   "id": "tb-name",
+   "city": "toubkal",
+   "claim": "Toubkal means she who looks at the earth from above.",
+   "verdict": "mixed",
+   "why": "It is one explanation. The meaning is not settled.",
+   "src": [
+    "tname",
+    "tname2"
+   ]
+  },
+  {
+   "id": "tb-agdal",
+   "city": "toubkal",
+   "claim": "A high pasture near here opens at dawn on the same day each year.",
+   "verdict": "true",
+   "why": "Oukaimeden, on 10 August.",
+   "src": [
+    "agdal"
+   ]
+  },
+  {
+   "id": "tb-apple",
+   "city": "toubkal",
+   "claim": "A storm is one reason for the apple trees.",
+   "verdict": "true",
+   "why": "The flood of 1995 took walnut trees, and apples pay back sooner.",
+   "src": [
+    "agri"
+   ]
+  },
+  {
+   "id": "tb-spag",
+   "city": "toubkal",
+   "claim": "Some mules in this valley have been fed spaghetti.",
+   "verdict": "true",
+   "why": "So a muleteer told researchers, because barley had become dear.",
+   "src": [
+    "mules"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "landing",
+   "city": "essaouira",
+   "spot": "essaouira-port",
+   "title": "A boat comes in",
+   "where": "The port, in the morning",
+   "observe": [
+    "Who is waiting before the boat arrives?",
+    "What moves first: ropes, crates or people?",
+    "Who gives orders, and how?"
+   ],
+   "interpret": "Why does that person go first?",
+   "ask": "Ask a fish seller: what makes a good morning?"
+  },
+  {
+   "id": "stage",
+   "city": "essaouira",
+   "spot": "essaouira-moulay-hassan",
+   "title": "The square as a stage",
+   "where": "Place Moulay Hassan, from a chair",
+   "observe": [
+    "Draw the paths people take. Which part stays empty?",
+    "Who sits, who stands, who only crosses?",
+    "What changes when a musician starts?"
+   ],
+   "interpret": "Who does the square belong to at this hour?",
+   "ask": "Ask the waiter: who comes here in winter?"
+  },
+  {
+   "id": "counter",
+   "city": "essaouira",
+   "spot": "essaouira-medina",
+   "title": "One counter, ten minutes",
+   "where": "Souk Jdid. Buy something first",
+   "observe": [
+    "What is said before the price?",
+    "What do hands do with the goods?",
+    "Who gets served before their turn?"
+   ],
+   "interpret": "What is being exchanged besides money?",
+   "ask": "Ask the seller: what do people buy too much of?"
+  },
+  {
+   "id": "bench",
+   "city": "essaouira",
+   "spot": "essaouira-thuya",
+   "title": "How a skill is taught",
+   "where": "A thuya workshop, after a yes",
+   "observe": [
+    "Who watches whom?",
+    "Which tool has the most worn handle?",
+    "When does the talking stop?"
+   ],
+   "interpret": "What can only be learned by watching?",
+   "ask": "Ask: what was the first thing you were allowed to make?"
+  },
+  {
+   "id": "windwear",
+   "city": "essaouira",
+   "spot": "essaouira-ramparts",
+   "title": "Dressed for the wind",
+   "where": "The ramparts or the port",
+   "observe": [
+    "What do people hold down: a hat, a hood, a scarf, a skirt?",
+    "Where do they stop, and which wall do they use?",
+    "Who does not seem to notice the wind?"
+   ],
+   "interpret": "Who is from here, and what makes you think so? Doubt it.",
+   "ask": "Ask: is this a windy day?"
+  },
+  {
+   "id": "threshold",
+   "city": "any",
+   "spot": "",
+   "title": "The doorstep",
+   "where": "Any street with doors on it. London works",
+   "observe": [
+    "What is kept on the step?",
+    "Who talks across it without going in?",
+    "What tells you to stop here?"
+   ],
+   "interpret": "Where does the street end and the home begin?",
+   "ask": "Ask nobody. A doorstep is private: note it, do not photograph into it."
+  },
+  {
+   "id": "watched",
+   "city": "any",
+   "spot": "",
+   "title": "You are part of the scene",
+   "where": "Wherever you feel looked at",
+   "observe": [
+    "Who looked at you first?",
+    "What changed when the camera came up?",
+    "What did you do with your face?"
+   ],
+   "interpret": "What might they write about you?",
+   "ask": "Ask yourself: would I like this photo of me?"
+  },
+  {
+   "id": "two",
+   "city": "any",
+   "spot": "",
+   "title": "Two people, one scene",
+   "where": "Any bench, with your travel partner",
+   "observe": [
+    "Both write for three minutes. No talking, no looking.",
+    "Swap notes. What did only one of you see?",
+    "What did you both miss?"
+   ],
+   "interpret": "Why did you each notice what you noticed?",
+   "ask": "Ask each other one question about the notes, not about the scene."
+  },
+  {
+   "id": "circle",
+   "city": "marrakesh",
+   "spot": "jemaa-el-fnaa",
+   "title": "How a circle is born",
+   "where": "Jemaa el-Fnaa, from the edge",
+   "observe": [
+    "What does the performer do before there is an audience?",
+    "Who stops first, and who leaves first?",
+    "When does the plate go round, and what happens to the circle?"
+   ],
+   "interpret": "What keeps strangers standing together?",
+   "ask": "Ask somebody beside you: what is the story about?"
+  },
+  {
+   "id": "bargain",
+   "city": "marrakesh",
+   "spot": "marrakesh-souks",
+   "title": "The price is a conversation",
+   "where": "Any stall where somebody else is buying",
+   "observe": [
+    "How many times does the price change?",
+    "Who touches the goods, and when?",
+    "What ends it: a word, a hand, a step away?"
+   ],
+   "interpret": "Was it a fight, a game or a greeting?",
+   "ask": "Ask the seller afterwards: who bargains best, and why?"
+  },
+  {
+   "id": "moped",
+   "city": "marrakesh",
+   "spot": "marrakesh-medina",
+   "title": "The rules of a narrow lane",
+   "where": "A lane two metres wide",
+   "observe": [
+    "Who gives way: mopeds, carts, walkers, cats?",
+    "Which sound means \"move\", and which means \"thank you\"?",
+    "Where do people stop to talk?"
+   ],
+   "interpret": "Who wrote these rules?",
+   "ask": "Ask your host: what do visitors always do wrong here?"
+  },
+  {
+   "id": "bench2",
+   "city": "marrakesh",
+   "spot": "jemaa-el-fnaa",
+   "title": "A bench with strangers",
+   "where": "A food stall in the square",
+   "observe": [
+    "Who sits with whom?",
+    "What is shared without asking?",
+    "How does somebody signal that they are done?"
+   ],
+   "interpret": "What does eating here do that eating at home does not?",
+   "ask": "Ask the person next to you what to order."
+  },
+  {
+   "id": "loads",
+   "city": "toubkal",
+   "spot": "imlil",
+   "title": "Who carries what",
+   "where": "The path out of Imlil, in the morning",
+   "observe": [
+    "What goes up, and what comes down?",
+    "On a back, a head, a mule or a wheel?",
+    "Who stops to greet whom?"
+   ],
+   "interpret": "What does this path do for the valley?",
+   "ask": "Ask a muleteer: what is the strangest thing you have carried?"
+  },
+  {
+   "id": "walls",
+   "city": "toubkal",
+   "spot": "toubkal-aroumd",
+   "title": "New wall, old wall",
+   "where": "Any village, from the path",
+   "observe": [
+    "Where does stone end and concrete begin?",
+    "What was kept from the old house?",
+    "Which new thing is already loved?"
+   ],
+   "interpret": "What did this family protect first?",
+   "ask": "Ask your guide, not the family: how is the rebuilding going?"
+  },
+  {
+   "id": "tea",
+   "city": "toubkal",
+   "spot": "toubkal-trail",
+   "title": "Tea before talk",
+   "where": "A tea stall on the trail",
+   "observe": [
+    "Who pours, and who is served first?",
+    "How long before somebody says why they came?",
+    "What happens when a new person sits down?"
+   ],
+   "interpret": "What is the tea for?",
+   "ask": "Ask the owner: how did you come to be here?"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "keynote",
+   "city": "essaouira",
+   "spot": "essaouira-ramparts",
+   "title": "The keynote",
+   "where": "The ramparts",
+   "do": "Find the sound that never stops. Here it is probably the wind or the sea.",
+   "hunt": [
+    "The sound under all the others",
+    "The moment it changes when you step behind a wall"
+   ],
+   "pair": "Photograph what makes the sound, not what hears it."
+  },
+  {
+   "id": "mallet",
+   "city": "essaouira",
+   "spot": "essaouira-thuya",
+   "title": "Wood on wood",
+   "where": "By the thuya workshops",
+   "do": "Stand between two workshops. Two mallets, two tempos.",
+   "hunt": [
+    "A tap, a scrape, a breath to blow the dust away",
+    "Who stops first"
+   ],
+   "pair": "One frame of the tool at rest."
+  },
+  {
+   "id": "landing",
+   "city": "essaouira",
+   "spot": "essaouira-port",
+   "title": "Harbour choir",
+   "where": "The port, when a boat lands",
+   "do": "Listen from low to high: engine, voices, gulls.",
+   "hunt": [
+    "Ice being shovelled",
+    "A shout that everybody obeys"
+   ],
+   "pair": "One frame of a gull with its mouth open."
+  },
+  {
+   "id": "eyes",
+   "city": "essaouira",
+   "spot": "essaouira-medina",
+   "title": "The market by ear",
+   "where": "A cafe or a wall by Souk Jdid",
+   "do": "Sit down, or stand with your back to a wall. One of you closes their eyes, the other keeps watch. Point at each sound before you look.",
+   "hunt": [
+    "A sound you can smell",
+    "A price, in any language"
+   ],
+   "pair": "Photograph the first thing that surprises you when you look again."
+  },
+  {
+   "id": "mark",
+   "city": "any",
+   "spot": "",
+   "title": "The soundmark",
+   "where": "Anywhere you stay more than a day",
+   "do": "A soundmark is to the ear what a landmark is to the eye: a sound only this place has. Choose one, and defend your choice.",
+   "hunt": [
+    "A sound people would miss if it stopped",
+    "A sound no recording would explain"
+   ],
+   "pair": "One frame that could be the cover of that sound."
+  },
+  {
+   "id": "prayer",
+   "city": "any",
+   "spot": "",
+   "title": "The call, and after it",
+   "where": "Wherever the call to prayer finds you",
+   "do": "Stop, step aside, camera down. Listen to the call travel from one minaret to the next. Then listen to what the street does.",
+   "hunt": [
+    "Which voice starts, and which ends",
+    "What goes quiet"
+   ],
+   "pair": "No photograph. Write one line instead."
+  },
+  {
+   "id": "missing",
+   "city": "any",
+   "spot": "",
+   "title": "The missing sound",
+   "where": "Any quiet street",
+   "do": "List what you expected to hear and did not.",
+   "hunt": [
+    "A sound from home that is not here",
+    "A sound from here that home does not have"
+   ],
+   "pair": "Photograph the gap: an empty chair, a closed shutter."
+  },
+  {
+   "id": "room",
+   "city": "any",
+   "spot": "",
+   "title": "The room before sleep",
+   "where": "Your room, in the dark",
+   "do": "Name five sounds from the nearest to the farthest. The first one may be you.",
+   "hunt": [
+    "Pipes, a door, a cat",
+    "The farthest sound you can still name"
+   ],
+   "pair": "No photograph. Draw the five on the map below."
+  },
+  {
+   "id": "roof",
+   "city": "marrakesh",
+   "spot": "jemaa-el-fnaa",
+   "title": "The square from a roof",
+   "where": "A cafe terrace over the square, at dusk",
+   "do": "From up here the square is one instrument. Take it apart, sound by sound.",
+   "hunt": [
+    "The lowest drum",
+    "The sound that stops when the lamps go on"
+   ],
+   "pair": "One frame of smoke and lamps, no faces."
+  },
+  {
+   "id": "trades",
+   "city": "marrakesh",
+   "spot": "marrakesh-souks",
+   "title": "Map the trades by ear",
+   "where": "From Souk Semmarine towards the smiths",
+   "do": "Walk slowly. Each trade has its own noise: scissors, hammers, a sewing machine.",
+   "hunt": [
+    "The border between two trades",
+    "A tool you cannot name"
+   ],
+   "pair": "One frame of the tool that made the best sound."
+  },
+  {
+   "id": "court",
+   "city": "marrakesh",
+   "spot": "marrakesh-ben-youssef",
+   "title": "A room made of quiet",
+   "where": "The court of the madrasa, or your riad",
+   "do": "The street is ten metres away. Find out what the walls do to it.",
+   "hunt": [
+    "Water or birds",
+    "Your own sleeve"
+   ],
+   "pair": "One frame looking straight up."
+  },
+  {
+   "id": "snow",
+   "city": "toubkal",
+   "spot": "toubkal-refuges",
+   "title": "What snow does to sound",
+   "where": "On snow, when the group stops",
+   "do": "Fresh snow swallows sound. Listen for one minute where the group has stopped, then again beside the wall of the refuge.",
+   "hunt": [
+    "Your own blood in your ears",
+    "The farthest human sound"
+   ],
+   "pair": "One frame that is nearly empty."
+  },
+  {
+   "id": "targa",
+   "city": "toubkal",
+   "spot": "imlil",
+   "title": "The note of the channel",
+   "where": "Beside any irrigation channel",
+   "do": "Walk with the water. Its note changes with the slope, a stone, a gate.",
+   "hunt": [
+    "The lowest note",
+    "The place where it goes silent"
+   ],
+   "pair": "One frame of the stone that makes the sound."
+  },
+  {
+   "id": "hooves",
+   "city": "toubkal",
+   "spot": "imlil",
+   "title": "Hooves",
+   "where": "The mule path",
+   "do": "Stand on the inner side of the path and let the mule go by. How many legs do you hear?",
+   "hunt": [
+    "The step that is late",
+    "What the man says to the mule"
+   ],
+   "pair": "One frame of the ground just after."
+  }
+ ]
+}
