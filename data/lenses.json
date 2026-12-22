@@ -283,7 +283,7 @@
       "was": "The listener makes no sound.",
       "now": "At the last stop, be the one who ends the quiet. Choose a quiet sound: on a mountain a shout means help."
      },
-     "care": "Your guide decides when to stop and when to go. Never hold the group back for this.",
+     "care": "Past Aroumd, go only with an accredited guide. Your guide decides when to stop and when to go. Never hold the group back for this.",
      "refs": [
       "westerkamp"
      ]
@@ -663,7 +663,7 @@
       "was": "On a mountain you photograph the view.",
       "now": "Point straight down instead: mud, stone, ice, snow. The same climb, told by the ground."
      },
-     "care": "Cold hands? Skip a stop. Never fall behind for a photo. Facing the sun, use the screen and not the optical finder. Your guide decides.",
+     "care": "Past Aroumd, go only with an accredited guide. Cold hands? Skip a stop. Never fall behind for a photo. Facing the sun, use the screen and not the optical finder. Your guide decides.",
      "refs": [
       "osm",
       "facts9"
@@ -1378,7 +1378,7 @@
       "was": "Fieldwork is silent.",
       "now": "At the refuge, before anybody sleeps, the two of you clap the two rows together and keep ten seconds of it."
      },
-     "care": "Only on the easy path, never in crampons or on ice. Too fast, cold or ill? Say so at once: the silence does not count then.",
+     "care": "Past Aroumd, go only with an accredited guide. Only on the easy path, never in crampons or on ice. Too fast, cold or ill? Say so at once: the silence does not count then.",
      "refs": [
       "lefebvre"
      ]
@@ -2095,7 +2095,7 @@
       "was": "A sign needs a designer.",
       "now": "Design the one this path is missing, without words, and leave it in your notebook."
      },
-     "care": "Never build, move or take apart a pile of stones: somebody may need it. Stay with the group.",
+     "care": "Past Aroumd, go only with an accredited guide. Never build, move or take apart a pile of stones: somebody may need it. Stay with the group.",
      "refs": [
       "first",
       "cairn",

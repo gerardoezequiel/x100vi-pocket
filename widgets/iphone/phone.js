@@ -18,6 +18,7 @@
   var M = [
     { id: 'i11', name: 'iPhone 11', uw: true, main: null, crop2: null, tele: [], l35: null, night: true, styles: 0, raw: false, macro: false, action: false, cc: false },
     { id: 'i11p', name: 'iPhone 11 Pro or Pro Max', uw: true, main: null, crop2: null, tele: [{ x: '2x' }], l35: null, night: true, styles: 0, raw: false, macro: false, action: false, cc: false },
+    { id: 'se2', name: 'iPhone SE (2nd generation)', uw: false, main: null, crop2: null, tele: [], l35: null, night: false, styles: 0, raw: false, macro: false, action: false, cc: false },
     { id: 'i12', name: 'iPhone 12 or 12 mini', uw: true, main: null, crop2: null, tele: [], l35: null, night: true, styles: 0, raw: false, macro: false, action: false, cc: false },
     { id: 'i12p', name: 'iPhone 12 Pro', uw: true, main: null, crop2: null, tele: [{ x: '2x' }], l35: null, night: true, styles: 0, raw: true, macro: false, action: false, cc: false },
     { id: 'i12pm', name: 'iPhone 12 Pro Max', uw: true, main: null, crop2: null, tele: [{ x: '2.5x' }], l35: null, night: true, styles: 0, raw: true, macro: false, action: false, cc: false },
@@ -32,7 +33,7 @@
     { id: 'i16e', name: 'iPhone 16e', uw: false, main: 26, crop2: 52, tele: [], l35: null, night: true, styles: 1, raw: false, macro: false, action: true, cc: false },
     { id: 'i16', name: 'iPhone 16 or 16 Plus', uw: 13, main: 26, crop2: 52, tele: [], l35: null, night: true, styles: 2, raw: false, macro: true, action: true, cc: true },
     { id: 'i16p', name: 'iPhone 16 Pro or Pro Max', uw: 13, main: 24, crop2: 48, tele: [{ x: '5x', mm: 120 }], l35: '1.5x', night: true, styles: 2, raw: true, macro: true, action: true, cc: true },
-    { id: 'i17e', name: 'iPhone 17e', uw: false, main: 26, crop2: 52, tele: [], l35: null, night: true, styles: 1, raw: false, macro: false, action: null, cc: false },
+    { id: 'i17e', name: 'iPhone 17e', uw: false, main: 26, crop2: 52, tele: [], l35: null, night: true, styles: 1, raw: false, macro: false, action: true, cc: false },
     { id: 'i17', name: 'iPhone 17', uw: 13, main: 26, crop2: 52, tele: [], l35: null, night: true, styles: 2, raw: false, macro: true, action: true, cc: true },
     { id: 'air', name: 'iPhone Air', uw: false, main: 26, crop2: 52, tele: [], l35: '1.4x', night: true, styles: 2, raw: null, macro: false, action: true, cc: true },
     { id: 'i17p', name: 'iPhone 17 Pro or Pro Max', uw: 13, main: 24, crop2: 48, tele: [{ x: '4x', mm: 100 }, { x: '8x', mm: 200 }], l35: '1.5x', night: true, styles: 2, raw: true, macro: true, action: true, cc: true },

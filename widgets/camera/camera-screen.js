@@ -139,7 +139,7 @@
             var b = it.box; return '<rect class="' + P + 'mark" data-for="' + it.k + '" x="' + (b[0] - 6) + '" y="' + (b[1] - 6) + '" width="' + (b[2] - b[0] + 12) + '" height="' + (b[3] - b[1] + 12) + '" rx="8"/>';
           }).join('') + '</g></svg>';
         chips.innerHTML = SHOOT.map(chip).join('');
-        extra.innerHTML = '<h4 class="' + P + 'h">Sometimes you see</h4><div class="' + P + 'chips">' + SOMETIMES.map(chip).join('') + '</div>';
+        extra.innerHTML = '<h4 aria-level="3" class="' + P + 'h">Sometimes you see</h4><div class="' + P + 'chips">' + SOMETIMES.map(chip).join('') + '</div>';
       } else {
         stage.className = P + 'stage ' + P + 'pb';
         stage.innerHTML = '<div class="' + P + 'pbscr" aria-label="The playback screen">' +

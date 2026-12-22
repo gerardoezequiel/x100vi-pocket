@@ -1057,14 +1057,18 @@
 
   // Places (widgets/places): #/places, #/places/culture, /claims, /field, #/places/<card id>
   const placesReady = () => Promise.all([loadOnce('css', 'widgets/places/places.css'), loadOnce('js', 'widgets/places/places.js')]);
+  let placesTown = ''; // the town whose list was open last; a card leads back to its own town
   function renderPlaces(at) {
+    const mine = trail[here];
+    if (!returning && !(trail[here - 1] && kindOf(trail[here - 1].hash) === 'places')) placesTown = ''; // a new visit starts in the town chosen on Today
     const tab = /^(culture|claims|field)$/.test(at || '') ? at : '';
     view.innerHTML = `${at && !tab ? '' : back('#/more', 'More') + '<h1>Places</h1>'}<div id="pl-host"><p class="mute">Opening the places\u2026</p></div>`;
     const host = $('#pl-host');
     placesReady().then(() => {
       if (!host.isConnected) return;
       host.innerHTML = '';
-      const o = { city: String(store.get('city', 'Essaouira')).toLowerCase(), go: (id) => { location.hash = '#/places' + (id ? '/' + id : ''); } };
+      const o = { city: placesTown || String(store.get('city', 'Essaouira')).toLowerCase(), go: (id, town) => { placesTown = town || ''; location.hash = '#/places' + (id ? '/' + id : ''); },
+        onReady: () => { const h = $('#pl-host h1'); if (h && mine) { mine.name = h.textContent; document.title = h.textContent + ' | Altair'; } } }; // a card's title comes with its data
       if (tab) o.view = tab; else if (at) { o.card = at; o.h1 = true; }
       widget = window.PocketWidgets.places.mount(host, o) || null;
     }).catch(() => { if (host.isConnected) host.innerHTML = '<p class="mute">The places could not start. Everything else works without them.</p>'; });
@@ -1088,6 +1092,7 @@
   const TOUR = ['controls', 'screen', 'settings'];
   function renderCameraHome(layer, open) { // #/camera, and #/tour/<layer>/<item> for a direct link
     view.innerHTML = `<h1>Your camera</h1>${finder()}
+      <h2 class="w-now-vh">Camera tour</h2>
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
       <h2>Looks and recipes</h2>
       <ul class="links"><li><a href="#/looks"><span>The seven looks</span></a></li>
@@ -1109,6 +1114,7 @@
     if (!CAM_MODES.some(([k]) => k === mode)) mode = 'explore';
     view.innerHTML = `${back('#/camera', 'Camera')}<h1>Practise on the model</h1>
       <div class="seg" role="group" aria-label="Camera mode">${CAM_MODES.map(([k, l]) => `<a class="btn" href="#/camera/${k}" aria-current="${k === mode ? 'true' : 'false'}">${l}</a>`).join('')}</div>
+      <h2 class="w-now-vh">${CAM_MODES.find(([k]) => k === mode)[1]}</h2>
       <div id="cam-host" class="camhost"><p class="mute">Loading the camera…</p></div>`;
     const host = $('#cam-host');
     loadCamera().then(() => {
@@ -1271,7 +1277,7 @@
   // Going back returns to that place; a back link is named after the screen it leads to.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const trail = []; let here = -1, returning = null, stamp = 0;
-  const kindOf = (hash) => { const x = hash.replace(/^#\/?/, '').split('/'); return x[0] + (x[1] ? '/' : ''); };
+  const kindOf = (hash) => { const x = hash.replace(/^#\/?/, '').split('/'); return x[0] + (x[1] && x[0] !== 'places' ? '/' : ''); }; // Places is one screen: its way back leaves it
   function keepPlace() { const t = trail[here]; if (t) { t.y = window.scrollY; t.open = $$('details', view).map((d) => d.open); } }
   function enterPlace() {
     const k = history.state && history.state.k, at = k ? trail.findIndex((t) => t.k === k) : -1;

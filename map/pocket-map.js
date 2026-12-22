@@ -1,5 +1,5 @@
 /*
- * X100VI Pocket: offline map module.
+ * Altair: the map, offline.
  *
  *   PocketMap.mount(element, { places, missions, place, focus, onMission, isDone })
  *   PocketMap.addPhotos(fileList)
@@ -10,7 +10,7 @@
  *   - Tiles: four small PMTiles archives, each fetched whole with a plain GET
  *     (no HTTP Range requests) and sliced in memory. Cached in Cache Storage,
  *     so a service worker never has to answer a Range request.
- *   - Glyphs: vendored Latin ranges only, served through a custom protocol.
+ *   - Labels: drawn on the phone from the app's own Plex Sans Condensed (MapLibre's local glyphs), no glyph files.
  *   - Photo thumbnails are drawn on <canvas>, never blob: URLs.
  * Photos are read on the device and kept in IndexedDB. Nothing is uploaded.
  */
@@ -28,13 +28,10 @@
   var BASE = new URL('.', here || location.href).href;
   function abs(p) { return new URL(p, BASE).href; }
 
-  var FONTS = ['Noto Sans Regular', 'Noto Sans Medium', 'Noto Sans Italic'];
-  var GLYPH_RANGES = ['0-255', '256-511', '8192-8447'];
-  var TILE_FILES = ['tiles/overview.pmtiles', 'tiles/essaouira.pmtiles', 'tiles/marrakesh.pmtiles', 'tiles/toubkal.pmtiles'];
-  var FILES = ['pocket-map.js', 'pocket-map.css', 'map-data.json', 'places.json', 'toubkal-trail.geojson',
+  var TILE_FILES = ['tiles/overview.pmtiles', 'tiles/essaouira.pmtiles', 'tiles/marrakesh.pmtiles', 'tiles/toubkal.pmtiles', 'tiles/toubkal-contours.pmtiles'];
+  var FILES = ['pocket-map.js', 'pocket-light.js', 'light-toubkal.json', 'pocket-kept.js', 'pocket-map.css', 'map-data.json', 'places.json', 'toubkal-trail.geojson',
     'vendor/maplibre-gl-csp.js', 'vendor/maplibre-gl-csp-worker.js', 'vendor/maplibre-gl.css',
     'vendor/pmtiles.js', 'vendor/exifr-lite.umd.js'].concat(TILE_FILES);
-  FONTS.forEach(function (f) { GLYPH_RANGES.forEach(function (r) { FILES.push('fonts/' + f + '/' + r + '.pbf'); }); });
 
   var ATTRIBUTION = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>';
 
@@ -131,11 +128,12 @@
     return this.load().then(function (buf) { return { data: buf.slice(offset, offset + length) }; });
   };
 
-  var archives = null;
+  var archives = null, relief = null;
   function setupArchives(data) {
     if (archives) return;
     archives = [{ id: 'overview', bounds: data.overview.bounds, minzoom: data.overview.minzoom || 0, maxzoom: data.overview.maxzoom,
       pm: new pmtiles.PMTiles(new WholeFileSource(data.overview.file)) }];
+    relief = { pm: new pmtiles.PMTiles(new WholeFileSource('tiles/toubkal-contours.pmtiles')) };
     data.areas.forEach(function (p) {
       archives.push({ id: p.id, bounds: p.bounds, minzoom: 11, maxzoom: 15, pm: new pmtiles.PMTiles(new WholeFileSource(p.tiles)) });
     });
@@ -157,35 +155,57 @@
     if (protocolsReady) return;
     protocolsReady = true;
     maplibregl.addProtocol('pocket', function (params, abort) {
-      var m = /^pocket:\/\/tiles\/(\d+)\/(\d+)\/(\d+)/.exec(params.url);
+      var m = /^pocket:\/\/(tiles|contours)\/(\d+)\/(\d+)\/(\d+)/.exec(params.url);
       if (!m) return Promise.reject(new Error('Bad tile URL'));
-      var z = +m[1], x = +m[2], y = +m[3];
-      var a = pickArchive(z, x, y);
+      var z = +m[2], x = +m[3], y = +m[4];
+      var a = m[1] === 'contours' ? relief : pickArchive(z, x, y);
       if (!a) return Promise.resolve({ data: new Uint8Array(0) });
       return a.pm.getZxy(z, x, y, abort && abort.signal).then(function (r) {
         return { data: r ? new Uint8Array(r.data) : new Uint8Array(0) };
       });
     });
-    maplibregl.addProtocol('pocketfont', function (params) {
-      var m = /^pocketfont:\/\/([^/]+)\/(\d+-\d+)/.exec(params.url);
-      if (!m) return Promise.resolve({ data: new ArrayBuffer(0) });
-      var font = decodeURIComponent(m[1]).split(',')[0].trim();
-      if (FONTS.indexOf(font) < 0) font = FONTS[0];
-      if (GLYPH_RANGES.indexOf(m[2]) < 0) return Promise.resolve({ data: new ArrayBuffer(0) });
-      return cachedFetch('fonts/' + font + '/' + m[2] + '.pbf').then(function (r) {
-        return r.ok ? r.arrayBuffer() : new ArrayBuffer(0);
-      }).then(function (b) { return { data: b }; }, function () { return { data: new ArrayBuffer(0) }; });
-    });
   }
 
   // ------------------------------------------------------------------ style
+  //
+  // The map is a print: five inks on one stock, one job each (water, built, green, sand, ink), the second pass of the drum
+  // slightly out of register. From the owner's World Upside Down (src/ink-palette.ts, riso-effects.ts, riso.ts).
+  // Two stocks: paper by day, black by night. Each place has its own inks; they change as you travel from one to the other.
 
-  var C = {
-    sea: '#1A1917', land: '#100F0E', park: '#1C2A21', wood: '#1C2A21', sand: '#24221F', square: '#24221F',
-    rock: '#1A1917', snow: '#4A453F', building: '#1A1917', buildingLine: '#2F2C28',
-    minor: '#2F2C28', major: '#4A453F', highway: '#746D62', path: '#746D62', lane: '#746D62',
-    label: '#B5AEA2', strong: '#F3EFE6', halo: '#100F0E', poi: '#B5AEA2', service: '#B5AEA2', water: '#2F2C28'
+  var STOCK = {
+    day: { paper: '#F4F1EA', ink: '#121110', soft: '#4C473F', lane: '#FFFFFF', minor: '#BDB4A3', raise: '#EAE6DD', hair: 'rgba(18,17,16,.18)' },
+    night: { paper: '#100F0E', ink: '#F3EFE6', soft: '#B5AEA2', lane: '#575047', minor: '#4A453F', raise: '#1A1917', hair: 'rgba(243,239,230,.16)' }
   };
+  var INKS = {
+    essaouira: { water: '#0074A2', built: '#FF6C2F', green: '#19975D', sand: '#F2CDCF', ghost: '#FF6C2F' },
+    marrakesh: { water: '#00838A', built: '#F15060', green: '#19975D', sand: '#F2CDCF', ghost: '#F15060' },
+    toubkal: { water: '#3255A4', built: '#914E72', green: '#67B346', sand: '#F2CDCF', ghost: '#3255A4' },
+    all: { water: '#0074A2', built: '#FF6C2F', green: '#19975D', sand: '#F2CDCF', ghost: '#FF6C2F' }
+  };
+  var RELIEF = [-7.997, 31.013, -7.837, 31.197]; // where there are contours: Imlil to the summit
+  function rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mix(a, b, k) { // k of a over b, as an ink of that strength on that stock
+    var x = rgb(a), y = rgb(b);
+    return '#' + x.map(function (v, i) { return ('0' + Math.round(v * k + y[i] * (1 - k)).toString(16)).slice(-2); }).join('');
+  }
+  function inksFor(id, ground) {
+    var s = STOCK[ground] || STOCK.night, i = INKS[id] || INKS.all, day = s === STOCK.day;
+    return {
+      day: day, paper: s.paper, ink: s.ink, soft: s.soft, raise: s.raise, hair: s.hair, second: i.ghost,
+      sea: day ? i.water : mix(i.water, s.paper, 0.42), water: day ? i.water : mix(i.water, s.paper, 0.6),
+      land: s.paper, urban: mix(i.built, s.paper, day ? 0.1 : 0.12),
+      park: mix(i.green, s.paper, day ? 0.42 : 0.3), parkDot: mix(i.green, s.paper, day ? 0.95 : 0.62),
+      wood: mix(i.green, s.paper, day ? 0.16 : 0.14), sand: day ? mix(i.sand, s.paper, 0.55) : mix(i.sand, s.paper, 0.1), sandDot: day ? mix(i.built, s.paper, 0.45) : mix(i.sand, s.paper, 0.3),
+      square: day ? '#FFFFFF' : mix(i.sand, s.paper, 0.16), rock: mix(i.built, s.paper, day ? 0.12 : 0.14), snow: day ? '#FFFFFF' : '#3A3732',
+      building: mix(i.built, s.paper, day ? 0.62 : 0.46), buildingLine: mix(i.built, s.paper, day ? 0.8 : 0.6), ghostK: day ? 0.24 : 0.2, waterK: i.water, builtK: i.built, greenK: i.green,
+      contour: mix(i.built, s.paper, day ? 0.42 : 0.4), contourMain: mix(i.built, s.paper, day ? 0.85 : 0.75), contourText: day ? mix(i.built, s.ink, 0.75) : mix(i.built, s.ink, 0.35),
+      minor: s.minor, lane: s.lane, path: day ? '#5E584E' : '#8F887C', major: s.ink, majorCase: s.paper, rail: s.soft,
+      mark: day ? '#D4200C' : '#FF5A36', label: s.ink, hood: s.soft, halo: s.paper, service: s.soft
+    };
+  }
+  var C = inksFor('all', 'night');
+  var FACE = ['Plex Cond Semibold,Plex Cond'], FACE_M = ['Plex Cond Medium,Plex Cond'];  // drawn on the phone from the app's own font: no glyph files
+
   var NAME = ['case',
     ['has', 'name:en'], ['get', 'name:en'],
     ['any', ['!', ['has', 'script']], ['==', ['get', 'script'], 'Latin']], ['coalesce', ['get', 'name'], ''],
@@ -196,88 +216,127 @@
     'fountain', 'marina', 'peak', 'saddle', 'alpine_hut', 'camp_site', 'viewpoint', 'place_of_worship', 'tomb', 'ruins',
     'memorial', 'artwork', 'beach', 'zoo'];
   var SERVICES = ['cafe', 'restaurant', 'pharmacy', 'atm', 'toilets', 'bus_station', 'hospital', 'police', 'drinking_water'];
+  var GREEN = ['park', 'garden', 'grass', 'village_green', 'recreation_ground', 'playground', 'pitch', 'golf_course', 'meadow', 'allotments', 'orchard', 'cemetery'];
+  var WOOD = ['forest', 'wood', 'scrub', 'farmland', 'grassland', 'vineyard'];
 
   function width(a, b, c) { return ['interpolate', ['exponential', 1.6], ['zoom'], 12, a, 15, b, 18, c]; }
 
+  // Today's edition: the date shifts the second pass, so every day is its own print and both phones make the same one.
+  function edition() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function rng(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function shifts() {
+    var r = rng(edition()), one = function () { return (r() < 0.5 ? -1 : 1) * (1.6 + r() * 1.8); };
+    return { water: [one(), one()], built: [one(), one()], green: [one(), one()] };
+  }
+
+  // A 45 degree dot screen, as a pattern: two dots in a square of 8 css pixels.
+  function dots(colour, r) {
+    var n = 16, d = new Uint8ClampedArray(n * n * 4), c = rgb(colour);
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      var best = 9;
+      [[4, 4], [12, 12], [4, 20], [20, 4], [-4, 12], [12, -4]].forEach(function (p) { best = Math.min(best, Math.hypot(x + 0.5 - p[0], y + 0.5 - p[1])); });
+      var i = (y * n + x) * 4, a = Math.max(0, Math.min(1, r - best + 0.5));
+      d[i] = c[0] * a; d[i + 1] = c[1] * a; d[i + 2] = c[2] * a; d[i + 3] = 255 * a;
+    }
+    return { width: n, height: n, data: d };
+  }
+  function screens(map) {
+    [['pm-green', C.parkDot, 2.7], ['pm-sand', C.sandDot, 1.6]].forEach(function (s) {
+      var img = dots(s[1], s[2]);
+      if (map.hasImage(s[0])) map.updateImage(s[0], img); else map.addImage(s[0], img, { pixelRatio: 2 });
+    });
+  }
+
   function buildStyle() {
-    var S = 'pocket';
+    var S = 'pocket', off = shifts(), slow = { duration: 700, delay: 0 };
     function layer(o) { o.source = S; return o; }
-    var poiShown = ['all', ['!=', NAME, ''], ['>=', ['zoom'], ['-', ['coalesce', ['get', 'min_zoom'], 15], 0.6]]];
+    function ghost(id, of, filter, colour, minzoom) {
+      var o = { id: id, type: 'fill', 'source-layer': of, paint: { 'fill-color': colour, 'fill-opacity': C.ghostK, 'fill-translate': off[id.slice(3)], 'fill-translate-anchor': 'viewport' } };
+      if (filter) o.filter = filter; if (minzoom) o.minzoom = minzoom;
+      return layer(o);
+    }
+    var poiShown = ['all', ['!=', NAME, ''], ['>=', ['zoom'], ['match', ['get', 'kind'], ['cafe', 'restaurant'], 17, ['-', ['coalesce', ['get', 'min_zoom'], 15], 0.6]]]];
+    var isGreen = ['match', ['get', 'kind'], GREEN, true, false], poly = ['==', ['geometry-type'], 'Polygon'];
+    var majorW = ['interpolate', ['exponential', 1.6], ['zoom'], 7, 0.6, 12, 1.5, 15, 3, 18, 9], highW = ['interpolate', ['exponential', 1.6], ['zoom'], 6, 0.9, 12, 2.2, 15, 5, 18, 14];
+    function wider(w, by) { return w.map(function (v, i) { return i > 2 && i % 2 === 0 ? v + by : v; }); }
+    var round = { 'line-cap': 'round', 'line-join': 'round' };
     return {
-      version: 8,
-      glyphs: 'pocketfont://{fontstack}/{range}',
-      sources: { pocket: { type: 'vector', tiles: ['pocket://tiles/{z}/{x}/{y}'], minzoom: 0, maxzoom: 15, attribution: ATTRIBUTION } },
+      version: 8, transition: slow,
+      sources: { pocket: { type: 'vector', tiles: ['pocket://tiles/{z}/{x}/{y}'], minzoom: 0, maxzoom: 15, attribution: ATTRIBUTION },
+        relief: { type: 'vector', tiles: ['pocket://contours/{z}/{x}/{y}'], minzoom: 10, maxzoom: 13, bounds: RELIEF } },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': C.sea } },
         layer({ id: 'earth', type: 'fill', 'source-layer': 'earth', paint: { 'fill-color': C.land } }),
         layer({ id: 'landcover', type: 'fill', 'source-layer': 'landcover', maxzoom: 9, paint: {
-          'fill-color': ['match', ['get', 'kind'], ['forest', 'scrub', 'grassland', 'farmland'], C.wood, 'barren', C.rock,
-            'glacier', C.snow, 'urban_area', '#1A1917', C.land], 'fill-opacity': 0.8 } }),
+          'fill-color': ['match', ['get', 'kind'], ['forest', 'scrub', 'grassland', 'farmland'], C.wood, 'barren', C.rock, 'glacier', C.snow, 'urban_area', C.urban, C.land], 'fill-opacity': 0.9 } }),
         layer({ id: 'landuse', type: 'fill', 'source-layer': 'landuse',
-          filter: ['match', ['get', 'kind'], ['national_park', 'protected_area', 'nature_reserve', 'residential', 'military', 'commercial', 'retail', 'industrial'], false, true],
+          filter: ['match', ['get', 'kind'], ['national_park', 'protected_area', 'nature_reserve', 'military', 'commercial', 'retail', 'industrial'], false, true],
           paint: {
-            'fill-color': ['match', ['get', 'kind'],
-              ['park', 'garden', 'grass', 'village_green', 'recreation_ground', 'playground', 'pitch', 'golf_course', 'meadow', 'allotments', 'orchard', 'cemetery'], C.park,
-              ['forest', 'wood', 'scrub', 'farmland', 'grassland', 'vineyard'], C.wood,
-              ['beach', 'sand'], C.sand,
-              ['pedestrian', 'platform'], C.square,
-              ['bare_rock', 'scree'], C.rock,
-              'glacier', C.snow,
-              ['school', 'university', 'college', 'hospital'], '#1A1917',
-              C.land],
+            'fill-color': ['match', ['get', 'kind'], GREEN, C.park, WOOD, C.wood, ['beach', 'sand'], C.sand, ['pedestrian', 'platform'], C.square,
+              ['bare_rock', 'scree'], C.rock, 'glacier', C.snow, 'residential', C.urban, C.land],
             'fill-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 13, 1] } }),
-        layer({ id: 'water', type: 'fill', 'source-layer': 'water', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': C.sea } }),
+        { id: 'contours', type: 'line', source: 'relief', 'source-layer': 'contours', minzoom: 11.5, filter: ['==', ['get', 'i'], 0], paint: { 'line-color': C.contour, 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 0.3, 14, 0.8, 17, 1.2] } },
+        { id: 'contours-main', type: 'line', source: 'relief', 'source-layer': 'contours', minzoom: 10, filter: ['==', ['get', 'i'], 1], paint: { 'line-color': C.contourMain, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.5, 14, 1.5, 17, 2.2] } },
+        ghost('pp-green', 'landuse', isGreen, C.greenK),
+        layer({ id: 'green-screen', type: 'fill', 'source-layer': 'landuse', minzoom: 12, filter: isGreen, paint: { 'fill-pattern': 'pm-green' } }),
+        layer({ id: 'sand-screen', type: 'fill', 'source-layer': 'landuse', minzoom: 11, filter: ['match', ['get', 'kind'], ['beach', 'sand'], true, false], paint: { 'fill-pattern': 'pm-sand' } }),
+        ghost('pp-water', 'water', poly, C.waterK),
+        layer({ id: 'water', type: 'fill', 'source-layer': 'water', filter: poly, paint: { 'fill-color': C.sea } }),
         layer({ id: 'waterway', type: 'line', 'source-layer': 'water', minzoom: 10, filter: ['==', ['geometry-type'], 'LineString'],
           paint: { 'line-color': C.water, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 15, 2, 18, 4] } }),
+        ghost('pp-built', 'buildings', null, C.builtK, 14),
         layer({ id: 'buildings', type: 'fill', 'source-layer': 'buildings', minzoom: 13,
-          paint: { 'fill-color': C.building, 'fill-outline-color': C.buildingLine, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.3, 15, 1] } }),
+          paint: { 'fill-color': C.building, 'fill-outline-color': C.buildingLine, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.5, 15, 1] } }),
         layer({ id: 'rail', type: 'line', 'source-layer': 'roads', minzoom: 11, filter: ['==', ['get', 'kind'], 'rail'],
-          paint: { 'line-color': '#4A453F', 'line-width': 1, 'line-dasharray': [3, 2] } }),
+          paint: { 'line-color': C.rail, 'line-width': 1, 'line-dasharray': [3, 2] } }),
+        layer({ id: 'minor', type: 'line', 'source-layer': 'roads', minzoom: 12,
+          filter: ['all', ['match', ['get', 'kind'], ['minor_road', 'other'], true, false], ['!=', ['get', 'kind_detail'], 'living_street']],
+          layout: round, paint: { 'line-color': C.minor, 'line-width': width(0.5, 1.6, 6) } }),
         layer({ id: 'paths', type: 'line', 'source-layer': 'roads', minzoom: 11,
           filter: ['all', ['==', ['get', 'kind'], 'path'], ['!=', ['get', 'kind_detail'], 'pedestrian']],
           layout: { 'line-cap': 'butt' },
-          paint: { 'line-color': C.path, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.8, 14, 1.6, 18, 3], 'line-dasharray': [2.2, 1.4] } }),
+          paint: { 'line-color': C.path, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.7, 14, 1.2, 18, 2.4], 'line-dasharray': [2.2, 1.4] } }),
+        layer({ id: 'lanes-case', type: 'line', 'source-layer': 'roads', minzoom: 13,
+          filter: ['any', ['==', ['get', 'kind_detail'], 'pedestrian'], ['==', ['get', 'kind_detail'], 'living_street']],
+          layout: round, paint: { 'line-color': C.ink, 'line-width': width(1.4, 4.2, 12) } }),
         layer({ id: 'lanes', type: 'line', 'source-layer': 'roads', minzoom: 13,
           filter: ['any', ['==', ['get', 'kind_detail'], 'pedestrian'], ['==', ['get', 'kind_detail'], 'living_street']],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': C.lane, 'line-width': width(0.8, 2.6, 8) } }),
-        layer({ id: 'minor', type: 'line', 'source-layer': 'roads', minzoom: 12,
-          filter: ['all', ['match', ['get', 'kind'], ['minor_road', 'other'], true, false], ['!=', ['get', 'kind_detail'], 'living_street']],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': C.minor, 'line-width': width(0.6, 2.4, 8) } }),
+          layout: round, paint: { 'line-color': C.lane, 'line-width': width(0.4, 2.2, 9) } }),
+        layer({ id: 'major-case', type: 'line', 'source-layer': 'roads', minzoom: 12, filter: ['==', ['get', 'kind'], 'major_road'],
+          layout: round, paint: { 'line-color': C.majorCase, 'line-width': wider(majorW, 2.4) } }),
         layer({ id: 'major', type: 'line', 'source-layer': 'roads', minzoom: 7, filter: ['==', ['get', 'kind'], 'major_road'],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': C.major, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 7, 0.5, 12, 1.4, 15, 3.6, 18, 11] } }),
+          layout: round, paint: { 'line-color': C.major, 'line-width': majorW } }),
         layer({ id: 'highway', type: 'line', 'source-layer': 'roads', filter: ['==', ['get', 'kind'], 'highway'],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': C.highway, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 6, 0.8, 12, 2, 15, 5, 18, 14] } }),
+          layout: round, paint: { 'line-color': C.major, 'line-width': highW } }),
+        { id: 'contour-labels', type: 'symbol', source: 'relief', 'source-layer': 'contours', minzoom: 12.6, filter: ['==', ['get', 'i'], 1],
+          layout: { 'symbol-placement': 'line', 'text-field': ['to-string', ['get', 'e']], 'text-font': FACE_M, 'text-size': 13, 'symbol-spacing': 320, 'text-max-angle': 25, 'text-padding': 8 },
+          paint: { 'text-color': C.contourText, 'text-halo-color': C.halo, 'text-halo-width': 2 } },
         layer({ id: 'road-labels', type: 'symbol', 'source-layer': 'roads', minzoom: 15,
           filter: ['all', ['match', ['get', 'kind'], ['major_road', 'minor_road', 'path', 'other'], true, false], ['!=', NAME, '']],
-          layout: { 'symbol-placement': 'line', 'text-field': NAME, 'text-font': ['Noto Sans Regular'],
-            'text-size': ['interpolate', ['linear'], ['zoom'], 15, 11, 18, 14], 'text-max-angle': 30, 'symbol-spacing': 260 },
-          paint: { 'text-color': '#B5AEA2', 'text-halo-color': C.halo, 'text-halo-width': 1.6 } }),
+          layout: { 'symbol-placement': 'line', 'text-field': NAME, 'text-font': FACE_M,
+            'text-size': ['interpolate', ['linear'], ['zoom'], 15, 13, 18, 17], 'text-max-angle': 30, 'symbol-spacing': 260 },
+          paint: { 'text-color': C.label, 'text-halo-color': C.halo, 'text-halo-width': 1.6 } }),
         layer({ id: 'poi-dots', type: 'circle', 'source-layer': 'pois', minzoom: 13,
           filter: ['all', ['match', ['get', 'kind'], LANDMARKS.concat(SERVICES), true, false], poiShown],
-          paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 13, 1.8, 17, 3.2],
-            'circle-color': ['match', ['get', 'kind'], SERVICES, C.service, C.poi], 'circle-stroke-color': C.halo, 'circle-stroke-width': 1 } }),
+          paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 13, 1.6, 17, 2.8],
+            'circle-color': ['match', ['get', 'kind'], SERVICES, C.service, C.label], 'circle-stroke-color': C.halo, 'circle-stroke-width': 1 } }),
         layer({ id: 'poi-labels', type: 'symbol', 'source-layer': 'pois', minzoom: 11,
           filter: ['all', ['match', ['get', 'kind'], LANDMARKS.concat(SERVICES), true, false], poiShown],
           layout: {
             'text-field': ['case', ['all', ['match', ['get', 'kind'], ['peak', 'saddle', 'alpine_hut'], true, false], ['has', 'elevation']],
               ['concat', NAME, '\n', ['to-string', ['get', 'elevation']], ' m'], NAME],
-            'text-font': ['match', ['get', 'kind'], SERVICES, ['literal', ['Noto Sans Regular']], ['literal', ['Noto Sans Medium']]],
-            'text-size': ['match', ['get', 'kind'], SERVICES, 12, 13],
-            'text-offset': [0, 0.7], 'text-anchor': 'top', 'text-max-width': 8, 'text-optional': true,
+            'text-font': FACE_M, 'text-size': ['match', ['get', 'kind'], SERVICES, 14, 15],
+            'text-offset': [0, 0.5], 'text-anchor': 'top', 'text-max-width': 8, 'text-optional': true,
             'symbol-sort-key': ['coalesce', ['get', 'min_zoom'], 15] },
-          paint: { 'text-color': ['match', ['get', 'kind'], SERVICES, C.service, C.poi], 'text-halo-color': C.halo, 'text-halo-width': 1.6 } }),
+          paint: { 'text-color': ['match', ['get', 'kind'], SERVICES, C.service, C.label], 'text-halo-color': C.halo, 'text-halo-width': 1.8 } }),
         layer({ id: 'place-labels', type: 'symbol', 'source-layer': 'places',
           filter: ['all', ['match', ['get', 'kind'], ['locality', 'neighbourhood', 'macrohood'], true, false], ['!=', NAME, ''],
             ['>=', ['zoom'], ['coalesce', ['get', 'min_zoom'], 0]]],
-          layout: { 'text-field': NAME, 'text-font': ['Noto Sans Medium'],
-            'text-size': ['interpolate', ['linear'], ['zoom'], 6, ['match', ['get', 'kind'], 'locality', 12, 11], 12, ['match', ['get', 'kind'], 'locality', 16, 13]],
+          layout: { 'text-field': NAME, 'text-font': FACE,
+            'text-size': ['interpolate', ['linear'], ['zoom'], 6, ['match', ['get', 'kind'], 'locality', 14, 13], 12, ['match', ['get', 'kind'], 'locality', 18, 15]],
             'text-max-width': 8, 'text-transform': ['match', ['get', 'kind'], 'locality', 'none', 'uppercase'],
-            'text-letter-spacing': ['match', ['get', 'kind'], 'locality', 0, 0.08], 'symbol-sort-key': ['coalesce', ['get', 'min_zoom'], 10] },
-          paint: { 'text-color': ['match', ['get', 'kind'], 'locality', C.strong, C.label], 'text-halo-color': C.halo, 'text-halo-width': 1.8 } })
+            'text-letter-spacing': ['match', ['get', 'kind'], 'locality', 0, 0.12], 'symbol-sort-key': ['coalesce', ['get', 'min_zoom'], 10] },
+          paint: { 'text-color': ['match', ['get', 'kind'], 'locality', C.label, C.hood], 'text-halo-color': C.halo, 'text-halo-width': 1.8 } })
       ]
     };
   }
@@ -301,23 +360,37 @@
     });
     return el;
   }
+  // Drawn as strokes, one weight, square ends: the same hand as the ring.
   var ICONS = {
-    locate: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.07A7 7 0 0 0 13 5.07V3h-2v2.07A7 7 0 0 0 5.07 11H3v2h2.07A7 7 0 0 0 11 18.93V21h2v-2.07A7 7 0 0 0 18.93 13H21v-2zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10z',
-    photo: 'M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
-    layers: 'M12 2 1 8l11 6 11-6-11-6zm-8.3 9.6L1 13l11 6 11-6-2.7-1.4L12 16.2l-8.3-4.6zm0 5L1 18l11 6 11-6-2.7-1.4L12 21.2l-8.3-4.6z',
-    overview: 'M15 3 9 1 3 3v18l6-2 6 2 6-2V1l-6 2zm-6 .2 4 1.3v14.3l-4-1.3V3.2zM5 4.4l2-.7v14.1l-2 .7V4.4zm12 15.2-2 .7V5.6l2-.7v14.7z',
-    close: 'M18.3 5.7 16.9 4.3 12 9.2 7.1 4.3 5.7 5.7 10.6 10.6 5.7 15.5l1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z'
+    locate: 'M12 2v5M12 17v5M2 12h5M17 12h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+    layers: 'M12 3 2.5 8.5 12 14l9.5-5.5zM2.5 14 12 19.5 21.5 14',
+    close: 'M5 5l14 14M19 5 5 19',
+    down: 'M5 9l7 7 7-7',
+    back: 'M15 4l-8 8 8 8',
+    next: 'M9 4l8 8-8 8',
+    sun: 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1'
   };
-  function icon(name) {
+  function draw(box, d, cls) {
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('viewBox', box);
     svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', 'pm-icon');
-    var path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', ICONS[name]);
-    svg.appendChild(path);
+    svg.setAttribute('class', cls);
+    d.forEach(function (x) {
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', x[0]);
+      if (x[1]) p.setAttribute('stroke-width', x[1]);
+      if (x[2]) p.setAttribute('class', x[2]);
+      svg.appendChild(p);
+    });
     return svg;
+  }
+  function icon(name) { return draw('0 0 24 24', [[ICONS[name]]], 'pm-icon pm-i-' + name); }
+  // The Altair ring as a compass: half a stroke, half rays, and N where north is.
+  function compass() {
+    var rays = '';
+    for (var i = 0; i < 9; i++) { var a = (18 + i * 18) * Math.PI / 180, l = [6.5, 8.5, 7, 9.5, 7.5, 9.5, 7, 8.5, 6.5][i], s = Math.sin(a), c = -Math.cos(a); rays += 'M' + (24 + s * 9).toFixed(1) + ' ' + (28 + c * 9).toFixed(1) + 'L' + (24 + s * (9 + l * 0.75)).toFixed(1) + ' ' + (28 + c * (9 + l * 0.75)).toFixed(1); }
+    return draw('0 0 48 48', [['M24 39.5A11.5 11.5 0 0 1 24 16.5', 4.5], [rays, 2], ['M20.5 11V3l7 8V3', 2]], 'pm-ring');
   }
   function fmtBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB'; }
   function fmtDate(iso) {
@@ -558,7 +631,7 @@
           if (i >= files.length) return Promise.resolve();
           var f = files[i++];
           if (onProgress) onProgress(i, files.length);
-          ui.toast('Reading photo ' + i + ' of ' + files.length + '...', true);
+          ui.toast('Reading photo ' + i + ' of ' + files.length, true);
           var id = [f.name, f.size, f.lastModified].join(':');
           if (have[id]) { res.skipped++; return next(); }
           return readPhoto(f).then(function (rec) {
@@ -575,7 +648,7 @@
         if (active) active.renderPhotos(true);
         var msg = [];
         if (res.located) msg.push(res.located + ' on the map');
-        if (res.unlocated) msg.push(res.unlocated + ' without location (tap "To place")');
+        if (res.unlocated) msg.push(res.unlocated + ' to place by hand');
         if (res.skipped) msg.push(res.skipped + ' already added');
         if (res.failed) msg.push(res.failed + ' could not be read');
         ui.toast(msg.length ? 'Photos: ' + msg.join(', ') + '.' : 'No photos added.');
@@ -620,6 +693,8 @@
     }).then(function () {
       lsSet('pocket-map-saved', { version: VERSION, bytes: bytes });
       cleanOldCaches();
+      var keep = {}; FILES.forEach(function (f) { keep[abs(f)] = 1; }); // files left over from an older map
+      caches.open(CACHE).then(function (c) { return c.keys().then(function (l) { l.forEach(function (q) { if (!keep[q.url]) c.delete(q); }); }); }).catch(function () {});
       return { saved: true, bytes: bytes };
     }).then(function (r) { saving = null; return r; }, function (e) { saving = null; throw e; });
     return saving;
@@ -630,11 +705,23 @@
   var ui = { toast: function () {} };
   var active = null;
   var mountSeq = 0;           // a newer mount() or unmount() makes older pending mounts stale
+  var TURNED = 'pocket-map-turned';
+  var COUNTRY = 'Morocco';
+  var FAR_ZOOM = 10.5;
+  var LOOSE = 25;             // metres of doubt above which the position is drawn with its ring
 
+  function still() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function pageGround() { return document.documentElement.getAttribute('data-theme') === 'day' ? 'day' : 'night'; }
+
+  // opts.full: the whole screen above the tab bar (the app's own #map-host). opts.bare: a picture of the map, no controls.
+  // Anything else is a map inside another screen (the Journal): same print, on the black stock unless opts.ground says otherwise.
   function MapView(el, opts) {
     this.el = el;
     this.opts = opts || {};
-    this.markers = { missions: [], photos: [], me: null };
+    this.bare = !!this.opts.bare;
+    this.full = !this.bare && (this.opts.full != null ? !!this.opts.full : el.id === 'map-host' && !this.opts.height);
+    this.ground = this.opts.ground || (this.full || this.bare ? pageGround() : 'night');
+    this.markers = { missions: [], photos: [], places: [], me: null };
     this.layers = Object.assign({ missions: true, spots: true, photos: true }, lsGet(LAYER_KEY, {}));
     this.placing = null;
     this.watchId = null;
@@ -645,212 +732,396 @@
   MapView.prototype.build = function () {
     var self = this;
     var el = this.el;
+    var back = this.full && el.parentNode ? el.parentNode.querySelector('.back') : null; // the app's own way back, drawn on the map
     el.textContent = '';
     el.classList.add('pm-host');
 
-    this.chips = places.map(function (p) {
-      return h('button', { type: 'button', class: 'pm-chip', 'data-place': p.id, 'aria-pressed': 'false', onclick: function () { self.show(p.id); } }, [p.name]);
-    });
-
-    this.mapEl = h('div', { class: 'pm-map', role: 'region', 'aria-label': 'Offline map' });
-    this.sheet = h('div', { class: 'pm-sheet', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Details', hidden: true });
+    this.mapEl = h('div', { class: 'pm-map', role: 'region', 'aria-label': 'Map, works offline' });
     this.toastEl = h('div', { class: 'pm-toast', role: 'status', 'aria-live': 'polite', hidden: true });
-    this.banner = h('div', { class: 'pm-banner', hidden: true });
+    this.sheet = h('div', { class: 'pm-sheet', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Details', tabindex: '-1', hidden: true });
+    this.scaleEl = h('div', { class: 'pm-scale' });
+    var margin = h('div', { class: 'pm-margin' }, [this.scaleEl, h('div', { class: 'pm-credit' }, [
+      h('a', { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener' }, ['© OpenStreetMap contributors']), ' ',
+      h('a', { href: 'https://protomaps.com', target: '_blank', rel: 'noopener' }, ['Protomaps']), ' ',
+      h('a', { class: 'pm-relief', href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM', target: '_blank', rel: 'noopener' }, ['Copernicus'])
+    ])]);
+    var stage = [this.mapEl];
+
+    if (this.full) {
+      this.nameEl = h('span', { class: 'pm-name-t' });
+      this.nameBtn = h('button', { type: 'button', class: 'pm-name', onclick: function () { self.openPlaces(); } }, [this.nameEl, icon('down')]);
+      this.southBtn = h('button', { type: 'button', class: 'pm-south', hidden: true, onclick: function () { self.openSouth(); } }, ['South is up']);
+      stage.push(h('div', { class: 'pm-top' }, [
+        back ? h('button', { type: 'button', class: 'pm-back', onclick: function () { back.click(); } }, [icon('back'), back.textContent.replace(/\s+/g, ' ').trim()]) : null,
+        this.nameBtn, this.southBtn
+      ]));
+    }
+    if (!this.bare) {
+      this.locateBtn = h('button', { type: 'button', class: 'pm-tool', 'aria-label': 'Where am I', 'aria-pressed': 'false', onclick: function () { self.toggleLocate(); } }, [icon('locate')]);
+      this.ring = compass();
+      this.turnBtn = h('button', { type: 'button', class: 'pm-tool pm-turn', 'aria-label': 'Turn the map south up', 'aria-pressed': 'false', onclick: function () { self.turn(); } }, [this.ring]);
+      this.sunBtn = this.full && window.PocketSun ? h('button', { type: 'button', class: 'pm-tool', 'aria-label': 'Where the light is', 'aria-pressed': 'false', onclick: function () { self.toggleLight(); } }, [icon('sun')]) : null;
+      stage.push(h('div', { class: 'pm-tools' }, [this.locateBtn, this.turnBtn, this.sunBtn,
+        this.full ? h('button', { type: 'button', class: 'pm-tool', 'aria-label': 'Choose what the map shows', onclick: function () { self.openLayers(); } }, [icon('layers')]) : null]));
+    }
     this.fileInput = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'pm-file', tabindex: '-1', 'aria-hidden': 'true',
       onchange: function () { var f = self.fileInput.files; if (f && f.length) addPhotos(f); self.fileInput.value = ''; } });
+    this.foot = h('div', { class: 'pm-low' });
+    this.saveBtn = h('button', { type: 'button', class: 'pm-plate pm-keep', hidden: true, onclick: function () { self.saveOffline(true); } });
+    this.placeBtn = h('button', { type: 'button', class: 'pm-plate', hidden: true, onclick: function () { self.openUnplaced(); } });
+    this.banner = h('div', { class: 'pm-plate pm-banner', hidden: true });
+    this.foot.appendChild(this.saveBtn); this.foot.appendChild(this.placeBtn); this.foot.appendChild(this.banner); this.foot.appendChild(this.toastEl);
+    if (!this.bare) stage.push(this.foot, this.sheet);
 
-    this.layerBox = h('div', { class: 'pm-layerbox', hidden: true }, [
-      this.layerToggle('missions', 'Missions'),
-      this.layerToggle('spots', 'Spots, notes, trail'),
-      this.layerToggle('photos', 'My photos')
-    ]);
-    this.locateBtn = h('button', { type: 'button', class: 'pm-fab', 'aria-label': 'Show where I am', 'aria-pressed': 'false', onclick: function () { self.toggleLocate(); } }, [icon('locate')]);
-    var fabs = h('div', { class: 'pm-fabs' }, [
-      h('button', { type: 'button', class: 'pm-fab', 'aria-label': 'Show all three places', onclick: function () { self.show('all'); } }, [icon('overview')]),
-      this.locateBtn,
-      h('button', { type: 'button', class: 'pm-fab', 'aria-label': 'Add my photos to the map', onclick: function () { self.fileInput.click(); } }, [icon('photo')]),
-      h('button', { type: 'button', class: 'pm-fab', 'aria-label': 'Choose what the map shows', onclick: function () { self.layerBox.hidden = !self.layerBox.hidden; } }, [icon('layers')])
-    ]);
-
-    this.offlineBtn = h('button', { type: 'button', class: 'pm-foot-btn', onclick: function () { self.saveOffline(true); } }, ['Checking offline map...']);
-    this.placeBtn = h('button', { type: 'button', class: 'pm-foot-btn', hidden: true, onclick: function () { self.openUnplaced(); } }, ['']);
-
-    this.root = h('div', { class: 'pm-root' }, [
-      h('div', { class: 'pm-bar', role: 'group', 'aria-label': 'Places' }, this.chips),
-      h('div', { class: 'pm-stage' }, [this.mapEl, fabs, this.layerBox, this.banner, this.sheet, this.toastEl]),
-      h('div', { class: 'pm-foot' }, [this.offlineBtn, this.placeBtn]),
-      this.fileInput
+    this.root = h('div', { class: 'pm-root pm-print' + (this.full ? ' pm-full' : '') + (this.bare ? ' pm-bare' : ''), 'data-ground': this.ground }, [
+      h('div', { class: 'pm-stage' }, stage), margin, this.fileInput
     ]);
     el.appendChild(this.root);
+    if (this.full) document.documentElement.classList.add('pm-on');
     this.boundToast = this.toast.bind(this);
     ui.toast = this.boundToast;
+    this.paintRoot();
     this.fit();
     window.addEventListener('resize', this.onResize);
     if (window.ResizeObserver) { this.ro = new ResizeObserver(function () { if (self.map) self.map.resize(); }); this.ro.observe(this.mapEl); }
     this.keyHandler = function (e) { if (e.key === 'Escape') { if (self.placing) self.stopPlacing(); else self.closeSheet(); } };
     document.addEventListener('keydown', this.keyHandler);
+    if (!this.opts.ground && (this.full || this.bare) && window.MutationObserver) {
+      this.mo = new MutationObserver(function () { var g = pageGround(); if (g !== self.ground) { self.ground = g; self.root.setAttribute('data-ground', g); self.ink(self.inkOf || 'all'); } });
+      this.mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    if (this.bare) this.root.addEventListener('click', function () { if (self.opts.onOpen) self.opts.onOpen(); else location.hash = '#/map'; });
+    this.dragSheet();
   };
 
-  MapView.prototype.layerToggle = function (key, label) {
-    var self = this;
-    var input = h('input', { type: 'checkbox', onchange: function () {
-      self.layers[key] = input.checked; lsSet(LAYER_KEY, self.layers); self.applyLayers();
-    } });
-    input.checked = !!this.layers[key];
-    return h('label', { class: 'pm-toggle' }, [input, ' ' + label]);
-  };
-
-  // Height: fill the screen down to the app's tab bar, unless the host sets --pm-height.
+  // The whole screen down to the tab bar; inside another screen, the height that screen asks for.
   MapView.prototype.fit = function () {
-    if (!this.root || this.opts.height) { if (this.root && this.opts.height) this.root.style.height = this.opts.height; return; }
-    var top = this.root.getBoundingClientRect().top + (window.scrollY || 0);
-    var tabs = document.querySelector('.tabs');
-    var tabH = tabs ? tabs.getBoundingClientRect().height : 0;
-    var hgt = Math.max(380, Math.round(window.innerHeight - Math.min(top, window.innerHeight * 0.4) - tabH - 12));
-    this.root.style.setProperty('--pm-auto-height', hgt + 'px');
+    if (!this.root) return;
+    if (this.full) {
+      var tabs = document.querySelector('.tabs');
+      this.root.style.bottom = (tabs ? Math.round(tabs.getBoundingClientRect().height) : 0) + 'px';
+    } else if (this.opts.height) this.root.style.height = this.opts.height;
     if (this.map) this.map.resize();
   };
 
+  // ------------------------------------------------------------ inks
+
+  MapView.prototype.paintRoot = function () {
+    var s = this.root.style;
+    [['--pm-paper', C.paper], ['--pm-ink', C.ink], ['--pm-soft', C.soft], ['--pm-raise', C.raise], ['--pm-hair', C.hair], ['--pm-second', C.second], ['--pm-sea', C.sea], ['--pm-mark', C.mark]].forEach(function (p) { s.setProperty(p[0], p[1]); });
+  };
+  // Change the inks in place: every paint value of the style, nothing else. The colours cross over while the map travels.
+  MapView.prototype.ink = function (id) {
+    var map = this.map;
+    this.inkOf = id;
+    C = inksFor(id, this.ground);
+    this.paintRoot();
+    if (this.light) this.light.ink(C);
+    if (this.kept) this.kept.ink(C);
+    if (!map || !map.getLayer('earth')) return;
+    screens(map);
+    buildStyle().layers.concat(ownLayers()).forEach(function (l) {
+      if (!map.getLayer(l.id)) return;
+      Object.keys(l.paint || {}).forEach(function (k) { if (!/pattern|translate/.test(k)) map.setPaintProperty(l.id, k, l.paint[k]); });
+    });
+  };
+  // Which place the middle of the screen is in: its name and its inks follow the finger.
+  MapView.prototype.follow = function () {
+    var c = this.map.getCenter(), z = this.map.getZoom(), at = 'all';
+    if (z >= FAR_ZOOM) places.forEach(function (p) { var b = p.bounds; if (c.lng > b[0] && c.lng < b[2] && c.lat > b[1] && c.lat < b[3]) at = p.id; });
+    this.setPlace(at);
+  };
+  // Far out the places are names; close in, the painted name steps back and leaves the lanes to the eye.
+  MapView.prototype.zoomed = function () {
+    var z = this.map.getZoom();
+    this.root.classList.toggle('pm-far', z < FAR_ZOOM);
+    this.hills();
+    this.root.classList.toggle('pm-near', z > 15.7);
+  };
+  // Copernicus is named wherever its heights are drawn, a licence condition: from zoom 10, any part of the relief in view.
+  MapView.prototype.hills = function () {
+    var b = this.map.getBounds(), on = this.map.getZoom() >= 10 && b.getWest() < RELIEF[2] && b.getEast() > RELIEF[0] && b.getSouth() < RELIEF[3] && b.getNorth() > RELIEF[1];
+    this.root.classList.toggle('pm-hills', on);
+    return on;
+  };
+  MapView.prototype.setPlace = function (id) {
+    if (this.current === id && this.inkOf) return;
+    this.current = id;
+    var name = id === 'all' ? COUNTRY : placeName(id);
+    if (this.nameEl) { this.nameEl.textContent = name; this.nameBtn.setAttribute('aria-label', name + '. Choose a place'); }
+    this.root.setAttribute('data-place', id);
+    this.ink(id);
+    if (this.full) lsSet(VIEW_KEY, { place: id });
+  };
+
+  // ------------------------------------------------------------ start
+
   MapView.prototype.start = function () {
     var self = this;
-    var saved = lsGet(VIEW_KEY, null);
+    var saved = this.full ? lsGet(VIEW_KEY, null) : null;
     var first = this.opts.place ? findPlaceId(this.opts.place) || (this.opts.place === 'all' ? 'all' : null) : null;
     first = first || (saved && saved.place) || 'all';
+    if (this.opts.focus && this.opts.focus.mission != null) missions.forEach(function (m) { if (String(m.n) === String(self.opts.focus.mission) && m.placeId) first = m.placeId; });
+    C = inksFor(first, this.ground);
+    this.inkOf = first;
     var map = this.map = new maplibregl.Map({
       container: this.mapEl,
       style: buildStyle(),
       center: [-8.6, 31.35], zoom: 7,
       minZoom: 5.5, maxZoom: 18.5,
       maxBounds: [[-14.5, 27.5], [-3, 35.5]],
-      attributionControl: false,
+      attributionControl: false, interactive: !this.bare,
       dragRotate: false, pitchWithRotate: false, touchPitch: false,
       renderWorldCopies: false, fadeDuration: 120
     });
-    map.touchZoomRotate.disableRotation();
-    map.keyboard.disableRotation();
-    map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-left');
-    map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 90 }), 'bottom-left');
+    screens(map);
+    if (!this.bare) { map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation(); }
+    this.scale = new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 64 });
+    this.scaleEl.appendChild(this.scale.onAdd(map));
+    if (this.opts.south) map.setBearing(180);
     this.show(first, true);
+    this.turned();
+    this.zoomed();
     map.on('load', function () {
       if (self.dead) return;
       self.addTrail();
       self.addSpots();
       self.addPlaceMarkers();
       self.addMissionPins();
-      self.updateFar();
       self.renderPhotos(true);
       self.applyLayers();
       if (self.opts.focus && self.opts.focus.mission != null) self.focusMission(self.opts.focus.mission);
+      else if (self.full && /^#\/map\/light/.test(location.hash)) self.toggleLight();
+      else if (self.full && /^#\/map\/sounds/.test(location.hash)) { /* opened when the sounds are read */ }
+      else if (self.full && /^#\/map\/south/.test(location.hash)) self.turn(true);
+      else if (self.full) self.hint();
+      if (self.full) self.openKept();
+      self.ready = true;
+      if (self.opts.ready) self.opts.ready(map);
     });
-    map.on('moveend', function () { self.renderPhotos(false); });
-    map.on('zoom', function () { self.updateFar(); });
+    map.on('moveend', function () { self.follow(); self.hills(); self.layPins(); self.renderPhotos(false); });
+    map.on('zoom', function () { self.zoomed(); });
+    map.on('rotate', function () { if (self.ring) self.ring.style.transform = 'rotate(' + -map.getBearing() + 'deg)'; });
+    map.on('dragstart', function () { self.following = false; self.endHint(false); });
     map.on('click', function (e) {
       if (self.placing) { self.placeAt(e.lngLat); return; }
-      self.layerBox.hidden = true;
+      if (!self.spotClicked && !self.justPlaced) self.closeSheet();
     });
     map.on('error', function (e) {
       if (window.console) console.warn('PocketMap:', e && e.error ? (e.error.message || e.error) : e);
       if (e && e.error && /Could not load|HTTP|Failed to fetch|NetworkError/.test(String(e.error.message || e.error))) {
-        self.toast('Some map tiles are not on this phone yet. Open the map once with a connection.');
+        self.toast('Part of the map is not on this phone yet. Open it once with a connection.');
       }
     });
-    this.updateOfflineButton();
+    if (this.bare) return;
     this.updatePlaceButton();
     // First visit with a connection: save everything for offline in the background.
     offlineStatus().then(function (s) {
-      if (!s.saved && s.supported && navigator.onLine && !(navigator.connection && navigator.connection.saveData)) self.saveOffline(false);
+      if (s.saved || !s.supported) return;
+      if (navigator.onLine && !(navigator.connection && navigator.connection.saveData)) self.saveOffline(false);
+      else self.updateOfflineButton();
     });
   };
 
   MapView.prototype.show = function (id, instant) {
-    if (!this.map) return;
-    var b;
+    var map = this.map;
+    if (!map) return;
+    var top = this.full ? 190 : 40, // the title, and a pin above the topmost mark
+      right = this.bare ? 24 : 72, low = this.full ? 40 : 30, b, pad;
+    this.setPlace(id);
+    this.closeSheet();
     if (id === 'all') {
       b = places.reduce(function (acc, p) {
         return [Math.min(acc[0], p.bounds[0]), Math.min(acc[1], p.bounds[1]), Math.max(acc[2], p.bounds[2]), Math.max(acc[3], p.bounds[3])];
       }, [180, 90, -180, -90]);
-      // Room for the place markers (about 110 px wide) and the buttons on the right.
-      this.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 70, bottom: 70, left: 70, right: 130 }, animate: !instant, duration: 900 });
+      pad = { top: top + 30, bottom: 70, left: 70, right: 100 };
     } else {
       var p = places.filter(function (x) { return x.id === id; })[0];
-      if (!p) return this.show('all', instant);
-      if (p.view) this.map.fitBounds([[p.view[0], p.view[1]], [p.view[2], p.view[3]]], { padding: { top: 40, bottom: 40, left: 24, right: 64 }, animate: !instant, duration: 1200 });
-      else this.map[instant ? 'jumpTo' : 'flyTo']({ center: p.center, zoom: p.zoom, duration: 1200, essential: true });
+      if (!p) { this.show('all', instant); return; }
+      b = p.view || p.bounds;
+      pad = { top: top, bottom: low, left: 20, right: right };
     }
-    this.current = id;
-    this.chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-place') === id)); });
-    lsSet(VIEW_KEY, { place: id });
+    var box = map.getContainer().getBoundingClientRect();
+    if (box.height < 320) pad = 16;
+    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad, bearing: map.getBearing(), animate: !instant && !still(), duration: 1400, essential: true });
+  };
+
+  // ------------------------------------------------------------ turn: south up
+
+  MapView.prototype.isSouth = function () { return Math.abs(this.map.getBearing()) > 90; };
+  MapView.prototype.turn = function (to) {
+    var self = this, map = this.map, south = to == null ? !this.southUp : !!to;
+    this.southUp = south;
+    this.endHint(true);
+    this.turned();
+    if (window.PocketSound) window.PocketSound.play('detent');
+    if (still()) { map.jumpTo({ bearing: south ? 180 : 0 }); this.layPins(); return; }
+    map.easeTo({ bearing: south ? 180 : 0, duration: 1200, essential: true, easing: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; } });
+    map.once('moveend', function () { if (!self.dead) self.layPins(); });
+  };
+  MapView.prototype.turned = function () {
+    var south = this.southUp = this.southUp == null ? this.isSouth() : this.southUp;
+    if (this.southBtn) this.southBtn.hidden = !south;
+    if (this.turnBtn) { this.turnBtn.setAttribute('aria-pressed', String(south)); this.turnBtn.setAttribute('aria-label', south ? 'Turn the map north up' : 'Turn the map south up'); }
+    if (this.ring) this.ring.style.transform = 'rotate(' + -this.map.getBearing() + 'deg)';
+  };
+  // What you kept: photos, sounds, words and walks. A file of its own too; if it fails the map is as it was.
+  MapView.prototype.keptHost = function () {
+    var self = this;
+    return { map: this.map, h: h, icon: icon, ink: function () { return C; }, stage: this.root.querySelector('.pm-stage'), still: still,
+      toast: function (t) { self.toast(t); }, dead: function () { return self.dead; },
+      sheet: function (nodes, label, at, onClose) { self.openSheet(nodes, label, at, onClose); }, done: function () { self.layPins(); },
+      near: function () { var p = places.filter(function (x) { return x.id === self.current; })[0]; return p ? function (e) { var b = p.bounds; return e.place.lon > b[0] && e.place.lon < b[2] && e.place.lat > b[1] && e.place.lat < b[3]; } : null; },
+      laid: function (boxes) { self.keptBoxes = boxes; self.pinSig = self.townSig = ''; self.layPins(); } }; // the mission numbers and the names step aside for what you kept
+  };
+  MapView.prototype.openKept = function () {
+    var self = this;
+    return loadScript('pocket-kept.js').then(function () {
+      if (self.dead) return null;
+      self.kept = window.PocketKept.open(self.keptHost());
+      return self.kept.load().then(function (k) {
+        if (self.dead) return;
+        k.show(self.layers.photos);
+        if (/^#\/map\/sounds/.test(location.hash)) self.listen(true);
+      });
+    }).catch(function (e) { if (window.console) console.warn('PocketMap: kept', e); });
+  };
+  MapView.prototype.listen = function (on) {
+    if (!this.kept) return;
+    this.closeSheet(); this.endHint(false);
+    if (on && this.light) this.light.close();
+    this.kept.listen(on);
+  };
+  // The light: a file of its own, fetched when the sun is tapped. The map does not depend on it.
+  MapView.prototype.toggleLight = function () {
+    var self = this;
+    if (this.light) { this.light.close(); return; }
+    if (!this.sunBtn || this.lighting) return;
+    this.lighting = true;
+    if (this.kept) this.kept.listen(false);
+    this.closeSheet(); this.endHint(false);
+    this.sunBtn.setAttribute('aria-pressed', 'true');
+    Promise.all([loadScript('pocket-light.js'), getJson('light-toubkal.json', false).catch(function () { return null; })]).then(function (r) {
+      self.lighting = false;
+      if (self.dead) return;
+      self.light = window.PocketLight.open({ map: self.map, stage: self.root.querySelector('.pm-stage'), ink: C, icon: icon, skyline: r[1],
+        place: function () { return self.current; }, spots: function () { return spots; },
+        done: function () { self.light = null; if (self.sunBtn) { self.sunBtn.setAttribute('aria-pressed', 'false'); } } });
+    }).catch(function () {
+      self.lighting = false;
+      self.sunBtn.setAttribute('aria-pressed', 'false');
+      self.toast('The light could not load. The map works without it.');
+    });
+  };
+  // One line, one gesture, once (World Upside Down, src/onboarding.ts).
+  MapView.prototype.hint = function () {
+    var self = this;
+    if (lsGet(TURNED, 0) || this.southUp) return;
+    this.hintEl = h('div', { class: 'pm-hint' }, [
+      h('button', { type: 'button', class: 'pm-hint-t', onclick: function () { self.turn(true); } }, ['Who decided north goes on top? Turn it.']),
+      h('button', { type: 'button', class: 'pm-hint-x', onclick: function () { self.endHint(true); } }, ['Skip'])
+    ]);
+    this.foot.appendChild(this.hintEl);
+  };
+  MapView.prototype.endHint = function (forGood) {
+    if (forGood) lsSet(TURNED, 1);
+    if (this.hintEl) { this.hintEl.remove(); this.hintEl = null; }
+  };
+  MapView.prototype.openSouth = function () {
+    this.openSheet([
+      h('h2', { class: 'pm-h', text: 'South is up' }),
+      h('p', { text: 'In 1154 al-Idrisi finished a world map for King Roger II of Sicily, with south at the top. That was common practice in Islamic map making.' }),
+      h('p', { text: 'Walk ten minutes with the map like this. What do you notice first?' }),
+      h('p', { class: 'pm-src' }, [h('a', { href: 'https://blogs.loc.gov/loc/2021/08/the-islamic-world-map-of-1154/', target: '_blank', rel: 'noopener' }, ['Library of Congress, The Islamic World Map of 1154'])])
+    ], 'South is up');
   };
 
   // ------------------------------------------------------- spots and pins
 
+  // Layers of our own, so ink() can repaint them with the rest.
+  function ownLayers() {
+    var round = { 'line-cap': 'round', 'line-join': 'round' };
+    return [
+      { id: 'pm-accuracy', type: 'fill', source: 'pm-accuracy', paint: { 'fill-color': C.ink, 'fill-opacity': 0.12 } },
+      { id: 'pm-accuracy-line', type: 'line', source: 'pm-accuracy', paint: { 'line-color': C.ink, 'line-width': 1.5 } },
+      { id: 'pm-trail-case', type: 'line', source: 'pm-trail', layout: round, paint: { 'line-color': C.paper, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 7, 17, 10] } },
+      { id: 'pm-trail', type: 'line', source: 'pm-trail', layout: round, paint: { 'line-color': C.ink, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3.5, 17, 5], 'line-dasharray': [2, 1.2] } },
+      { id: 'pm-trail-hit', type: 'line', source: 'pm-trail', paint: { 'line-width': 24, 'line-opacity': 0 } },
+      { id: 'pm-spots-dot', type: 'circle', source: 'pm-spots', minzoom: FAR_ZOOM, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 5, 17, 7], 'circle-color': C.ink, 'circle-stroke-color': C.paper, 'circle-stroke-width': 2 } },
+      { id: 'pm-spots-label', type: 'symbol', source: 'pm-spots', minzoom: 11.5,
+        layout: { 'text-field': ['get', 'name'], 'text-font': FACE, 'text-size': ['interpolate', ['linear'], ['zoom'], 13, 16, 17, 19],
+          'text-variable-anchor-offset': ['top', [0, 0.7], 'bottom', [0, -0.7], 'left', [0.7, 0], 'right', [-0.7, 0], 'top', [0, 1.9], 'bottom', [0, -1.9], 'left', [1.9, 0], 'right', [-1.9, 0], 'top', [0, 2.9], 'bottom', [0, -2.9]], // further out when a photo or a sound stands on the mark
+          'text-justify': 'auto', 'text-max-width': 8, 'text-line-height': 1.05, 'text-optional': true },
+        paint: { 'text-color': C.ink, 'text-halo-color': C.paper, 'text-halo-width': 2.2 } },
+      { id: 'pm-pinbox', type: 'symbol', source: 'pm-spots', minzoom: FAR_ZOOM, filter: ['>', ['get', 'n'], 0],
+        layout: { 'icon-image': ['match', ['get', 'n'], 1, 'pm-box-1', 2, 'pm-box-2', 'pm-box-3'], 'icon-allow-overlap': true, 'icon-padding': 1 }, paint: {} },
+      { id: 'pm-townbox', type: 'symbol', source: 'pm-town', layout: { 'icon-image': ['get', 'box'], 'icon-allow-overlap': true, 'icon-padding': 1 }, paint: {} },
+      { id: 'pm-spots-hit', type: 'circle', source: 'pm-spots', minzoom: FAR_ZOOM, paint: { 'circle-radius': 22, 'circle-opacity': 0 } }
+    ];
+  }
+  function own(id) { return ownLayers().filter(function (l) { return l.id === id; })[0]; }
+  function empty() { return { type: 'FeatureCollection', features: [] }; }
+
   // Imlil to the summit, routed along OpenStreetMap paths (see README). Drawn under the spots.
   MapView.prototype.addTrail = function () {
     var self = this, map = this.map;
-    map.addSource('pm-trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    map.addLayer({ id: 'pm-trail-case', type: 'line', source: 'pm-trail', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#100F0E', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 7, 17, 10] } });
-    map.addLayer({ id: 'pm-trail', type: 'line', source: 'pm-trail', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#F3EFE6', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3.5, 17, 5], 'line-dasharray': [2, 1.2] } });
-    map.addLayer({ id: 'pm-trail-hit', type: 'line', source: 'pm-trail', paint: { 'line-width': 24, 'line-opacity': 0 } });
-    map.on('click', 'pm-trail-hit', function () {
+    map.addSource('pm-accuracy', { type: 'geojson', data: empty() });
+    map.addSource('pm-trail', { type: 'geojson', data: empty() });
+    ['pm-accuracy', 'pm-accuracy-line', 'pm-trail-case', 'pm-trail', 'pm-trail-hit'].forEach(function (id) { map.addLayer(own(id), 'road-labels'); }); // lines under the names
+    if (!this.bare) map.on('click', 'pm-trail-hit', function () {
       if (self.placing || self.justPlaced || self.spotClicked) return;
+      self.clicked();
       self.openSheet([
-        h('p', { class: 'pm-kicker', text: 'Toubkal' }),
-        h('h3', { class: 'pm-title', text: 'Imlil to the summit' }),
+        h('h2', { class: 'pm-h', text: 'Imlil to the summit' }),
         h('p', { text: 'Past Aroumd (Aremd), go only with an accredited guide, and carry your passport: local authorities require a guide for every climb and have checkpoints on the way.' }),
         h('p', { text: 'In winter, ice and avalanches are a risk even with a guide.' }),
         h('p', { text: 'The usual way up: Imlil, Aroumd, Sidi Chamharouch, the refuges, then the summit. Drawn from OpenStreetMap paths; your guide decides the route on the day.' }),
-        h('p', { class: 'pm-where', text: 'Shoot when the group stops, not while you climb.' })
+        h('p', { text: 'Shoot when the group stops, not while you climb.' })
       ], 'Imlil to the summit');
     });
     getJson('toubkal-trail.geojson', false).then(function (fc) {
       if (!self.dead && map.getSource('pm-trail')) map.getSource('pm-trail').setData(fc);
     }).catch(function () {});
   };
+  MapView.prototype.clicked = function () { var self = this; this.spotClicked = true; setTimeout(function () { self.spotClicked = false; }, 0); };
 
+  function atSpot(s) { return missions.filter(function (m) { return m.lat === s.lat && m.lon === s.lon; }); }
+  MapView.prototype.spotData = function () {
+    var on = this.layers.missions;
+    return { type: 'FeatureCollection', features: spots.map(function (s) {
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, name: s.label != null ? s.label : s.name, n: on ? Math.min(3, atSpot(s).length) : 0 } };
+    }) };
+  };
   MapView.prototype.addSpots = function () {
     var self = this, map = this.map;
-    var fc = { type: 'FeatureCollection', features: spots.map(function (s) {
-      return { type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, name: s.label != null ? s.label : s.name } };
-    }) };
-    map.addSource('pm-spots', { type: 'geojson', data: fc });
+    map.addSource('pm-spots', { type: 'geojson', data: this.spotData() });
     // Hide basemap labels that repeat a spot's name, so a place is not labelled twice.
-    var hide = (data.hide_basemap_labels || []).concat(spots.map(function (s) { return s.name; }));
-    ['poi-labels', 'place-labels'].forEach(function (id) {
+    var hide = (data.hide_basemap_labels || []).concat(spots.map(function (s) { return s.name; }), places.map(function (p) { return p.name; }));
+    ['poi-labels', 'place-labels', 'poi-dots'].forEach(function (id) {
       var f = map.getFilter(id);
       if (f) map.setFilter(id, ['all', f, ['!', ['in', NAME, ['literal', hide]]]]);
     });
-    map.addLayer({ id: 'pm-spots-dot', type: 'circle', source: 'pm-spots', minzoom: FAR_ZOOM,
-      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 6], 'circle-color': '#F3EFE6', 'circle-stroke-color': '#100F0E', 'circle-stroke-width': 2 } });
-    map.addLayer({ id: 'pm-spots-label', type: 'symbol', source: 'pm-spots', minzoom: 11.5,
-      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 0.9], 'text-anchor': 'top',
-        'text-max-width': 9, 'text-optional': true },
-      paint: { 'text-color': '#F3EFE6', 'text-halo-color': '#100F0E', 'text-halo-width': 2 } });
-    map.addLayer({ id: 'pm-spots-hit', type: 'circle', source: 'pm-spots', minzoom: FAR_ZOOM, paint: { 'circle-radius': 22, 'circle-opacity': 0 } });
+    [1, 2, 3].forEach(function (n) { // clear boxes the size of the pins: labels keep out of them
+      var w = 30 * n + 4, d = 34; if (!map.hasImage('pm-box-' + n)) map.addImage('pm-box-' + n, { width: w, height: d, data: new Uint8ClampedArray(w * d * 4) });
+    });
+    map.addSource('pm-town', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }); this.townSig = '';
+    ['pm-spots-dot', 'pm-spots-label', 'pm-pinbox', 'pm-townbox', 'pm-spots-hit'].forEach(function (id) { map.addLayer(own(id)); });
+    if (this.bare) return;
     map.on('click', 'pm-spots-hit', function (e) {
       if (self.placing || self.justPlaced || !e.features || !e.features.length) return;
       var id = e.features[0].properties.id;
       var s = spots.filter(function (x) { return x.id === id; })[0];
-      if (s) { self.openSpot(s); self.spotClicked = true; setTimeout(function () { self.spotClicked = false; }, 0); }
+      if (s) { self.clicked(); self.openSpot(s); }
     });
     map.on('mouseenter', 'pm-spots-hit', function () { map.getCanvas().classList.add('pm-pointer'); });
     map.on('mouseleave', 'pm-spots-hit', function () { map.getCanvas().classList.remove('pm-pointer'); });
   };
 
-  var FAR_ZOOM = 10.5;
-  MapView.prototype.updateFar = function () {
-    if (!this.map) return;
-    this.root.classList.toggle('pm-far', this.map.getZoom() < FAR_ZOOM);
-  };
   MapView.prototype.addPlaceMarkers = function () {
     var self = this;
-    (this.markers.places || []).forEach(function (mk) { mk.remove(); });
-    this.markers.places = places.map(function (p) { // Toubkal is close below Marrakesh: one label under its point, one above
-      var n = missions.filter(function (m) { return m.placeId === p.id; }).length;
-      var btn = h('button', { type: 'button', class: 'pm-place', 'aria-label': p.name + (n ? ', ' + n + (n === 1 ? ' mission' : ' missions') : ''), onclick: function (e) { e.stopPropagation(); self.show(p.id); } }, [
-        h('b', { text: p.name }), n ? h('span', { text: n + (n === 1 ? ' mission' : ' missions') }) : null
-      ]);
+    this.markers.places.forEach(function (mk) { mk.remove(); });
+    this.markers.places = places.map(function (p) { // Toubkal is close below Marrakesh: one name under its point, one above
+      var btn = h('button', { type: 'button', class: 'pm-place', 'aria-label': p.name, onclick: function (e) { e.stopPropagation(); self.show(p.id); } }, [h('span', { text: p.name })]);
       return new maplibregl.Marker({ element: btn, anchor: p.id === 'toubkal' ? 'top' : p.id === 'marrakesh' ? 'bottom' : 'center' }).setLngLat(p.center).addTo(self.map);
     });
   };
@@ -859,61 +1130,166 @@
     try { return !!(this.opts.isDone && this.opts.isDone(m.raw)); } catch (e) { return false; }
   };
 
+  // Missions at one spot are one strip of numbered squares; layPins() finds each strip a free side of its spot.
   MapView.prototype.addMissionPins = function () {
     var self = this;
     if (this.dead || !this.map) return;
     this.markers.missions.forEach(function (mk) { mk.remove(); });
     this.markers.missions = [];
-    var seen = {};
-    missions.forEach(function (m) {
-      var key = m.lat.toFixed(5) + ',' + m.lon.toFixed(5);
-      var k = seen[key] = (seen[key] || 0) + 1;
-      var done = self.isDone(m);
-      var btn = h('button', { type: 'button', class: 'pm-pin' + (done ? ' pm-done' : ''),
-        'aria-label': 'Mission ' + m.n + ': ' + m.title + (done ? ' (done)' : ''),
-        onclick: function (e) { e.stopPropagation(); if (!self.placing) self.openMission(m); } }, [h('span', { text: String(m.n) })]);
-      var mk = new maplibregl.Marker({ element: btn, anchor: 'bottom', offset: [(k - 1) * 30, 3] }).setLngLat([m.lon, m.lat]).addTo(self.map);
+    var strips = {};
+    missions.forEach(function (m) { var key = m.lat.toFixed(5) + ',' + m.lon.toFixed(5); (strips[key] = strips[key] || []).push(m); });
+    Object.keys(strips).forEach(function (key) {
+      var list = strips[key], at = spots.filter(function (s) { return s.lat === list[0].lat && s.lon === list[0].lon; })[0];
+      var box = h('div', { class: 'pm-pins', role: 'group', 'aria-label': at ? at.name : 'Missions' }, list.map(function (m) {
+        var done = self.isDone(m);
+        return h('button', { type: 'button', class: 'pm-pin' + (done ? ' pm-done' : ''), tabindex: self.bare ? '-1' : null,
+          'aria-label': 'Mission ' + m.n + ': ' + m.title + (done ? ' (done)' : ''),
+          onclick: function (e) { if (self.bare) return; e.stopPropagation(); if (!self.placing) self.openMission(m); } }, [h('span', { text: String(m.n) })]);
+      }));
+      var mk = new maplibregl.Marker({ element: box, anchor: 'center' }).setLngLat([list[0].lon, list[0].lat]).addTo(self.map);
+      mk.pmN = list.length;
+      mk.pmLat = list[0].lat;
       self.markers.missions.push(mk);
     });
+    this.pinSig = '';
+    this.layPins();
+  };
+  // A small map may keep the painted town names close in (the Walk page does): no other name goes under one, under the tools or under what you kept, and a mark a town name would cover steps back.
+  MapView.prototype.layTown = function () {
+    var map = this.map, list = [], off = ['match', ['get', 'id']], under = [];
+    if (this.dead || !map || !map.getSource('pm-town')) return;
+    var close = !this.full || !this.root.classList.contains('pm-far'), c = map.getCenter(), sig = close + '/' + map.getZoom().toFixed(1) + '/' + Math.round(map.getBearing()) + (this.full ? '' : '/' + c.lng.toFixed(5) + '/' + c.lat.toFixed(5));
+    if (sig === this.townSig) return;
+    this.townSig = sig;
+    var o = map.getContainer().getBoundingClientRect();
+    function clear(i, r, ll) { // an empty picture the size of r, at ll: names keep out of it
+      var p = map.project(ll), w = Math.ceil(r.width) + 8, hh = Math.ceil(r.height) + 8, box = 'pm-town-' + w + 'x' + hh;
+      if (!map.hasImage(box)) map.addImage(box, { width: w, height: hh, data: new Uint8ClampedArray(w * hh * 4) });
+      list.push({ type: 'Feature', geometry: { type: 'Point', coordinates: ll.toArray() }, properties: { id: i, box: box } });
+      off.push(i, ['literal', [Math.round(r.left - o.left + r.width / 2 - p.x), Math.round(r.top - o.top + r.height / 2 - p.y)]]);
+    }
+    if (close) this.markers.places.forEach(function (mk, i) {
+      var r = mk.getElement().firstChild.getBoundingClientRect();
+      if (!r.width) return;
+      var l = r.left - o.left, t = r.top - o.top;
+      spots.forEach(function (s) { var d = map.project([s.lon, s.lat]); if (d.x > l - 9 && d.x < l + r.width + 9 && d.y > t - 9 && d.y < t + r.height + 9) under.push(s.id); });
+      clear(i, r, mk.getLngLat());
+    });
+    var tools = list.length && !this.full && this.root.querySelector('.pm-tools'), q = tools && tools.getBoundingClientRect();
+    if (q && q.width) clear(99, q, map.unproject([q.left - o.left + q.width / 2, q.top - o.top + q.height / 2]));
+    (this.keptBoxes || []).forEach(function (b, i) { clear(200 + i, { left: o.left + b[0], top: o.top + b[1], width: b[2] - b[0], height: b[3] - b[1] }, map.unproject([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])); });
+    if (list.length) { off.push(['literal', [0, 0]]); map.setLayoutProperty('pm-townbox', 'icon-offset', off); }
+    ['pm-spots-dot', 'pm-spots-label'].forEach(function (id) { map.setFilter(id, under.length ? ['!', ['in', ['get', 'id'], ['literal', under]]] : null); });
+    map.getSource('pm-town').setData({ type: 'FeatureCollection', features: list });
+  };
+  MapView.prototype.layPins = function () {
+    var map = this.map, self = this;
+    this.layTown();
+    if (this.dead || !map || !map.getLayer('pm-pinbox') || !this.markers.missions.length) return;
+    var sig = map.getZoom().toFixed(1) + '/' + Math.round(map.getBearing()) + '/' + this.markers.missions.length;
+    if (sig === this.pinSig) return;
+    this.pinSig = sig;
+    var used = spots.map(function (s) { var p = map.project([s.lon, s.lat]); return [p.x - 7, p.y - 7, p.x + 7, p.y + 7]; }).concat(this.keptBoxes || []), off = ['match', ['get', 'id']];
+    var sides = [[0, -1], [1, 0], [-1, 0], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [0, 2], [1, -2], [-1, -2], [1, 2], [-1, 2]];
+    this.markers.missions.slice().sort(function (a, b) { return b.pmLat - a.pmLat; }).forEach(function (mk) {
+      var p = map.project(mk.getLngLat()), w = mk.pmN * 30, hh = 30, best = null, least = Infinity;
+      sides.some(function (s) {
+        var x = p.x + Math.sign(s[0]) * (w / 2 + (Math.abs(s[0]) > 1 ? 34 : 12)), y = p.y + Math.sign(s[1]) * (hh / 2 + (Math.abs(s[1]) > 1 ? 34 : 12)), r = [x - w / 2 - 1, y - hh / 2 - 1, x + w / 2 + 1, y + hh / 2 + 1], hit = 0;
+        used.forEach(function (u) { hit += Math.max(0, Math.min(r[2], u[2]) - Math.max(r[0], u[0])) * Math.max(0, Math.min(r[3], u[3]) - Math.max(r[1], u[1])); });
+        if (hit < least) { least = hit; best = { r: r, d: [Math.round(x - p.x), Math.round(y - p.y)] }; }
+        return hit === 0;
+      });
+      used.push(best.r);
+      mk.setOffset(best.d);
+      var ll = mk.getLngLat();
+      spots.forEach(function (s) { if (s.lat === ll.lat && s.lon === ll.lng) off.push(s.id, ['literal', best.d]); });
+    });
+    if (off.length > 2) { off.push(['literal', [0, 0]]); map.setLayoutProperty('pm-pinbox', 'icon-offset', off); }
   };
 
   MapView.prototype.applyLayers = function () {
     var map = this.map, L = this.layers;
     if (!map || !map.getLayer('pm-spots-dot')) return;
-    ['pm-spots-dot', 'pm-spots-label', 'pm-spots-hit', 'pm-trail-case', 'pm-trail', 'pm-trail-hit'].forEach(function (id) {
+    ['pm-spots-dot', 'pm-spots-label', 'pm-pinbox', 'pm-spots-hit', 'pm-trail-case', 'pm-trail', 'pm-trail-hit'].forEach(function (id) {
       if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', L.spots ? 'visible' : 'none');
     });
+    map.getSource('pm-spots').setData(this.spotData());
     this.markers.missions.forEach(function (mk) { mk.getElement().hidden = !L.missions; });
+    if (this.kept) this.kept.show(L.photos);
     this.renderPhotos(true);
   };
 
   MapView.prototype.focusMission = function (id) {
     var m = missions.filter(function (x) { return String(x.id) === String(id) || String(x.n) === String(id); })[0];
     if (!m || !this.map) return false;
-    if (m.placeId) this.current = m.placeId;
-    this.chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-place') === m.placeId)); });
-    this.map.flyTo({ center: [m.lon, m.lat], zoom: Math.max(this.map.getZoom(), m.placeId === 'toubkal' ? 13.5 : 16), duration: 900 });
-    this.openMission(m);
+    var z = Math.max(this.map.getZoom(), m.placeId === 'toubkal' ? 13.5 : 16);
+    this.map[still() ? 'jumpTo' : 'flyTo']({ center: [m.lon, m.lat], zoom: z, duration: 900, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
+    this.openMission(m, true);
     return true;
   };
 
   // ----------------------------------------------------------------- sheet
 
-  MapView.prototype.openSheet = function (nodes, label) {
-    var self = this;
-    this.sheet.textContent = '';
+  // at: the point the sheet talks about; the map moves only if the sheet would cover it.
+  MapView.prototype.openSheet = function (nodes, label, at, onClose) {
+    var self = this, s = this.sheet;
+    clearTimeout(this.sheetTimer);
+    this.endHint(false);
+    if (this.sheetClosed) { var was = this.sheetClosed; this.sheetClosed = null; was(); }
+    this.sheetClosed = onClose || null;
+    s.textContent = '';
     this.sheet.setAttribute('aria-label', label || 'Details');
+    delete this.sheet.dataset.spot;
     var close = h('button', { type: 'button', class: 'pm-close', 'aria-label': 'Close', onclick: function () { self.closeSheet(); } }, [icon('close')]);
-    this.sheet.appendChild(close);
-    nodes.forEach(function (n) { if (n) self.sheet.appendChild(n); });
-    this.sheet.hidden = false;
-    this.sheet.scrollTop = 0;
-    this.layerBox.hidden = true;
-    close.focus({ preventScroll: true });
+    s.appendChild(h('div', { class: 'pm-grab', 'aria-hidden': 'true' }));
+    s.appendChild(close);
+    nodes.forEach(function (n) { if (n) s.appendChild(n); });
+    s.hidden = false;
+    s.style.transform = '';
+    s.scrollTop = 0;
+    void s.offsetHeight;
+    s.setAttribute('data-open', '');
+    s.focus({ preventScroll: true }); // a screen reader starts at the sheet; nothing is drawn around a button nobody touched
+    if (at) this.clear(at);
+  };
+  // Keep the point the sheet talks about in sight; the map stays where it is if it already is.
+  MapView.prototype.clear = function (at) {
+    var map = this.map, p = map.project(at), H = map.getContainer().clientHeight, top = H - this.sheet.offsetHeight, room = this.full ? 170 : 50;
+    if (p.y > top - 40 || p.y < room || p.x < 20 || p.x > map.getContainer().clientWidth - 20) map.panBy([p.x < 20 || p.x > map.getContainer().clientWidth - 20 ? p.x - map.getContainer().clientWidth / 2 : 0, p.y - Math.max(room + 20, (room + top) / 2)], { duration: still() ? 0 : 360, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
   };
   MapView.prototype.closeSheet = function () {
-    this.sheet.hidden = true;
-    this.sheet.textContent = '';
+    var s = this.sheet;
+    if (!s || s.hidden || !s.hasAttribute('data-open')) return;
+    s.removeAttribute('data-open');
+    s.style.transform = '';
+    if (this.sheetClosed) { var was = this.sheetClosed; this.sheetClosed = null; was(); }
+    clearTimeout(this.sheetTimer);
+    this.sheetTimer = setTimeout(function () { s.hidden = true; s.textContent = ''; }, still() ? 0 : 220);
+  };
+  // Pull the sheet down to put it away: distance or a quick flick, like the phone's own sheets.
+  MapView.prototype.dragSheet = function () {
+    var self = this, s = this.sheet, from = null, at = 0, dy = 0;
+    s.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || s.scrollTop > 0) { from = null; return; }
+      from = e.touches[0].clientY; at = e.timeStamp; dy = 0;
+    }, { passive: true });
+    s.addEventListener('touchmove', function (e) {
+      if (from == null) return;
+      dy = e.touches[0].clientY - from;
+      if (dy <= 0) { s.style.transform = ''; s.classList.remove('pm-drag'); return; }
+      if (e.cancelable) e.preventDefault();
+      s.classList.add('pm-drag');
+      s.style.transform = 'translateY(' + dy + 'px)';
+    }, { passive: false });
+    var end = function (e) {
+      if (from == null) return;
+      from = null;
+      s.classList.remove('pm-drag');
+      if (dy > 90 || (dy > 20 && dy / Math.max(1, e.timeStamp - at) > 0.4)) self.closeSheet(); else s.style.transform = '';
+      dy = 0;
+    };
+    s.addEventListener('touchend', end);
+    s.addEventListener('touchcancel', end);
   };
 
   function lifeStrip(life) {
@@ -923,43 +1299,73 @@
     }));
   }
   function placeName(id) { var p = places.filter(function (x) { return x.id === id; })[0]; return p ? p.name : ''; }
+  function square(m, done) { return h('span', { class: 'pm-num' + (done ? ' pm-done' : ''), 'aria-hidden': 'true', text: String(m.n) }); }
 
-  MapView.prototype.openMission = function (m) {
+  MapView.prototype.openMission = function (m, still) {
     var self = this;
     var done = this.isDone(m);
-    var nodes = [
-      h('p', { class: 'pm-kicker', text: 'Mission ' + m.n + (m.placeId ? ' · ' + placeName(m.placeId) : '') + (done ? ' · done' : '') }),
-      h('h3', { class: 'pm-title', text: m.title }),
+    this.openSheet([
+      h('h2', { class: 'pm-h pm-hn' }, [square(m, done), h('span', { text: m.title })]),
+      m.goal ? h('p', { text: m.goal.charAt(0).toUpperCase() + m.goal.slice(1) }) : null,
       lifeStrip(m.life),
-      m.goal ? h('p', {}, [h('b', { text: 'Goal: ' }), m.goal]) : null,
-      m.pass ? h('p', {}, [h('b', { text: 'Nailed it when: ' }), m.pass]) : null,
-      m.stretch ? h('p', {}, [h('b', { text: 'Stretch: ' }), m.stretch]) : null,
-      m.spot ? h('p', { class: 'pm-where' }, [h('b', { text: 'Try it at ' + m.spot.name + '. ' }), m.spot.note || '']) : null,
-      m.spot && m.spot.light ? h('p', { class: 'pm-where' }, [h('b', { text: 'Light: ' }), m.spot.light]) : null,
-      h('div', { class: 'pm-actions' }, [
-        h('button', { type: 'button', class: 'pm-btn pm-primary', onclick: function () {
-          var ev = new CustomEvent('pocketmap:mission', { bubbles: true, detail: { mission: m.raw, id: m.id } });
-          self.el.dispatchEvent(ev);
-          if (self.opts.onMission) self.opts.onMission(m.raw);
-        } }, ['Open mission'])
-      ])
-    ];
-    this.openSheet(nodes, 'Mission ' + m.n);
+      h('button', { type: 'button', class: 'pm-btn', onclick: function () {
+        var ev = new CustomEvent('pocketmap:mission', { bubbles: true, detail: { mission: m.raw, id: m.id } });
+        self.el.dispatchEvent(ev);
+        if (self.opts.onMission) self.opts.onMission(m.raw);
+      } }, [done ? 'Done. Open it again' : 'Open mission'])
+    ], 'Mission ' + m.n + (done ? ', done' : ''), still ? null : [m.lon, m.lat]);
   };
 
   MapView.prototype.openSpot = function (s) {
     var self = this;
     var linked = missions.filter(function (m) { return m.spot && m.spot.id === s.id; });
     var nodes = [
-      h('p', { class: 'pm-kicker', text: placeName(s.place) }),
-      h('h3', { class: 'pm-title', text: s.name }),
+      h('h2', { class: 'pm-h', text: s.name }),
       s.note ? h('p', { text: s.note }) : null,
-      s.light ? h('p', { class: 'pm-where' }, [h('b', { text: 'Light: ' }), s.light]) : null,
-      linked.length ? h('div', { class: 'pm-actions' }, linked.map(function (m) {
-        return h('button', { type: 'button', class: 'pm-btn', onclick: function () { self.openMission(m); } }, ['Mission ' + m.n + ': ' + m.title]);
+      s.light ? h('p', { class: 'pm-sun' }, [icon('sun'), h('span', { text: s.light })]) : null,
+      linked.length ? h('div', { class: 'pm-rows' }, linked.map(function (m) {
+        return h('button', { type: 'button', class: 'pm-row', onclick: function () { self.openMission(m); } }, [square(m, self.isDone(m)), h('span', { text: m.title }), icon('next')]);
       })) : null
     ];
+    this.spotAt = [s.lon, s.lat];
     this.openSheet(nodes, s.name);
+    this.sheet.dataset.spot = s.id;
+    if (this.opts.onSpot) this.opts.onSpot(s, this.sheet);   // the host may add to the sheet (history of this place)
+    this.clear(this.spotAt);
+  };
+
+  MapView.prototype.openPlaces = function () {
+    var self = this;
+    this.openSheet([
+      h('h2', { class: 'pm-vh', text: 'Places' }),
+      h('div', { class: 'pm-names' }, places.concat([{ id: 'all', name: COUNTRY }]).map(function (p) {
+        return h('button', { type: 'button', 'aria-current': p.id === self.current ? 'true' : null, onclick: function () { self.show(p.id); } }, [h('span', { text: p.name })]);
+      }))
+    ], 'Places');
+  };
+
+  MapView.prototype.openLayers = function () {
+    var self = this, n = photos.filter(function (p) { return p.lat == null || p.lon == null; }).length;
+    function toggle(key, label) {
+      var input = h('input', { type: 'checkbox', role: 'switch', onchange: function () {
+        self.layers[key] = input.checked; lsSet(LAYER_KEY, self.layers); self.applyLayers();
+      } });
+      input.checked = !!self.layers[key];
+      return h('label', { class: 'pm-row' }, [h('span', { text: label }), input]);
+    }
+    var K = this.kept, days = K ? K.days() : [];
+    this.openSheet([
+      h('h2', { class: 'pm-h', text: 'On the map' }),
+      h('div', { class: 'pm-rows' }, [
+        toggle('missions', 'Missions'), toggle('spots', 'Places'), toggle('photos', 'What we kept'),
+        days.length > 1 ? h('div', { class: 'pk-days', role: 'group', 'aria-label': 'Which day' }, [{ id: null, name: 'All days' }].concat(days).map(function (d) {
+          return h('button', { type: 'button', 'aria-pressed': String(K.day() === d.id), onclick: function (e) { K.day(d.id); Array.prototype.forEach.call(e.currentTarget.parentNode.children, function (b) { b.setAttribute('aria-pressed', String(b === e.currentTarget)); }); } }, [d.name]);
+        })) : null,
+        K && K.sounds ? h('button', { type: 'button', class: 'pm-row', onclick: function () { self.listen(true); } }, [h('span', { text: 'Listen to the map' }), icon('next')]) : null,
+        h('button', { type: 'button', class: 'pm-row', onclick: function () { location.hash = '#/journal'; } }, [h('span', { text: 'Keep something' }), icon('next')]),
+        n ? h('button', { type: 'button', class: 'pm-row', onclick: function () { self.openUnplaced(); } }, [h('span', { text: n + (n === 1 ? ' photo' : ' photos') + ' to place' }), icon('next')]) : null
+      ])
+    ], 'On the map');
   };
 
   // ---------------------------------------------------------------- photos
@@ -983,7 +1389,7 @@
   MapView.prototype.renderPhotos = function (force) {
     var self = this, map = this.map;
     if (!map || this.dead) return;
-    this.updatePlaceButton();
+    if (this.placeBtn) this.updatePlaceButton();
     var located = photos.filter(function (p) { return p.lat != null && p.lon != null; });
     var sig = this.layers.photos ? located.map(function (p) { return p.id + p.lat + p.lon; }).join('|') + '@' + map.getZoom().toFixed(2) + map.getCenter().toArray().join() : 'off';
     if (!force && sig === this.photoSig) return;
@@ -1026,7 +1432,7 @@
 
   MapView.prototype.openPhotos = function (items) {
     var self = this;
-    var nodes = [h('p', { class: 'pm-kicker', text: items.length > 1 ? items.length + ' of my photos' : 'My photo' })];
+    var nodes = [h('h2', { class: 'pm-h', text: items.length > 1 ? items.length + ' photos here' : 'My photo' })];
     items.slice().reverse().forEach(function (p) {
       var cv = h('canvas', { class: 'pm-preview', width: '1', height: '1', role: 'img', 'aria-label': 'Photo taken ' + (fmtDate(p.takenAt) || 'at an unknown time') });
       drawBlob(cv, p.preview, 720);
@@ -1043,15 +1449,14 @@
         ])
       ]));
     });
-    nodes.push(h('p', { class: 'pm-fine', text: 'Your photos stay on this phone. Nothing is uploaded.' }));
-    this.openSheet(nodes, 'My photos');
+    this.openSheet(nodes, 'My photos', items[0].lat == null ? null : [items[0].lon, items[0].lat]);
   };
 
   MapView.prototype.updatePlaceButton = function () {
     var n = photos.filter(function (p) { return p.lat == null || p.lon == null; }).length;
     if (!this.placeBtn) return;
-    this.placeBtn.hidden = !n;
-    this.placeBtn.textContent = n + ' to place';
+    this.placeBtn.hidden = !n || !this.full;
+    this.placeBtn.textContent = n + (n === 1 ? ' photo' : ' photos') + ' to place';
   };
 
   MapView.prototype.openUnplaced = function () {
@@ -1064,12 +1469,12 @@
       return h('button', { type: 'button', class: 'pm-grid-item', 'aria-label': 'Place photo taken ' + (fmtDate(p.takenAt) || 'at an unknown time'), onclick: function () { self.startPlacing(p); } }, [cv]);
     }));
     this.openSheet([
-      h('p', { class: 'pm-kicker', text: 'Photos without a location' }),
-      h('p', { text: 'The X100VI has no GPS: location comes from the phone through the FUJIFILM XApp. Tap a photo, then tap the map where you took it.' }),
+      h('h2', { class: 'pm-h', text: 'Where was this?' }),
+      h('p', { text: 'Tap a photo, then tap the map where you took it.' }),
       grid,
-      h('div', { class: 'pm-actions' }, [h('button', { type: 'button', class: 'pm-btn', onclick: function () {
+      h('div', {}, [h('button', { type: 'button', class: 'pm-btn', onclick: function () {
         Promise.all(list.map(function (p) { return deletePhoto(p.id); })).then(refreshPhotos).then(function () { self.closeSheet(); self.renderPhotos(true); });
-      } }, ['Forget these'])])
+      } }, ['Take these off the list'])])
     ], 'Photos without a location');
   };
 
@@ -1078,7 +1483,7 @@
     this.placing = p;
     this.closeSheet();
     this.banner.textContent = '';
-    this.banner.appendChild(h('span', { text: 'Tap the map where you took this photo.' }));
+    this.banner.appendChild(h('span', { text: 'Tap where you took it.' }));
     this.banner.appendChild(h('button', { type: 'button', class: 'pm-btn pm-small', onclick: function () { self.stopPlacing(); } }, ['Cancel']));
     this.banner.hidden = false;
     this.mapEl.classList.add('pm-placing');
@@ -1099,57 +1504,91 @@
 
   // -------------------------------------------------------------- locate me
 
+  function metresBox(lon, lat, m) { // a circle of m metres as a polygon
+    var ring = [], kx = 111320 * Math.cos(lat * Math.PI / 180);
+    for (var i = 0; i <= 48; i++) { var a = i / 48 * 2 * Math.PI; ring.push([lon + Math.cos(a) * m / kx, lat + Math.sin(a) * m / 110540]); }
+    return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } };
+  }
   MapView.prototype.toggleLocate = function () {
-    var self = this;
-    if (this.watchId != null) { this.stopLocate(); return; }
+    if (this.watchId != null) {
+      // On, but looking elsewhere: come back first. A second tap puts it away.
+      if (this.fix && !this.following) { this.following = true; this.goToFix(); return; }
+      this.stopLocate(); return;
+    }
     if (!navigator.geolocation) { this.toast('Location is not available on this device.'); return; }
-    var first = true;
     this.locateBtn.setAttribute('aria-pressed', 'true');
-    this.toast('Finding you...', true);
-    this.watchId = navigator.geolocation.watchPosition(function (pos) {
-      var ll = [pos.coords.longitude, pos.coords.latitude];
-      if (!self.markers.me) {
-        self.markers.me = new maplibregl.Marker({ element: h('div', { class: 'pm-me', 'aria-label': 'You are here' }) }).setLngLat(ll).addTo(self.map);
-      } else self.markers.me.setLngLat(ll);
-      if (first) {
-        first = false;
-        self.toast('');
-        self.map.flyTo({ center: ll, zoom: Math.max(self.map.getZoom(), 16), duration: 900 });
-      }
-    }, function (err) {
+    this.following = true;
+    this.fix = null;
+    this.toast('Finding you…', true);
+    this.watch();
+    var self = this;
+    this.wake = function () { // iPhone stops the position in the background: start it again (Derive, useGeolocation.ts)
+      if (document.visibilityState === 'visible' && self.watchId != null && (!self.fix || Date.now() - self.fix.t > 15000)) { navigator.geolocation.clearWatch(self.watchId); self.watch(); }
+    };
+    document.addEventListener('visibilitychange', this.wake);
+  };
+  MapView.prototype.watch = function () {
+    var self = this;
+    this.watchId = navigator.geolocation.watchPosition(function (pos) { self.onFix(pos); }, function (err) {
+      if (err && err.code === 3 && self.fix) return;
       self.stopLocate();
-      self.toast(err && err.code === 1 ? 'Location permission is off for this site.' : 'Could not find your position.');
-    }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
+      self.toast(err && err.code === 1 ? 'Location is off for this app. Settings, Privacy, Location Services.' : 'Could not find your position. Step into the open and try again.');
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  };
+  MapView.prototype.onFix = function (pos) {
+    var t = pos.timestamp || Date.now(), c = pos.coords, acc = c.accuracy || 0, first = !this.fix;
+    if (this.dead || (this.fix && t < this.fix.t) || (!first && Date.now() - t > 15000)) return; // out of order, or from before
+    var b = [-10, 30.8, -7.4, 32]; // the edge of the tiles
+    if (data && data.overview) b = data.overview.bounds;
+    if (c.longitude < b[0] || c.longitude > b[2] || c.latitude < b[1] || c.latitude > b[3]) { this.stopLocate(); this.toast('You are outside this map.'); return; }
+    this.fix = { t: t, ll: [c.longitude, c.latitude], acc: acc };
+    var about = acc > LOOSE ? 'Within about ' + (acc < 100 ? Math.round(acc / 10) * 10 : Math.round(acc / 100) * 100) + ' m' : '';
+    if (!this.markers.me) {
+      this.meEl = h('div', { class: 'pm-me', role: 'img' });
+      this.markers.me = new maplibregl.Marker({ element: this.meEl }).setLngLat(this.fix.ll).addTo(this.map);
+    } else this.markers.me.setLngLat(this.fix.ll);
+    this.meEl.setAttribute('aria-label', about ? 'You are here. ' + about : 'You are here');
+    var src = this.map.getSource('pm-accuracy');
+    if (src) src.setData(acc > LOOSE ? metresBox(c.longitude, c.latitude, acc) : empty());
+    if (first) this.toast(about);
+    if (this.following) this.goToFix(!first);
+  };
+  MapView.prototype.goToFix = function (gently) {
+    var map = this.map, z = this.fix.acc > 200 ? 14.5 : 16, p = map.project(this.fix.ll), box = map.getContainer();
+    if (gently && p.x > 60 && p.y > 120 && p.x < box.clientWidth - 80 && p.y < box.clientHeight - 80) return;
+    map[still() ? 'jumpTo' : 'flyTo']({ center: this.fix.ll, zoom: gently ? map.getZoom() : Math.max(map.getZoom(), z), duration: 900, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
   };
   MapView.prototype.stopLocate = function () {
     if (this.watchId != null && navigator.geolocation) navigator.geolocation.clearWatch(this.watchId);
+    if (this.wake) { document.removeEventListener('visibilitychange', this.wake); this.wake = null; }
     this.watchId = null;
+    this.fix = null;
     if (this.locateBtn) this.locateBtn.setAttribute('aria-pressed', 'false');
     if (this.markers.me) { this.markers.me.remove(); this.markers.me = null; }
+    if (this.map && this.map.getSource && this.map.getSource('pm-accuracy')) this.map.getSource('pm-accuracy').setData(empty());
   };
 
   // ---------------------------------------------------------------- offline
 
+  // Silent when all is well. A button only when something is missing from this phone.
   MapView.prototype.updateOfflineButton = function () {
     var self = this;
     offlineStatus().then(function (s) {
       if (self.dead) return;
-      var info = lsGet('pocket-map-saved', null);
-      if (!s.supported) { self.offlineBtn.textContent = 'Offline saving not supported here'; self.offlineBtn.disabled = true; return; }
-      self.offlineBtn.disabled = false;
-      self.offlineBtn.classList.toggle('pm-ok', s.saved);
-      self.offlineBtn.textContent = s.saved ? 'Saved for offline' + (info && info.bytes ? ' · ' + fmtBytes(info.bytes) : '') : 'Save map for offline';
+      self.saveBtn.hidden = !s.supported || s.saved;
+      self.saveBtn.disabled = false;
+      self.saveBtn.textContent = 'Keep this map on the phone';
     });
   };
   MapView.prototype.saveOffline = function (byUser) {
     var self = this;
-    this.offlineBtn.disabled = true;
+    this.saveBtn.disabled = true;
     return saveOffline(function (d, t) {
-      if (!self.dead) self.offlineBtn.textContent = 'Saving for offline ' + Math.round(d / t * 100) + '%';
-    }).then(function (r) {
-      if (byUser) self.toast('Map saved: works with no signal (' + fmtBytes(r.bytes) + ').');
+      if (!self.dead && byUser) self.saveBtn.textContent = 'Keeping the map, ' + Math.round(d / t * 100) + '%';
+    }).then(function () {
+      if (byUser) self.toast('The map works with no signal now.');
     }, function () {
-      self.toast(navigator.onLine ? 'Could not save the map. Try again on Wi-Fi.' : 'No connection: connect once to save the map.');
+      if (byUser) self.toast(navigator.onLine ? 'Could not keep the map. Try again on Wi-Fi.' : 'No connection. Connect once to keep the map.');
     }).then(function () { self.updateOfflineButton(); });
   };
 
@@ -1161,18 +1600,47 @@
     clearTimeout(this.toastTimer);
     this.toastEl.textContent = msg || '';
     this.toastEl.hidden = !msg;
-    if (msg && !sticky) this.toastTimer = setTimeout(function () { self.toastEl.hidden = true; }, 4200);
+    if (msg && !sticky) this.toastTimer = setTimeout(function () { self.toastEl.hidden = true; }, 1800 + msg.length * 55);
+  };
+
+  // A print of what the map shows, credit always on it. Read inside the frame that draws it, so the map needs no slower setting.
+  MapView.prototype.picture = function (w, hgt) {
+    var map = this.map, hills = map && this.hills();
+    return new Promise(function (ok, no) {
+      if (!map) { no(new Error('no map')); return; }
+      // The walk and the position stay on the phone: a line can show where someone sleeps. Lane C's frames draw it with its ends cut.
+      var own = ['pm-walk', 'pm-walk-case', 'pm-walk-sleep', 'pm-accuracy', 'pm-accuracy-line'].filter(function (l) { return map.getLayer(l); });
+      own.forEach(function (l) { map.setLayoutProperty(l, 'visibility', 'none'); });
+      map.once('render', function () {
+        var s = map.getCanvas(), c = document.createElement('canvas'), x = c.getContext('2d'), k = Math.max(w / s.width, hgt / s.height);
+        c.width = w; c.height = hgt;
+        x.drawImage(s, (w - s.width * k) / 2, (hgt - s.height * k) / 2, s.width * k, s.height * k);
+        var f = Math.round(w / 48), t = '© OpenStreetMap contributors' + (hills ? ', Copernicus' : '');
+        x.font = '500 ' + f + 'px "Plex Cond", sans-serif';
+        var tw = x.measureText(t).width;
+        x.fillStyle = C.paper; x.fillRect(w - tw - f * 1.6, hgt - f * 2, tw + f * 1.6, f * 2);
+        x.fillStyle = C.ink; x.fillText(t, w - tw - f * 0.8, hgt - f * 0.65);
+        own.forEach(function (l) { if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', 'visible'); });
+        ok(c);
+      });
+      map.triggerRepaint();
+    });
   };
 
   MapView.prototype.destroy = function () {
-    this.dead = true;
     this.stopLocate();
+    [this.light, this.kept].forEach(function (x) { if (x) { try { x.close(); } catch (e) { /* going anyway */ } } });
+    this.dead = true;
     clearTimeout(this.toastTimer);
+    clearTimeout(this.sheetTimer);
     window.removeEventListener('resize', this.onResize);
     document.removeEventListener('keydown', this.keyHandler);
     if (this.ro) this.ro.disconnect();
+    if (this.mo) this.mo.disconnect();
+    if (this.scale) { try { this.scale.onRemove(); } catch (e) { /* gone */ } }
     if (this.map) { try { this.map.remove(); } catch (e) { /* already gone */ } }
     this.map = null;
+    if (this.full) document.documentElement.classList.remove('pm-on');
     if (ui.toast === this.boundToast) ui.toast = function () {};
   };
 
@@ -1186,20 +1654,27 @@
     ]));
   }
 
+  // The labels are drawn once and kept, so the face has to be there first; without it the map still comes, in the phone's own face.
+  function labelFace() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.race([Promise.all([document.fonts.load('600 48px "Plex Cond"'), document.fonts.load('500 48px "Plex Cond"')]), new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {});
+  }
+
   function mount(el, opts) {
     if (!el) return Promise.reject(new Error('PocketMap.mount needs an element'));
     opts = opts || {};
     var my = ++mountSeq;
     if (active) { active.destroy(); active = null; }
     el.textContent = '';
-    el.appendChild(h('p', { class: 'pm-loading', text: 'Loading the map...' }));
+    el.appendChild(h('p', { class: 'pm-loading', text: 'Loading the map…' }));
     loadCss('pocket-map.css').catch(function () {});
     return Promise.all([
       loadCss('vendor/maplibre-gl.css'),
       loadScript('vendor/maplibre-gl-csp.js'),
       loadScript('vendor/pmtiles.js'),
       loadData(),
-      refreshPhotos()
+      refreshPhotos(),
+      labelFace()
     ]).then(function () {
       return opts.missions ? opts.missions : loadFallbackMissions();
     }).then(function (missionList) {
@@ -1232,8 +1707,13 @@
         if (view.dead) return;
         if (o && o.missions) normMissions(o.missions);
         if (o && o.isDone) view.opts.isDone = o.isDone;
-        view.addMissionPins(); view.addPlaceMarkers(); view.applyLayers(); view.updateFar();
+        view.addMissionPins(); view.addPlaceMarkers(); view.applyLayers();
       },
+      turn: function (south) { if (!view.dead) view.turn(south); },
+      // For the Journal: its entries as the map draws them, and each person's walk. See pocket-kept.js.
+      kept: function (entries, o) { return loadScript('pocket-kept.js').then(function () { if (view.dead) throw new Error('The map is gone'); return window.PocketKept.draw(view.keptHost(), entries, o); }); },
+      lines: function (walks) { return loadScript('pocket-kept.js').then(function () { if (!view.dead) window.PocketKept.lines(view.keptHost(), walks); }); },
+      picture: function (w, hgt) { return view.picture(w || 1080, hgt || 1350); },
       destroy: function () { view.destroy(); if (active === view) active = null; }
     };
   }
@@ -1247,6 +1727,8 @@
     focusMission: function (id) { return active ? active.focusMission(id) : false; },
     refresh: function (o) { if (active) handle(active).refresh(o); },
     unmount: function () { mountSeq++; if (active) { active.destroy(); active = null; } },
+    turn: function (south) { if (active) active.turn(south); },
+    picture: function (w, hgt) { return active ? active.picture(w || 1080, hgt || 1350) : Promise.reject(new Error('no map')); },
     saveOffline: function () { return saveOffline(); },
     offlineStatus: offlineStatus,
     photos: function () { return refreshPhotos().then(function (l) { return l.map(function (p) { return { id: p.id, takenAt: p.takenAt, lat: p.lat, lon: p.lon, located: p.located }; }); }); },

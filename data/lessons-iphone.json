@@ -20,7 +20,7 @@
      "idea": "Settings, General, About: that is your iPhone.",
      "body": [
       "Lenses, Night mode, Photographic Styles and Apple ProRAW depend on the model. Lessons that need a certain iPhone say so in their steps.",
-      "Your choice stays on this phone, so the lens lesson shows your own lenses."
+      "Your choice stays on this phone."
      ],
      "do": {
       "type": "widget",
@@ -38,7 +38,7 @@
       }
      ],
      "source": [
-      "Apple Support, Identify your iPhone model: https://support.apple.com/en-gb/106343",
+      "Apple Support, Identify your iPhone model: https://support.apple.com/en-gb/108044",
       "Apple tech specs pages (iPhone 11 to iPhone Duo) and the iOS 27 guide's lists of supported models (Dual or Triple camera systems, Night mode, macro, Action button, Camera Control, 24 mm Main lens); Photographic Styles generations from https://www.apple.com/uk/iphone/compare/; ProRAW models from https://support.apple.com/en-gb/119916"
      ]
     },
@@ -139,7 +139,7 @@
      "minutes": 2,
      "idea": "Line up one edge with a grid line, then press.",
      "figure": "widgets/iphone/img/ip-grid.svg",
-     "figure_alt": "Drawing: a wall with a door and a pole. Tilted on the left; on the right the grid divides the frame in thirds and the door and pole run along its lines.",
+     "figure_alt": "Drawing: a wall with a door and a pole. Tilted on the left; on the right the grid is on and the door and pole stand parallel to its lines.",
      "body": [
       "Grid and Level are switches in Settings: set them once.",
       "The same lines show thirds: a door on one line, a person on another."
@@ -221,7 +221,7 @@
      "idea": "Touch and hold until AE/AF Lock. Then wait.",
      "body": [
       "Find the stage, lock it, then wait for someone to walk into it.",
-      "Touch and hold the focus area until you see AE/AF Lock; tap the screen to unlock. With a Camera Control, turn on Lock Focus and Exposure in Settings, Camera, Camera Control, then press it lightly and hold."
+      "Touch and hold the focus area until you see AE/AF Lock; tap the screen to unlock. With a Camera Control, turn on Lock Focus and Exposure in Settings, Camera, Camera Control, then press it lightly and keep holding: letting go unlocks it."
      ],
      "do": {
       "type": "widget",

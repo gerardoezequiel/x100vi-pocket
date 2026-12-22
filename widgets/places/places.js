@@ -134,7 +134,7 @@
     add(root, mk('p', 'mute', 'Opening the places\u2026'));
     var doneSent = false;
     function done() { if (doneSent) return; doneSent = true; if (typeof o.onDone === 'function') { try { o.onDone({ correct: true }); } catch (e) { /* host */ } } }
-    getData(o).then(function (D) { if (!dead) start(D); }).catch(function () {
+    getData(o).then(function (D) { if (!dead) { start(D); if (typeof o.onReady === 'function') { try { o.onReady(); } catch (e) { /* host */ } } } }).catch(function () {
       if (dead) return;
       root.textContent = '';
       add(root, mk('p', 'mute', 'The places could not load. Open the app once with a connection so it can save them for offline.'));
@@ -150,7 +150,7 @@
       function halt() { stops.forEach(function (f) { f(); }); stops = []; }
       function toTop() { var r = root.getBoundingClientRect(); if (r.top < 0) window.scrollBy(0, r.top - 12); }
       function show(v, x) { view = v; if (v === 'card') cur = x; else item = x || null; render(); toTop(); var h = body.querySelector('h1, h2, h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
-      function open(c) { if (o.go) o.go(c.id); else show('card', c); }
+      function open(c) { if (o.go) o.go(c.id, city.id); else show('card', c); }
       function seg(label, opts, now, pick) {
         var g = mk('div', 'seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label);
         opts.forEach(function (x) { var b = btn('segbtn', x[1], function () { if (x[0] !== now) pick(x[0]); }); b.setAttribute('aria-pressed', String(x[0] === now)); add(g, b); });
@@ -222,18 +222,18 @@
 
       // CARD
       function card() {
-        var c = cur, R = refs(D), c0 = cityOf(D, c.city), cul = c.kind === 'culture';
-        add(body, btn('back', cul ? 'All culture cards' : 'All places', function () { if (o.go) o.go(cul ? 'culture' : ''); else { tab = cul ? 'culture' : 'places'; city = c0; show(tab); } }));
+        var c = cur, R = refs(D), c0 = cityOf(D, c.city), cul = c.kind === 'culture', H = o.h1 ? 'h2' : 'h3';
+        add(body, btn('back', cul ? 'All culture cards' : 'All places', function () { if (o.go) o.go(cul ? 'culture' : '', c0.id); else { tab = cul ? 'culture' : 'places'; city = c0; show(tab); } }));
         add(body, art(c, 'art'), mk(o.h1 ? 'h1' : 'h2', 'title', c.title), mk('p', 'mute', [c.also, c.when].filter(Boolean).join('. ') + '.'), story(D, c, R));
-        if (c.look && c.look.length) add(body, mk('h3', 'h', 'Look for'), list(c.look));
-        if (c.light) add(body, mk('h3', 'h', 'The light'), mk('p', 'para', c.light), today(c, c0));
-        if (c.photo) add(body, mk('h3', 'h', 'Photograph it'), add(mk('div', 'plate'), mk('p', 'goal', c.photo.goal), strip(c.photo.life), labelled('You nailed it when:', c.photo.pass)), always(c0));
-        if (c.listen) add(body, mk('h3', 'h', 'Listen'), mk('p', 'para', c.listen));
-        if (c.care) add(body, mk('h3', 'h', 'Respect'), cite(mk('p', 'para', c.care), R.mark(c.care_src)));
+        if (c.look && c.look.length) add(body, mk(H, 'h', 'Look for'), list(c.look));
+        if (c.light) add(body, mk(H, 'h', 'The light'), mk('p', 'para', c.light), today(c, c0));
+        if (c.photo) add(body, mk(H, 'h', 'Photograph it'), add(mk('div', 'plate'), mk('p', 'goal', c.photo.goal), strip(c.photo.life), labelled('You nailed it when:', c.photo.pass)), always(c0));
+        if (c.listen) add(body, mk(H, 'h', 'Listen'), mk('p', 'para', c.listen));
+        if (c.care) add(body, mk(H, 'h', 'Respect'), cite(mk('p', 'para', c.care), R.mark(c.care_src)));
         var nav = mk('ul', 'links');
         (c.missions || []).forEach(function (n) { add(nav, add(mk('li'), link('', 'Mission ' + n, '#/trip/ch-' + n))); });
         (c.lessons || []).forEach(function (id) { if (D.lesson_titles && D.lesson_titles[id]) add(nav, add(mk('li'), link('', 'Lesson: ' + D.lesson_titles[id], '#/lesson/' + id))); });
-        if (nav.children.length) add(body, mk('h3', 'h', 'Go further'), nav);
+        if (nav.children.length) add(body, mk(H, 'h', 'Go further'), nav);
         var was = load().been[c.id], stamp = mk('div', 'stamp'); stamp.setAttribute('aria-live', 'polite');
         function drawStamp(press) {
           stamp.textContent = '';

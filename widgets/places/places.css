@@ -9,13 +9,14 @@
 .w-places-seg { display: flex; gap: 2px; padding: 2px; margin: 0 0 8px; background: var(--s1, #1A1917); border-radius: var(--r-2, 8px); }
 .w-places button.w-places-segbtn { flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; padding: 0 4px; border: 0; border-radius: 6px; background: transparent; color: var(--mute, #B5AEA2); font: 600 16px/1.1 var(--f-eng, sans-serif); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
 .w-places button.w-places-segbtn[aria-pressed="true"] { background: var(--ink, #F3EFE6); color: var(--bg, #100F0E); }
+@media (max-width: 374px) { .w-places button.w-places-segbtn { flex: 1 1 auto; letter-spacing: 0; } } /* each tab as wide as its word needs */
 
 /* type */
 .w-places-body { margin-top: 24px; }
 .w-places-body:first-child { margin-top: 0; }
 .w-places :is(h1, h2).w-places-title { margin: 0 0 8px; font: 600 30px/1.08 var(--f-eng, sans-serif); letter-spacing: 0; text-wrap: balance; }
 .w-places h2.w-places-claim { margin: 16px 0 20px; font: 600 26px/1.18 var(--f-eng, sans-serif); text-wrap: balance; }
-.w-places h3.w-places-h, .w-places h4.w-places-h { margin: 32px 0 8px; font: 600 21px/1.2 var(--f-eng, sans-serif); text-wrap: balance; }
+.w-places :is(h2, h3, h4).w-places-h { margin: 32px 0 8px; font: 600 21px/1.2 var(--f-eng, sans-serif); text-wrap: balance; }
 .w-places-para { margin: 0 0 12px; text-wrap: pretty; }
 .w-places p.w-places-line { margin: 16px 0; font: 600 24px/1.2 var(--f-eng, sans-serif); text-wrap: balance; }
 .w-places-lbl { margin: 0; font: 600 17px/1.2 var(--f-eng, sans-serif); }

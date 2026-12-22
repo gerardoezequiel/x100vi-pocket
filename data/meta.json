@@ -73,10 +73,10 @@
   }
  ],
  "built_from": "FACTS.md sections 2 to 10 and 18; pages 02 to 05, 10, 10c, 11b, 12c, 13-back; photos/credits.json; manual build report for page numbers",
- "build": "22 Dec 2026 18:32",
+ "build": "22 Dec 2026 18:53",
  "map": true,
  "camera": true,
- "map_credits": "Map data © OpenStreetMap contributors, Protomaps. MapLibre GL JS (BSD-3-Clause), PMTiles (BSD-3-Clause), exifr (MIT), Noto Sans glyphs (SIL OFL). Licence files are in map/vendor and map/fonts.",
+ "map_credits": "Map data © OpenStreetMap contributors, Open Database Licence. Tiles by Protomaps. Contours produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. MapLibre GL JS (BSD-3-Clause), PMTiles (BSD-3-Clause), exifr (MIT). Licence files are in map/vendor.",
  "tour": true,
  "journal": true,
  "stories": true

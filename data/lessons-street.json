@@ -20,8 +20,8 @@
      "idea": "No children as the subject, no police, no palaces. Camera down at prayer.",
      "body": [
       "Some places and people stay out of your frame. Know the list before you fly.",
-      "Try it: say the six cards aloud once on the flight. You pass when: six of six.",
-      "Moroccan law (Penal Code Article 447-1, added by Law 103-13 in 2018): recording or sharing a picture of someone in a private place without their approval can bring 6 months to 3 years in prison and a fine of 2,000 to 20,000 MAD. Not legal advice."
+      "Try it: say the seven cards aloud once on the flight. You pass when: seven of seven.",
+      "Moroccan law (Penal Code Article 447-1, added by Law 103-13 in 2018): intentionally recording or sharing private or confidential words without the speaker's consent, or a picture of someone in a private place without theirs, can bring 6 months to 3 years in prison and a fine of 2,000 to 20,000 MAD. Article 447-3 raises this to 1 to 5 years and 5,000 to 50,000 MAD in some cases, such as when the person is a minor, or a woman targeted because of her sex. Checked against the Ministry of Justice text of April 2023. Not legal advice."
      ],
      "do": {
       "type": "widget",
@@ -54,12 +54,16 @@
         {
          "front": "Children",
          "back": "Never the subject. Always ask permission first (Foreign Office)."
+        },
+        {
+         "front": "Recording sound",
+         "back": "Ask first. Private conversations are protected by law too."
         }
        ]
       }
      },
-     "success": "You can name six no-go cases without looking.",
-     "mistake": "Thinking a nice building is fine. If you are not sure, it is not.",
+     "success": "You can name all seven without looking.",
+     "mistake": "Thinking a nice building is fine. If you are not sure, it is not. Or recording a private conversation without asking first.",
      "check": [
       {
        "q": "True or false: a guarded building is fine if there is no sign.",
@@ -73,7 +77,9 @@
      "source": [
       "pages/11-morocco.html",
       "FACTS 14, 16",
-      "delta.md A2"
+      "delta.md A2",
+      "Penal Code arts 447-1 and 447-3, Ministry of Justice, consolidated version of 20 April 2023 (French), pp. 169-170: https://adala.justice.gov.ma/api/uploads/2025/04/03/Dahir%20n%C2%B0%201-59-413%20portant%20approbation%20du%20texte%20du%20code%20penal-1743685280109.pdf",
+      "The same articles, Arabic gazette text on an unofficial host, read 22 Dec 2026: https://talibdroit.com/2019/05/pdf-10313-6655-23-1439-12-2018-1449-html/"
      ]
     },
     {
