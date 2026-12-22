@@ -26,6 +26,7 @@
 /* while it draws */
 .tl-live { min-height: calc(100svh - var(--tabh, 60px) - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin-bottom: -56px; }
 .tl-live .tl-sheet { flex: 1 1 0; min-height: 200px; margin: 0 calc(var(--gut, 20px) * -1); display: flex; }
+@media (max-height: 640px) { .tl-lost.tl-live .tl-sheet { min-height: 72px; } } /* a short phone: the drawing gives way, so Next card stays above the tabs */
 .tl-sum { margin: 0 0 16px; font-family: var(--f-eng); font-size: 21px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
 .tl-sum b { font-size: 44px; line-height: 1; font-weight: 700; }
 .tl-sum .tl-min { margin-left: 24px; }

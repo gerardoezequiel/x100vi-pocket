@@ -150,7 +150,7 @@
     clear(); var mine = turn, over = left() <= 0;
     function text() {
       var a = read(P().now().pts, Date.now()).away, lead = over ? 'Time. ' : '';
-      return !a ? lead + 'The phone does not know where you are. Go back the way you remember.' : a.m < 60 ? lead + 'You are back where you started.' : lead + 'You started ' + (a.m < 1000 ? Math.round(a.m / 10) * 10 + ' m' : (a.m / 1000).toFixed(1) + ' km') + ' ' + a.dir + ' of here.' + (over ? ' Try without the map first.' : '');
+      return !a ? lead + 'The phone does not know where you are. Go back the way you remember.' : a.m < 60 ? lead + 'You are back where you started.' : lead + 'You started ' + (a.m < 1000 ? Math.round(a.m / 10) * 10 + '\u00a0m' : (a.m / 1000).toFixed(1) + '\u00a0km') + ' ' + a.dir + ' of here.' + (over ? ' Try without the map first.' : '');
     }
     view.innerHTML = field(sky().light, '<h1 class="tl-card" aria-live="polite"></h1><div class="tl-sheet"></div><div class="tl-act">' + (over ? '' : '<button type="button" class="tl-go">Go on</button>') + '<a class="btn" href="#/map">Map</a><button type="button" class="tl-fin ' + (over ? 'tl-go' : 'tl-end') + '">End</button></div>', 'tl-live tl-lost');
     if (!over) q('.tl-go').addEventListener('click', out);

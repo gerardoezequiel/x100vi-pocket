@@ -93,3 +93,5 @@
 @media (prefers-reduced-motion: reduce) {
   .w-iphone *, .w-iphone-walker { transition: none !important; animation: none !important; }
 }
+/* hidden alone does not hide an svg: no lane before a phone is chosen */
+.w-iphone-svg[hidden] { display: none; }
