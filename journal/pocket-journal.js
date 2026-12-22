@@ -2005,7 +2005,38 @@
     if (M.root && M.root.parentNode) M.root.parentNode.removeChild(M.root);
     M.root = null; M.el = null;
   }
+  // ---- for the app's other modules (the map, the roll): copies only, nothing here draws or changes what is kept.
+  // Has this phone ever opened the Journal? If not, answer empty and create nothing.
+  // A browser that blocks storage has no Journal either: empty, without an error.
+  function kept() {
+    if (S.ready) return Promise.resolve(true);
+    var db = window.indexedDB; if (!db) return Promise.resolve(false);
+    if (!db.databases) return Promise.resolve(true);
+    return Promise.resolve().then(function () { return db.databases(); }).then(function (l) { return l.some(function (d) { return d.name === DB_NAME; }); }, function () { return true; });
+  }
+  // Everything not put away, with this phone's own entries under its current id, also those written under an earlier one (me.also).
+  function apiRead() {
+    return kept().then(function (yes) {
+      if (!yes) return { me: null, people: [], marks: {}, entries: [] };
+      return load().then(function () { return JSON.parse(JSON.stringify({ me: me(), people: people(), marks: marks(), entries: live().map(function (e) { return Object.assign({}, e, { author: authorId(e) }); }) })); });
+    });
+  }
+  // The stored record { buf, mime } of a photo or sound; which is 'main' or 'thumb'. null when there is none.
+  function apiMedia(id, which) { return kept().then(function (yes) { return yes ? idbGet('media', id + ':' + (which === 'thumb' ? 'thumb' : 'main')) : null; }).then(function (m) { return m || null; }); }
+  // The roll of film: what this phone's person kept, not the days added from the other phone. Reads only; [] and nothing created if the Journal was never opened.
+  function apiFrames() {
+    return kept().then(function (yes) {
+      if (!yes) return [];
+      return load().then(function () {
+        var l = live().filter(isMine).sort(function (a, b) { return a.at - b.at || a.createdAt - b.createdAt; });
+        return Promise.all(l.map(function (e) { return (e.kind === 'photo' ? idbGet('media', e.id + ':thumb') : Promise.resolve(null)).then(function (m) { return { id: e.id, at: e.at, kind: e.kind, author: authorId(e), thumb: m ? m.buf : null, peaks: (e.media && e.media.peaks) || null, text: String(e.text || e.title || '').slice(0, 60) }; }); }));
+      });
+    });
+  }
   var api = {
+    frames: apiFrames,
+    read: apiRead,
+    media: apiMedia,
     version: VERSION,
     mount: mount,
     unmount: unmount,
