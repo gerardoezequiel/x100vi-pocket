@@ -131,7 +131,16 @@
     return { destroy: function () {} };
   }
 
-  root.PocketNow = { ok: false, ready: Promise.resolve(false), pick: pick, light: light, dayNumber: dayNumber, ring: ring, field: field, mount: mount, screen: screen };
+  // what a lesson leads to outside: an invitation that suits this place and season, or a mission's id
+  var NEXT = {};
+  function next(lesson, place) {
+    var id = NEXT[lesson], x = root.PocketNow.ok && DATA.invitations.filter(function (y) { return y.id === id; })[0];
+    if (!x) return /^ch-\d+$/.test(id || '') ? { mission: Number(id.slice(3)) } : null;
+    var tags = (DATA.places[place] || DATA.places.Elsewhere).tags;
+    return inSeason(x, dayNumber(Date.now())) && x.where.some(function (w) { return tags.indexOf(w) >= 0; }) ? { href: '#/invite/' + x.id, line: x.line } : null;
+  }
+
+  root.PocketNow = { ok: false, ready: Promise.resolve(false), pick: pick, light: light, dayNumber: dayNumber, ring: ring, field: field, mount: mount, screen: screen, next: next };
   if (HERE && root.fetch) root.PocketNow.ready = root.fetch(HERE.replace(/[^/]*$/, 'invitations.json')).then(function (r) { if (!r.ok) throw new Error('invitations'); return r.json(); })
-    .then(function (d) { DATA = d; root.PocketNow.data = d; root.PocketNow.ok = !!(d && d.invitations && d.invitations.length && d.places); return root.PocketNow.ok; }).catch(function () { return false; });
+    .then(function (d) { DATA = d; root.PocketNow.data = d; root.PocketNow.ok = !!(d && d.invitations && d.invitations.length && d.places); return root.fetch(HERE.replace(/[^/]*$/, 'try.json')).then(function (r) { return r.ok ? r.json() : {}; }).then(function (n) { NEXT = n; }, function () {}); }).then(function () { return root.PocketNow.ok; }).catch(function () { return false; });
 })(typeof window === 'undefined' ? globalThis : window);

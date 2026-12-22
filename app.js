@@ -736,6 +736,13 @@
     learnShell('lessons', `${n ? `<p class="mute">${n} of ${COURSE.order.length} done</p>` : ''}
       ${COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
   }
+  // One thing to do outside that uses the lesson's idea (now/try.json). Nothing, when it does not suit the chosen place or season.
+  function outside(id) {
+    const city = store.get('city', 'Marrakesh'), n = hasNow() && window.PocketNow.next ? window.PocketNow.next(id, city) : null;
+    const m = n && n.mission && D.missions.missions.find((x) => x.n === n.mission && x.city === city);
+    const to = m ? { href: `#/trip/ch-${m.n}`, line: m.title } : n && n.href ? n : null;
+    return to ? `<h2>Go and try it</h2><ul class="links" id="l-out"><li><a href="${esc(to.href)}"><span>${esc(to.line)}</span></a></li></ul>` : '';
+  }
   // The lesson's action bar. Not done yet: "Skip" and "Done, next lesson" (marks it, then moves on). Done: "Done" (tap to undo) and "Next lesson".
   function lessonBar(l) {
     const i = COURSE.order.indexOf(l), next = i >= 0 ? COURSE.order[i + 1] : null;
@@ -828,6 +835,7 @@
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
       ${l.lens && l.art ? `<p class="lens-art"><span class="lbl">On the wall:</span> ${esc(l.art)}</p>` : ''}
       ${l.lens && l.rule ? `<p class="lens-rule"><span class="lbl">Break a rule:</span> ${esc(l.rule.was)} ${esc(l.rule.now)}</p>` : ''}
+      ${outside(l.id)}
       <details class="more"><summary>More detail</summary>
         ${(l.body || []).map((b) => `<p>${esc(b)}</p>`).join('')}
         ${(l.check || []).length ? `<h2>Check yourself</h2>${l.check.map((c) => `<details class="qa"><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}` : ''}
