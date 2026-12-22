@@ -135,11 +135,13 @@
       pop(`[data-tick="${b.dataset.tick}"][data-id="${b.dataset.id}"]`);
     }));
   }
-  const GET_READY = ['cam-six', 'cam-before-leaving', 'lf-zone']; // the first day: buttons work, camera ready, focus set
+  const GET_READY = ['cam-six', 'cam-before-leaving', 'cam-before-leaving-fe', 'lf-zone']; // the first day: buttons work, camera ready, focus set
+  // F and E were part of cam-before-leaving until 21 December: a phone that finished the old three keeps Get ready finished
+  const readyDone = (id) => isDone(id) || (id === 'cam-before-leaving-fe' && isDone('cam-before-leaving') && isDone('lf-zone'));
   function firstDay() {
-    const ls = GET_READY.map((id) => COURSE.byId[id]).filter(Boolean), n = ls.filter((l) => isDone(l.id)).length;
+    const ls = GET_READY.map((id) => COURSE.byId[id]).filter(Boolean), n = ls.filter((l) => readyDone(l.id)).length;
     if (n === ls.length || hand() === 'phone' || hand() === 'known') return '';
-    const l = ls.find((x) => !isDone(x.id)); // one row: the next of the three
+    const l = ls.find((x) => !readyDone(x.id)); // one row: the next of the four
     return `<ul class="links" id="get-ready"><li><a href="#/lesson/${esc(l.id)}"><span>Get ready, ${n + 1} of ${ls.length}: ${esc(l.title)}${l.minutes ? `<br><small class="mute">${esc(l.minutes)} min</small>` : ''}</span></a></li></ul>`;
   }
   function dueToday() {

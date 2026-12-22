@@ -14,10 +14,10 @@
       "lessons": [
         {
           "id": "cam-before-leaving",
-          "title": "Your five letters: set the camera for the street",
+          "title": "Your five letters: A, L and I",
           "level": 1,
           "minutes": 2,
-          "idea": "A LIFE: Aperture f/8, Look C1, ISO AUTO1, Focus M, Exposure 0.",
+          "idea": "Switch on, then three letters: aperture f/8, look C1, ISO AUTO1.",
           "do": {
             "type": "steps",
             "steps": [
@@ -35,7 +35,40 @@
               {
                 "b": "I",
                 "text": "Press the rear dial, turn to AUTO1, press again."
-              },
+              }
+            ]
+          },
+          "success": "The screen shows f/8, C1 and AUTO1.",
+          "mistake": "Starting with the camera off or the card missing. Battery full and a card in, every morning.",
+          "source": [
+            "FACTS 2",
+            "FACTS 9",
+            "manual first_step__turn_on-off",
+            "FACTS 10"
+          ],
+          "manual_page": 15,
+          "body": [
+            "Every photo in this course starts from five settings, A LIFE: Aperture, Look, ISO mode, Focus and Exposure. Set them once and you are ready for a day in the street.",
+            "The next lessons show where each control is and why it is set this way. If pressing the rear dial or AEL/AFL does nothing, carry on: the lesson Six presses fixes it."
+          ],
+          "see_also": [
+            "cam-before-leaving-fe",
+            "cam-six"
+          ]
+        },
+        {
+          "id": "cam-before-leaving-fe",
+          "title": "Your five letters: F and E",
+          "level": 1,
+          "minutes": 2,
+          "idea": "Focus M at 3 m with one press of AEL/AFL, exposure dial on 0, both top dials on A.",
+          "body": [
+            "On M the camera keeps the distance you set. At f/8 and 3 m, everything from about 1.6 m to 18 m or more is sharp, so you can stop thinking about focus.",
+            "After the camera sleeps or is switched off, press AEL/AFL again."
+          ],
+          "do": {
+            "type": "steps",
+            "steps": [
               {
                 "b": "F",
                 "text": "Focus switch, on the side of the body, to M. Point at something about 3 m away and press AEL/AFL once."
@@ -49,25 +82,20 @@
               }
             ]
           },
-          "success": "Every step is ticked. The screen shows f/8, C1 and AUTO1, and the white line (the focus distance) sits near 3 m.",
+          "success": "The white line (the focus distance) sits near 3 m and the exposure dial reads 0.",
           "mistake": "Going out with last night's settings, such as f/2 and AUTO2 in full sun. Set all five again before you leave.",
-          "source": [
-            "FACTS 2",
-            "FACTS 9",
-            "manual first_step__turn_on-off",
-            "FACTS 10"
-          ],
-          "manual_page": 15,
-          "body": [
-            "Every photo in this course starts from five settings, A LIFE: Aperture, Look, ISO mode, Focus and Exposure. Set them once and you are ready for a day in the street.",
-            "The next lessons show where each control is and why it is set this way. If pressing the rear dial or AEL/AFL does nothing, carry on: the lesson Six presses fixes it."
-          ],
           "check": [
             {
               "q": "Daytime street: say your five letters.",
               "a": "f/8, C1, AUTO1, M, 0."
             }
           ],
+          "source": [
+            "FACTS 2",
+            "FACTS 3",
+            "FACTS 10"
+          ],
+          "manual_page": 15,
           "see_also": [
             "cam-six",
             "lf-zone"

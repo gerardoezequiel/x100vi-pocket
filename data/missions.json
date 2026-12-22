@@ -83,7 +83,7 @@
     "E": "-1 or lower"
    },
    "goal": "dark figures on bright sky.",
-   "rules": "ramparts or beach, dial -1 or lower (strong sun is normally 0; this is the exception). Legs apart.",
+   "rules": "ramparts or beach, dial -1 or lower (strong sun is normally 0; this is the exception). Legs apart. Never look at the sun through the optical finder. Use the screen.",
    "pass": "two clean outlines.",
    "stretch": "One outline with a gesture at its peak: bingo 5 (A silhouette) and 21 (A gesture at its peak) in one frame.",
    "stretch_ref": {
@@ -637,7 +637,7 @@
     "E": "0"
    },
    "goal": "the ordinary start of a village day: bread, mules, doorways, washing.",
-   "rules": "Ask the person yourself: \"Ya tsouira?\" (one photo?), adults only. A guide may ask for you, but make sure the person really says yes. Keep to the path edge when mules pass.",
+   "rules": "Ask the person yourself: \"Yat tswira?\" (one photo?), adults only. A guide may ask for you, but make sure the person really says yes. Keep to the path edge when mules pass.",
    "pass": "five frames, three of things and two of people who said yes.",
    "stretch": "Bingo 14 (Writing on a wall).",
    "stretch_ref": {

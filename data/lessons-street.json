@@ -121,10 +121,10 @@
      "id": "st-first-hour",
      "title": "Your first hour: one setting, one street",
      "level": 1,
-     "idea": "One street, one hour: stand close and let each person fill at least half the frame.",
+     "idea": "One street, one hour: smile, wait for a nod, and let each person fill half the frame.",
      "body": [
       "Set your five letters once, then spend the hour looking, not fiddling. Stand close. It takes two minutes to read and one hour to do.",
-      "Try it: one hour, one street, people 2 to 5 m away. You pass when: ten photos with a sharp person."
+      "Try it: one hour, one street. Smile, wait for a nod, or lower the camera; then people 2 to 5 m away. You pass when: ten photos with a sharp person."
      ],
      "life": {
       "A": "f/8",
@@ -143,7 +143,7 @@
         "text": "10-25 min: Stand in one good place. Let people come to you."
        },
        {
-        "text": "25-45 min: Walk slowly. Photograph what makes you stop, from 2 to 5 m."
+        "text": "25-45 min: Walk slowly. Near a person, smile and wait for a nod, or lower the camera. Then photograph what makes you stop, from 2 to 5 m."
        },
        {
         "text": "45-60 min: Sit down. Look at the photos once. Choose one thing to do better."
@@ -201,12 +201,15 @@
         "text": "Decide where the person should be."
        },
        {
-        "text": "Wait, and press when they are mid-step."
+        "text": "If someone looks at you, smile and wait for a nod, or lower the camera."
+       },
+       {
+        "text": "Wait, and press just before they reach the spot."
        }
       ]
      },
-     "success": "Someone steps into your marked spot, mid-step, clear of other shapes.",
-     "mistake": "Chasing people down the street. Stay still. People soon stop noticing someone who stays still. Shoot when the person is mid-step.",
+     "success": "Someone steps into your marked spot, legs apart, clear of other shapes.",
+     "mistake": "Chasing people down the street. Stay still: people soon stop noticing someone who stays still. Press a little early, as they reach the spot.",
      "check": [
       {
        "q": "What comes first, the stage or the person?",
@@ -696,7 +699,7 @@
       "type": "steps",
       "steps": [
        {
-        "text": "Find bright sky or a bright window, and put a person in front of it."
+        "text": "Find bright sky or a bright window, and put a person in front of it. Never look at the sun through the optical finder. Use the screen."
        },
        {
         "b": "E",
@@ -1419,7 +1422,7 @@
      "idea": "Snow: C2 at +2/3. Grey? More plus. Blinking? One click back.",
      "body": [
       "Snow fools the meter like a white wall. Start at +2/3. Add plus if grey, go back a click if it blinks.",
-      "Around Imlil many people speak Tashelhit (Berber). Ask the person yourself: \"Ya tsouira?\" (one photo?). Yes is Ya, no is Oho, please is Afek, thank you is Tenmirdt (or shukran). Spellings vary. A guide may ask for you, but make sure they really ask the person: \"it's okay, take a picture\" is not a yes.",
+      "Around Imlil many people speak Tashelhit (Berber). Ask the person yourself: \"Yat tswira?\" (one photo?). Yes is Ya, no is Oho, please is Afek, thank you is Tenmirdt (or shukran). Spellings vary. A guide may ask for you, but make sure they really ask the person: \"it's okay, take a picture\" is not a yes.",
       "Local operators say foreign trekkers going to the Toubkal refuge or summit must have a licensed mountain guide, with checks on the trail above Imlil (no official text found)."
      ],
      "photo": "ph-toubkal-snow",
