@@ -161,7 +161,7 @@
     const h = new Date().getHours();
     return D.meta.journal && (h >= 18 || h < 3) ? '<ul class="links" id="evening"><li><a href="#/journal"><span>This evening: keep one photo, write one sentence<br><small class="mute">In your Journal</small></span></a></li></ul>' : '';
   }
-  const noMission = (city) => `<h2 id="m-title">${esc(city)}: no missions here yet</h2><p>Go on a derive instead: a random walk, one instruction at a time. It works in any city.</p><a class="btn primary full" href="#/derive">Start a derive</a>`;
+  const noMission = (city) => `<h2 id="m-title">${esc(city)}: no missions here yet</h2><a class="btn primary full" href="#/derive">Get lost</a>`;
   // The invitation for this place, day and light (now/pocket-now.js). If it cannot load, Today keeps the city buttons and the light line.
   let nowOn = null;
   const hasNow = () => !!(window.PocketNow && window.PocketNow.ok);
@@ -232,7 +232,7 @@
       ${renderTip(tip)}
       <button type="button" class="full" id="another">${c ? 'Another mission' : 'Another tip'}</button>
       <a class="btn full mt" href="#/trip">All missions, drills and bingo</a>
-      <a class="btn full mt" href="#/derive">Or go on a derive: a random walk</a>
+      <a class="btn full mt" href="#/derive">Get lost</a>
       <p class="note mt">${esc(D.starts.pocket_notes[2] || '')}</p>`;
     $$('[data-city]').forEach((b) => b.addEventListener('click', () => { store.set('city', b.dataset.city); renderToday(); }));
     if (hasRoll()) { const h = $('#roll-host'); rollOn = window.PocketRoll.strip(h); if (!window.PocketJournal) loadJournal().then(() => { if (h.isConnected && window.PocketJournal && window.PocketJournal.frames) { if (rollOn) rollOn.destroy(); rollOn = window.PocketRoll.strip(h); } }); }
@@ -701,7 +701,7 @@
     if (kind === 'ls' && COURSE.byId[ref]) return { kind: 'Lesson', many: 'lessons', title: COURSE.byId[ref].title, sub: COURSE.byId[ref].chapterTitle || '', href: `#/lesson/${ref}` };
     if (kind === 'dr') { const d = M.eye_drills.find((x) => x.id === ref); if (d) return { kind: 'Eye drill', many: 'eye drills', title: d.title, sub: '', href: `#/trip/dr-${ref}` }; }
     if (kind === 'bingo' && M.bingo[ref]) return { kind: 'Bingo square', many: 'bingo squares', title: M.bingo[ref].text, sub: '', href: '#/trip' };
-    if (kind === 'dv') return { kind: 'Derive walk', many: 'derive walks', title: 'A walk with no destination', sub: '', href: '#/derive' };
+    if (kind === 'dv') return { kind: 'Got lost', many: 'walks with no destination', title: 'A walk with no destination', sub: '', href: '#/derive' };
     if (kind === 'story') { const s = STORIES.find((x) => x.id === ref); if (s) return { kind: 'Story', many: 'stories', title: s.title, sub: '', href: `#/story/${ref}` }; }
     return null;
   }
@@ -794,7 +794,7 @@
 
   // new-format lessons (LESSON-FORMAT.md)
   const assets = {};
-  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera|journal|stories|studio)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
+  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera|journal|stories|studio|derive)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
   function loadOnce(kind, url) {
     if (assets[url]) return assets[url];
     assets[url] = new Promise((res, rej) => {
@@ -959,7 +959,7 @@
       <li><a href="#/walk">Walk: the map and four ways out</a></li>
       ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
       <li><a href="#/places">Places: history, food, legends and field notes</a></li>
-      ${D.derive ? '<li><a href="#/derive">Derive: a random walk</a></li>' : ''}
+      ${D.derive ? '<li><a href="#/derive">Get lost</a></li>' : ''}
       <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
       <li><a href="#/journey">Your roll: what you did, day by day</a></li>
       ${D.meta.journal ? '<li><a href="#/make">Make something: posts, a film, posters</a></li>' : ''}
@@ -1023,6 +1023,7 @@
         ${storyList().length ? '<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. Those pictures have the same licence.</li>' : ''}
         <li>${esc(D.looks.sample_credit)}</li></ul>
       ${D.meta.map_credits ? `<h2>Map</h2><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
+      <h2>Place names</h2><p class="note">© OpenStreetMap contributors, Open Database Licence 1.0.</p>
       <h2>Tifinagh letters</h2><p class="note">The Amazigh letters in the phrases use Noto Sans Tifinagh, under the SIL Open Font Licence 1.1. The licence text is in widgets/phrases/fonts/OFL.txt.</p>
       <h2>Light times</h2><p class="note">Sunrise, golden light and sunset are calculated on your phone, not taken from the manual. The method follows SunCalc (BSD-2-Clause, Volodymyr Agafonkin); the licence text is in LICENSE-suncalc.txt.</p>
       <p class="note">Build ${esc(D.meta.build || '')}.</p>`;
@@ -1145,56 +1146,18 @@
     openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', x.title, () => { story = window.PocketStories.mount(view, { story: x.id, back: b.href, backName: b.name.length > 22 ? 'Back' : b.name, go: b.go, onDone: () => activity() }); });
   }
 
-  // ------------------------------------------------------------ Derive: a random walk
-  function newWalk(len) {
-    const V = D.derive;
-    const moves = shuffle(V.moves), rules = shuffle(V.rules);
-    const squares = shuffle(D.missions.bingo.map((b, i) => Object.assign({ i }, b)).filter((b) => !b.free));
-    const stops = [];
-    for (let k = 0; k < len; k++) stops.push({ move: moves[k % moves.length], rule: rules[k % rules.length], sq: squares[k % squares.length].i });
-    store.set('walk', { stops, at: 0, id: Date.now() });
+  // ------------------------------------------------------------ Get lost, and The line: the walk as one stroke (derive/)
+  let line = null;
+  const lineUp = () => (TAB_OF.derive === 'walk' ? back('#/walk', 'Walk') : back('#/today', 'Today'));
+  function renderDerive() { // one card at a time, chosen from the walk
+    const V = D.derive, city = store.get('city', '');
+    const o = { place: city, at: SUN[city] || null, back: lineUp(), moves: V.moves, rules: V.rules, safety: V.safety, onDone: (id) => { setTick('dv', String(id), true); } };
+    openModule('derive/pocket-line.js', '', 'Get lost', () => openModule('derive/pocket-lost.js', '', 'Get lost', () => { line = window.PocketLost.mount(view, o); }));
   }
-  function renderDerive() {
-    const V = D.derive;
-    const w = store.get('walk', null);
-    const safety = `<ul class="plain note">${V.safety.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
-    if (!w) {
-      view.innerHTML = `${back('#/today', 'Today')}<h1>Derive</h1><p>${esc(V.about)}</p>${safety}
-        <div class="row">${V.lengths.map(([k, l, n]) => `<button type="button" class="primary" data-walk="${n}">${esc(l)}, ${n} stops</button>`).join('')}</div>
-        <p class="note mt">Settings: use Pick for the light you are in.</p>`;
-      $$('[data-walk]').forEach((b) => b.addEventListener('click', () => { newWalk(Number(b.dataset.walk)); renderDerive(); }));
-      return;
-    }
-    if (w.at >= w.stops.length) {
-      view.innerHTML = `${back('#/today', 'Today')}<h1>Walk done</h1><section class="card"><p class="key">${esc(V.end)}</p></section>
-        <button type="button" class="primary full" id="w-new">New walk</button>`;
-      $('#w-new').addEventListener('click', () => { store.set('walk', null); renderDerive(); });
-      return;
-    }
-    const s = w.stops[w.at];
-    const sq = D.missions.bingo[s.sq];
-    const ticked = !!ticks().bingo[s.sq];
-    view.innerHTML = `${back('#/today', 'Today')}<h1>Derive</h1>
-      <p class="mute">Stop ${w.at + 1} of ${w.stops.length}</p>
-      <section class="card flash"><p class="eyebrow">Move</p><p class="q">${esc(s.move)}</p>
-        <p class="eyebrow">Look for</p><p class="key">${esc(sq.text)} <span class="mute">(bingo ${sq.n})</span></p>
-        <p class="eyebrow mt">Photo rule</p><p>${esc(s.rule)}</p></section>
-      <button type="button" class="full" data-tick="bingo" data-id="${s.sq}" aria-pressed="${ticked}">${ticked ? `Bingo ${sq.n} ticked. Tap to undo` : `Found it: tick bingo ${sq.n}`}</button>
-      <div class="row mt"><button type="button" id="w-reroll">Another card</button><button type="button" class="primary" id="w-next">${w.at + 1 === w.stops.length ? 'Finish' : 'Next stop'}</button></div>
-      <button type="button" class="full mt" id="w-end">End this walk</button>${safety}`;
-    bindTicks(renderDerive);
-    $('#w-next').addEventListener('click', () => {
-      w.at++; store.set('walk', w);
-      if (w.at >= w.stops.length) setTick('dv', String(w.id), true); else activity();
-      renderDerive(); window.scrollTo(0, 0);
-    });
-    $('#w-reroll').addEventListener('click', () => {
-      const pick = (arr, not) => { const o = arr.filter((x) => x !== not); return o[Math.floor(Math.random() * o.length)]; };
-      const squares = D.missions.bingo.map((b, i) => i).filter((i) => !D.missions.bingo[i].free && i !== s.sq);
-      w.stops[w.at] = { move: pick(V.moves, s.move), rule: pick(V.rules, s.rule), sq: squares[Math.floor(Math.random() * squares.length)] };
-      store.set('walk', w); renderDerive();
-    });
-    $('#w-end').addEventListener('click', () => { store.set('walk', null); renderDerive(); });
+  function renderLine(id) {
+    const up = lineUp(), plain = (h, n) => `<a class="back" href="${h}">${n}</a>`;
+    const o = { path: id || '', base: '#/line', back: id ? plain('#/line', 'The line') : /#\/line\//.test(up) ? plain('#/derive', 'Get lost') : up };
+    openModule('derive/pocket-line.js', '', 'The line', () => { line = window.PocketLine.mount(view, o); });
   }
 
   // ------------------------------------------------------------ one search for everything (Learn, Camera, More)
@@ -1212,7 +1175,7 @@
   const SCREENS = [
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
     ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Missions in every place, drills and bingo', '#/trip', 'ideas challenge'],
-    ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Derive: a random walk', 'When you do not know where to go', '#/derive', 'ideas walk bored'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+    ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Get lost', 'One card at a time. It decides the turns', '#/derive', 'derive drift ideas walk bored random'], ['The line', 'Your walk, drawn as one stroke', '#/line', 'draw trace track gpx route walk record organic maps'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
   ];
   let index = null, indexFull = false;
   function buildIndex() {
@@ -1336,6 +1299,7 @@
     unmountDo(); nowOff();
     if (studio) { try { studio.destroy(); } catch (e) { /* gone */ } studio = null; }
     if (story) { try { story.destroy(); } catch (e) { /* gone */ } story = null; }
+    if (line) { try { line.destroy(); } catch (e) { /* gone */ } line = null; }
     if (window.PocketJournal && !/^#\/journal/.test(location.hash)) { try { window.PocketJournal.unmount(); } catch (e) { /* already gone */ } }
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
     if (window.PocketMap && window.PocketMap.unmount && !/^#\/map/.test(location.hash)) { try { window.PocketMap.unmount(); } catch (e) { /* already gone */ } }
@@ -1366,6 +1330,7 @@
   }
   let moved = false;
   const SHORT = { invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
+  ROUTES.line = renderLine; TAB_OF.line = TAB_OF.derive; SHORT.line = 'The line'; SHORT.derive = 'Get lost';
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let routed = false;

@@ -1,0 +1,41 @@
+{
+ "about": "Cards for Get lost, dealt by derive/pocket-lost.js from what the walk itself is doing. Written for this app; four ideas come from the owner's own Derive project. The moves and the photo rules are in data/derive.json. {m} metres, {min} minutes and {name} are filled in from the walk. At most 90 characters each. Never: following a person, photographing children, recording talk or prayer, private doors, climbing.",
+ "still": [
+  "Stay. Name one sound you could not hear while you were walking.",
+  "Do not move yet. Something will cross this corner. Wait for it.",
+  "Look at the ground, then at knee height, then up. Which one is the picture?",
+  "Turn your back to what made you stop. What is there?",
+  "Count ten people going by. Then go the way most of them came from."
+ ],
+ "fast": [
+  "Half speed until the next corner.",
+  "Let three people overtake you.",
+  "Stop at the next corner. Count to ten before you choose a way."
+ ],
+ "straight": [
+  "Straight on for {m} metres. Take the next turn, whichever it is.",
+  "{m} metres of the same street. Leave it at the next turning."
+ ],
+ "crossed": [
+  "You were here {min} minutes ago. Find one thing that has changed.",
+  "Your line crosses itself here. This time, take the way you did not take.",
+  "The same corner, from another side. What did you miss?"
+ ],
+ "mark": [
+  "{name}, close by. Walk until you can only just see it, and stop there.",
+  "{name}, close by. Find the smallest thing that belongs there."
+ ],
+ "low": [
+  "The sun is low. Walk until your shadow is in front of you.",
+  "Find the last wall here that still has sun, and stand across from it.",
+  "Find the longest shadow a building casts. Walk to its tip."
+ ],
+ "sunset": [
+  "{min} minutes of sun left. Turn towards where you started and walk in the light."
+ ],
+ "keep": [
+  "Keep something you would normally walk past.",
+  "Write one sentence about where you are. Do not correct it.",
+  "Keep ten seconds of steps, water or a tool at work, from where you stand."
+ ]
+}

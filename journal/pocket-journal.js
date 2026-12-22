@@ -833,6 +833,7 @@
         return '<p>' + (two ? auTag(authorId(e)) + ' ' : '') + '<span class="pj-num pj-at">' + hm(e.at) + (two ? ', ' + esc(person(authorId(e)).name) : '') + '</span> ' + (e.title ? '<b>' + esc(e.title) + '.</b> ' : '') + esc(e.text) + '</p>';
       }).join('') + '</div>' : '');
     paintAll(M.root); bindWho();
+    kmLater(list, function (k) { return [pl, counts(list), k].filter(Boolean).join(' · '); });
   }
 
   // ------------------------------------------------------------------ Entry editor
@@ -868,6 +869,7 @@
       '<div class="pj-chips pj-tagchips">' + TAGS.map(function (t) { return '<button type="button" class="pj-chip pj-small" data-tag="' + t + '" aria-pressed="' + ((e.tags || []).indexOf(t) >= 0) + '">' + t + '</button>'; }).join('') + '</div>' +
       '<span class="pj-lbl">Place</span><p class="pj-place" id="pj-place">' + esc(placeLine(e.place)) + '</p>' +
       '<div class="pj-row3"><button type="button" class="pj-btn" id="pj-here">Where I am</button><a class="pj-btn" href="' + href('place/' + e.id) + '">On the map</a><button type="button" class="pj-btn pj-ghost" id="pj-noplace"' + (e.place ? '' : ' disabled') + '>Clear</button></div>' +
+      '<div id="pj-onwalk"></div>' +
       '<span class="pj-lbl">Look</span>' + lookChips +
       '<span class="pj-lbl">Settings used</span>' + plate +
       (mis ? '<button type="button" class="pj-btn pj-ghost pj-full" id="pj-usemission">Use mission ' + mis.n + ' settings</button>' : '') +
@@ -926,6 +928,8 @@
         function (err) { toast(err.message); if (b.isConnected) { b.disabled = false; b.textContent = 'Where I am'; } });
     });
     on(q('#pj-noplace'), 'click', function () { var old = e.place; edit(function (x) { x.place = null; }, ['place']); render(); toast('Place cleared.', 'Undo', function () { e.place = old; saveEntry(e, true).then(render); }); });
+    // The walk that was recorded may know where this was: one button, never done by itself.
+    if (!e.place) offerWalk(e, function (p) { edit(function (x) { x.place = p; }, ['place']); toast('Place added from your walk.'); render(); });
     on(q('#pj-onlyme'), 'change', function (ev) { edit(function (x) { x.onlyMe = ev.target.checked; }, ['onlyMe']); });
     on(q('#pj-del'), 'click', function () { deleteEntry(e); });
     if (e.kind === 'sound') bindPlayer(e);
@@ -1181,14 +1185,104 @@
     })();
   }
   function lineOf(list) { return list.filter(function (e) { return e.place; }).map(function (e) { return [e.place.lon, e.place.lat]; }); }
+
+  // ---- real walks (PocketTrace of Lane C). Everything here is optional: no module, no file, no walks, and the screens stay as they were.
+  // The module is loaded the way the map is, once; a missing file is "no walks" and is not asked for again.
+  var traceP = null;
+  function loadTrace() {
+    if (window.PocketTrace) return Promise.resolve(window.PocketTrace);
+    if (!traceP) traceP = loadScript(site('derive/pocket-trace.js')).then(function () { return window.PocketTrace || null; }, function () { return null; });
+    return traceP;
+  }
+  function withTrace(fn, other) { return loadTrace().then(function (T) { return T ? fn(T) : other; }).then(function (v) { return v; }, function () { return other; }); }
+  function daysOf(list) { var d = []; list.forEach(function (e) { if (d.indexOf(e.day) < 0) d.push(e.day); }); return d.sort(); }
+  // The walks of the days in `list`, by author: { authorId: [{ id, start, end, metres, runs: [[[lon, lat], ...]] }] }.
+  // `out` is true when the picture leaves the phone (a frame): a walk marked "Only for me" is left out then.
+  function realFor(list, out) {
+    var days = daysOf(list);
+    if (!days.length) return Promise.resolve({});
+    return withTrace(function (T) {
+      // What leaves the phone is cut like a shared walk: nothing marked "Only for me", and the first and last 200 m left out.
+      return (out ? T.list().then(function (l) { return l.filter(function (w) { return !w.onlyMe && days.indexOf(w.day) >= 0; }).map(function (w) { return lineOfWalk(T, w.cut ? w : T.cut(w, T.ENDS)); }); }) : T.lines({ days: days })).then(function (l) {
+        var by = {};
+        (l || []).forEach(function (w) {
+          if (!w.runs || !w.runs.length) return;
+          var a = authorId({ author: w.author });      // a walk made on this phone has no author: it is mine
+          (by[a] = by[a] || []).push(w);
+        });
+        return by;
+      });
+    }, {});
+  }
+  function hasReal(real) { return !!real && Object.keys(real).length > 0; }
+  function realMetres(ws) { return ws.reduce(function (s, w) { return s + (w.metres || 0); }, 0); }
+  function realCoords(real) { var c = []; Object.keys(real || {}).forEach(function (a) { real[a].forEach(function (w) { w.runs.forEach(function (r) { c = c.concat(r); }); }); }); return c; }
+  // How far a walk has come at a moment. A point carries no time, so this is the simplest honest rule:
+  // the walk grows by its share of the time between its start and its end, spread along its length. Gaps have no length, so they take no room.
+  function runLen(r) { var d = 0, k = Math.cos(r[0][1] * Math.PI / 180); for (var i = 1; i < r.length; i++) d += Math.hypot((r[i][0] - r[i - 1][0]) * k, r[i][1] - r[i - 1][1]); return d; }
+  function grown(ws, t) {
+    var out = [];
+    ws.forEach(function (w) {
+      var f = w.end > w.start ? Math.max(0, Math.min(1, (t - w.start) / (w.end - w.start))) : (t >= w.start ? 1 : 0);
+      if (f >= 1) { w.runs.forEach(function (r) { out.push(r); }); return; }
+      if (f <= 0) return;
+      var lens = w.runs.map(runLen), left = f * lens.reduce(function (a, b) { return a + b; }, 0);
+      for (var i = 0; i < w.runs.length && left > 0; i++) {
+        var r = w.runs[i];
+        if (left >= lens[i]) { out.push(r); left -= lens[i]; continue; }
+        var part = [r[0]], k = Math.cos(r[0][1] * Math.PI / 180);
+        for (var j = 1; j < r.length; j++) {
+          var d = Math.hypot((r[j][0] - r[j - 1][0]) * k, r[j][1] - r[j - 1][1]);
+          if (left >= d) { part.push(r[j]); left -= d; continue; }
+          var u = d ? left / d : 0; part.push([r[j - 1][0] + (r[j][0] - r[j - 1][0]) * u, r[j - 1][1] + (r[j][1] - r[j - 1][1]) * u]); break;
+        }
+        if (part.length > 1) out.push(part);
+        left = 0;
+      }
+    });
+    return out;
+  }
+  // Once the walks are known, the figure under a heading comes from the walk.
+  function kmLater(list, build) {
+    var el = q('.pj-meta'); if (!el) return;
+    realFor(list).then(function (real) { if (el.isConnected && hasReal(real)) el.textContent = build(kmText(list, real)); });
+  }
+  // An entry without a place: if the walk was being recorded at that time, offer its place. The button is the only way it is used.
+  function offerWalk(e, apply) {
+    withTrace(function (T) { return T.placeAt(e.at); }, null).then(function (h) {
+      if (!h || !isFinite(h.lat) || !isFinite(h.lon) || e.place || e.deletedAt || !q('#pj-onwalk')) return null;
+      var named = window.PocketPlace && window.PocketPlace.near ? Promise.resolve(window.PocketPlace.near(h.lat, h.lon, h.acc)).then(function (r) { return r && r.line ? String(r.line).slice(0, 120) : ''; }, function () { return ''; }) : Promise.resolve('');
+      return named.then(function (name) {
+        var box = q('#pj-onwalk'); if (!box || e.place || !byId(e.id)) return;
+        var city = cityOf({ lat: h.lat, lon: h.lon }), label = name || (city ? city.name : '');
+        box.innerHTML = '<button type="button" class="pj-btn pj-full" id="pj-onwalkbtn">On your walk' + (label ? ': ' + esc(label) : '') + '</button>';
+        on(q('#pj-onwalkbtn'), 'click', function () {
+          if (e.place) return;
+          var p = { lat: +h.lat, lon: +h.lon, src: 'line' }; if (isFinite(h.acc) && h.acc != null) p.acc = Math.round(h.acc);
+          apply(p);
+        });
+      });
+    }).then(null, function () { /* no suggestion */ });
+  }
   // One walk per person, in time order: ink when one person walked, each author's own colour when both did (drawn side by side).
-  function walksOf(list) {
+  // A person who has a real walk for these days gets its runs (`runs`); anyone else keeps the straight line between entries.
+  function walksOf(list, real) {
     var by = {}, order = [], two = multi(list);
-    list.forEach(function (e) { if (!e.place) return; var a = authorId(e); if (!by[a]) { by[a] = []; order.push(a); } by[a].push([e.place.lon, e.place.lat]); });
-    return order.map(function (a) { var k = two ? person(a).k : 0; return { a: a, c: auColor(k), o: two ? (k === 1 ? -2.5 : k === 2 ? 2.5 : 0) : 0, coords: by[a] }; });
+    list.forEach(function (e) { var a = authorId(e); if (!by[a]) { by[a] = []; order.push(a); } if (e.place) by[a].push([e.place.lon, e.place.lat]); });
+    return order.map(function (a) {
+      var k = two ? person(a).k : 0, ws = real && real[a], w = { a: a, c: auColor(k), o: two ? (k === 1 ? -2.5 : k === 2 ? 2.5 : 0) : 0, coords: by[a] };
+      if (ws) { w.runs = []; ws.forEach(function (x) { x.runs.forEach(function (r) { w.runs.push(r); }); }); w.metres = realMetres(ws); }
+      return w;
+    });
   }
   function walkData(walks) {
-    return { type: 'FeatureCollection', features: walks.filter(function (w) { return w.coords.length > 1; }).map(function (w) { return { type: 'Feature', geometry: { type: 'LineString', coordinates: w.coords }, properties: { c: w.c, o: w.o } }; }) };
+    var f = [];
+    walks.forEach(function (w) {
+      var props = { c: w.c, o: w.o };
+      if (w.runs) w.runs.forEach(function (r) { if (r.length > 1) f.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: r }, properties: props }); });
+      else if (w.coords.length > 1) f.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: w.coords }, properties: props });
+    });
+    return { type: 'FeatureCollection', features: f };
   }
   function addWalk(map, walks) {
     var data = walkData(walks);
@@ -1226,7 +1320,9 @@
     o = o || {};
     host.classList.add('pj-maphost', 'maphost', 'instrument');
     if (!o.missions) host.classList.add('pj-quietmap');
-    return loadMap().then(function () {
+    var real = {};
+    return Promise.all([loadMap(), o.noLine ? {} : realFor(list)]).then(function (r) {
+      real = r[1] || {};
       if (!host.isConnected) return null;
       return window.PocketMap.mount(host, { place: o.place || placeFor(list), height: o.height || '56vh', missions: S.missions || undefined });
     }).then(function (h) {
@@ -1235,7 +1331,7 @@
       later(function () { markers.forEach(function (m) { m.remove(); }); try { window.PocketMap.unmount(); } catch (e) { /* gone */ } });
       whenStyle(map, function () {
         if (!map.isStyleLoaded() && !map.getStyle()) throw new Error('not yet');
-        addWalk(map, o.noLine ? [] : walksOf(list));
+        addWalk(map, o.noLine ? [] : walksOf(list, real));
         // Entries made at the same spot fan out side by side instead of hiding each other.
         var spot = function (e) { return e.place.lat.toFixed(4) + ',' + e.place.lon.toFixed(4); };
         var size = {}, seen = {};
@@ -1249,8 +1345,8 @@
           el.addEventListener('click', function (ev) { ev.stopPropagation(); if (o.onPin) o.onPin(e, i); });
           markers.push(new maplibregl.Marker({ element: el, anchor: 'center', offset: [dx, row * 52] }).setLngLat([e.place.lon, e.place.lat]).addTo(map));
         });
-        if (!o.keepView) fitTo(map, lineOf(list), true);
-        if (o.ready) o.ready(map, markers);
+        if (!o.keepView) fitTo(map, lineOf(list).concat(realCoords(real)), true);
+        if (o.ready) o.ready(map, markers, real);
       });
       return { map: map, markers: markers };
     }).catch(function (err) {
@@ -1264,14 +1360,18 @@
     var dayKeys = Object.keys(L.reduce(function (a, e) { a[e.day] = 1; return a; }, {})).sort();
     if (!scope) scope = dayKeys.length ? dayKeys[dayKeys.length - 1] : dayKey(Date.now());
     var full = scopeList(scope), list = pick(full), nums = numbersOf(full), two = multi(full), located = list.filter(function (e) { return e.place; }), km = kmText(list);
+    var metaOf = function (k) { return esc(scopeTitle(scope)) + ' · ' + plural(located.length, 'entry', 'entries') + ' on the map' + (k ? ' · ' + esc(k) : ''); };
     var chips = dayKeys.map(function (k) { return '<a class="pj-chip" href="' + href('map/' + k) + '" aria-current="' + (k === scope) + '">' + esc(dayShort(k)) + '</a>'; }).join('');
-    M.root.innerHTML = head('Walk map', esc(scopeTitle(scope)) + ' · ' + plural(located.length, 'entry', 'entries') + ' on the map' + (km ? ' · ' + esc(km) : ''), /^p-/.test(scope) ? [href('p/' + scope.slice(2)), 'Project'] : /^w-/.test(scope) ? [href('week/' + scope.slice(2)), 'The week'] : [href('day/' + scope), 'Day']) +
+    M.root.innerHTML = head('Walk map', metaOf(km), /^p-/.test(scope) ? [href('p/' + scope.slice(2)), 'Project'] : /^w-/.test(scope) ? [href('week/' + scope.slice(2)), 'The week'] : [href('day/' + scope), 'Day']) +
       (chips ? '<div class="pj-chips pj-scroll" role="group" aria-label="Day">' + chips + '</div>' : '') + whoChips(full) +
       '<div id="pj-map"></div><div class="pj-pinsheet" id="pj-pinsheet" hidden></div>' +
       (list.length > located.length ? '<p class="pj-quiet">' + plural(list.length - located.length, 'entry', 'entries') + ' without a place. Open one and tap On the map.</p>' : '') +
       '<label class="pj-toggle"><input type="checkbox" id="pj-showmis"> Show mission pins</label>' +
       '<div class="pj-bar pj-bar1"><a class="pj-btn pj-primary" href="' + href('play/' + scope) + '">Play the walk</a></div>';
     var sheetEl = q('#pj-pinsheet');
+    // The figure comes from the walk when there is one.
+    var metaEl = q('.pj-meta');
+    realFor(list).then(function (real) { if (metaEl && metaEl.isConnected && hasReal(real)) metaEl.innerHTML = metaOf(kmText(list, real)); });
     mountJournalMap(q('#pj-map'), list, {
       nums: nums, two: two,
       onPin: function (e, i) {
@@ -1321,7 +1421,7 @@
     document.documentElement.classList.add('pj-theatre-on');
     M.root.innerHTML = head('Playing', esc(title), [href(''), 'Journal']);
     var stage = ov.querySelector('#pj-th-stage'), segEls = ov.querySelectorAll('.pj-th-segs i b');
-    var at = -1, paused = false, timer = 0, stepStart = 0, stepDur = 0, remaining = 0, map = null, coords = [], doneIdx = -1, lineRaf = 0, closed = false;
+    var at = -1, paused = false, timer = 0, stepStart = 0, stepDur = 0, remaining = 0, map = null, real = {}, coords = [], doneIdx = -1, lineRaf = 0, closed = false;
     var close = function () {
       if (closed) return; closed = true;
       clearTimeout(timer); cancelAnimationFrame(lineRaf); stopSound();
@@ -1335,30 +1435,42 @@
     document.addEventListener('keydown', keyH); later(function () { document.removeEventListener('keydown', keyH); });
 
     if (located) {
-      mountJournalMap(ov.querySelector('#pj-th-map'), list, { height: '100%', noLine: false, nums: nums, two: two, ready: function (m) {
-        map = m; coords = lineOf(list);
+      mountJournalMap(ov.querySelector('#pj-th-map'), list, { height: '100%', noLine: false, nums: nums, two: two, ready: function (m, mk, r) {
+        map = m; real = r || {}; coords = lineOf(list).concat(realCoords(real));
+        if (hasReal(real)) km = kmText(list, real);
         try { m.setPaintProperty('pj-walk-dots', 'line-opacity', 0.45); } catch (e) { /* no layer */ }
         if (at >= 0) moveTo(at, true);
       } });
     }
     function seg(i, f) { for (var k = 0; k < segEls.length; k++) segEls[k].style.transform = 'scaleX(' + (k < i ? 1 : k === i ? f : 0) + ')'; }
-    // The played part of the walk: each person's line grows with their own entries.
+    // The played part of the walk: each person's line grows with their own entries. Someone with a real walk gets its runs,
+    // grown by the time of the entry being shown (see grown()); anyone else gets the straight line from entry to entry.
+    function recolour(w) { if (two) { var k = person(w.a).k; w.c = auColor(k); w.o = k === 1 ? -2.5 : k === 2 ? 2.5 : 0; } return w; }
     function growLine(toIdx) {
       if (!map) return;
       var src = map.getSource('pj-done'); if (!src) return;
-      var walks = walksOf(list.slice(0, toIdx + 1)).map(function (w) { if (two) { var k = person(w.a).k; w.c = auColor(k); w.o = k === 1 ? -2.5 : k === 2 ? 2.5 : 0; } return w; });
-      var e = list[toIdx], w = e && e.place ? walks.filter(function (x) { return x.a === authorId(e); })[0] : null;
+      var e = list[toIdx], tNow = e ? e.at : 0, first = Infinity;
+      Object.keys(real).forEach(function (a) { real[a].forEach(function (x) { first = Math.min(first, x.start); }); });
+      var tPrev = doneIdx >= 0 && list[doneIdx] ? list[doneIdx].at : Math.min(tNow, first);
+      var walks = walksOf(list.slice(0, toIdx + 1), real).map(recolour);
+      var played = function (t) { return walks.map(function (x) { return x.runs ? Object.assign({}, x, { runs: grown(real[x.a], t) }) : x; }); };
+      var w = e && e.place ? walks.filter(function (x) { return !x.runs && x.a === authorId(e); })[0] : null;
       var forward = toIdx > doneIdx; doneIdx = toIdx;
       cancelAnimationFrame(lineRaf);
-      if (calm() || !forward || !w || w.coords.length < 2) { src.setData(walkData(walks)); return; }
-      var all = w.coords, from = all[all.length - 2], to = all[all.length - 1], base = all.slice(0, -1), t0 = performance.now(), D = 1400;
+      var straight = w && w.coords.length >= 2;
+      if (calm() || !forward || !(straight || walks.some(function (x) { return x.runs; }))) { src.setData(walkData(played(tNow))); return; }
+      var all = straight ? w.coords : [], from = all[all.length - 2], to = all[all.length - 1], base = all.slice(0, -1), t0 = performance.now(), D = 1400;
       var tick = function (now) {
         var f = Math.min(1, Math.max(0, (now - t0) / D)), ef = 1 - Math.pow(1 - f, 3);
-        w.coords = base.concat([[from[0] + (to[0] - from[0]) * ef, from[1] + (to[1] - from[1]) * ef]]);
-        src.setData(walkData(walks));
+        if (straight) w.coords = base.concat([[from[0] + (to[0] - from[0]) * ef, from[1] + (to[1] - from[1]) * ef]]);
+        src.setData(walkData(played(tPrev + (tNow - tPrev) * ef)));
         if (f < 1) lineRaf = requestAnimationFrame(tick);
       };
       lineRaf = requestAnimationFrame(tick);
+    }
+    function wholeLine() { // the end: every walk, to its last point
+      var src = map && map.getSource('pj-done'); if (!src) return;
+      cancelAnimationFrame(lineRaf); src.setData(walkData(walksOf(list, real).map(recolour)));
     }
     function moveTo(i, instant) {
       if (!map) return;
@@ -1407,7 +1519,7 @@
         var w0 = show(endCard());
         w0.querySelector('#pj-th-again').addEventListener('click', function () { doneIdx = -1; if (map && map.getSource('pj-done')) map.getSource('pj-done').setData(walkData([])); step(0); });
         w0.querySelector('#pj-th-done').addEventListener('click', exit);
-        if (map) fitTo(map, coords, false);
+        if (map) { fitTo(map, coords, false); wholeLine(); }
         return;
       }
       at = i;
@@ -1490,13 +1602,13 @@
   function bindWho() { qa('[data-who]').forEach(function (b) { on(b, 'click', function () { M.who = b.getAttribute('data-who') || ''; render(); }); }); }
   // Frame numbers always come from the whole list, so a filtered view keeps them.
   function numbersOf(list) { var n = {}; list.forEach(function (e, i) { n[e.id] = i + 1; }); return n; }
-  // Kilometres between entries, each person's own walk.
-  function kmText(list) {
-    var by = {}, order = [];
+  // Kilometres between entries, each person's own walk; from the walk itself (its metres, gaps left out) when this person has one.
+  function kmText(list, real) {
+    var by = {}, order = [], walk = false;
     list.forEach(function (e) { var a = authorId(e); if (!by[a]) { by[a] = []; order.push(a); } by[a].push(e); });
-    var one = order.map(function (a) { return { a: a, d: walked(by[a]) }; }).filter(function (x) { return x.d >= 0.05; });
+    var one = order.map(function (a) { var r = real && real[a]; if (r) walk = true; return { a: a, d: r ? realMetres(r) / 1000 : walked(by[a]) }; }).filter(function (x) { return x.d >= 0.05; });
     if (!one.length) return '';
-    if (order.length < 2) return one[0].d.toFixed(1) + ' km between entries';
+    if (order.length < 2) return one[0].d.toFixed(1) + (walk ? ' km walked' : ' km between entries');
     return one.map(function (x) { return person(x.a).name + ' ' + x.d.toFixed(1) + ' km'; }).join(', ');
   }
   function namesOf(list) { var ids = {}; list.forEach(function (e) { ids[authorId(e)] = 1; }); return Object.keys(ids).map(function (i) { return person(i).name; }).join(' and '); }
@@ -1524,6 +1636,54 @@
       return wasShared(e) && (told || (e.updatedAt || 0) > (S.meta.lastShare || 0) || (e.deletedAt || 0) > (S.meta.lastShare || 0));
     });
   }
+  // The same for walks. Only walks that really went out are named in a file: sharedWalks (ids sent), goneWalks (take-backs already told).
+  function goneWalks(T) {
+    var sent = S.meta.sharedWalks || [], told = S.meta.goneWalks || [];
+    if (!sent.length) return Promise.resolve([]);
+    return T.pack({ whole: true }).then(function (l) {
+      var have = {}; l.forEach(function (w) { have[w.id] = w; });
+      return sent.map(function (id) {
+        var w = have[id]; if (w) return w.deletedAt || w.onlyMe ? { id: id, at: w.updatedAt || 0 } : null;
+        return told.filter(function (g) { return g.id === id; })[0] || null;   // deleted for good since: goes on being named
+      }).filter(Boolean);
+    });
+  }
+  function untold(gone) { var told = (S.meta.goneWalks || []).map(function (g) { return g.id; }); return gone.filter(function (g) { return told.indexOf(g.id) < 0; }); }
+  // My walks that can go: never sent, changed since the last share, or taken back before and free again. Not by date alone: a walk that
+  // could not be read at one share is still offered at the next.
+  function newWalks(T) {
+    var sent = S.meta.sharedWalks || [], told = (S.meta.goneWalks || []).map(function (g) { return g.id; }), t = S.meta.lastShare || 0;
+    return T.pack({ whole: false }).then(function (l) { return l.filter(function (w) { return sent.indexOf(w.id) < 0 || told.indexOf(w.id) >= 0 || (w.updatedAt || 0) > t; }); });
+  }
+  // Their walks: first the ones they took back, then the new ones. walksAway keeps, for each walk they took back: `at` when (their clock),
+  // `put` true when it was put away here for that, `back` while it is being brought back. So an older file cannot bring it back and a newer
+  // one can, and a walk put away by the reader stays away. The note is written before the change, so a phone closed in between can go on.
+  function mergeWalks(T, j, from, r) {
+    var away = Object.assign({}, S.meta.walksAway || {}), num = function (v) { return typeof v === 'number' && isFinite(v) ? v : 0; }, theirs = {};
+    var known = function (id) { return Object.prototype.hasOwnProperty.call(away, id) ? away[id] : null; };
+    var note = function (id, o) { away[id] = Object.assign({ by: from.id }, o); return setMeta('walksAway', Object.assign({}, away)); };
+    return T.list().then(function (l) {
+      l.forEach(function (w) { if (w.author === from.id) theirs[w.id] = 1; });
+      return (Array.isArray(j.goneWalks) ? j.goneWalks : []).slice(0, 5000).reduce(function (pr, g) {
+        return pr.then(function () {
+          var id = g && typeof g.id === 'string' && /^[a-z0-9]{3,40}$/i.test(g.id) ? g.id : null, k = id && known(id), at = g && num(g.at);
+          if (!id || (k && k.by !== from.id)) return null;
+          if (k && (k.at > at || (k.at === at && !(k.put && !k.back && theirs[id])))) return null;
+          return note(id, { at: at, put: !!theirs[id] || !!(k && k.put) }).then(function () {
+            return theirs[id] ? T.change(id, { deletedAt: Date.now() }).then(function () { delete theirs[id]; r.walksAway++; }) : null;
+          });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      var fit = (Array.isArray(j.walks) ? j.walks : []).filter(function (w) { var k = w && known(String(w.id)); return !k || k.by !== from.id || num(w.updatedAt) > k.at; });
+      return fit.reduce(function (pr, w) {
+        var id = w && String(w.id), k = w && known(id); if (!k || k.by !== from.id || !k.put) return pr;
+        return pr.then(function () { return note(id, { at: k.at, put: true, back: true }); }).then(function () { return T.change(id, { deletedAt: null }); })
+          .then(function (x) { if (x && !theirs[id]) r.walks++; return note(id, { at: k.at, put: false }); });
+      }, Promise.resolve()).then(function () { return fit.length ? T.unpack(fit, { author: from.id, name: from.name }) : null; });
+    }).then(function (u) { r.walks += u && u.added || 0; r.walksFailed += u && u.failed || 0; return true; });
+  }
+  function walksLeft(n) { return plural(n, 'walk') + ' could not be added. Keep the file and try again.'; }
   function shareTag(list) { var m = me(); return 'day-' + (slug(m && m.name) || 'my') + '-' + (list.length ? list[list.length - 1].day : dayKey(Date.now())); }
   function daysText(list) {
     var d = Object.keys(list.reduce(function (a, e) { a[e.day] = 1; return a; }, {})).sort();
@@ -1599,7 +1759,7 @@
     var from = cleanPerson(j.from), m = me();
     if (!from) return Promise.reject(new Error('This file does not say who wrote it. On the other phone, open Journal, then Together, type the name, and share again.'));
     if (m && (from.id === m.id || (m.also || []).indexOf(from.id) >= 0)) return Promise.reject(new Error('This is your own day, made on this phone. Pick the file that came from the other phone.'));
-    var r = { from: from, added: [], updated: 0, same: 0, put: 0, away: 0, failed: 0, missing: 0 };
+    var r = { from: from, added: [], walks: 0, walksAway: 0, walksFailed: 0, updated: 0, same: 0, put: 0, away: 0, failed: 0, missing: 0 };
     var ppl = Object.assign({}, S.meta.people || {}); ppl[from.id] = from;
     var haveP = {}; (j.projects || []).forEach(function (p) { haveP[p && p.id] = 1; });
     return idbKeys('media').then(function (keys) {
@@ -1642,15 +1802,26 @@
         return S.entries.filter(function (e) { return gone[e.id] && !isMine(e) && e.author === from.id && !e.deletedAt; }).reduce(function (pr, e) {
           return pr.then(function () { var next = Object.assign({}, e, { deletedAt: Date.now(), withdrawn: true }); return putEntry(next).then(function () { Object.assign(e, next); r.away++; }); }).catch(function () { r.failed++; });
         }, Promise.resolve());
+      }).then(function () {
+        // Their walks arrive as theirs. unpack checks every field and never touches what this phone made.
+        if (!(Array.isArray(j.walks) && j.walks.length) && !(Array.isArray(j.goneWalks) && j.goneWalks.length)) return null;
+        return withTrace(function (T) { return mergeWalks(T, j, from, r); }, false).then(function (ok) { // no module, or the storage refused: say so, the file may be the only copy
+          if (!ok) r.walksFailed = Math.max(1, (Array.isArray(j.walks) ? j.walks.length : 0) + (Array.isArray(j.goneWalks) ? j.goneWalks.length : 0) - r.walks - r.walksAway);
+        });
       });
     }).then(function () { askPersist(); return r; });
+  }
+  function sayMerge(r) {
+    if (r.walksFailed) toast(walksLeft(r.walksFailed), null, null, 9000);
+    else if (r.added.length || r.walks) toast([r.added.length ? plural(r.added.length, 'entry', 'entries') : '', r.walks ? plural(r.walks, 'walk') : ''].filter(Boolean).join(' and ') + ' from ' + r.from.name + '.');
+    else if (r.updated || r.put || r.away || r.walksAway) toast('Brought up to date.');
+    else toast(r.failed ? 'Could not add this day' + (r.lastError ? ': ' + r.lastError : '') + '.' : 'You already have everything in this file.');
   }
   function mergeFile(file) {
     toast('Reading the file...', null, null, 60000);
     return openJournalFile(file).then(function (o) { return mergeDay(o.json, o.files); }).then(function (r) {
       M.lastMerge = r;
-      if (r.added.length || r.updated || r.put || r.away) toast(r.added.length ? plural(r.added.length, 'entry', 'entries') + ' from ' + r.from.name + '.' : 'Brought up to date.');
-      else toast(r.failed ? 'Could not add this day' + (r.lastError ? ': ' + r.lastError : '') + '.' : 'You already have everything in this file.');
+      sayMerge(r);
       return r;
     }, function (err) { toast('Could not add it: ' + (err && err.message || err), null, null, 9000); throw err; });
   }
@@ -1683,10 +1854,13 @@
     if (r.updated) bits.push(plural(r.updated, 'entry', 'entries') + ' brought up to date');
     if (r.put) bits.push(plural(r.put, 'missing photo or sound', 'missing photos and sounds') + ' filled in');
     if (r.away) bits.push(r.away + ' taken back by ' + r.from.name + ' (in Recently deleted)');
+    if (r.walksAway) bits.push(plural(r.walksAway, 'walk') + ' taken back by ' + r.from.name);
+    if (r.walksFailed) bits.push(walksLeft(r.walksFailed).slice(0, -1));
     if (r.missing) bits.push(r.missing + ' came without the photo or sound: use the ZIP as it was sent');
     if (r.failed) bits.push(r.failed + ' could not be read' + (r.lastError ? ' (' + r.lastError + ')' : ''));
     var days = r.added.map(function (e) { return e.day; }).sort(), day = days[days.length - 1];
-    return '<section class="pj-merged" id="pj-merged"><h2 class="pj-h3 pj-byline">' + auTag(r.from.id) + '<span>From ' + esc(r.from.name) + ': ' + (n ? plural(n, 'new entry', 'new entries') : 'nothing new') + '</span></h2>' +
+    var what = [n ? plural(n, 'new entry', 'new entries') : '', r.walks ? plural(r.walks, 'walk') : ''].filter(Boolean).join(', ') || (r.failed || r.walksFailed ? '' : 'nothing new');
+    return '<section class="pj-merged" id="pj-merged"><h2 class="pj-h3 pj-byline">' + auTag(r.from.id) + '<span>' + esc('From ' + r.from.name + (what ? ': ' + what : '')) + '</span></h2>' +
       (bits.length ? '<p class="pj-quiet">' + esc(bits.join('. ')) + '.</p>' : '') +
       (day ? '<div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('play/' + day) + '">Play it</a><a class="pj-btn" href="' + href('day/' + day) + '">See the day</a></div>' : '') + '</section>';
   }
@@ -1700,12 +1874,17 @@
     var o1 = oth[0] || null, mineL = L.filter(isMine), theirL = o1 ? L.filter(function (e) { return e.author === o1.id; }) : [];
     var days = {}; L.filter(shareable).forEach(function (e) { (days[e.day] = days[e.day] || []).push(e); });
     var lastShare = S.meta.lastShare ? dayShort(dayKey(S.meta.lastShare)) + ', ' + hm(S.meta.lastShare) : '';
+    // What is ready to share: entries, and the walks PocketTrace would pack (a day with only a walk can be shared).
+    var shareHtml = function (nw, nb) {
+      var nback = back.length + (nb || 0);
+      var line = [fresh.length ? counts(fresh) : '', nw ? plural(nw, 'walk') : '', nback ? nback + ' to take back' : ''].filter(Boolean).join(' · ');
+      return fresh.length || nw || nback ? '<button type="button" class="pj-btn pj-primary" id="pj-share" disabled>' + (fresh.length || nw ? 'Share my day' : nback > 1 ? 'Take them back' : 'Take it back') + '</button><p class="pj-quiet" id="pj-sharestate">' + esc(line) + (kept ? '<br>' + kept + ' kept for you' : '') + '</p>'
+        : '<p class="pj-quiet">' + (lastShare ? 'Shared ' + esc(lastShare) : 'Nothing kept yet') + '</p>';
+    };
     // Two columns, two people: the last picture each one kept, and under it what each can do.
     var face1 = function (l, id, empty) { var e = l.filter(function (x) { return x.kind === 'photo'; }).pop() || l[l.length - 1]; return e ? '<a class="pj-face" href="' + href('e/' + e.id) + '" aria-label="' + esc('Last kept by ' + person(id).name) + '">' + halfInner(e) + auTag(id) + '</a>' : '<span class="pj-face pj-faceempty">' + (id ? auTag(id) : '') + (empty || '') + '</span>'; };
     M.root.innerHTML = head('Together', '', [href(''), 'Journal']) + (M.lastMerge ? mergeResult(M.lastMerge) : '') +
-      '<div class="pj-sides"><section>' + face1(mineL, m.id) + '<h2 class="pj-h3">' + esc(m.name) + '</h2>' +
-      (fresh.length || back.length ? '<button type="button" class="pj-btn pj-primary" id="pj-share" disabled>' + (fresh.length ? 'Share my day' : back.length > 1 ? 'Take them back' : 'Take it back') + '</button><p class="pj-quiet" id="pj-sharestate">' + [fresh.length ? esc(counts(fresh)) : '', back.length ? back.length + ' to take back' : ''].filter(Boolean).join('<br>') + (kept ? '<br>' + kept + ' kept for you' : '') + '</p>'
-        : '<p class="pj-quiet">' + (lastShare ? 'Shared ' + esc(lastShare) : 'Nothing kept yet') + '</p>') + '</section>' +
+      '<div class="pj-sides"><section id="pj-mine">' + face1(mineL, m.id) + '<h2 class="pj-h3">' + esc(m.name) + '</h2>' + '<div id="pj-sharebox">' + shareHtml(0) + '</div></section>' +
       '<section>' + face1(theirL, o1 && o1.id) + '<h2 class="pj-h3">' + esc(o1 ? o1.name : 'The other phone') + '</h2>' + mergeInput() + (theirL.length ? '<p class="pj-quiet">' + esc(counts(theirL)) + '</p>' : '') + '</section></div>' +
       '<details class="pj-details"><summary class="pj-lbl">How to swap</summary><ol class="pj-how"><li>Tap Share my day, then AirDrop or a message to the other phone.</li><li>On that phone, save it to Files. Leave it as a ZIP.</li><li>Open Together there, tap Add their day and pick it.</li></ol></details>' +
       (Object.keys(days).length ? '<details class="pj-details"><summary class="pj-lbl">Send one day again</summary><div class="pj-rows">' + Object.keys(days).sort().reverse().map(function (k) {
@@ -1714,17 +1893,21 @@
       '<details class="pj-details"><summary class="pj-lbl">My name and mark</summary>' + whoForm(m) + '</details>';
     paintAll(M.root);
     bindWhoForm(m);
-    var ready = null, btn = q('#pj-share');
+    var ready = null;
     var make = function (scope) {
       var at = Date.now();
-      return flush().then(function () { return buildExport(scope); }).then(function (x) { return { at: at, scope: scope, n: x.list.length, ids: x.list.map(function (e) { return e.id; }), gone: goneIds(), back: toTakeBack().length, name: 'altair-' + x.tag + '.zip', zip: makeZip(x.files) }; });
+      return flush().then(function () { return buildExport(scope); }).then(function (x) { return { at: at, scope: scope, n: x.list.length, ids: x.list.map(function (e) { return e.id; }), gone: goneIds(), back: toTakeBack().length + untold(x.goneWalks).length, walks: x.walks.length, walkIds: x.walks, goneWalks: x.goneWalks, name: 'altair-' + x.tag + '.zip', zip: makeZip(x.files) }; });
     };
     var sent = function (r) {
       M.lastMerge = null;
-      var ids = (S.meta.sharedIds || []).concat(r.ids.filter(function (i) { return (S.meta.sharedIds || []).indexOf(i) < 0; }));
+      var ids = (S.meta.sharedIds || []).concat(r.ids.filter(function (i) { return (S.meta.sharedIds || []).indexOf(i) < 0; })), what = [r.n ? plural(r.n, 'entry', 'entries') : '', r.walks ? plural(r.walks, 'walk') : ''].filter(Boolean).join(' and ');
       return (S.meta.sharedIds ? Promise.resolve() : setMeta('sharedFrom', S.meta.lastShare || 0)).then(function () { return setMeta('sharedIds', ids); }).then(function () { return setMeta('goneSent', r.gone); }).then(function () {
+        if (!r.walkIds.length && !r.goneWalks.length) return null;
+        var had = S.meta.sharedWalks || [];
+        return setMeta('sharedWalks', had.concat(r.walkIds.filter(function (i) { return had.indexOf(i) < 0; }))).then(function () { return setMeta('goneWalks', r.goneWalks); });
+      }).then(function () {
         return r.scope === 'mine-new' ? setMeta('lastShare', Math.max(S.meta.lastShare || 0, r.at)) : null;
-      }).then(function () { toast(r.n || !r.back ? plural(r.n, 'entry', 'entries') + ' shared.' : r.back + ' taken back.'); if (M.path === 'together') render(); });
+      }).then(function () { toast(what ? what + ' shared.' : r.back + ' taken back.'); if (M.path === 'together') render(); });
     };
     var send = function (r) {
       var f = window.File ? new File([r.zip], r.name, { type: 'application/zip' }) : null;
@@ -1736,11 +1919,22 @@
       }
       download(r.zip, r.name); return sent(r);
     };
-    if (btn) make('mine-new').then(function (r) {
-      ready = r; if (!btn.isConnected) return;
-      btn.disabled = false;
-    }, function (err) { if (btn.isConnected) { q('#pj-sharestate').textContent = 'Could not get it ready: ' + (err && err.message || err) + '. Leave this screen and come back to try again.'; } });
-    on(btn, 'click', function () { if (ready) send(ready); });
+    var bindShare = function () {
+      var btn = q('#pj-share'); if (!btn) return;
+      make('mine-new').then(function (r) {
+        ready = r; if (!btn.isConnected) return;
+        btn.disabled = false;
+      }, function (err) { if (btn.isConnected) { q('#pj-sharestate').textContent = 'Could not get it ready: ' + (err && err.message || err) + '. Leave this screen and come back to try again.'; } });
+      on(btn, 'click', function () { if (ready) send(ready); });
+    };
+    bindShare();
+    withTrace(function (T) { return Promise.all([newWalks(T), goneWalks(T)]).then(function (x) { return [x[0].length, untold(x[1]).length]; }); }, [0, 0]).then(function (n) {
+      var sec = q('#pj-sharebox'); if (!(n[0] || n[1]) || !sec || !sec.isConnected || M.path !== 'together') return;
+      var box = document.createElement('div'); box.innerHTML = shareHtml(n[0], n[1]);
+      if (fresh.length) { var st = q('#pj-sharestate'); if (st && /^\d/.test(st.textContent)) st.innerHTML = box.querySelector('#pj-sharestate').innerHTML; return; }
+      sec.innerHTML = box.innerHTML;
+      bindShare();
+    });
     // One day again: the first tap makes the file, the second opens the share sheet (iOS wants a fresh tap for that).
     qa('[data-again]').forEach(function (b) {
       var r = null;
@@ -1806,10 +2000,17 @@
     var km = kmText(all);
     M.root.innerHTML = head(weekTitle(mon), '', [href(''), 'Journal']) +
       '<div class="pj-week">' + rows + '</div>' +
-      (km ? '<p class="pj-quiet">' + esc(km.replace(' between entries', '')) + '</p>' : '') +
+      (km ? '<p class="pj-quiet" id="pj-wkm">' + esc(km.replace(' between entries', '')) + '</p>' : '') +
       (all.length ? '<div class="pj-row3"><a class="pj-btn pj-primary" href="' + href('play/w-' + mon) + '">Play</a><a class="pj-btn" href="' + href('map/w-' + mon) + '">Map</a><a class="pj-btn" href="' + href('frame/w-' + mon) + '">Frame</a></div>' : '') +
       '<div class="pj-row2"><a class="pj-btn pj-ghost" href="' + href('week/' + addDays(mon, -7)) + '">Week before</a>' + (addDays(mon, 7) <= today ? '<a class="pj-btn pj-ghost" href="' + href('week/' + addDays(mon, 7)) + '">Week after</a>' : '') + '</div>';
     paintAll(M.root);
+    realFor(all).then(function (real) {
+      var p = q('#pj-wkm'), row = q('.pj-row3');
+      if (!hasReal(real) || !M.root.isConnected) return;
+      var t = kmText(all, real).replace(' between entries', '').replace(' walked', '');
+      if (!p && row && t) { p = document.createElement('p'); p.className = 'pj-quiet'; p.id = 'pj-wkm'; row.parentNode.insertBefore(p, row); }
+      if (p) p.textContent = t;
+    });
   }
   // Home: the week at a glance, seven small cells with a mark for each person who added something.
   function weekStrip() {
@@ -1989,7 +2190,7 @@
   }
   // Whole photos in rows of equal height: try every way to break the row, keep the one that shows the most picture.
   function rowsOf(as, W, H, gap, cap) {
-    var best = null, n = as.length;
+    var best = null, n = as.length; if (!n) return { rects: [], w: 0, h: 0 };   // a day of words or of walking only
     for (var m = 0; m < Math.pow(2, Math.max(0, n - 1)); m++) {
       var rows = [[0]]; for (var i = 1; i < n; i++) { if (m & (1 << (i - 1))) rows.push([i]); else rows[rows.length - 1].push(i); }
       var A = rows.map(function (r) { return r.reduce(function (s, j) { return s + as[j]; }, 0); });
@@ -2004,18 +2205,25 @@
     return best || { rects: [], w: 0, h: 0 };
   }
   // The walk as a line drawing. Returns where each entry sits, so photos can carry a number on it.
+  // A person with a real walk (D.real, from PocketTrace) gets its runs, separate, with nothing drawn in the gaps; the entries stay as dots on it
+  // so photos can carry their numbers. Anyone else keeps the line from entry to entry.
   function drawTrace(c, D, bx, by, bw, bh, pal, thick, dots) {
-    var pts = D.list.filter(function (e) { return e.place && isFinite(e.place.lat); }); if (!D.walk || pts.length < 2) return null;
-    var c0 = Math.cos(pts[0].place.lat * Math.PI / 180), X = function (e) { return e.place.lon * c0; }, Y = function (e) { return -e.place.lat; };
-    var xs = pts.map(X), ys = pts.map(Y), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var real = D.real || {}, pts = D.list.filter(function (e) { return e.place && isFinite(e.place.lat); }), P = pts.map(function (e) { return [e.place.lon, e.place.lat]; }).concat(realCoords(real));
+    if (!D.walk || P.length < 2 || (pts.length < 2 && !hasReal(real))) return null;
+    var c0 = Math.cos(P[0][1] * Math.PI / 180), X = function (p) { return p[0] * c0; }, Y = function (p) { return -p[1]; };
+    var xs = P.map(X), ys = P.map(Y), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
     if ((x1 - x0) + (y1 - y0) < 0.0006) return null;                       // all in one spot: no line to draw
     var k = Math.min(bw / Math.max(1e-9, x1 - x0), bh / Math.max(1e-9, y1 - y0)), ox = bx + (bw - (x1 - x0) * k) / 2, oy = by + (bh - (y1 - y0) * k) / 2;
+    var to = function (p) { return { x: ox + (X(p) - x0) * k, y: oy + (Y(p) - y0) * k }; };
     var at = {}, by2 = {}, order = [];
-    pts.forEach(function (e) { at[e.id] = { x: ox + (X(e) - x0) * k, y: oy + (Y(e) - y0) * k }; var a = authorId(e); if (!by2[a]) { by2[a] = []; order.push(a); } by2[a].push(at[e.id]); });
+    pts.forEach(function (e) { at[e.id] = to([e.place.lon, e.place.lat]); var a = authorId(e); if (!by2[a]) { by2[a] = []; order.push(a); } by2[a].push(at[e.id]); });
+    var ids = order.concat(Object.keys(real).filter(function (a) { return order.indexOf(a) < 0; }));
     c.lineWidth = thick; c.lineCap = 'round'; c.lineJoin = 'round';
-    order.forEach(function (a) {
-      var col = order.length > 1 ? (pal.au ? pal.au[person(a).k] : auColor(person(a).k)) : pal.ink, l = by2[a];
-      c.strokeStyle = col; c.fillStyle = col; c.beginPath(); l.forEach(function (p, i) { if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }); c.stroke();
+    ids.forEach(function (a) {
+      var col = ids.length > 1 ? (pal.au ? pal.au[person(a).k] : auColor(person(a).k)) : pal.ink, l = by2[a] || [];
+      c.strokeStyle = col; c.fillStyle = col;
+      if (real[a]) real[a].forEach(function (w) { w.runs.forEach(function (r) { c.beginPath(); r.forEach(function (p, i) { var t = to(p); if (i) c.lineTo(t.x, t.y); else c.moveTo(t.x, t.y); }); c.stroke(); }); });
+      else { c.beginPath(); l.forEach(function (p, i) { if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }); c.stroke(); }
       l.forEach(function (p) { c.beginPath(); c.arc(p.x, p.y, thick * (dots || 1.5), 0, 7); c.fill(); });
     });
     return at;
@@ -2056,7 +2264,7 @@
       var sign = D.marks && D.words && D.by != null, cx = m + (sign ? fs * 1.15 + 16 : 0), cy = R.rects.length ? py + R.h + (st ? 30 : 24) : bot - fs * 0.7;
       if (sign) drawTile(c, D.by, m, cy - fs * 0.22, fs * 1.15);
       if (!D.words) lineText(c, D.place || D.head.small, cx, cy, fs, 500, pal.mute); else lineText(c, [D.head.title, D.place].filter(Boolean).join(', '), cx, cy, fs, 500, pal.mute);
-      if (D.walk && R.w < iw - 200) drawTrace(c, D, m + R.w + 60, py + 20, iw - R.w - 80, R.h - 40, pal, st ? 6 : 5);
+      if (D.walk && R.rects.length && R.w < iw - 200) drawTrace(c, D, m + R.w + 60, py + 20, iw - R.w - 80, R.h - 40, pal, st ? 6 : 5);
     },
     walk: function (c, W, H, D) {
       var st = H > W, m = 64, top = st ? 220 : 60, bot = st ? H - 230 : H - 60, pal = BODY, iw = W - 2 * m, fs = st ? 34 : 27;
@@ -2159,7 +2367,6 @@
     var chosen = o.photos.map(byId).filter(function (e) { return e && !e.deletedAt && list.indexOf(e) >= 0; }).slice(0, fr.max);
     var load1 = function (e) { return e ? shot(e.id, o.f === 'seven' ? 900 : 1700).then(function (im) { return { e: e, im: im, n: nums[e.id], a: im ? im.width / im.height : 1.5 }; }) : Promise.resolve(null); };
     var D = { list: list, head: head2, place: o.place ? head2.place : '', words: String(o.words || '').trim(), walk: o.walk, marks: o.marks && multi(list), ids: ids };
-    var kms = Object.keys(byAuthor(list)).map(function (a) { return walked(byAuthor(list)[a]); }), top = Math.max.apply(null, kms.concat(0)); D.km = o.walk && top >= 0.05 ? top.toFixed(1) : '';
     var mineOf = function (id) { return function (e) { return authorId(e) === id; }; };
     var pairE = ids.map(function (id) { return chosen.filter(mineOf(id))[0] || (/^d-/.test(scope) ? half(list.filter(mineOf(id)).filter(function (e) { return e.kind === 'photo'; })) : firstPhoto(list.filter(mineOf(id)))) || null; });
     while (pairE.length < 2) pairE.push(null);
@@ -2169,7 +2376,9 @@
     D.by = o.by;
     var days = list.map(function (e) { return e.day; }).sort(); D.when = days.length ? (days[0] === days[days.length - 1] ? dayDate(days[0]).getDate() : dayDate(days[0]).getDate() + ' to ' + dayDate(days[days.length - 1]).getDate()) + ' ' + MONTHS[dayDate(days[days.length - 1]).getMonth()] + ' ' + dayDate(days[days.length - 1]).getFullYear() : '';
     var sevenE = o.f === 'seven' ? [1, 2, 3, 4, 5, 6, 7].map(function (n) { var l = list.filter(function (e) { return e.part === n && e.kind === 'photo'; }); return [ids[0], ids[1]].map(function (id) { return id == null ? null : half(l.filter(mineOf(id))); }); }) : [];
-    return Promise.all([fontsReady(), Promise.all(o.f === 'pair' ? pairE.map(load1) : o.f === 'seven' ? [] : chosen.map(load1)), sevenE.reduce(function (pr, two) { return pr.then(function (acc) { return Promise.all(two.map(load1)).then(function (r) { acc.push(r); return acc; }); }); }, Promise.resolve([]))]).then(function (r) {
+    return Promise.all([fontsReady(), Promise.all(o.f === 'pair' ? pairE.map(load1) : o.f === 'seven' ? [] : chosen.map(load1)), sevenE.reduce(function (pr, two) { return pr.then(function (acc) { return Promise.all(two.map(load1)).then(function (r) { acc.push(r); return acc; }); }); }, Promise.resolve([])), o.walk ? realFor(list, true) : {}]).then(function (r) {
+      D.real = r[3] || {};   // a walk marked "Only for me" is not here: the picture leaves the phone
+      var kms = Object.keys(byAuthor(list)).map(function (a) { return D.real[a] ? realMetres(D.real[a]) / 1000 : walked(byAuthor(list)[a]); }), top = Math.max.apply(null, kms.concat(0)); D.km = o.walk && top >= 0.05 ? top.toFixed(1) : '';
       D.photos = r[1].filter(Boolean); D.pair = r[1]; D.seven = r[2];
       var buf = document.createElement('canvas'); buf.width = W; buf.height = H;
       var c = buf.getContext('2d'); c.fillStyle = (o.f === 'note' ? PAPER : BODY).bg; c.fillRect(0, 0, W, H);
@@ -2327,6 +2536,27 @@
     if (e.life) ['A', 'I', 'F', 'E'].forEach(function (k) { if (e.life[k]) bits.push(k + ' ' + e.life[k]); });
     return bits.join(' · ');
   }
+  // The walks that go into an export. Share my day: mine, the first and last 200 m left out, nothing marked "Only for me" (PocketTrace.pack, whole: false).
+  // Back up everything: all of mine, and the other person's kept as theirs. Any other export: no walks in journal.json,
+  // only their lines in walk.geojson, cut the same way as a share. Without the module: nothing.
+  function lineOfWalk(T, w) {
+    return { id: w.id, author: w.author || null, start: w.start, end: w.end, metres: w.metres, runs: T.runs(w).filter(function (r) { return r.length > 1; }).map(function (r) { return r.map(function (p) { return [p[3], p[2]]; }); }) };
+  }
+  function walksFor(scope, list) {
+    var none = { json: undefined, real: {}, gone: [] };
+    return withTrace(function (T) {
+      var share = /^mine-/.test(scope), all = scope === 'all', days = daysOf(list), got;
+      if (share) got = scope === 'mine-new' ? newWalks(T) : T.pack({ days: [scope.slice(5)], whole: false });
+      else if (all) got = Promise.all([T.pack({ whole: true }), T.list()]).then(function (r) { return r[0].concat(r[1].filter(function (w) { return w.author; })); });
+      else got = T.list().then(function (l) { return l.filter(function (w) { return !w.onlyMe && days.indexOf(w.day) >= 0; }).map(function (w) { return w.cut ? w : T.cut(w, T.ENDS); }).filter(function (w) { return w.pts.length > 1; }); });
+      return Promise.all([got, share ? goneWalks(T) : []]).then(function (x) {
+        var ws = x[0], real = {};
+        ws.forEach(function (w) { if (w.deletedAt) return; var l = lineOfWalk(T, w); if (l.runs.length) (real[authorId({ author: w.author })] = real[authorId({ author: w.author })] || []).push(l); });
+        return { json: (share || all) && ws.length ? ws : undefined, real: real, gone: x[1] };
+      });
+    }, none);
+  }
+  function runMetres(r) { var d = 0; for (var i = 1; i < r.length; i++) { var y = (r[i][1] - r[i - 1][1]) * 111320, x = (r[i][0] - r[i - 1][0]) * 111320 * Math.cos((r[i][1] + r[i - 1][1]) * Math.PI / 360); d += Math.sqrt(x * x + y * y); } return Math.round(d); }
   function buildExport(scope) {
     var list = scopeList(scope), title = scopeTitle(scope);
     var files = [], md = [], feats = [], enc = new TextEncoder(), fileOf = {}, two = multi(list);
@@ -2358,14 +2588,18 @@
             properties: { n: n, kind: e.kind, time: new Date(e.at).toISOString(), title: e.title || null, text: e.text || null, look: e.look || null, by: me() || two ? person(authorId(e)).name : undefined, file: file ? 'media/' + file : null } });
         });
       });
-    }, Promise.resolve()).then(function () {
-      walksOf(list).forEach(function (w) { if (w.coords.length > 1) feats.unshift({ type: 'Feature', geometry: { type: 'LineString', coordinates: w.coords }, properties: { name: 'walk', by: me() || two ? person(w.a).name : undefined, km: Math.round(walked(list.filter(function (e) { return authorId(e) === w.a; })) * 100) / 100 } }); });
+    }, Promise.resolve()).then(function () { return walksFor(scope, list); }).then(function (W) {
+      var ws = walksOf(list, W.real); // a person with a walk and no entry in this list still gets their lines
+      Object.keys(W.real).forEach(function (a) { if (!ws.some(function (w) { return w.a === a; })) ws.push({ a: a, coords: [], runs: W.real[a].reduce(function (c, l) { return c.concat(l.runs); }, []) }); });
+      ws.forEach(function (w) {
+        if (w.runs) { w.runs.forEach(function (r) { if (r.length > 1) feats.unshift({ type: 'Feature', geometry: { type: 'LineString', coordinates: r }, properties: { name: 'walk', by: me() || two ? person(w.a).name : undefined, author: w.a || undefined, metres: runMetres(r) } }); }); return; }
+        if (w.coords.length > 1) feats.unshift({ type: 'Feature', geometry: { type: 'LineString', coordinates: w.coords }, properties: { name: 'walk', by: me() || two ? person(w.a).name : undefined, km: Math.round(walked(list.filter(function (e) { return authorId(e) === w.a; })) * 100) / 100 } }); });
       var stamp = dayKey(Date.now());
       var tag = /^mine-/.test(scope) ? shareTag(list) : /^\d{4}-/.test(scope) ? scope : /^[pw]-/.test(scope) ? slug(title) : scope === 'new' ? 'new-' + stamp : 'backup-' + stamp;
       var projIds = {}; list.forEach(function (e) { if (e.project) projIds[e.project] = 1; });
       var json = { app: 'x100vi-pocket-journal', version: 1, exportedAt: new Date().toISOString(), scope: scope,
         from: me() ? { id: me().id, name: me().name, pick: me().pick, since: me().since } : null, people: scope === 'all' ? others() : undefined,
-        share: /^mine-/.test(scope) || undefined, gone: /^mine-/.test(scope) ? goneIds() : undefined,
+        share: /^mine-/.test(scope) || undefined, walks: W.json, goneWalks: W.gone.length ? W.gone : undefined, gone: /^mine-/.test(scope) ? goneIds() : undefined,
         entries: list.concat(gone).map(function (e) {
           var o = Object.assign({}, e, { author: authorId(e) || null });
           if (/^mine-/.test(scope) && o.place) { o.place = Object.assign({}, o.place); delete o.place.label; }   // the other phone names it itself
@@ -2377,7 +2611,7 @@
       files.push({ name: 'walk.geojson', buf: enc.encode(JSON.stringify({ type: 'FeatureCollection', features: feats }, null, 1)).buffer, mime: 'application/geo+json', time: Date.now() });
       files.push({ name: 'journal.json', buf: enc.encode(JSON.stringify(json)).buffer, mime: 'application/json', time: Date.now() });
       var notesTxt = { name: 'altair-journal-' + tag + '-notes.txt', buf: enc.encode(md.join('\n')).buffer, mime: 'text/plain' };
-      return { tag: tag, list: list, files: files, notesTxt: notesTxt, size: files.reduce(function (s, f) { return s + f.buf.byteLength; }, 0) };
+      return { tag: tag, list: list, walks: (W.json || []).map(function (w) { return w.id; }), goneWalks: W.gone, files: files, notesTxt: notesTxt, size: files.reduce(function (s, f) { return s + f.buf.byteLength; }, 0) };
     });
   }
   function download(blob, name) {
@@ -2407,7 +2641,14 @@
         '<button type="button" class="pj-rowlink" id="pj-zip"><span class="pj-rt">One ZIP file (best)</span><span class="pj-rs" id="pj-zipsize">Everything in one file for Files or a laptop</span></button>' +
         (shareFiles ? '<button type="button" class="pj-rowlink" id="pj-files"><span class="pj-rt">Photos, sounds and notes as separate files</span><span class="pj-rs">For Photos, Notes or AirDrop</span></button>' : '') +
         '</div></div>'
-        : '<p class="pj-quiet">Nothing to export here' + (scope === 'new' ? ': everything is exported already.' : '.') + '</p><a class="pj-btn pj-full" href="' + href('export/all') + '">Back up everything anyway</a>');
+        : '<p class="pj-quiet" id="pj-xnone">Nothing to export here' + (scope === 'new' ? ': everything is exported already.' : '.') + '</p><a class="pj-btn pj-full" href="' + href('export/all') + '">Back up everything anyway</a>');
+    // Walks travel only with Back up everything: say so here while there are some that no backup holds.
+    if (scope === 'new') withTrace(function (T) { return T.pack({ since: S.meta.walksBacked || 0, whole: true }).then(function (l) { return l.filter(function (w) { return !w.deletedAt; }).length; }); }, 0).then(function (n) {
+      if (!n || M.path.indexOf('export') !== 0 || q('#pj-xwalks')) return;
+      var line = plural(n, 'walk') + ' not backed up yet', p = q('#pj-xnone');
+      if (p) { p.textContent = line + '.'; p.id = 'pj-xwalks'; var a = p.nextElementSibling; if (a) a.textContent = 'Back up everything'; }
+      else M.root.insertAdjacentHTML('beforeend', '<a class="pj-rowlink" id="pj-xwalks" href="' + href('export/all') + '"><span class="pj-rt">Back up everything</span><span class="pj-rs">' + line + '</span></a>');
+    });
     var ready = null;
     on(q('#pj-prep'), 'click', function () {
       var b = q('#pj-prep'); b.disabled = true; b.textContent = 'Preparing...';
@@ -2420,7 +2661,7 @@
         q('#pj-xready').hidden = false; b.closest('.pj-bar').hidden = true; pulse(q('#pj-xready'));
       }, function (err) { b.disabled = false; b.textContent = 'Prepare again'; toast('Could not prepare: ' + (err && err.message || err)); });
     });
-    var done = function (how) { markExported(ready.list, ready.at).then(function () { q('#pj-xstate') && (q('#pj-xstate').textContent = 'Exported (' + how + ').'); toast('Exported. Keep the file somewhere safe.'); }); };
+    var done = function (how) { markExported(ready.list, ready.at).then(function () { return scope === 'all' ? setMeta('walksBacked', ready.at) : null; }).then(function () { q('#pj-xstate') && (q('#pj-xstate').textContent = 'Exported (' + how + ').'); toast('Exported. Keep the file somewhere safe.'); }); };
     var share = function (files, fallback) {
       // Called straight from the tap, so iOS allows the share sheet.
       if (navigator.canShare && navigator.canShare({ files: files })) {
@@ -2468,6 +2709,20 @@
   }
 
   // ------------------------------------------------------------------ Restore: add what is missing from a backup
+  // Walks in a backup of this phone: mine come back as mine (author null); a walk that belongs to the other person stays theirs.
+  // PocketTrace.unpack takes the author from its options, not from the record, so the two are sent in separate calls.
+  function restoreWalks(items) {
+    if (!Array.isArray(items) || !items.length) return Promise.resolve({ n: 0, failed: 0 });
+    var mine = [], theirs = {};
+    items.forEach(function (w) {
+      var a = w && typeof w === 'object' && typeof w.author === 'string' && /^[a-z0-9-]{1,40}$/i.test(w.author) ? w.author : null;
+      if (a && !isMine({ author: a })) (theirs[a] = theirs[a] || []).push(w); else mine.push(w);
+    });
+    return withTrace(function (T) {
+      var jobs = [T.unpack(mine, { author: null })].concat(Object.keys(theirs).map(function (a) { var p = (S.meta.people || {})[a]; return T.unpack(theirs[a], { author: a, name: p && p.name }); }));
+      return Promise.all(jobs).then(function (rs) { return rs.reduce(function (o, r) { return { n: o.n + (r && r.added || 0), failed: o.failed + (r && r.failed || 0) }; }, { n: 0, failed: 0 }); });
+    }, { n: 0, failed: items.length });
+  }
   function restoreBackup(file) {
     toast('Reading the backup...', null, null, 60000);
     openJournalFile(file).then(function (o) {
@@ -2475,12 +2730,12 @@
       var same = function (a, b) { return a.name.trim().toLowerCase() === b.name.trim().toLowerCase(); };
       var theirs = f && m && f.id !== m.id && (m.also || []).indexOf(f.id) < 0 && !same(f, m);
       // A day shared by the other person belongs in Together, whichever button it came through.
-      if (j.share && f && (theirs || (!m && S.entries.length))) return mergeDay(j, files).then(function (r) { M.lastMerge = r; toast(plural(r.added.length, 'entry', 'entries') + ' from ' + r.from.name + '.'); go('together'); });
+      if (j.share && f && (theirs || (!m && S.entries.length))) return mergeDay(j, files).then(function (r) { M.lastMerge = r; sayMerge(r); go('together'); });
       var who = Promise.resolve();
       if (f && !m && !S.entries.length) who = setMeta('me', Object.assign({ also: [] }, f));                       // a new phone: take the name back
       else if (f && m && f.id !== m.id && !theirs) who = setMeta('me', Object.assign({}, m, { also: (m.also || []).concat(f.id) }));  // the same person, set up twice
       else if (theirs || (f && !m)) { var one = Object.assign({}, S.meta.people || {}); one[f.id] = f; who = setMeta('people', one); }
-      var added = 0, missing = 0, unread = 0;
+      var added = 0, missing = 0, unread = 0, walks = 0, walksFailed = 0;
       return who.then(function () {
         var ppl = Object.assign({}, S.meta.people || {}), n = 0;
         (Array.isArray(j.people) ? j.people : []).map(cleanPerson).forEach(function (p) { if (p && !ppl[p.id] && (!me() || p.id !== me().id)) { ppl[p.id] = p; n++; } });
@@ -2499,8 +2754,8 @@
             return thumbOf(mf, e.kind).then(function (tb) { return putEntry(e, mf, tb); }).then(function () { S.entries.push(e); added++; });
           });
         }, Promise.resolve());
-      }).then(function () {
-        toast('Restored ' + plural(added, 'entry', 'entries') + (missing ? ' (' + missing + ' without their file)' : '') + (unread ? ' (' + unread + ' could not be read)' : '') + '. Nothing here was changed.');
+      }).then(function () { return restoreWalks(j.walks).then(function (w) { walks = w.n; walksFailed = w.failed; }); }).then(function () {
+        toast('Restored ' + plural(added, 'entry', 'entries') + (walks ? ' and ' + plural(walks, 'walk') : '') + (missing ? ' (' + missing + ' without their file)' : '') + (unread ? ' (' + unread + ' could not be read)' : '') + '. ' + (walksFailed ? walksLeft(walksFailed) : 'Nothing here was changed.'), null, null, walksFailed ? 9000 : undefined);
         render();
       });
     }).catch(function (err) { toast('Could not restore: ' + (err && err.message || err)); });

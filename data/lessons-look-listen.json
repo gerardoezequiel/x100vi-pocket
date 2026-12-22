@@ -1,675 +1,830 @@
 {
-  "area": "look-listen",
-  "version": 1,
-  "chapters": [
+ "area": "look-listen",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "ll-sound",
+   "title": "Field sound with an iPhone",
+   "level": 1,
+   "step": 3.1,
+   "intro": "Three habits that make a phone a field recorder: keep still, keep the wind off, and stand at the right distance.",
+   "badge": {
+    "name": "A clean minute",
+    "line": "You can bring home one still, clean minute of a place."
+   },
+   "lessons": [
     {
-      "id": "ll-sound",
-      "title": "Field sound with an iPhone",
-      "level": 1,
-      "step": 3.1,
-      "intro": "Three habits that make a phone a field recorder: keep still, keep the wind off, and stand at the right distance.",
-      "badge": {
-        "name": "A clean minute",
-        "line": "You can bring home one still, clean minute of a place."
-      },
-      "lessons": [
-        {
-          "id": "ll-sound-still",
-          "title": "Your hands are the loudest thing",
-          "level": 1,
-          "minutes": 4,
-          "keep": "sound",
-          "idea": "Hold the phone still at your chest for a full minute, then ten seconds more.",
-          "body": [
-            "The microphones sit at the bottom and the top of the phone, so a case edge or a finger there is heard before the street.",
-            "Saying the place and the time labels the sound even outside the app. The last ten seconds let the place settle, so nothing is cut off.",
-            "Aim at a place, not a conversation. Ask before you record anyone up close."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Put the phone in Aeroplane Mode or Do Not Disturb, so no call or alert cuts in."
-              },
-              {
-                "text": "Take the case off if its edge covers the bottom or the top of the phone. Hold it by the sides."
-              },
-              {
-                "text": "In the Journal, tap Sound, then Record. Say the place and the time, quietly."
-              },
-              {
-                "text": "Hold the phone at your chest, close to your body, and stop moving: feet, fingers, arms."
-              },
-              {
-                "text": "Listen for one full minute without a word."
-              },
-              {
-                "text": "When the minute is up, wait ten seconds more, then tap Stop and keep."
-              }
-            ]
-          },
-          "success": "Played back, you hear the place, not your hands: no taps, no rustle, and a quiet tail at the end.",
-          "mistake": "Locking the phone or switching app halfway. The recording stops there. Keep the screen on until you tap Stop and keep.",
-          "check": [
-            {
-              "q": "Why wait ten seconds after the minute?",
-              "a": "So the last sound dies away on its own and the end is not cut."
-            }
-          ],
-          "source": [
-            "journal/pocket-journal.js, Record a sound: Record, Stop and keep; leaving the app stops the recording and keeps it",
-            "Apple Support, If the microphones on your iPhone aren't working: remove cases and films; speak at the bottom, then at the top: https://support.apple.com/en-us/101600"
-          ]
-        },
-        {
-          "id": "ll-sound-wind",
-          "title": "When the wind is up",
-          "level": 1,
-          "minutes": 5,
-          "keep": "sound",
-          "places": [
-            "Essaouira"
-          ],
-          "idea": "Turn your back to it, never to the waves, and record what it moves: a rope, a flag.",
-          "body": [
-            "A microphone cannot tell a voice from a gust: it hears moving air. Wind on it makes a low rumble that covers everything. A windscreen is there to stop that noise, not the sound of the wind.",
-            "Wind is heard in what it touches. In Essaouira, try the port, the ramparts or the beach; in London, a bridge."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Stay well back from the edge and the water. Turn your back to the wind, but never to the waves."
-              },
-              {
-                "text": "Find shelter: a doorway, a wall, or the open side of your coat held between the wind and the phone."
-              },
-              {
-                "text": "Choose one thing the wind is moving: a rope on a mast, a flag, a shutter, sand, waves."
-              },
-              {
-                "text": "In the Journal, tap Sound and record ten seconds. Play it back."
-              },
-              {
-                "text": "A deep, rough roar means the wind is on the microphone: more shelter, then try again."
-              },
-              {
-                "text": "When the roar has gone, record a full minute of the thing that moves."
-              }
-            ]
-          },
-          "success": "Played back, you can name what is moving, a rope, a flag or the sea, with no deep roar under it.",
-          "mistake": "Holding the phone up into the wind to catch it. You get a roar and nothing else.",
-          "check": [
-            {
-              "q": "Your playback is one deep roar. What now?",
-              "a": "Find shelter, turn your back to the wind but never to the waves, and record what it moves."
-            }
-          ],
-          "source": [
-            "Shure Tech Tip on wind noise: a microphone responds to moving air and cannot tell a talker from the weather: https://www.shure.com/en-US/insights/shure-tech-tip-methods-to-minimize-wind-noise",
-            "DPA Mic University: a windscreen reduces the noise created in the microphone, not the sound of the wind itself: https://www.dpamicrophones.com/mic-university/technology/the-audio-consequences-of-using-wind-rain-and-virus-protection-on-microphones/",
-            "data/missions.json: Wind series, Essaouira beach and ramparts"
-          ]
-        },
-        {
-          "id": "ll-sound-distance",
-          "title": "Where to stand",
-          "level": 1,
-          "minutes": 5,
-          "keep": "sound",
-          "idea": "Too loud? Step back. Too quiet? Step closer. Never turn the phone away.",
-          "body": [
-            "The Level is in dBFS: 0 is the loudest the phone can store, and a sound that hits it clips and cracks. That is why the recorder asks for -30 to -12.",
-            "Distance is composition: close up, one sound fills the minute; further back, the place comes in around it. Choose, the way you choose a frame."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Find one steady sound: a fountain, a workshop hammer (ask first), a busy crossing. At a road, stay on the pavement."
-              },
-              {
-                "text": "In the Journal, tap Sound, then Record, and watch the Level number."
-              },
-              {
-                "text": "Above -12, or Too loud: look behind you first, then take three steps back. Do not turn away."
-              },
-              {
-                "text": "Below -30: take three steps closer, if it is safe and nobody minds."
-              },
-              {
-                "text": "When it sits between -30 and -12, stand still for one minute, then tap Stop and keep."
-              },
-              {
-                "text": "Look behind you again, take ten steps back and record one more minute. Listen to both."
-              }
-            ]
-          },
-          "success": "The Level stays between -30 and -12 and never says Too loud. The far minute holds more of the place.",
-          "mistake": "Turning the phone away to make it quieter. It muffles the sound more than it lowers it: step back instead.",
-          "check": [
-            {
-              "q": "The recorder says Too loud. What do you do?",
-              "a": "Look behind you, then step back until the Level sits between -30 and -12. Do not turn the phone away."
-            }
-          ],
-          "source": [
-            "journal/pocket-journal.js, Record a sound: Level in dBFS, aim between -30 and -12; if it says Too loud, step back",
-            "Sound On Sound, Metering: 0 dBFS is the most a digital system can pass before clipping: https://www.soundonsound.com/sound-advice/metering"
-          ]
-        }
+     "id": "ll-sound-still",
+     "title": "Your hands are the loudest thing",
+     "level": 1,
+     "minutes": 4,
+     "keep": "sound",
+     "idea": "Hold the phone still at your chest for a full minute, then ten seconds more.",
+     "body": [
+      "The microphones sit at the bottom and the top of the phone, so a case edge or a finger there is heard before the street.",
+      "Saying the place and the time labels the sound even outside the app. The last ten seconds let the place settle, so nothing is cut off.",
+      "Aim at a place, not a conversation. Ask before you record anyone up close."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Put the phone in Aeroplane Mode or Do Not Disturb, so no call or alert cuts in."
+       },
+       {
+        "text": "Take the case off if its edge covers the bottom or the top of the phone. Hold it by the sides."
+       },
+       {
+        "text": "In the Journal, tap Sound, then Record. Say the place and the time, quietly."
+       },
+       {
+        "text": "Hold the phone at your chest, close to your body, and stop moving: feet, fingers, arms."
+       },
+       {
+        "text": "Listen for one full minute without a word."
+       },
+       {
+        "text": "When the minute is up, wait ten seconds more, then tap Stop and keep."
+       }
       ]
+     },
+     "success": "Played back, you hear the place, not your hands: no taps, no rustle, and a quiet tail at the end.",
+     "mistake": "Locking the phone or switching app halfway. The recording stops there. Keep the screen on until you tap Stop and keep.",
+     "check": [
+      {
+       "q": "Why wait ten seconds after the minute?",
+       "a": "So the last sound dies away on its own and the end is not cut."
+      }
+     ],
+     "source": [
+      "journal/pocket-journal.js, Record a sound: Record, Stop and keep; leaving the app stops the recording and keeps it",
+      "Apple Support, If the microphones on your iPhone aren't working: remove cases and films; speak at the bottom, then at the top: https://support.apple.com/en-us/101600"
+     ]
     },
     {
-      "id": "ll-listen",
-      "title": "Listening walks",
-      "level": 1,
-      "step": 3.2,
-      "intro": "Listen outwards from where you stand, with three words, and in silence with someone.",
-      "badge": {
-        "name": "Open ears",
-        "line": "You can hear a place in layers and say what you heard."
-      },
-      "lessons": [
-        {
-          "id": "ll-listen-far",
-          "title": "The furthest sound",
-          "level": 1,
-          "minutes": 4,
-          "keep": "words",
-          "idea": "The near sounds come to you. The furthest one you have to go out and fetch.",
-          "body": [
-            "Near sounds arrive without asking: your steps, a voice, a scooter. The far ones are quiet and sit under them, and they tell you how big the place is: a harbour, a valley, a city.",
-            "Counting in order, near to far, makes you reach a little further each time."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Stand with your back to a wall and look at the ground, so your eyes stop choosing for you."
-              },
-              {
-                "text": "Name the nearest sound in two words, like dry broom or my breath."
-              },
-              {
-                "text": "Find one a little further away and name it. Go on until you have five."
-              },
-              {
-                "text": "Go back to the fifth, the furthest, and listen only to it for one minute."
-              },
-              {
-                "text": "In the Journal, tap Words and write the five in order, nearest first."
-              }
-            ]
-          },
-          "success": "Your list has five sounds in order, and the last is one you had not noticed when you arrived.",
-          "mistake": "Naming the five loudest sounds instead of five distances. Stop, and listen for the next one further out.",
-          "check": [
-            {
-              "q": "Why look at the ground?",
-              "a": "So your eyes stop picking what you listen to."
-            }
-          ],
-          "source": [
-            "now/invitations.json, five-sounds: the same walk as a daily invitation"
-          ]
-        },
-        {
-          "id": "ll-listen-words",
-          "title": "Keynote, signal, soundmark",
-          "level": 1,
-          "minutes": 5,
-          "keep": "words",
-          "idea": "Three words for a place: the sound under it all, the sound meant for you, the one only it has.",
-          "body": [
-            "These words come from R. Murray Schafer and the World Soundscape Project, in Canada in the 1970s.",
-            "A keynote is the background you stop noticing: the sea in Essaouira, traffic in London. A signal is meant to be heard: balak called behind you in a lane, the beeping at a crossing. A soundmark belongs to one place: the storytellers and musicians of Jemaa el-Fnaa, Big Ben striking the hour."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Stand in one place for three minutes."
-              },
-              {
-                "text": "Find the keynote: the sound under everything. If it stopped, you would notice."
-              },
-              {
-                "text": "Wait for a signal: a call, a horn, a bell, a shutter, anything meant to be heard."
-              },
-              {
-                "text": "Ask what only this place sounds like. That is its soundmark, if it has one."
-              },
-              {
-                "text": "In the Journal, tap Words and write three lines: keynote, signal, soundmark."
-              }
-            ]
-          },
-          "success": "You have a line for each word, and the keynote is a sound you had stopped hearing.",
-          "mistake": "Calling the loudest sound the keynote. The keynote is the one you had stopped noticing.",
-          "check": [
-            {
-              "q": "The sea in Essaouira never stops. Keynote, signal or soundmark?",
-              "a": "Keynote: the background the whole town lives over."
-            }
-          ],
-          "source": [
-            "Handbook for Acoustic Ecology, ed. Barry Truax, Simon Fraser University: Keynote https://www.sfu.ca/sonic-studio-webdav/handbook/Keynote.html ; Sound Signal https://www.sfu.ca/sonic-studio-webdav/handbook/Sound_Signal.html ; Soundmark https://www.sfu.ca/sonic-studio-webdav/handbook/Soundmark.html",
-            "World Soundscape Project, established by R. Murray Schafer at Simon Fraser University: https://www.sfu.ca/~truax/wsp.html",
-            "UNESCO, Cultural space of Jemaa el-Fna Square (storytellers, musicians): https://ich.unesco.org/en/RL/cultural-space-of-jemaa-el-fna-square-00014",
-            "UK Parliament, Big Ben: https://www.parliament.uk/about/living-heritage/building/palace/big-ben/",
-            "data/phrases.json: balak, watch out, to get past in a crowd"
-          ]
-        },
-        {
-          "id": "ll-listen-silent",
-          "title": "Ten minutes without a word",
-          "level": 1,
-          "minutes": 12,
-          "keep": "words",
-          "idea": "Hearing happens to you. Listening is something you choose to do.",
-          "body": [
-            "The composer Pauline Oliveros built a practice on that difference and called it Deep Listening. It needs no musical training.",
-            "Walking in silence with someone takes away the easiest sound to follow, your own talk. Afterwards each of you has a different walk to tell."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Agree a short loop in public streets, and ten minutes without speaking. A warning is always allowed. Alone, take a notebook."
-              },
-              {
-                "text": "Walk slowly, side by side where there is room. To share a sound, point."
-              },
-              {
-                "text": "Listen to the whole street, then to one thing in it, then to the whole street again."
-              },
-              {
-                "text": "When the ten minutes are up, stop. Each tell the other three things you heard."
-              },
-              {
-                "text": "In the Journal, tap Words and keep your three, and one of theirs you missed."
-              }
-            ]
-          },
-          "success": "At least one of their three is a sound you did not hear at all.",
-          "mistake": "Breaking the silence to share a sound. Point at it instead, and save it for the end.",
-          "check": [
-            {
-              "q": "What did Oliveros separate?",
-              "a": "Hearing, which happens to you, from listening, which you choose."
-            }
-          ],
-          "source": [
-            "Center for Deep Listening, Rensselaer Polytechnic Institute: developed by Pauline Oliveros; the difference between the involuntary nature of hearing and the conscious nature of listening; no musical training needed: https://www.deeplistening.rpi.edu/deep-listening/"
-          ]
-        }
+     "id": "ll-sound-wind",
+     "title": "When the wind is up",
+     "level": 1,
+     "minutes": 5,
+     "keep": "sound",
+     "places": [
+      "Essaouira"
+     ],
+     "idea": "Turn your back to it, never to the waves, and record what it moves: a rope, a flag.",
+     "body": [
+      "A microphone cannot tell a voice from a gust: it hears moving air. Wind on it makes a low rumble that covers everything. A windscreen is there to stop that noise, not the sound of the wind.",
+      "Wind is heard in what it touches. In Essaouira, try the port, the ramparts or the beach; in London, a bridge."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Stay well back from the edge and the water. Turn your back to the wind, but never to the waves."
+       },
+       {
+        "text": "Find shelter: a doorway, a wall, or the open side of your coat held between the wind and the phone."
+       },
+       {
+        "text": "Choose one thing the wind is moving: a rope on a mast, a flag, a shutter, sand, waves."
+       },
+       {
+        "text": "In the Journal, tap Sound and record ten seconds. Play it back."
+       },
+       {
+        "text": "A deep, rough roar means the wind is on the microphone: more shelter, then try again."
+       },
+       {
+        "text": "When the roar has gone, record a full minute of the thing that moves."
+       }
       ]
+     },
+     "success": "Played back, you can name what is moving, a rope, a flag or the sea, with no deep roar under it.",
+     "mistake": "Holding the phone up into the wind to catch it. You get a roar and nothing else.",
+     "check": [
+      {
+       "q": "Your playback is one deep roar. What now?",
+       "a": "Find shelter, turn your back to the wind but never to the waves, and record what it moves."
+      }
+     ],
+     "source": [
+      "Shure Tech Tip on wind noise: a microphone responds to moving air and cannot tell a talker from the weather: https://www.shure.com/en-US/insights/shure-tech-tip-methods-to-minimize-wind-noise",
+      "DPA Mic University: a windscreen reduces the noise created in the microphone, not the sound of the wind itself: https://www.dpamicrophones.com/mic-university/technology/the-audio-consequences-of-using-wind-rain-and-virus-protection-on-microphones/",
+      "data/missions.json: Wind series, Essaouira beach and ramparts"
+     ]
     },
     {
-      "id": "ll-see",
-      "title": "Seeing exercises",
-      "level": 1,
-      "step": 3.3,
-      "intro": "Slow the eye down before the camera or phone comes up.",
-      "badge": {
-        "name": "Slow eyes",
-        "line": "You can look at a place long enough to see what it does."
-      },
-      "lessons": [
-        {
-          "id": "ll-see-breaths",
-          "title": "Before the first frame",
-          "level": 1,
-          "minutes": 4,
-          "keep": "photo",
-          "idea": "Ten slow breaths before the first frame: a place needs time to show you what it does.",
-          "body": [
-            "On arrival the eye goes to what is famous or loud. Give it a minute and the rest arrives: where the light lands, who crosses, what repeats.",
-            "Breaths are a clock you always carry."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Take the picture you wanted when you arrived. Then lower the camera or phone."
-              },
-              {
-                "text": "Breathe slowly, ten times, and let your eyes go where they want."
-              },
-              {
-                "text": "At the tenth breath, ask what has moved, changed or come back."
-              },
-              {
-                "text": "Take one frame of that."
-              },
-              {
-                "text": "Tonight, put the two frames side by side."
-              }
-            ]
-          },
-          "success": "Side by side, the later frame shows something the first one missed.",
-          "mistake": "Counting fast to get to the picture. If the breaths are quick, the place has not had its time.",
-          "check": [
-            {
-              "q": "Why take the first picture at all?",
-              "a": "To compare: the later frame shows what waiting gave you."
-            }
-          ],
-          "source": [
-            "now/invitations.json, ten-breaths: the same exercise as a daily invitation"
-          ]
-        },
-        {
-          "id": "ll-see-squint",
-          "title": "Squint",
-          "level": 1,
-          "minutes": 4,
-          "keep": "photo",
-          "idea": "Half close your eyes. The big shapes of light and dark that stay are the picture.",
-          "body": [
-            "Names get in the way: we see door, man, cart, and stop looking. Half-closed eyes blur the names and leave the masses: a bright wall, a dark doorway, a band of sky.",
-            "Look at the gaps too. The space between two things has a shape of its own, and it is often the better one."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Stand somewhere with strong light: a lane, a square, a window."
-              },
-              {
-                "text": "Squint until you cannot read faces or signs."
-              },
-              {
-                "text": "Find the two or three biggest shapes, light ones and dark ones."
-              },
-              {
-                "text": "Look at the gaps: between two people, two walls, a door and its frame."
-              },
-              {
-                "text": "Move until the shapes sit well together, open your eyes, and take one frame."
-              }
-            ]
-          },
-          "success": "As a small thumbnail in the Journal, your frame still reads as two or three clear shapes.",
-          "mistake": "Opening your eyes and going straight back to the thing. Keep the shapes in mind while you frame.",
-          "check": [
-            {
-              "q": "What do half-closed eyes take away?",
-              "a": "The detail and the names, so the big shapes are left."
-            }
-          ],
-          "source": [
-            "now/invitations.json, half-closed and the-gap",
-            "data/lessons-masters.json, ms-geometry: squint until people become shapes"
-          ],
-          "see_also": [
-            "ms-geometry"
-          ]
-        },
-        {
-          "id": "ll-see-limit",
-          "title": "Ten minutes, one rule",
-          "level": 1,
-          "minutes": 10,
-          "keep": "photo",
-          "idea": "Give the eye one limit, one colour or one square metre, and it starts to find more.",
-          "body": [
-            "With everything allowed, the eye skims. A rule makes it search: one colour pulls you from a door to a bucket to a crate; one square metre makes a step or a corner slowly worth looking at.",
-            "Ten minutes is long on purpose. The good things come after the boredom."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Choose one: a colour, or one square metre of ground, wall or table."
-              },
-              {
-                "text": "For a colour, take the first one that stops you and look for nothing else."
-              },
-              {
-                "text": "For a square metre, choose a plain one and stay with it."
-              },
-              {
-                "text": "Set ten minutes, and take no picture until eight have passed."
-              },
-              {
-                "text": "Take one frame, the one that matters most."
-              }
-            ]
-          },
-          "success": "Your frame holds something you would have walked past: a small patch of the colour, or a detail inside the square.",
-          "mistake": "Changing the rule after three minutes because it feels empty. The empty part is the exercise.",
-          "check": [
-            {
-              "q": "Why wait eight minutes for the picture?",
-              "a": "The first minutes find the obvious. The rest find what you would have missed."
-            }
-          ],
-          "source": [
-            "now/invitations.json, one-colour and square-metre",
-            "data/lessons-masters.json, ms-leiter: one colour comes through"
-          ],
-          "see_also": [
-            "ms-leiter"
-          ]
-        }
+     "id": "ll-sound-distance",
+     "title": "Where to stand",
+     "level": 1,
+     "minutes": 5,
+     "keep": "sound",
+     "idea": "Too loud? Step back. Too quiet? Step closer. Never turn the phone away.",
+     "body": [
+      "The Level is in dBFS: 0 is the loudest the phone can store, and a sound that hits it clips and cracks. That is why the recorder asks for -30 to -12.",
+      "Distance is composition: close up, one sound fills the minute; further back, the place comes in around it. Choose, the way you choose a frame."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Find one steady sound: a fountain, a workshop hammer (ask first), a busy crossing. At a road, stay on the pavement."
+       },
+       {
+        "text": "In the Journal, tap Sound, then Record, and watch the Level number."
+       },
+       {
+        "text": "Above -12, or Too loud: look behind you first, then take three steps back. Do not turn away."
+       },
+       {
+        "text": "Below -30: take three steps closer, if it is safe and nobody minds."
+       },
+       {
+        "text": "When it sits between -30 and -12, stand still for one minute, then tap Stop and keep."
+       },
+       {
+        "text": "Look behind you again, take ten steps back and record one more minute. Listen to both."
+       }
       ]
-    },
-    {
-      "id": "ll-map",
-      "title": "The map as a drawing",
-      "level": 2,
-      "step": 3.5,
-      "intro": "A walk can be the work, and a map can show how the day felt.",
-      "badge": {
-        "name": "Your own map",
-        "line": "You can turn a day of walking into a drawing that is yours."
-      },
-      "lessons": [
-        {
-          "id": "ll-map-line",
-          "title": "A walk is a line",
-          "level": 2,
-          "minutes": 10,
-          "keep": "photo",
-          "idea": "Walk the same line until it shows. The walk is the work; the photograph only keeps it.",
-          "body": [
-            "In 1967 Richard Long walked back and forth across a field in England until the flattened grass made a line, and photographed it. Since 1973 Hamish Fulton has made art only from walks: no walk, no work.",
-            "From 1962 stanley brouwn asked passers-by in Amsterdam to draw him the way somewhere, and kept the drawings."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Find ground that keeps a footprint and that nobody needs: wet sand, dust, gravel. Not a field, a garden or the mountain."
-              },
-              {
-                "text": "Choose a start and an end twenty steps apart."
-              },
-              {
-                "text": "Walk there and back on the same line, ten times, slowly."
-              },
-              {
-                "text": "Take one frame from one end, low down, so the line runs away from you."
-              },
-              {
-                "text": "Leave it. The tide, the wind or the next walker will take it."
-              }
-            ]
-          },
-          "success": "In the frame the line is clear enough that anyone would see it was walked.",
-          "mistake": "Making it stand out with stones or sticks. Use only your feet: take nothing, leave nothing.",
-          "check": [
-            {
-              "q": "In Richard Long's work, which is the art, the walk or the photograph?",
-              "a": "The walk. The photograph is how it reaches us."
-            }
-          ],
-          "source": [
-            "Tate, Richard Long, A Line Made by Walking, 1967 (P07149): https://www.tate.org.uk/art/artworks/long-a-line-made-by-walking-p07149",
-            "Tate Britain, Hamish Fulton exhibition, 2002: a walking artist; no walk, no work; art only from walks since 1973: https://www.tate.org.uk/whats-on/tate-britain/hamish-fulton-walking-journey",
-            "Van Abbemuseum, stanley brouwn, this way brouwn (from 1962, Amsterdam): https://vanabbemuseum.nl/en/collection/this-way-brouwn ; MoMA: https://www.moma.org/artists/29982-stanley-brouwn"
-          ]
-        },
-        {
-          "id": "ll-map-yours",
-          "title": "Your map, not the map",
-          "level": 2,
-          "minutes": 10,
-          "keep": "photo",
-          "idea": "Draw today from memory: what mattered is big and near, what did not is small or gone.",
-          "body": [
-            "A city map draws streets at their true size. A map from memory draws the day: the long wait is wide, the fast street is short, and the sounds you still remember get a mark.",
-            "Compare it with the real map afterwards. The differences are your day."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "In the evening, take paper and a pen. Make a cross for the first place you remember today."
-              },
-              {
-                "text": "Add five places that mattered, as near or as far as they felt, not as they are."
-              },
-              {
-                "text": "Join them in the order you walked, with one line."
-              },
-              {
-                "text": "Mark each sound you still remember: a dot for a short one, a line for a long one."
-              },
-              {
-                "text": "In the Journal, tap Photo and keep a picture of the drawing. Then look at the real map."
-              }
-            ]
-          },
-          "success": "Your drawing has five places, one line and at least three sound marks, and it does not look like the city map.",
-          "mistake": "Copying the real map to get it right. Draw first, and open the map only when you have finished.",
-          "check": [
-            {
-              "q": "On your map, why might a short street be drawn long?",
-              "a": "Because it felt long: you waited there, or something held you."
-            }
-          ],
-          "source": [
-            "now/invitations.json, walk-from-memory and draw-what-you-hear (a dot for a short sound, a line for a long one)"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ll-ordinary",
-      "title": "Beauty in the ordinary",
-      "level": 2,
-      "step": 3.6,
-      "intro": "Most of any place is ordinary and lived in. Look there.",
-      "badge": {
-        "name": "Plain sight",
-        "line": "You can find a picture in what nobody came to see."
-      },
-      "lessons": [
-        {
-          "id": "ll-ordinary-worn",
-          "title": "Plain, worn, repaired, in use",
-          "level": 2,
-          "minutes": 10,
-          "keep": "photo",
-          "idea": "Photograph what nobody would travel for. Light landing on it is reason enough.",
-          "body": [
-            "Look for plain things, like a bucket or a step; worn ones, a rail polished by hands; repaired ones, a net or a wall patched in another colour; and things in use, a broom against a door.",
-            "Leave two words out. \"Authentic\" sorts people into real and fake for visitors. \"Picturesque\" turns someone's hardship into a view."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Walk one street slowly and find one of each: plain, worn, repaired, in use."
-              },
-              {
-                "text": "Choose the one you would never have photographed before today."
-              },
-              {
-                "text": "Wait for light to touch it, or move so it is lit from the side."
-              },
-              {
-                "text": "Frame it close and straight on, with nothing famous behind it."
-              },
-              {
-                "text": "If it belongs to someone who is there, ask first, or leave it."
-              }
-            ]
-          },
-          "success": "Your frame shows an ordinary thing in good light, and nothing in it is there to look poor or old.",
-          "mistake": "Choosing it because it looks poor or old. A crumbling house is someone's home, not a view.",
-          "check": [
-            {
-              "q": "Why leave out \"picturesque\"?",
-              "a": "It turns someone's hardship into a view for visitors."
-            }
-          ],
-          "source": [
-            "now/invitations.json, repaired and nobody-travels",
-            "EXPERIENCE.md 2.2: places are lived in; people are never scenery"
-          ]
-        },
-        {
-          "id": "ll-ordinary-sentence",
-          "title": "No adjectives",
-          "level": 2,
-          "minutes": 5,
-          "keep": "words",
-          "idea": "One photograph, one sentence of nouns and verbs. Let the picture do the describing.",
-          "body": [
-            "Adjectives tell people what to feel: beautiful, old, colourful. Nouns and verbs say what is there and what it does, and leave the feeling to whoever looks.",
-            "If the sentence needs beautiful, the photograph has not done its work yet."
-          ],
-          "do": {
-            "type": "steps",
-            "head": "Do this",
-            "steps": [
-              {
-                "text": "Choose one photograph from today, the plainest you kept."
-              },
-              {
-                "text": "In the Journal, tap Words and write one sentence about it."
-              },
-              {
-                "text": "Read it back and cross out every adjective: old, blue, beautiful, small."
-              },
-              {
-                "text": "If it no longer makes sense, rewrite it with a better noun or verb."
-              },
-              {
-                "text": "Keep the sentence that has none."
-              }
-            ]
-          },
-          "success": "Your sentence has no adjective and still says what is in the picture.",
-          "mistake": "Swapping adjectives for adverbs, like beautifully lit. Say where the light comes from instead.",
-          "check": [
-            {
-              "q": "What does an adjective do that the photograph should do?",
-              "a": "It tells you what to feel. The picture should do that."
-            }
-          ],
-          "source": [
-            "now/invitations.json, seven-words: nouns and verbs only"
-          ]
-        }
-      ]
+     },
+     "success": "The Level stays between -30 and -12 and never says Too loud. The far minute holds more of the place.",
+     "mistake": "Turning the phone away to make it quieter. It muffles the sound more than it lowers it: step back instead.",
+     "check": [
+      {
+       "q": "The recorder says Too loud. What do you do?",
+       "a": "Look behind you, then step back until the Level sits between -30 and -12. Do not turn the phone away."
+      }
+     ],
+     "source": [
+      "journal/pocket-journal.js, Record a sound: Level in dBFS, aim between -30 and -12; if it says Too loud, step back",
+      "Sound On Sound, Metering: 0 dBFS is the most a digital system can pass before clipping: https://www.soundonsound.com/sound-advice/metering"
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "ll-listen",
+   "title": "Listening walks",
+   "level": 1,
+   "step": 3.2,
+   "intro": "Listen outwards from where you stand, with three words, and in silence with someone.",
+   "badge": {
+    "name": "Open ears",
+    "line": "You can hear a place in layers and say what you heard."
+   },
+   "lessons": [
+    {
+     "id": "ll-listen-far",
+     "title": "The furthest sound",
+     "level": 1,
+     "minutes": 4,
+     "keep": "words",
+     "idea": "The near sounds come to you. The furthest one you have to go out and fetch.",
+     "body": [
+      "Near sounds arrive without asking: your steps, a voice, a scooter. The far ones are quiet and sit under them, and they tell you how big the place is: a harbour, a valley, a city.",
+      "Counting in order, near to far, makes you reach a little further each time."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Stand with your back to a wall and look at the ground, so your eyes stop choosing for you."
+       },
+       {
+        "text": "Name the nearest sound in two words, like dry broom or my breath."
+       },
+       {
+        "text": "Find one a little further away and name it. Go on until you have five."
+       },
+       {
+        "text": "Go back to the fifth, the furthest, and listen only to it for one minute."
+       },
+       {
+        "text": "In the Journal, tap Words and write the five in order, nearest first."
+       }
+      ]
+     },
+     "success": "Your list has five sounds in order, and the last is one you had not noticed when you arrived.",
+     "mistake": "Naming the five loudest sounds instead of five distances. Stop, and listen for the next one further out.",
+     "check": [
+      {
+       "q": "Why look at the ground?",
+       "a": "So your eyes stop picking what you listen to."
+      }
+     ],
+     "source": [
+      "now/invitations.json, five-sounds: the same walk as a daily invitation"
+     ]
+    },
+    {
+     "id": "ll-listen-words",
+     "title": "Keynote, signal, soundmark",
+     "level": 1,
+     "minutes": 5,
+     "keep": "words",
+     "idea": "Three words for a place: the sound under it all, the sound meant for you, the one only it has.",
+     "body": [
+      "These words come from R. Murray Schafer and the World Soundscape Project, in Canada in the 1970s.",
+      "A keynote is the background you stop noticing: the sea in Essaouira, traffic in London. A signal is meant to be heard: balak called behind you in a lane, the beeping at a crossing. A soundmark belongs to one place: the storytellers and musicians of Jemaa el-Fnaa, Big Ben striking the hour."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Stand in one place for three minutes."
+       },
+       {
+        "text": "Find the keynote: the sound under everything. If it stopped, you would notice."
+       },
+       {
+        "text": "Wait for a signal: a call, a horn, a bell, a shutter, anything meant to be heard."
+       },
+       {
+        "text": "Ask what only this place sounds like. That is its soundmark, if it has one."
+       },
+       {
+        "text": "In the Journal, tap Words and write three lines: keynote, signal, soundmark."
+       }
+      ]
+     },
+     "success": "You have a line for each word, and the keynote is a sound you had stopped hearing.",
+     "mistake": "Calling the loudest sound the keynote. The keynote is the one you had stopped noticing.",
+     "check": [
+      {
+       "q": "The sea in Essaouira never stops. Keynote, signal or soundmark?",
+       "a": "Keynote: the background the whole town lives over."
+      }
+     ],
+     "source": [
+      "Handbook for Acoustic Ecology, ed. Barry Truax, Simon Fraser University: Keynote https://www.sfu.ca/sonic-studio-webdav/handbook/Keynote.html ; Sound Signal https://www.sfu.ca/sonic-studio-webdav/handbook/Sound_Signal.html ; Soundmark https://www.sfu.ca/sonic-studio-webdav/handbook/Soundmark.html",
+      "World Soundscape Project, established by R. Murray Schafer at Simon Fraser University: https://www.sfu.ca/~truax/wsp.html",
+      "UNESCO, Cultural space of Jemaa el-Fna Square (storytellers, musicians): https://ich.unesco.org/en/RL/cultural-space-of-jemaa-el-fna-square-00014",
+      "UK Parliament, Big Ben: https://www.parliament.uk/about/living-heritage/building/palace/big-ben/",
+      "data/phrases.json: balak, watch out, to get past in a crowd"
+     ]
+    },
+    {
+     "id": "ll-listen-silent",
+     "title": "Ten minutes without a word",
+     "level": 1,
+     "minutes": 12,
+     "keep": "words",
+     "idea": "Hearing happens to you. Listening is something you choose to do.",
+     "body": [
+      "The composer Pauline Oliveros built a practice on that difference and called it Deep Listening. It needs no musical training.",
+      "Walking in silence with someone takes away the easiest sound to follow, your own talk. Afterwards each of you has a different walk to tell."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Agree a short loop in public streets, and ten minutes without speaking. A warning is always allowed. Alone, take a notebook."
+       },
+       {
+        "text": "Walk slowly, side by side where there is room. To share a sound, point."
+       },
+       {
+        "text": "Listen to the whole street, then to one thing in it, then to the whole street again."
+       },
+       {
+        "text": "When the ten minutes are up, stop. Each tell the other three things you heard."
+       },
+       {
+        "text": "In the Journal, tap Words and keep your three, and one of theirs you missed."
+       }
+      ]
+     },
+     "success": "At least one of their three is a sound you did not hear at all.",
+     "mistake": "Breaking the silence to share a sound. Point at it instead, and save it for the end.",
+     "check": [
+      {
+       "q": "What did Oliveros separate?",
+       "a": "Hearing, which happens to you, from listening, which you choose."
+      }
+     ],
+     "source": [
+      "Center for Deep Listening, Rensselaer Polytechnic Institute: developed by Pauline Oliveros; the difference between the involuntary nature of hearing and the conscious nature of listening; no musical training needed: https://www.deeplistening.rpi.edu/deep-listening/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ll-see",
+   "title": "Seeing exercises",
+   "level": 1,
+   "step": 3.3,
+   "intro": "Slow the eye down before the camera or phone comes up.",
+   "badge": {
+    "name": "Slow eyes",
+    "line": "You can look at a place long enough to see what it does."
+   },
+   "lessons": [
+    {
+     "id": "ll-see-breaths",
+     "title": "Before the first frame",
+     "level": 1,
+     "minutes": 4,
+     "keep": "photo",
+     "idea": "Ten slow breaths before the first frame: a place needs time to show you what it does.",
+     "body": [
+      "On arrival the eye goes to what is famous or loud. Give it a minute and the rest arrives: where the light lands, who crosses, what repeats.",
+      "Breaths are a clock you always carry."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Take the picture you wanted when you arrived. Then lower the camera or phone."
+       },
+       {
+        "text": "Breathe slowly, ten times, and let your eyes go where they want."
+       },
+       {
+        "text": "At the tenth breath, ask what has moved, changed or come back."
+       },
+       {
+        "text": "Take one frame of that."
+       },
+       {
+        "text": "Tonight, put the two frames side by side."
+       }
+      ]
+     },
+     "success": "Side by side, the later frame shows something the first one missed.",
+     "mistake": "Counting fast to get to the picture. If the breaths are quick, the place has not had its time.",
+     "check": [
+      {
+       "q": "Why take the first picture at all?",
+       "a": "To compare: the later frame shows what waiting gave you."
+      }
+     ],
+     "source": [
+      "now/invitations.json, ten-breaths: the same exercise as a daily invitation"
+     ]
+    },
+    {
+     "id": "ll-see-squint",
+     "title": "Squint",
+     "level": 1,
+     "minutes": 4,
+     "keep": "photo",
+     "idea": "Half close your eyes. The big shapes of light and dark that stay are the picture.",
+     "body": [
+      "Names get in the way: we see door, man, cart, and stop looking. Half-closed eyes blur the names and leave the masses: a bright wall, a dark doorway, a band of sky.",
+      "Look at the gaps too. The space between two things has a shape of its own, and it is often the better one."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Stand somewhere with strong light: a lane, a square, a window."
+       },
+       {
+        "text": "Squint until you cannot read faces or signs."
+       },
+       {
+        "text": "Find the two or three biggest shapes, light ones and dark ones."
+       },
+       {
+        "text": "Look at the gaps: between two people, two walls, a door and its frame."
+       },
+       {
+        "text": "Move until the shapes sit well together, open your eyes, and take one frame."
+       }
+      ]
+     },
+     "success": "As a small thumbnail in the Journal, your frame still reads as two or three clear shapes.",
+     "mistake": "Opening your eyes and going straight back to the thing. Keep the shapes in mind while you frame.",
+     "check": [
+      {
+       "q": "What do half-closed eyes take away?",
+       "a": "The detail and the names, so the big shapes are left."
+      }
+     ],
+     "source": [
+      "now/invitations.json, half-closed and the-gap",
+      "data/lessons-masters.json, ms-geometry: squint until people become shapes"
+     ],
+     "see_also": [
+      "ms-geometry"
+     ]
+    },
+    {
+     "id": "ll-see-limit",
+     "title": "Ten minutes, one rule",
+     "level": 1,
+     "minutes": 10,
+     "keep": "photo",
+     "idea": "Give the eye one limit, one colour or one square metre, and it starts to find more.",
+     "body": [
+      "With everything allowed, the eye skims. A rule makes it search: one colour pulls you from a door to a bucket to a crate; one square metre makes a step or a corner slowly worth looking at.",
+      "Ten minutes is long on purpose. The good things come after the boredom."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Choose one: a colour, or one square metre of ground, wall or table."
+       },
+       {
+        "text": "For a colour, take the first one that stops you and look for nothing else."
+       },
+       {
+        "text": "For a square metre, choose a plain one and stay with it."
+       },
+       {
+        "text": "Set ten minutes, and take no picture until eight have passed."
+       },
+       {
+        "text": "Take one frame, the one that matters most."
+       }
+      ]
+     },
+     "success": "Your frame holds something you would have walked past: a small patch of the colour, or a detail inside the square.",
+     "mistake": "Changing the rule after three minutes because it feels empty. The empty part is the exercise.",
+     "check": [
+      {
+       "q": "Why wait eight minutes for the picture?",
+       "a": "The first minutes find the obvious. The rest find what you would have missed."
+      }
+     ],
+     "source": [
+      "now/invitations.json, one-colour and square-metre",
+      "data/lessons-masters.json, ms-leiter: one colour comes through"
+     ],
+     "see_also": [
+      "ms-leiter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ll-drift",
+   "title": "The dérive",
+   "level": 2,
+   "step": 3.4,
+   "intro": "A way of walking that lets the street choose, with a time limit and a way back.",
+   "badge": {
+    "name": "Lost on purpose",
+    "line": "You can let a city choose your way, with a time limit and a way back."
+   },
+   "lessons": [
+    {
+     "id": "ll-drift-what",
+     "title": "What a dérive is",
+     "level": 2,
+     "minutes": 25,
+     "keep": "words",
+     "idea": "A dérive is a walk where the pull of the streets, not a plan, chooses each turn.",
+     "body": [
+      "Guy Debord described it in 1956: a quick passage through a city's different moods, not a stroll and not a trip. The Situationist International, formed in 1957, printed it in its Paris journal in 1958. It criticised capitalism and consumer society, and wanted art to be part of everyday life.",
+      "Debord wrote that streets have currents that carry you, fixed points, and whirlpools that are hard to get into or out of."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "In a town, by day, set twenty minutes and choose a way back you are sure of: the sea, a gate, a main street."
+       },
+       {
+        "text": "Walk without a map, in public lanes with people in them. At each corner, take the street that pulls you most."
+       },
+       {
+        "text": "Notice a current: a street that carries you along."
+       },
+       {
+        "text": "Notice a fixed point: a place where people stop and stay."
+       },
+       {
+        "text": "Notice a whirlpool: a corner you keep coming back to, or a lane you would rather not enter. Note it and leave it."
+       },
+       {
+        "text": "When the time is up, go back by your way back. In the Journal, tap Words and write the three."
+       }
+      ]
+     },
+     "success": "You have a line each for a current, a fixed point and a whirlpool, and you were back on time.",
+     "mistake": "Turning at random, like tossing a coin. Debord thought chance mattered less than people expect: follow the pull.",
+     "check": [
+      {
+       "q": "In a dérive, what chooses the turn?",
+       "a": "The pull of the street. Debord found chance mattered less than people expect."
+      }
+     ],
+     "source": [
+      "Guy Debord, Theory of the Derive (Les Levres Nues 9, 1956; Internationale Situationniste 2, Paris, 1958), translated by Ken Knabb: https://www.bopsecrets.org/SI/2.derive.htm",
+      "Tate, Situationist International: formed in Italy in 1957; a critique of capitalism; consumer society as the spectacle; art as part of everyday life; dissolved 1972: https://www.tate.org.uk/art/art-terms/s/situationist-international"
+     ]
+    },
+    {
+     "id": "ll-drift-safe",
+     "title": "Lost, with an edge",
+     "level": 2,
+     "minutes": 25,
+     "keep": "photo",
+     "idea": "Get lost inside limits: a time, an edge, a way back, and public lanes only.",
+     "body": [
+      "A dérive needs an end. Before you start, fix a time, an edge you will not cross, like the ramparts, a main road or the sea, and a way back you can find without a signal.",
+      "You walk where other people live and work. Be a guest: stay in lanes with people in them, step aside for carts and work, keep out of doorways and courtyards. Never in the mountain: there, the walk is the guide's."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "In a town, by day, choose the time: twenty minutes the first time."
+       },
+       {
+        "text": "Say the edge out loud: not past the ramparts, not over the main road."
+       },
+       {
+        "text": "Choose the way back, the sea, a gate or a main street, and know which way it lies."
+       },
+       {
+        "text": "Walk only in public lanes with people in them. If a lane narrows to doors, turn back."
+       },
+       {
+        "text": "When the time ends, take one frame of where you are, then walk back by your way back."
+       },
+       {
+        "text": "Next time, Get lost in Walk can deal the turns, keep the time and show you the way back."
+       }
+      ]
+     },
+     "success": "You were back on time, by the way you chose. Opening the map is fine.",
+     "mistake": "Following someone because they look interesting. Nobody is followed: choose a street, never a person.",
+     "check": [
+      {
+       "q": "Name the three limits to fix before you start.",
+       "a": "A time, an edge and a way back."
+      }
+     ],
+     "source": [
+      "now/invitations.json: every lose invitation gives a time limit and a way back, stays in public lanes, and is never offered in the mountain",
+      "derive/pocket-lost.js, Get lost (HANDOVER-derive-3): a time limit of 20, 40 or 60 minutes and a Way back; not offered in Toubkal",
+      "Guy Debord, Theory of the Derive (Les Levres Nues 9, 1956; Internationale Situationniste 2, Paris, 1958), translated by Ken Knabb: https://www.bopsecrets.org/SI/2.derive.htm"
+     ]
+    },
+    {
+     "id": "ll-drift-edge",
+     "title": "Where the mood changes",
+     "level": 2,
+     "minutes": 15,
+     "keep": "photo",
+     "idea": "Every street has edges where its mood changes. Find one and stand on it.",
+     "body": [
+      "Debord called a stretch of city with one feel a unity of ambience, and noticed that its edges are not lines but bands you walk through.",
+      "The change can be light, width, smell, sound or what is sold. Standing on the edge, you can hold both moods in one frame."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "In a town, by day, walk slowly until something changes: light, width, smell, sound or what is sold."
+       },
+       {
+        "text": "Stop, and walk back until it changes back."
+       },
+       {
+        "text": "Walk the band between the two a few times, until you find where it turns."
+       },
+       {
+        "text": "Name the change in three words, like wood to fish or shade to glare."
+       },
+       {
+        "text": "Stand to one side, out of the way of mopeds and carts, and take one frame that holds a little of both sides."
+       }
+      ]
+     },
+     "success": "Your frame shows two moods, and your three words say what changed.",
+     "mistake": "Looking for a line on the ground. The edge is a band, and you find it by walking back and forth.",
+     "check": [
+      {
+       "q": "What did Debord call a stretch of city with one mood?",
+       "a": "A unity of ambience."
+      }
+     ],
+     "source": [
+      "Guy Debord, Theory of the Derive (Les Levres Nues 9, 1956; Internationale Situationniste 2, Paris, 1958), translated by Ken Knabb: https://www.bopsecrets.org/SI/2.derive.htm",
+      "now/invitations.json, where-it-changes: the same edge as a daily invitation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ll-map",
+   "title": "The map as a drawing",
+   "level": 2,
+   "step": 3.5,
+   "intro": "A walk can be the work, and a map can show how the day felt.",
+   "badge": {
+    "name": "Your own map",
+    "line": "You can turn a day of walking into a drawing that is yours."
+   },
+   "lessons": [
+    {
+     "id": "ll-map-line",
+     "title": "A walk is a line",
+     "level": 2,
+     "minutes": 10,
+     "keep": "photo",
+     "idea": "Walk the same line until it shows. The walk is the work; the photograph only keeps it.",
+     "body": [
+      "In 1967 Richard Long walked back and forth across a field in England until the flattened grass made a line, and photographed it. Since 1973 Hamish Fulton has made art only from walks: no walk, no work.",
+      "From 1962 stanley brouwn asked passers-by in Amsterdam to draw him the way somewhere, and kept the drawings."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Find ground that keeps a footprint and that nobody needs: wet sand, dust, gravel. Not a field, a garden or the mountain."
+       },
+       {
+        "text": "Choose a start and an end twenty steps apart."
+       },
+       {
+        "text": "Walk there and back on the same line, ten times, slowly."
+       },
+       {
+        "text": "Take one frame from one end, low down, so the line runs away from you."
+       },
+       {
+        "text": "Leave it. The tide, the wind or the next walker will take it."
+       }
+      ]
+     },
+     "success": "In the frame the line is clear enough that anyone would see it was walked.",
+     "mistake": "Making it stand out with stones or sticks. Use only your feet: take nothing, leave nothing.",
+     "check": [
+      {
+       "q": "In Richard Long's work, which is the art, the walk or the photograph?",
+       "a": "The walk. The photograph is how it reaches us."
+      }
+     ],
+     "source": [
+      "Tate, Richard Long, A Line Made by Walking, 1967 (P07149): https://www.tate.org.uk/art/artworks/long-a-line-made-by-walking-p07149",
+      "Tate Britain, Hamish Fulton exhibition, 2002: a walking artist; no walk, no work; art only from walks since 1973: https://www.tate.org.uk/whats-on/tate-britain/hamish-fulton-walking-journey",
+      "Van Abbemuseum, stanley brouwn, this way brouwn (from 1962, Amsterdam): https://vanabbemuseum.nl/en/collection/this-way-brouwn ; MoMA: https://www.moma.org/artists/29982-stanley-brouwn"
+     ]
+    },
+    {
+     "id": "ll-map-yours",
+     "title": "Your map, not the map",
+     "level": 2,
+     "minutes": 10,
+     "keep": "photo",
+     "idea": "Draw today from memory: what mattered is big and near, what did not is small or gone.",
+     "body": [
+      "A city map draws streets at their true size. A map from memory draws the day: the long wait is wide, the fast street is short, and the sounds you still remember get a mark.",
+      "Compare it with the real map afterwards. The differences are your day."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "In the evening, take paper and a pen. Make a cross for the first place you remember today."
+       },
+       {
+        "text": "Add five places that mattered, as near or as far as they felt, not as they are."
+       },
+       {
+        "text": "Join them in the order you walked, with one line."
+       },
+       {
+        "text": "Mark each sound you still remember: a dot for a short one, a line for a long one."
+       },
+       {
+        "text": "In the Journal, tap Photo and keep a picture of the drawing. Then look at the real map."
+       }
+      ]
+     },
+     "success": "Your drawing has five places, one line and at least three sound marks, and it does not look like the city map.",
+     "mistake": "Copying the real map to get it right. Draw first, and open the map only when you have finished.",
+     "check": [
+      {
+       "q": "On your map, why might a short street be drawn long?",
+       "a": "Because it felt long: you waited there, or something held you."
+      }
+     ],
+     "source": [
+      "now/invitations.json, walk-from-memory and draw-what-you-hear (a dot for a short sound, a line for a long one)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ll-ordinary",
+   "title": "Beauty in the ordinary",
+   "level": 2,
+   "step": 3.6,
+   "intro": "Most of any place is ordinary and lived in. Look there.",
+   "badge": {
+    "name": "Plain sight",
+    "line": "You can find a picture in what nobody came to see."
+   },
+   "lessons": [
+    {
+     "id": "ll-ordinary-worn",
+     "title": "Plain, worn, repaired, in use",
+     "level": 2,
+     "minutes": 10,
+     "keep": "photo",
+     "idea": "Photograph what nobody would travel for. Light landing on it is reason enough.",
+     "body": [
+      "Look for plain things, like a bucket or a step; worn ones, a rail polished by hands; repaired ones, a net or a wall patched in another colour; and things in use, a broom against a door.",
+      "Leave two words out. \"Authentic\" sorts people into real and fake for visitors. \"Picturesque\" turns someone's hardship into a view."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Walk one street slowly and find one of each: plain, worn, repaired, in use."
+       },
+       {
+        "text": "Choose the one you would never have photographed before today."
+       },
+       {
+        "text": "Wait for light to touch it, or move so it is lit from the side."
+       },
+       {
+        "text": "Frame it close and straight on, with nothing famous behind it."
+       },
+       {
+        "text": "If it belongs to someone who is there, ask first, or leave it."
+       }
+      ]
+     },
+     "success": "Your frame shows an ordinary thing in good light, and nothing in it is there to look poor or old.",
+     "mistake": "Choosing it because it looks poor or old. A crumbling house is someone's home, not a view.",
+     "check": [
+      {
+       "q": "Why leave out \"picturesque\"?",
+       "a": "It turns someone's hardship into a view for visitors."
+      }
+     ],
+     "source": [
+      "now/invitations.json, repaired and nobody-travels",
+      "EXPERIENCE.md 2.2: places are lived in; people are never scenery"
+     ]
+    },
+    {
+     "id": "ll-ordinary-sentence",
+     "title": "No adjectives",
+     "level": 2,
+     "minutes": 5,
+     "keep": "words",
+     "idea": "One photograph, one sentence of nouns and verbs. Let the picture do the describing.",
+     "body": [
+      "Adjectives tell people what to feel: beautiful, old, colourful. Nouns and verbs say what is there and what it does, and leave the feeling to whoever looks.",
+      "If the sentence needs beautiful, the photograph has not done its work yet."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this",
+      "steps": [
+       {
+        "text": "Choose one photograph from today, the plainest you kept."
+       },
+       {
+        "text": "In the Journal, tap Words and write one sentence about it."
+       },
+       {
+        "text": "Read it back and cross out every adjective: old, blue, beautiful, small."
+       },
+       {
+        "text": "If it no longer makes sense, rewrite it with a better noun or verb."
+       },
+       {
+        "text": "Keep the sentence that has none."
+       }
+      ]
+     },
+     "success": "Your sentence has no adjective and still says what is in the picture.",
+     "mistake": "Swapping adjectives for adverbs, like beautifully lit. Say where the light comes from instead.",
+     "check": [
+      {
+       "q": "What does an adjective do that the photograph should do?",
+       "a": "It tells you what to feel. The picture should do that."
+      }
+     ],
+     "source": [
+      "now/invitations.json, seven-words: nouns and verbs only"
+     ]
+    }
+   ]
+  }
+ ]
 }
