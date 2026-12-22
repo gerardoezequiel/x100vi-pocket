@@ -294,6 +294,655 @@
     }
    ],
    "set": "iPhone"
+  },
+  {
+   "id": "ip-moment",
+   "title": "iPhone: catch the moment",
+   "level": 2,
+   "step": 18.92,
+   "set": "iPhone",
+   "badge": {
+    "name": "Phone moments",
+    "line": "You can open the camera in one swipe, keep the right frame and blur the sea."
+   },
+   "lessons": [
+    {
+     "id": "ip-quick",
+     "title": "One swipe to the camera",
+     "level": 2,
+     "minutes": 1,
+     "idea": "Swipe left on the Lock Screen: the camera is open.",
+     "figure": "widgets/iphone/img/ip-quick.svg",
+     "figure_alt": "Drawing: three phones. An arrow points left on the Lock Screen, the camera slides in from the right, and then it fills the screen with a lane.",
+     "body": [
+      "With a Camera Control, one click opens the camera and the next click takes the photo.",
+      "With an Action button: Settings, Action Button, swipe to Camera. From then on, press and hold the button."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Lock the phone and put it in your pocket."
+       },
+       {
+        "text": "Take it out, wake the screen and swipe left."
+       },
+       {
+        "text": "Press a volume button."
+       },
+       {
+        "text": "Do it five times, until you no longer look for anything."
+       }
+      ]
+     },
+     "success": "Five photos, and you never touched the Camera app.",
+     "mistake": "Unlocking first, then hunting for the app. The Lock Screen already has the camera behind it.",
+     "check": [
+      {
+       "q": "Your phone is locked. What is the quickest way to the camera?",
+       "a": "Swipe left on the Lock Screen."
+      }
+     ],
+     "see_also": [
+      "st-alife-ten"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), iPhone camera basics: https://support.apple.com/en-gb/guide/iphone/iph263472f78/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Use the Camera Control: https://support.apple.com/en-gb/guide/iphone/iph0c397b154/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Use and customise the Action button: https://support.apple.com/en-gb/guide/iphone/iphe89d61d66/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-hip",
+     "title": "From the chest, phone upright",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Phone upright at your chest, eyes on the street.",
+     "figure": "widgets/iphone/img/ip-hip.svg",
+     "figure_alt": "Drawing: two photos of the same door. With the phone tipped, the ground fills the photo and the top of the door is cut off; with the phone upright, the whole door is in and its sides are straight.",
+     "body": [
+      "Your chest is a place to shoot from, not a place to hide. You see the street with your own eyes, and people see you."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Stand opposite a doorway or an arch. Open Camera."
+       },
+       {
+        "text": "Hold the phone at your chest with both hands, straight up and down."
+       },
+       {
+        "text": "Look at the doorway, not at the screen. Press a volume button."
+       },
+       {
+        "text": "Check the first photo: are the sides of the door straight? Then take five more."
+       }
+      ]
+     },
+     "care": "Keep the phone in plain sight. If someone minds, stop, show the photo and delete it.",
+     "success": "The whole door is in, and its sides stand straight.",
+     "mistake": "Tipping the phone to see the screen: the lens looks at the ground, and the top of the door is gone.",
+     "check": [
+      {
+       "q": "Why keep the phone straight up and down?",
+       "a": "The lens then looks at the street, not at the ground, and walls stay straight."
+      }
+     ],
+     "see_also": [
+      "st-discreet",
+      "st-mo-not-photograph",
+      "lf-crowd"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), iPhone camera basics: https://support.apple.com/en-gb/guide/iphone/iph263472f78/27/ios/27",
+      "Upright phone, straight walls: perspective; the drawing shows it. Street rules: lessons st-discreet and st-mo-not-photograph"
+     ]
+    },
+    {
+     "id": "ip-burst",
+     "title": "A burst for one step",
+     "level": 2,
+     "minutes": 2,
+     "idea": "Drag the shutter left, then keep one frame.",
+     "body": [
+      "On the phone: tap the burst, then Burst and its number at the top left. Tap the circle at the lower right of the frame you want, then Done.",
+      "To use the button instead, turn on Use Volume Up for Burst in Settings, Camera. Then press and hold volume up."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "iphoneMoment",
+      "script": "widgets/iphone/moment.js",
+      "css": "widgets/iphone/iphone.css",
+      "options": {
+       "mode": "burst",
+       "keepLabel": "Keep this one"
+      }
+     },
+     "success": "One frame left, with the arch around it. Now do it on your phone: see More detail.",
+     "mistake": "Keeping the whole burst. Choose one the same evening, while you still remember why you pressed.",
+     "check": [
+      {
+       "q": "How do you start a burst?",
+       "a": "Drag the Shutter button left. Lift your finger to stop."
+      }
+     ],
+     "see_also": [
+      "st-gesture",
+      "st-stage"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Capture action shots with Burst mode: https://support.apple.com/en-gb/guide/iphone/ipha42c55cd0/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-live",
+     "title": "Pressed too late? Look inside",
+     "level": 2,
+     "minutes": 2,
+     "idea": "A Live Photo holds a better frame. Go and get it.",
+     "body": [
+      "On the phone: in Photos, tap Edit, then the Live Photo button. Move the white frame, tap Make Key Photo, then Done.",
+      "Live Photo is on unless you turned it off: swipe up from Photo, tap Live, then On. It is not available with ProRAW or HEIF Max."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "iphoneMoment",
+      "script": "widgets/iphone/moment.js",
+      "css": "widgets/iphone/iphone.css",
+      "options": {
+       "mode": "live",
+       "keepLabel": "Make Key Photo"
+      }
+     },
+     "care": "It records sound too. If people are talking in it, mute it before you share.",
+     "success": "The arch frames the moment, and that frame is now the photo. Now do it on your phone: see More detail.",
+     "mistake": "Deleting it because the moment was missed. Open it and move the white frame first.",
+     "check": [
+      {
+       "q": "How much does a Live Photo keep?",
+       "a": "1.5 seconds before you press and 1.5 seconds after."
+      }
+     ],
+     "see_also": [
+      "st-gesture"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Take Live Photos: https://support.apple.com/en-gb/guide/iphone/iph17471d6de/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Edit Live Photos: https://support.apple.com/en-gb/guide/iphone/iphd8dbb3291/27/ios/27",
+      "Apple Support, Take and edit Live Photos: https://support.apple.com/en-gb/104966"
+     ]
+    },
+    {
+     "id": "ip-long",
+     "title": "Turn the waves to mist",
+     "level": 2,
+     "minutes": 4,
+     "places": [
+      "Essaouira"
+     ],
+     "idea": "Still phone, Live Photo, then Long Exposure.",
+     "figure": "widgets/iphone/img/ip-long.svg",
+     "figure_alt": "Drawing: two photos of the same rocks. Live: separate waves and spray. Long Exposure: the water is a smooth mist and the rocks are sharp.",
+     "body": [
+      "It blurs whatever moved: waves, a fountain, a crowd crossing a square. What stood still stays sharp.",
+      "Changed your mind? Tap the same place and choose Live."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Rest the phone on a dry wall, facing rocks and waves. Keep one hand on it."
+       },
+       {
+        "text": "Check that Live is on: swipe up from Photo, tap Live, then On."
+       },
+       {
+        "text": "Press as a wave breaks, and keep still for two more seconds."
+       },
+       {
+        "text": "In Photos, open it, tap Live at the top left, then Long Exposure."
+       }
+      ]
+     },
+     "care": "Stay well back from wet rock, and never turn your back on the sea.",
+     "success": "The water is smooth and the rocks are sharp.",
+     "mistake": "Holding it in the air: the rocks blur with the water. Rest the phone on something that does not move.",
+     "check": [
+      {
+       "q": "Where is Long Exposure?",
+       "a": "In Photos: open a Live Photo and tap Live at the top left."
+      }
+     ],
+     "see_also": [
+      "lf-shutter",
+      "lf-pan"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Edit Live Photos: https://support.apple.com/en-gb/guide/iphone/iphd8dbb3291/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Take Live Photos: https://support.apple.com/en-gb/guide/iphone/iph17471d6de/27/ios/27",
+      "Apple Support, Take and edit Live Photos (1.5 seconds before and after): https://support.apple.com/en-gb/104966"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ip-light",
+   "title": "iPhone: lenses, looks and night",
+   "level": 2,
+   "step": 18.94,
+   "set": "iPhone",
+   "badge": {
+    "name": "Phone looks",
+    "line": "You can pick the lens, keep one Style and shoot by lamplight."
+   },
+   "lessons": [
+    {
+     "id": "ip-night",
+     "title": "Lamplight: rest it, press, wait",
+     "level": 2,
+     "minutes": 3,
+     "letter": "I",
+     "places": [
+      "Marrakesh"
+     ],
+     "idea": "Night mode: hold still until it finishes.",
+     "figure": "widgets/iphone/img/ip-night.svg",
+     "figure_alt": "Drawing: a phone standing on a low wall and leaning on a post in a dark lane; on its screen the lane is bright and sharp.",
+     "body": [
+      "Night mode comes on by itself in low light. It suits things that stand still: a doorway, a lamp, a closed stall. A walking person blurs (opinion)."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Check your iPhone: Night mode needs iPhone 11 or later, and is not on iPhone SE."
+       },
+       {
+        "text": "Find a lamp and something solid: a wall, a ledge, a post. Rest the phone against it."
+       },
+       {
+        "text": "Tap where the lamp falls, not the lamp itself."
+       },
+       {
+        "text": "Press, then stay still. If crosshairs appear, keep them lined up."
+       }
+      ]
+     },
+     "success": "The wall round the lamp is sharp, and you can see into the dark behind it.",
+     "mistake": "Lowering the phone as soon as you press. It is still taking the photo.",
+     "check": [
+      {
+       "q": "What do the crosshairs mean?",
+       "a": "The phone has moved. Line them up again."
+      }
+     ],
+     "see_also": [
+      "lf-dark",
+      "st-mo-jemaa"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Take Night mode photos: https://support.apple.com/en-gb/guide/iphone/iph1a3c5b4c3/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Use iPhone camera tools: https://support.apple.com/en-gb/guide/iphone/iph3dc593597/27/ios/27",
+      "Apple tech specs pages (iPhone 11 to iPhone Duo), as in lesson ip-which"
+     ]
+    },
+    {
+     "id": "ip-lenses",
+     "title": "Every button is another street",
+     "level": 2,
+     "minutes": 2,
+     "letter": "A",
+     "idea": "Each zoom button frames a different street.",
+     "body": [
+      "The buttons depend on the iPhone. Choose yours above and the right ones appear."
+     ],
+     "do": {
+      "type": "widget",
+      "widget": "iphoneLenses",
+      "script": "widgets/iphone/phone.js",
+      "css": "widgets/iphone/iphone.css",
+      "options": {}
+     },
+     "success": "You have seen the lane through every lens on your iPhone.",
+     "mistake": "Zooming because you are far away. Walk closer first (opinion).",
+     "check": [
+      {
+       "q": "Which button takes in the most?",
+       "a": "0.5x, on iPhones that have it."
+      }
+     ],
+     "see_also": [
+      "lf-see-3m",
+      "st-frame"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), iPhone camera basics: https://support.apple.com/en-gb/guide/iphone/iph263472f78/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Customise the Main camera lens: https://support.apple.com/en-gb/guide/iphone/iph72395b28f/27/ios/27",
+      "Apple tech specs pages (iPhone 11 to iPhone Duo), as in lesson ip-which"
+     ]
+    },
+    {
+     "id": "ip-35",
+     "title": "Set 35 mm, like the X100VI",
+     "level": 2,
+     "minutes": 2,
+     "letter": "A",
+     "idea": "35 mm sees almost what the X100VI sees.",
+     "figure": "widgets/iphone/img/ip-35.svg",
+     "figure_alt": "Drawing: a lane as the 24 mm lens sees it, with the smaller 35 mm frame marked inside it.",
+     "body": [
+      "If one of you has the X100VI and the other a phone, your photos of the same lane now nearly match. The X100VI's is a little wider and less tall."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Check your iPhone: 15 Pro or a later Pro, iPhone Air or iPhone Duo. On any other, stay on 1x and step closer."
+       },
+       {
+        "text": "Open Settings, Camera, Formats, Photo Mode. Choose 24 MP."
+       },
+       {
+        "text": "Go back to Camera in Settings. Tap Main Camera or Fusion Camera, and turn on 35 mm under Additional Lenses."
+       },
+       {
+        "text": "Under Default Lens, choose 35 mm."
+       },
+       {
+        "text": "Open Camera and frame a door from where you stand."
+       }
+      ]
+     },
+     "success": "Camera opens on 1.5x, or on 1.4x on iPhone Air and iPhone Duo.",
+     "mistake": "No Additional Lenses in the list? Go back to Formats and check that Photo Mode is on 24 MP.",
+     "check": [
+      {
+       "q": "How do you go back to 1x for one photo?",
+       "a": "Tap the Main lens button in Camera."
+      }
+     ],
+     "see_also": [
+      "lf-see-3m"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Customise the Main camera lens: https://support.apple.com/en-gb/guide/iphone/iph72395b28f/27/ios/27",
+      "Models: Apple tech specs pages, as in lesson ip-which",
+      "FACTS 1 (X100VI: 23 mm lens, 35 mm equivalent)"
+     ]
+    },
+    {
+     "id": "ip-styles",
+     "title": "One look for the whole trip",
+     "level": 2,
+     "minutes": 3,
+     "letter": "L",
+     "idea": "Pick one Style and keep it all trip.",
+     "figure": "widgets/iphone/img/ip-styles.svg",
+     "figure_alt": "Drawing: two rows with the same three photos. In the top row each has a different tint; in the bottom row all three share one soft, warm look.",
+     "body": [
+      "Set the strength in the same place: Tone and Warmth, or Customise on newer models.",
+      "With Photographic Styles 2 or 3 you can change the Style later in Photos, if Settings, Camera, Formats is on High Efficiency."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Check your iPhone: Styles need iPhone 13 or later, or iPhone SE (3rd generation)."
+       },
+       {
+        "text": "In Camera, swipe up from the modes and tap Styles."
+       },
+       {
+        "text": "Swipe left and right on this street. Stop at the one you like."
+       },
+       {
+        "text": "In Settings, open Camera, then Preserve Settings. Turn on Photographic Style."
+       }
+      ]
+     },
+     "success": "Close Camera and open it again: your Style is still there.",
+     "mistake": "A new Style for every photo. Side by side, one trip looks like three.",
+     "check": [
+      {
+       "q": "How do you go back to the normal look?",
+       "a": "Settings, Camera, Photographic Styles, then Use Standard."
+      }
+     ],
+     "see_also": [
+      "cam-fn1",
+      "set-looks-c1-c7"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Use Photographic Styles: https://support.apple.com/en-gb/guide/iphone/iph629d2cd37/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Save camera settings: https://support.apple.com/en-gb/guide/iphone/iph62000de98/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Edit photos and videos: https://support.apple.com/en-gb/guide/iphone/iphb08064d57/27/ios/27",
+      "Models: https://www.apple.com/uk/iphone/compare/"
+     ]
+    },
+    {
+     "id": "ip-raw",
+     "title": "ProRAW for the one that matters",
+     "level": 3,
+     "minutes": 3,
+     "letter": "L",
+     "idea": "ProRAW: more to edit, 10 to 12 times the size.",
+     "figure": "widgets/iphone/img/ip-raw.svg",
+     "figure_alt": "Drawing: one square for a HEIF or JPEG photo, ten to twelve squares of the same size for one ProRAW photo.",
+     "body": [
+      "It keeps more of the light and colour for later. If you never edit, you do not need it (opinion)."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Check your iPhone: Apple ProRAW needs iPhone 12 Pro or a later Pro."
+       },
+       {
+        "text": "Open Settings, Camera, Formats. Turn on Apple ProRAW, or ProRAW & Resolution Control."
+       },
+       {
+        "text": "In Camera, swipe up from the modes, tap Format and choose ProRAW. On an older iOS, tap RAW."
+       },
+       {
+        "text": "Take one photo of hard light: a bright wall with a dark doorway."
+       },
+       {
+        "text": "Turn ProRAW off in the same place, and take the same photo again."
+       }
+      ]
+     },
+     "success": "Two versions of one street: edit the ProRAW and the doorway has more to give.",
+     "mistake": "Leaving it on all day. At 48 MP each photo is about 75 MB, and Live Photo is off.",
+     "check": [
+      {
+       "q": "How big is one ProRAW photo?",
+       "a": "About 25 MB at 12 MP, about 75 MB at 48 MP."
+      }
+     ],
+     "see_also": [
+      "set-raw"
+     ],
+     "source": [
+      "Apple Support, About Apple ProRAW: https://support.apple.com/en-gb/119916",
+      "Apple, iPhone User Guide (iOS 27), Take Apple ProRAW photos: https://support.apple.com/en-gb/guide/iphone/iphae1e882a3/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Take Live Photos: https://support.apple.com/en-gb/guide/iphone/iph17471d6de/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-alife",
+     "title": "A LIFE on the phone",
+     "level": 2,
+     "minutes": 2,
+     "idea": "Lens, Style, night, focus, brightness. In order.",
+     "body": [
+      "The camera has the same five letters. There, A is the aperture; on a phone, the lens is the choice you have."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "b": "A",
+        "text": "Pick the lens. 1x for a lane."
+       },
+       {
+        "b": "L",
+        "text": "Look at the colours: is your Style on?"
+       },
+       {
+        "b": "I",
+        "text": "Dark? Let Night mode come on, and rest the phone on something."
+       },
+       {
+        "b": "F",
+        "text": "Tap where the photo is. Hold until AE/AF Lock if you want to wait for someone."
+       },
+       {
+        "b": "E",
+        "text": "White wall? Drag up. Silhouette? Drag down."
+       }
+      ]
+     },
+     "success": "You say the five letters and press, and nothing on the screen surprises you.",
+     "mistake": "Starting with the brightness. A later tap moves the focus and the brightness again.",
+     "check": [
+      {
+       "q": "Which letter do you lock?",
+       "a": "F: touch and hold until AE/AF Lock."
+      }
+     ],
+     "see_also": [
+      "st-alife-ten",
+      "cam-before-leaving"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Use iPhone camera tools: https://support.apple.com/en-gb/guide/iphone/iph3dc593597/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), iPhone camera basics: https://support.apple.com/en-gb/guide/iphone/iph263472f78/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Use Photographic Styles: https://support.apple.com/en-gb/guide/iphone/iph629d2cd37/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Take Night mode photos: https://support.apple.com/en-gb/guide/iphone/iph1a3c5b4c3/27/ios/27"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ip-after",
+   "title": "iPhone: edit and record",
+   "level": 2,
+   "step": 18.96,
+   "set": "iPhone",
+   "badge": {
+    "name": "Evening phone",
+    "line": "You can straighten and brighten a photo, go back, and record a place in stereo."
+   },
+   "lessons": [
+    {
+     "id": "ip-edit",
+     "title": "Two edits, then stop",
+     "level": 2,
+     "minutes": 3,
+     "idea": "Straighten first, then light.",
+     "figure": "widgets/iphone/img/ip-edit.svg",
+     "figure_alt": "Drawing: the same photo of a door twice. As shot, it leans and is dark; after two edits it is straight and bright.",
+     "body": [
+      "The bright parts look blank? Try Highlights in the same row."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "In Photos, open your photo of the day and tap Edit."
+       },
+       {
+        "text": "Tap Crop. Use the straighten button below the frame until the door stands up."
+       },
+       {
+        "text": "Tap Adjust. Swipe to Exposure and drag until you can see into the shade."
+       },
+       {
+        "text": "Tap the photo to compare it with the original. Tap Done."
+       }
+      ]
+     },
+     "success": "The door is straight, and you can see into the shade.",
+     "mistake": "Pushing every slider. After two edits, stop (opinion). To start again: Edit, then Revert to Original.",
+     "check": [
+      {
+       "q": "You saved an edit and regret it. What now?",
+       "a": "Open the photo, tap Edit, then Revert to Original."
+      }
+     ],
+     "see_also": [
+      "st-evening-edit",
+      "ip-grid"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Edit photos and videos: https://support.apple.com/en-gb/guide/iphone/iphb08064d57/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Crop, rotate, flip or straighten photos: https://support.apple.com/en-gb/guide/iphone/iph0f3ebb1dd/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Undo and revert photo edits: https://support.apple.com/en-gb/guide/iphone/iph2413db0ab/27/ios/27"
+     ]
+    },
+    {
+     "id": "ip-voice",
+     "title": "A place in stereo",
+     "level": 2,
+     "minutes": 4,
+     "idea": "Set Stereo once, then let the place play.",
+     "figure": "widgets/iphone/img/ip-voice.svg",
+     "figure_alt": "Drawing: a sea wall from the side. Waves sound on the left, a fountain on the right, and a phone between them is recording.",
+     "body": [
+      "On an older iPhone, the switch in the Voice Memos settings is called Stereo Recording.",
+      "Enhance Recording removes background sound when you play it. For a place, leave it off: the background is the recording."
+     ],
+     "do": {
+      "type": "steps",
+      "head": "Do this on your phone",
+      "steps": [
+       {
+        "text": "Open Settings, Apps, Voice Memos, Recording Mode. Choose Stereo."
+       },
+       {
+        "text": "Stand between two sounds: waves and a lane, a fountain and a square."
+       },
+       {
+        "text": "In Voice Memos, tap record. Hold still and say nothing for one minute."
+       },
+       {
+        "text": "Stop. Tap the name and type the place."
+       },
+       {
+        "text": "Listen with headphones."
+       }
+      ]
+     },
+     "care": "Record places, not private talk. Ask before you record anyone up close.",
+     "success": "With headphones, one sound is on your left and the other on your right.",
+     "mistake": "Voice Isolation filters the place out. In Voice Memos, open Control Centre, tap Voice Memos at the top and choose Wide Spectrum, if your iPhone has it.",
+     "check": [
+      {
+       "q": "Too loud. What do you do?",
+       "a": "Move further away. Distance sets the level."
+      }
+     ],
+     "see_also": [
+      "ll-sound-still",
+      "ll-sound-wind",
+      "ll-sound-distance"
+     ],
+     "source": [
+      "Apple, iPhone User Guide (iOS 27), Make a recording in Voice Memos: https://support.apple.com/en-gb/guide/iphone/iph4d2a39a3b/27/ios/27",
+      "Apple, iPhone User Guide (iOS 27), Play a recording in Voice Memos: https://support.apple.com/en-gb/guide/iphone/iphebbd067ce/27/ios/27"
+     ]
+    }
+   ]
   }
  ]
 }

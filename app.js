@@ -1084,7 +1084,7 @@
     // one step up, from a stop to its quest: back() skips every screen of the same kind. Opened from the roll or the map, back leads there
     const was = here > 0 ? trail[here - 1] : null, inside = !was || /^#\/quests/.test(was.hash);
     const up = (href, name) => (inside ? `<a class="back" href="${esc(href)}"${was && was.hash === href ? ' data-go="-1"' : ''}>${esc(name)}</a>` : back(href, name));
-    view.innerHTML = `${s ? up('#/quests/' + q.id, q.title) : q ? up('#/quests', 'Quests') : back('#/more', 'More')}<h1>${esc(s ? s.line : q ? q.title : 'Quests')}</h1><div id="qs-host"></div>`;
+    view.innerHTML = `${s ? up('#/quests/' + q.id, q.title) : q ? up('#/quests', 'Quests') : was && inside ? '<a class="back" href="#/more">More</a>' : back('#/more', 'More')}<h1>${esc(s ? s.line : q ? q.title : 'Quests')}</h1><div id="qs-host"></div>`;
     const host = $('#qs-host');
     loadOnce('js', 'widgets/quests/quests.js').then(() => {
       if (!host.isConnected) return;

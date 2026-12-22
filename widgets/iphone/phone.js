@@ -173,7 +173,7 @@
         else scale = (l.z / (widest.z === 0.5 ? 0.5 : 1)) * (widest.z === 0.5 ? 1 : 2);
         crop.style.transform = 'scale(' + scale + ')';
         if (l.mm && l.mm < 35) {
-          var w = VW * l.mm / 35, hh = VH * l.mm / 35, x = (VW - w) / 2, y = (VH - hh) / 2;
+          var w = VW * l.mm / 33.65, hh = VH * l.mm / 37.86, /* the camera is 3:2, the phone 4:3: same diagonal at 35 mm */ x = (VW - w) / 2, y = (VH - hh) / 2;
           fill(xf, { x: x, y: y, width: w, height: hh }); fill(xt, { x: x + 20, y: y + 74 });
           xf.style.opacity = '1'; xt.style.opacity = '1';
         } else { xf.style.opacity = '0'; xt.style.opacity = '0'; }
@@ -191,7 +191,7 @@
           sh.on(b, 'click', function () {
             btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
             view(l, list); seen[l.x] = 1;
-            say.textContent = l.mm === 35 ? '35 mm: the same view as the X100VI.' : l === best ? 'Closest to the X100VI here.' : l.z === 0.5 ? 'The arch you stand under is in the photo.' : '';
+            say.textContent = l.mm === 35 ? '35 mm: almost the same view as the X100VI.' : l === best ? 'Closest to the X100VI here.' : l.z === 0.5 ? 'The arch you stand under is in the photo.' : '';
             var all = Object.keys(seen).length === list.length;
             if (!fired && all && (!best || seen[best.x]) && typeof opt.onDone === 'function') { fired = true; try { opt.onDone({ correct: true }); } catch (e) { /* host */ } }
           });
