@@ -19,3 +19,9 @@
 .w-hello-plate { margin: 0; padding: 4px; border-radius: 8px; color: #F3EFE6; } .w-hello-plate .strip { margin: 0; }
 @media (max-height: 740px) { .w-hello-1 .w-hello-mark { width: 148px; margin-top: 8px; } .w-hello-1 .w-now-word { height: 132px; margin-top: 16px; } .w-hello-1 .w-now-word span { font-size: 72px; line-height: 68px; } }
 @media (max-height: 640px) { .w-hello-mark { width: 72px; } .w-hello-1 .w-hello-mark { width: 116px; } .w-hello .w-hello-pick { min-height: 56px; font-size: 26px; } .w-hello-three span { font-size: 46px; } }
+/* altair-6: room for the purpose, so Start stays on a short screen */
+@media (min-height: 741px) and (max-height: 900px) { .w-hello-1 .w-hello-mark { width: 148px; } }
+@media (min-height: 641px) and (max-height: 740px) { .w-hello-1 .w-hello-mark { width: 136px; } }
+@media (max-width: 340px) { .w-hello-1 .w-hello-line { font-size: 23px; } }
+@media (max-width: 340px) and (min-height: 641px) and (max-height: 740px) { .w-hello-1 .w-hello-mark { width: 104px; } }
+@media (max-height: 640px) { .w-hello-1 .w-hello-mark { width: 84px; margin-top: 0; } .w-hello-1 .w-now-word { height: 104px; margin-top: 12px; } .w-hello-1 .w-now-word span { font-size: 57px; line-height: 54px; } .w-hello-1 .w-hello-line { font-size: 23px; } }

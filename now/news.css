@@ -1,0 +1,16 @@
+/* What changed: a plate on top of the tabs it talks about. An update offer goes first. */
+.w-news { position: fixed; left: 0; right: 0; bottom: calc(var(--tabh) + env(safe-area-inset-bottom)); z-index: 5; max-height: calc(100vh - var(--tabh) - 40px); overflow: auto; padding: 20px; background: var(--s3); color: var(--ink); border-radius: var(--r-2) var(--r-2) 0 0; animation: rise 0.3s var(--ease) both; }
+.w-news h2 { margin: 0 0 12px; }
+.w-news p { margin: 0 0 6px; font-size: 19px; line-height: 1.35; }
+.w-news button { width: 100%; min-height: 52px; margin: 14px 0 0; }
+body:has(.update) .w-news { display: none; }
+html:has(.w-news) { scroll-padding-bottom: calc(var(--tabh) + env(safe-area-inset-bottom) + 270px); }
+body:has(.w-news) #view { padding-bottom: calc(var(--tabh) + env(safe-area-inset-bottom) + 306px); } /* the plate is 250 px: a focused link, the last one too, never stops under it */
+body:has(.w-news) .actionbar { position: static; } /* a bar that sticks to the tabs would sit behind the plate */
+/* Index on the title's line; the two status words keep clear of it */
+.w-idx { top: calc(env(safe-area-inset-top) + 32px); }
+@media (max-width: 359px) {
+  #offline { font-size: 15px; }
+  .pj-head .pj-status { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .w-news { animation: none; } }

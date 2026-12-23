@@ -280,7 +280,7 @@
   function renderPick() {
     const p = store.get('pick', {});
     const q = (key, title, opts) => `<h2>${title}</h2><div class="choices" role="group" aria-label="${esc(title)}">${opts.map(([v, l]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${p[key] === v}">${esc(l)}</button>`).join('')}</div>`;
-    let html = '<h1>Pick the settings</h1>';
+    let html = `${back('#/camera', 'Camera')}<h1>Pick the settings</h1>`;
     html += q('light', 'What is the light?', LIGHT);
     if (p.light) html += q('move', 'How do people move?', MOVE);
     if (p.light && p.move) html += q('people', 'Who is in the photo?', PEOPLE);
@@ -418,7 +418,7 @@
         ${M.bingo_rules.map((r) => `<p class="note">${esc(r)}</p>`).join('')}
 `;
     }
-    view.innerHTML = `${back('#/today', 'Today')}<h1>Trip missions</h1>
+    view.innerHTML = `${back('#/walk', 'Walk')}<h1>Trip missions</h1>
       ${scoreRow()}
       ${done.length ? `<p class="mute" id="trip-done">${done.join(', ')}.</p>` : ''}
       <div class="seg" role="group" aria-label="Show">
@@ -990,20 +990,17 @@
 
   // ------------------------------------------------------------ More: map, fix, pocket, travel, about
   function renderMore() {
-    view.innerHTML = `<h1>More</h1>${finder()}<ul class="links">
-      <li><a href="#/walk">Walk: the map and four ways out</a></li>
-      ${D.meta.map ? '<li><a href="#/map">Map: missions and your photos</a></li>' : ''}
-      <li><a href="#/places">Places: history, food, legends and field notes</a></li>
-      ${D.derive ? '<li><a href="#/derive">Get lost</a></li>' : ''}
-      <li><a href="#/trip">Trip missions: all missions, drills and bingo</a></li>
-      <li><a href="#/journey">Your roll: what you did, day by day</a></li>
-      <li><a href="#/library">My library: your own course files, on this phone</a></li>
-      ${D.quests ? '<li><a href="#/quests">Quests: a few places, one thread</a></li>' : ''}
-      ${D.meta.journal ? '<li><a href="#/make">Make something: posts, a film, posters</a></li>' : ''}
-      <li><a href="#/fix">Fix it: something looks wrong</a></li>
-      <li><a href="#/pocket">Pocket card: rows, ISO, focus</a></li>
+    view.innerHTML = `<h1>Index</h1>${finder()}<ul class="links">
+      <li><a href="#/pocket">Pocket card</a></li>
+      <li><a href="#/fix">Fix it</a></li>
+      <li><a href="#/places">Places</a></li>
+      <li><a href="#/journey">Your roll</a></li>
+      <li><a href="#/library">My library</a></li>
+      ${D.quests ? '<li><a href="#/quests">Quests</a></li>' : ''}
+      ${D.meta.journal ? '<li><a href="#/make">Make something</a></li>' : ''}
       <li><a href="#/travel">Flight and battery</a></li>
-      <li><a href="#/about">About, sources and photo credits</a></li></ul>
+      <li><a href="#/about">About, sources and photo credits</a></li>
+      <li><a href="#/hello">Start again: place and camera</a></li></ul>
       <h2>Display</h2>
       <div class="seg" role="group" aria-label="Display">${[['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
       <p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>
@@ -1019,14 +1016,14 @@
   function groundPref() { return window.PocketTheme ? window.PocketTheme.get() : 'night'; }
   function shutterLine() { const l = D.settings.also_stored.find((x) => /SHUTTER TYPE/.test(x)) || ''; const m = l.match(/(SHOOTING SETTING): (SHUTTER TYPE [A-Z +]+?);/); return m ? `${m[1]} > SHUTTER TYPE. Stored in every look: ${m[2].replace('SHUTTER TYPE ', '')}` : 'SHOOTING SETTING > SHUTTER TYPE'; }
   function renderFix() {
-    view.innerHTML = `${back('#/more', 'More')}<h1>Fix it</h1>
+    view.innerHTML = `${back('#/camera', 'Camera')}<h1>Fix it</h1>
       <section class="card"><p class="key">${esc(D.fixes.key)}</p></section>
       ${D.fixes.rows.map((t, i) => `<section class="card fix" data-at="fix-${i}"><h2>${esc(t.see)}</h2><p>${esc(t.do)}</p>${/SHUTTER TYPE/.test(t.do) ? `<p class="note">Menu: ${esc(shutterLine())}.</p>` : ''}</section>`).join('')}
       <h2>Buttons do not do what they should?</h2><p>${esc(D.settings.button_test)}</p>`;
   }
   function renderPocket() {
     const s = D.settings, ft = s.focus.table, strip_txt = (x) => x.replace(/\s*\([^)]*\.txt\)/g, '');
-    view.innerHTML = `${back('#/more', 'More')}<h1>Pocket card</h1>
+    view.innerHTML = `${back('#/more', 'Index')}<h1>Pocket card</h1>
       <h2>Starting points</h2>${startsTable()}
       ${D.starts.pocket_notes.map((n) => `<p>${esc(n)}</p>`).join('')}
       <h2>The five controls</h2><ul class="alist">${s.alife.rows.map((r) => `<li>${badge(r.letter)}<div><b>${esc(r.thing)}</b><br>${esc(r.control)}<br><span class="note">${esc(r.values)}</span></div></li>`).join('')}</ul>
@@ -1040,14 +1037,15 @@
   function renderTravel() {
     const tr = D.settings.travel;
     const fw = tr.camera[2] || '';
-    view.innerHTML = `${back('#/more', 'More')}<h1>Flight and battery</h1>
+    view.innerHTML = `${back('#/more', 'Index')}<h1>Flight and battery</h1>
       <ul class="plain">${tr.care.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>Firmware</h2><ul class="plain">${fw ? `<li><b>${esc(cap(fw))}</b></li>` : ''}<li>${esc(tr.camera[1] || '')}</li></ul>`;
   }
   function renderAbout() {
     const ph = Object.values(D.photos.photos).filter((p) => !p.sample);
-    view.innerHTML = `${back('#/more', 'More')}<h1>Altair</h1>
-      <p class="key">A star. Its name comes from the Arabic for "the flying eagle", and sailors find their way by it. In late December it stands in the west, half an hour after sunset.</p>
+    view.innerHTML = `${back('#/more', 'Index')}<h1>Altair</h1>
+      <p class="lead">A field kit for reading a city. Learn to look, walk, make something from it.</p>
+      <p>A star. Its name comes from the Arabic for "the flying eagle", and sailors find their way by it. In late December it stands in the west, half an hour after sunset.</p>
       <section class="card"><p class="key">The PDFs are the master.</p><p>If the app and the X100VI street manual differ, follow the PDF.</p></section>
       <h2>Offline on iPhone</h2>
       <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. Today shows "Ready offline" when every file is saved.</li></ol>
@@ -1078,7 +1076,7 @@
     return mapLoading;
   }
   function renderMap(arg) {
-    view.innerHTML = `${back('#/more', 'More')}<h1>Map</h1><div id="map-host" class="maphost"><p class="mute">Loading the map…</p></div>`;
+    view.innerHTML = `${back('#/walk', 'Walk')}<h1>Map</h1><div id="map-host" class="maphost"><p class="mute">Loading the map…</p></div>`;
     const host = $('#map-host');
     loadMap().then(() => {
       if (!document.body.contains(host)) return;
@@ -1101,7 +1099,7 @@
     const mine = trail[here], speak = moved; // not on the first screen of a visit, as in doRoute
     if (!returning && !(trail[here - 1] && kindOf(trail[here - 1].hash) === 'places')) placesTown = ''; // a new visit starts in the town chosen on Today
     const tab = /^(culture|claims|field)$/.test(at || '') ? at : '';
-    view.innerHTML = `${at && !tab ? '' : back('#/more', 'More') + '<h1>Places</h1>'}<div id="pl-host"><p class="mute">Opening the places\u2026</p></div>`;
+    view.innerHTML = `${at && !tab ? '' : back('#/more', 'Index') + '<h1>Places</h1>'}<div id="pl-host"><p class="mute">Opening the places\u2026</p></div>`;
     const host = $('#pl-host');
     placesReady().then(() => {
       if (!host.isConnected) return;
@@ -1120,7 +1118,7 @@
     // one step up, from a stop to its quest: back() skips every screen of the same kind. Opened from the roll or the map, back leads there
     const was = here > 0 ? trail[here - 1] : null, inside = !was || /^#\/quests/.test(was.hash);
     const up = (href, name) => (inside ? `<a class="back" href="${esc(href)}"${was && was.hash === href ? ' data-go="-1"' : ''}>${esc(name)}</a>` : back(href, name));
-    view.innerHTML = `${s ? up('#/quests/' + q.id, q.title) : q ? up('#/quests', 'Quests') : was && inside ? '<a class="back" href="#/more">More</a>' : back('#/more', 'More')}<h1>${esc(s ? s.line : q ? q.title : 'Quests')}</h1><div id="qs-host"></div>`;
+    view.innerHTML = `${s ? up('#/quests/' + q.id, q.title) : q ? up('#/quests', 'Quests') : was && inside ? '<a class="back" href="#/more">Index</a>' : back('#/more', 'Index')}<h1>${esc(s ? s.line : q ? q.title : 'Quests')}</h1><div id="qs-host"></div>`;
     const host = $('#qs-host');
     loadOnce('js', 'widgets/quests/quests.js').then(() => {
       if (!host.isConnected) return;
@@ -1146,7 +1144,7 @@
   const CAM_ROW = { explore: 'Explore the top plate', drill: 'Find the control, eight at a time', simulator: 'Change A LIFE, watch the photo' };
   const TOUR = ['controls', 'screen', 'settings'];
   function renderCameraHome(layer, open) { // #/camera, and #/tour/<layer>/<item> for a direct link
-    view.innerHTML = `<h1>Your camera</h1>${finder()}
+    view.innerHTML = `<h1>Your camera</h1><a class="btn primary full" id="to-pick" href="#/pick">Pick the settings</a><a class="btn full mb" id="to-fix" href="#/fix">Fix it</a>${finder()}
       <h2 class="w-now-vh">Camera tour</h2>
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
       <h2>Looks and recipes</h2>
@@ -1358,7 +1356,7 @@
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards, street: renderStreet }[p] || renderHub)(),
     invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
-  const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'more', travel: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1391,6 +1389,8 @@
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     tabTick();
     const h = $('h1', view);
+    $('#idx').hidden = !(['today', 'walk', 'journal', 'learn', 'camera'].includes(name) && !parts[1]); // one word, top right, on every tab's first screen
+    if (window.PocketNews) window.PocketNews.at(!$('#idx').hidden, !!(window.PocketJournal && window.PocketJournal.recording && window.PocketJournal.recording()));
     document.title = (h ? h.textContent + ' | ' : '') + 'Altair';
     if (trail[here]) trail[here].name = ((!parts[1] || name === 'invite') && SHORT[name]) || (h ? h.textContent : '');
     const was = returning; returning = null;
@@ -1403,7 +1403,7 @@
     moved = true;
   }
   let moved = false;
-  const SHORT = { inspiration: 'Inspiration', library: 'My library', invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'More', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
+  const SHORT = { inspiration: 'Inspiration', library: 'My library', invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'Index', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
   ROUTES.line = renderLine; TAB_OF.line = TAB_OF.derive; SHORT.line = 'The line'; SHORT.derive = 'Get lost';
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };

@@ -30,7 +30,7 @@
     var row = function (v, t) { return '<button type="button" class="w-hello-pick" data-v="' + esc(v) + '">' + esc(t) + '</button>'; };
     var top = (step > 1 ? '<a class="back" href="' + o.base + '/' + (step - 1) + '">Back</a>' : '<span></span>') + '<a class="w-hello-skip" href="#/today">Skip</a>';
     var body = step === 1
-      ? MARK + '<h1 class="w-now-word"><span>Altair</span></h1><p class="w-hello-line">Look. Listen. Lose your way.</p><p class="w-now-meta">Works with no signal. What you keep stays on this phone.</p><button type="button" class="w-hello-go" data-v="2">Start</button>'
+      ? MARK + '<h1 class="w-now-word"><span>Altair</span></h1><p class="w-hello-line">Look. Listen. Lose your way.</p><p class="w-now-meta">A field kit for reading a city. Learn to look, walk, make something from it.</p><p class="w-now-meta">Works with no signal. What you keep stays on this phone.</p><button type="button" class="w-hello-go" data-v="2">Start</button>'
       : step === 2
         ? MARK + '<h1>Where are you?</h1><div class="w-hello-list">' + PLACES.map(function (p) { return row(p, p); }).join('') + '</div>'
         : step === 3
