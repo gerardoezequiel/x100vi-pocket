@@ -30,7 +30,10 @@
     // street stories (fuji-x100vi-39): one real photograph each, they share street.js and street.css, and end in a photo you take
     { id: 'find-stage', still: 'stories/img/still-find-stage.webp', title: 'Find the stage', line: 'Choose the place first. Then let people walk into it.', minutes: 2, steps: 6, lesson: 'ms-hcb', file: 'story-find-stage.js', street: true },
     { id: 'low-sun', still: 'stories/img/still-low-sun.webp', title: 'Low sun, long shadow', line: 'The shadow can be the picture.', minutes: 2, steps: 6, lesson: 'ms-fanho', file: 'story-low-sun.js', street: true },
-    { id: 'two-colours', still: 'stories/img/still-two-colours.webp', title: 'Two colours', line: 'Why a crowded harbour can look calm.', minutes: 2, steps: 6, lesson: 'ms-colour', file: 'story-two-colours.js', street: true }
+    { id: 'two-colours', still: 'stories/img/still-two-colours.webp', title: 'Two colours', line: 'Why a crowded harbour can look calm.', minutes: 2, steps: 6, lesson: 'ms-colour', file: 'story-two-colours.js', street: true },
+    { id: 'door-frame', still: 'stories/img/still-door-frame.webp', title: 'The dark doorway', line: 'Step back until the wall draws the frame.', minutes: 2, steps: 6, lesson: 'ms-frame', file: 'story-door-frame.js', street: true },
+    { id: 'dark-shapes', still: 'stories/img/still-dark-shapes.webp', title: 'Dark shapes', line: 'No face, no name, and you still know the walk.', minutes: 2, steps: 6, lesson: 'ms-silhouette', file: 'story-dark-shapes.js', street: true },
+    { id: 'ask-first', still: 'stories/img/still-ask-first.webp', title: 'Ask first', line: 'Three phrases, and a no that counts.', minutes: 2, steps: 6, lesson: 'st-pe-phrases', file: 'story-ask-first.js', street: true }
   ];
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
 
