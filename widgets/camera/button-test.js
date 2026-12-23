@@ -54,7 +54,7 @@
           '<h3>' + (s.life ? '<span class="' + P + 'b ' + P + 'b-' + s.life + '">' + s.life + '</span>' : '') + esc(s.press) + '</h3>' +
           '<p class="' + P + 'n">Press <span class="' + P + 'num">' + (i + 1) + '/6</span> \u00b7 ' + (s.confirmed ? '<span class="' + P + 'tag">Confirmed on your camera</span>' : '<span class="' + P + 'tag ' + P + 'tag-test">Test this one</span>') + '</p>' +
           '<p class="' + P + 'where">' + esc(s.where) + '</p>' +
-          '<p class="' + P + 'see"><b>You should see</b>' + esc(s.see) + '</p>' +
+          '<p class="' + P + 'see"><b>What should happen</b>' + esc(s.see) + '</p>' +
           '<div class="' + P + 'ans"><button type="button" data-a="1" class="' + P + 'yes">I see it</button><button type="button" data-a="0" class="' + P + 'nope">Something else</button></div>' +
         '</div>' +
         (i === 0 && last ? '<p class="' + P + 'last">Last time: ' + last.passed + ' of 6 passed.</p>' : '');

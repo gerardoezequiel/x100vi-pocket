@@ -140,3 +140,5 @@ html:not([data-look="v2"]) #light:has(.w-now-lt), html[data-look="v2"] #now-host
 /* the town in focus: a thick line under it, so the ring does not cut the light line. Learn: no edge of the old card, air under the title */
 html[data-look="v2"] #place:focus-visible { outline: none; border-radius: 0; box-shadow: inset 0 -4px 0 var(--focus); }
 html[data-look="v2"] #view .pw-next { margin-top: 24px; box-shadow: none; }
+/* altair-29: Elsewhere by day: the sun stands high in the drawing, so a shallow window shows the upper part */
+html[data-look="v2"] #now-host .w-now[data-place="Elsewhere"][data-light="day"] .w-now-head::before { -webkit-mask-position: center 22%; mask-position: center 22%; }

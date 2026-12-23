@@ -57,3 +57,5 @@ html[data-look="v2"] .w-roll-pick .w-roll-f:not(.w-roll-none) b { outline: 2px s
   html[data-look="v2"] .w-roll-f .w-roll-say { align-self: center; padding: 0 3px; -webkit-line-clamp: 1; }
   html[data-look="v2"] .w-roll-pick .w-roll-f:not(.w-roll-none) b { outline-offset: -2px; }
 }
+/* altair-29: a sentence stands in the middle of its frame; roll.js leaves only the whole words that fit */
+html[data-look="v2"] .w-roll-f .w-roll-say { display: block; align-self: center; width: calc(100% - 4px); max-height: none; padding: 0; line-height: 1.1; -webkit-line-clamp: none; overflow-wrap: normal; text-align: center; }

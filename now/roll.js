@@ -60,7 +60,18 @@
     return '<i>' + esc(f.word || DEED[f.kind]) + '</i>';
   }
   function tone(f) { return f.kind === 'iv' ? f.hour : f.kind === 'ch' || f.kind === 'st' ? 'ink' : f.kind === 'words' ? 'paper' : f.kind === 'photo' || f.kind === 'sound' ? 'dark' : 'grey'; }
+  var MARK = '<svg viewBox="0 0 60 40" aria-hidden="true"><path stroke-width="2" d="M18 13H42M18 20H42M18 27H33"/></svg>'; // a sentence with no word short enough for the frame
+  function whole(el, list) { // new look: only the words that fit, never a part of one; the frame's label says it all
+    if (root.document.documentElement.getAttribute('data-look') !== 'v2') return;
+    list.forEach(function (f) {
+      var b = f.kind === 'words' && el.querySelector('[data-f="' + f.id.replace(/"/g, '') + '"] b'); if (!b) return;
+      b.innerHTML = picture(f); var i = b.firstChild, w = (f.text || 'Words').trim().split(/\s+/), k = Math.min(w.length, 12);
+      for (; k > 0; k--) { i.textContent = w.slice(0, k).join(' '); if (i.scrollWidth <= i.clientWidth && i.offsetHeight <= b.clientHeight) { if (k > 1 || w.length === 1 || w[0].replace(/[^\p{L}\p{N}]/gu, '').length > 3) return; break; } } // The or A alone tells nothing
+      b.innerHTML = MARK;
+    });
+  }
   function paint(el, list) {
+    whole(el, list); if (root.document.fonts) root.document.fonts.ready.then(function () { whole(el, list); }); // again when the letters have arrived
     list.forEach(function (f) {
       var c = f.thumb && el.querySelector('[data-f="' + f.id.replace(/"/g, '') + '"] canvas'); if (!c || !root.createImageBitmap) return;
       root.createImageBitmap(f.thumb instanceof root.Blob ? f.thumb : new root.Blob([f.thumb])).then(function (b) {
