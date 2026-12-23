@@ -920,7 +920,7 @@
 
   // new-format lessons (LESSON-FORMAT.md)
   const assets = {};
-  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera|journal|stories|studio|derive)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
+  const safePath = (p) => typeof p === 'string' && /^(widgets|img|camera|journal|stories|studio|derive|zine)\/[\w./-]+$/.test(p) && p.indexOf('..') < 0;
   function loadOnce(kind, url) {
     if (assets[url]) return assets[url];
     assets[url] = new Promise((res, rej) => {
@@ -1094,7 +1094,7 @@
     [['#/map', 'Map', () => D.meta.map], ['#/places', 'Places'], ['#/trip', 'Trip missions'], ['#/quests', 'Quests', () => D.quests], ['#/derive', 'Get lost'], ['#/line', 'The line']],
     [['#/pocket', 'Pocket card'], ['#/fix', 'Fix it'], ['#/looks', 'The seven looks'], ['#/recipes', 'Recipes']],
     [['#/learn/street', 'Street stories'], ['#/inspiration', 'Inspiration'], ['#/library', 'My library']],
-    [['#/journey', 'Your roll'], ['#/make', 'Make something', () => D.meta.journal]],
+    [['#/journey', 'Your roll'], ['#/make', 'Make something', () => D.meta.journal], ['#/zine', 'Make a zine', () => D.meta.journal]],
     [['#/travel', 'Flight and battery'], ['#/about', 'About, sources and photo credits'], ['#/hello', 'Start again: place and camera']],
   ];
   // The same four numbers, words and sources as the map's search (map/pocket-find.js); test_numbers.mjs compares them
@@ -1305,6 +1305,7 @@
   }
   let studio = null; // the make studio (studio/): reads the Journal, writes nothing in it
   function renderMake(p) { openModule('studio/studio.js', '', 'Make something', () => { studio = window.PocketStudio.mount(view, { path: p || '', base: '#/make', sun: window.PocketSun }); }); }
+  function renderZine() { openModule('zine/pocket-zine.js', '', 'Make a zine', () => { window.PocketZine.mount(view, { path: location.hash.replace(/^#\/zine\/?/, ''), base: '#/zine' }); }); }
   function renderStory(id) {
     const x = STORIES.find((s) => s.id === id) || STORIES[0], b = x.street ? backTo('#/learn/street', 'Street stories') : backTo('#/learn', 'Learn');
     openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', x.title, () => { story = window.PocketStories.mount(view, { story: x.id, back: b.href, backName: b.name.length > 22 ? 'Back' : b.name, go: b.go, onDone: () => activity() }); });
@@ -1358,7 +1359,7 @@
     ['Emergency numbers', 'The four to call in Morocco', '#/emergency', ''],
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
     ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Missions in every place, drills and bingo', '#/trip', 'ideas challenge'],
-    ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Get lost', 'One card at a time. It decides the turns', '#/derive', 'derive drift ideas walk bored random'], ['The line', 'Your walk, drawn as one stroke', '#/line', 'draw trace track gpx route walk record organic maps'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline pharmacy chemist toilets toilet wc water cash atm bank'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+    ['Make a zine', 'Eight pages from your day, to print and fold', '#/zine', 'print pdf fold paper booklet share export pack'], ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Get lost', 'One card at a time. It decides the turns', '#/derive', 'derive drift ideas walk bored random'], ['The line', 'Your walk, drawn as one stroke', '#/line', 'draw trace track gpx route walk record organic maps'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline pharmacy chemist toilets toilet wc water cash atm bank'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
     ['Inspiration', 'The masters\' real pictures and films, by idea, photographer and place', '#/inspiration', 'masters photographers museum films videos watch examples ideas styles spots places'],
     ['My library', 'Your own course PDFs and videos, kept on this phone', '#/library', 'course workbook pdf video files own import notes offline'],
   ];
@@ -1471,9 +1472,9 @@
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, emergency: renderEmergency, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards, street: renderStreet, all: renderHub }[p] || (/^w-/.test(p || '') ? () => renderPathWord(p) : renderPath))(),
-    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, quests: renderQuests, places: renderPlaces,
+    invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, zine: renderZine, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
-  const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'more', travel: 'more', emergency: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { zine: 'journal', inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'more', travel: 'more', emergency: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1488,6 +1489,7 @@
     if (studio) { try { studio.destroy(); } catch (e) { /* gone */ } studio = null; }
     if (story) { try { story.destroy(); } catch (e) { /* gone */ } story = null; }
     if (line) { try { line.destroy(); } catch (e) { /* gone */ } line = null; }
+    if (window.PocketZine && !/^#\/zine/.test(location.hash)) { try { window.PocketZine.unmount(); } catch (e) { /* already gone */ } }
     if (window.PocketJournal && !/^#\/journal/.test(location.hash)) { try { window.PocketJournal.unmount(); } catch (e) { /* already gone */ } }
     if (cam) { try { cam.destroy(); } catch (e) { /* gone */ } cam = null; }
     if (window.PocketLibrary && !/^#\/library/.test(location.hash)) { try { window.PocketLibrary.unmount(); } catch (e) { /* already gone */ } }
@@ -1501,7 +1503,7 @@
     if (name === 'lesson') { renderLesson(parts[1]); }
     else if (name === 'recipes' && !(D.learn && D.learn.recipes)) { location.hash = '#/looks'; return; }
     else if (name === 'looks' && parts[1]) { renderLook(parts[1]); }
-    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'make' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1], parts[2]); }
+    else { if (!ROUTES[name] || (name === 'map' && !D.meta.map) || (name === 'camera' && !D.meta.camera) || (name === 'tour' && !D.meta.tour) || (name === 'journal' && !D.meta.journal) || (name === 'make' && !D.meta.journal) || (name === 'zine' && !D.meta.journal) || (name === 'story' && !D.meta.stories)) name = 'today'; ROUTES[name](parts[1], parts[2]); }
     const tab = TAB_OF[name] || name;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     tabTick();

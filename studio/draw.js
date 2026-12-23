@@ -409,5 +409,5 @@
   // How many pictures a piece makes at this size.
   function pages(c, W, H, piece, D, look) { if (piece === 'walk') return layWalk(c, D, look || LOOKS[current], W, H).n; if (piece === 'sheet') return sheetPages(D.items.length, W, H); return 1; }
 
-  root.PocketDraw = { LOOKS: LOOKS, use: function (id) { if (!LOOKS[id]) throw new Error('no look ' + id); current = id; }, look: function () { return LOOKS[current]; }, paint: paint, pages: pages, covers: covers, layWalk: layWalk, plan: plan, listen: listen, fromPeaks: fromPeaks, island: island, palette: palette, keeps: keeps, inkOn: inkOn, contrast: contrast, mix: mix, paperOf: function (D, L, i) { return paperOf(D, L || LOOKS[current], i); } };
+  root.PocketDraw = { LOOKS: LOOKS, use: function (id) { if (!LOOKS[id]) throw new Error('no look ' + id); current = id; }, look: function () { return LOOKS[current]; }, paint: paint, pages: pages, covers: covers, layWalk: layWalk, plan: plan, plan2d: plan2d, listen: listen, fromPeaks: fromPeaks, island: island, palette: palette, keeps: keeps, inkOn: inkOn, contrast: contrast, mix: mix, paperOf: function (D, L, i) { return paperOf(D, L || LOOKS[current], i); } };
 })(typeof window !== 'undefined' ? window : globalThis);

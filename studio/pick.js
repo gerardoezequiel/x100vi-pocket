@@ -85,6 +85,14 @@
     return all.filter(function (s, i) { return s && s.length <= LINE && /[^\s.!?\u2026"'\u2019\u201d)]/.test(s) && !PRIVATE.test(s) && all.indexOf(s) === i; });
   }
 
+  // The same words without the sentences that hold a telephone number, an email address or a link: for paper that is given away.
+  function clean(t) {
+    return String(t || '').split(/\n/).map(function (l) {
+      if (!PRIVATE.test(l)) return l;
+      var kept = (l.match(SENTENCE) || []).filter(function (s) { return !PRIVATE.test(s); }).join('').trim(); return PRIVATE.test(kept) ? '' : kept;
+    }).join('\n').trim();
+  }
+
   // ------------------------------------------------------------------ which piece a day opens on
   function opens(day, pieces) {
     var has = function (p) { return pieces.indexOf(p) >= 0; };
@@ -93,6 +101,6 @@
     return has('photo') ? 'photo' : pieces[0] || null;
   }
 
-  var api = { measure: measure, apart: apart, singles: singles, choose: choose, one: one, sound: sound, lines: lines, opens: opens };
+  var api = { measure: measure, apart: apart, singles: singles, choose: choose, one: one, sound: sound, lines: lines, clean: clean, opens: opens };
   root.PocketPick = api; if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,5 @@
+{
+ "note": "Files Make a zine needs offline, relative to site/. It also uses pocket-sun.js, fonts/, studio/draw.js, studio/pick.js, studio/plates.json and journal/prompts.json, which the app already keeps.",
+ "version": "1.1.0",
+ "files": ["zine/pocket-zine.js", "zine/pocket-zine.css", "zine/zine-core.js"]
+}

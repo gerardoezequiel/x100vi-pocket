@@ -22,6 +22,7 @@
 /* The finished piece of a day: its other forms are words under it. */
 .st-pieces { display: flex; gap: 20px; overflow-x: auto; margin: 8px calc(-1 * var(--gut, 20px)) 0; padding: 0 var(--gut, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
 .st-pieces::-webkit-scrollbar { display: none; }
+.st-pieces a { flex: none; display: flex; align-items: center; min-width: 44px; min-height: 48px; font: 600 17px/1.2 var(--st-eng); color: var(--st-mute); text-decoration: none; }
 .st-pieces button { flex: none; min-width: 44px; min-height: 48px; color: var(--st-mute); white-space: nowrap; }
 .st-pieces button[aria-pressed="true"] { color: var(--st-ink); box-shadow: inset 0 -3px 0 var(--st-ink); }
 .st-two { display: flex; gap: 8px; }
