@@ -1,7 +1,7 @@
 /* X100VI Pocket: choose the ground before first paint. Night (default), Day (sun), Auto (follows the iPhone's appearance).
    Load synchronously in <head>, before the stylesheets. Exposes window.PocketTheme.get() and .set('night' | 'day' | 'auto'). */
 (function () {
-  var KEY = 'x100vi-theme';
+  var KEY = 'x100vi-theme', LOOK = 'x100vi-look';
   var root = document.documentElement;
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   function read() {
@@ -9,15 +9,21 @@
     try { v = localStorage.getItem(KEY) || 'night'; } catch (e) { /* private mode: stay on night */ }
     return v === 'day' || v === 'auto' ? v : 'night';
   }
+  /* The new look (look/look.css): off unless this phone chose it. */
+  function look() {
+    try { return localStorage.getItem(LOOK) === 'v2' ? 'v2' : 'v1'; } catch (e) { return 'v1'; }
+  }
+  function applyLook(v) { if (v === 'v2') root.setAttribute('data-look', 'v2'); else root.removeAttribute('data-look'); }
   function apply(pref) {
     var ground = pref === 'auto' ? (mq && mq.matches ? 'day' : 'night') : pref;
     root.setAttribute('data-theme', ground);
     root.setAttribute('data-theme-pref', pref);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', ground === 'day' ? '#F4F1EA' : '#100F0E');
+    if (meta) meta.setAttribute('content', root.getAttribute('data-look') === 'v2' ? (ground === 'day' ? '#F2F5F7' : '#0A1740') : (ground === 'day' ? '#F4F1EA' : '#100F0E'));
     var scheme = document.querySelector('meta[name="color-scheme"]');
     if (scheme) scheme.setAttribute('content', ground === 'day' ? 'light' : 'dark');
   }
+  applyLook(look());
   apply(read());
   try { if (!localStorage.length && /^(#\/?(today)?)?$/.test(location.hash)) root.classList.add('w-hello-wait'); } catch (e) { /* no storage: no first run */ } // app.js takes it off before the first screen
   if (mq) {
@@ -83,6 +89,12 @@
 
   window.PocketTheme = {
     get: read,
+    look: look,
+    setLook: function (v) {
+      if (v !== 'v1' && v !== 'v2') return;
+      try { if (v === 'v2') localStorage.setItem(LOOK, v); else localStorage.removeItem(LOOK); } catch (e) { /* not saved, still applied */ }
+      applyLook(v); apply(read());
+    },
     set: function (pref) {
       if (pref !== 'night' && pref !== 'day' && pref !== 'auto') return;
       try { localStorage.setItem(KEY, pref); } catch (e) { /* not saved, still applied */ }

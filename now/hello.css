@@ -15,13 +15,33 @@
 .w-hello .w-hello-pick { min-height: 72px; margin: 0; padding: 8px 0; border-radius: 0; background: transparent; color: var(--k); box-shadow: inset 0 2px 0 var(--k); font: 600 30px/1.08 var(--f-eng); text-align: left; justify-content: flex-start; }
 .w-hello .w-hello-pick:active { background: var(--k); color: var(--f); padding-left: 12px; }
 .w-hello .w-hello-go { width: 100%; min-height: 64px; margin: 16px 0 0; background: var(--k); color: var(--f); font: 700 22px/1 var(--f-eng); box-shadow: none; }
-.w-hello .w-hello-three { margin: 0 0 16px; } .w-hello-three span { display: block; font-size: 58px; line-height: 1.02; }
 .w-hello-plate { margin: 0; padding: 4px; border-radius: 8px; color: #F3EFE6; } .w-hello-plate .strip { margin: 0; }
 @media (max-height: 740px) { .w-hello-1 .w-hello-mark { width: 148px; margin-top: 8px; } .w-hello-1 .w-now-word { height: 132px; margin-top: 16px; } .w-hello-1 .w-now-word span { font-size: 72px; line-height: 68px; } }
-@media (max-height: 640px) { .w-hello-mark { width: 72px; } .w-hello-1 .w-hello-mark { width: 116px; } .w-hello .w-hello-pick { min-height: 56px; font-size: 26px; } .w-hello-three span { font-size: 46px; } }
+@media (max-height: 640px) { .w-hello-mark { width: 72px; } .w-hello-1 .w-hello-mark { width: 116px; } .w-hello .w-hello-pick { min-height: 56px; font-size: 26px; } }
 /* altair-6: room for the purpose, so Start stays on a short screen */
 @media (min-height: 741px) and (max-height: 900px) { .w-hello-1 .w-hello-mark { width: 148px; } }
 @media (min-height: 641px) and (max-height: 740px) { .w-hello-1 .w-hello-mark { width: 136px; } }
 @media (max-width: 340px) { .w-hello-1 .w-hello-line { font-size: 23px; } }
 @media (max-width: 340px) and (min-height: 641px) and (max-height: 740px) { .w-hello-1 .w-hello-mark { width: 104px; } }
 @media (max-height: 640px) { .w-hello-1 .w-hello-mark { width: 84px; margin-top: 0; } .w-hello-1 .w-now-word { height: 104px; margin-top: 12px; } .w-hello-1 .w-now-word span { font-size: 57px; line-height: 54px; } .w-hello-1 .w-hello-line { font-size: 23px; } }
+/* altair-19: the first run in the new look. A drawing takes the room that is left; the words and the next step stand under it. */
+.w-hello-plan { display: none; }
+html[data-look="v2"] .w-hello { position: relative; }
+html[data-look="v2"] .w-hello-mark { display: none; }
+html[data-look="v2"] .w-hello-plan { display: block; position: relative; flex: 1 1 0; min-height: 0; margin: 8px calc(var(--gut, 20px) * -1) 20px; overflow: hidden; }
+html[data-look="v2"] .w-hello-plan::before { content: ""; position: absolute; inset: 0; background: var(--k); -webkit-mask: url("plan-essaouira.svg") center / cover no-repeat; mask: url("plan-essaouira.svg") center / cover no-repeat; }
+html[data-look="v2"] :is(.w-hello-3, .w-hello-4) .w-hello-plan::before { -webkit-mask: url("section-derb.svg") center bottom / cover no-repeat; mask: url("section-derb.svg") center bottom / cover no-repeat; }
+/* card 1: the name on the line of Skip, the purpose as the one sentence */
+html[data-look="v2"] .w-hello-1 .w-hello-top { position: absolute; top: 20px; right: var(--gut, 20px); }
+html[data-look="v2"] .w-hello-1 .w-now-word { order: -1; height: auto; min-height: 48px; margin: 0; display: flex; align-items: center; }
+html[data-look="v2"] .w-hello-1 .w-now-word span { font: 600 22px/1 var(--f-eng); letter-spacing: 0; text-transform: none; transform: none; }
+html[data-look="v2"] main .w-hello h1:not(.w-now-word) { margin: 0 0 16px; font-size: 34px; line-height: 1.1; letter-spacing: -.012em; }
+html[data-look="v2"] .w-hello .w-hello-line { margin: 0 0 12px; font: 500 34px/1.1 var(--f-read); letter-spacing: -.012em; text-wrap: balance; }
+html[data-look="v2"] .w-hello .w-now-meta { margin: 0; font: 450 18px/1.4 var(--f-read); }
+html[data-look="v2"] .w-hello :is(.back, .w-hello-skip, .w-hello-more) { font: 475 18px/1.2 var(--f-eng); }
+html[data-look="v2"] .w-hello .w-hello-pick { min-height: 60px; font: 500 22px/1.2 var(--f-read); box-shadow: inset 0 1.5px 0 var(--k); }
+html[data-look="v2"] .w-hello .w-hello-go { min-height: 56px; border-radius: 2px; font: 550 20px/1 var(--f-eng); }
+@media (max-height: 640px) {
+  html[data-look="v2"] .w-hello .w-hello-pick { min-height: 52px; }
+  html[data-look="v2"] .w-hello-1 .w-hello-line { font-size: 28px; }
+}

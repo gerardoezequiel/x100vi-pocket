@@ -1098,9 +1098,11 @@
     view.innerHTML = `<div class="top"><h1>Index</h1><span class="pill" id="offline">Checking offline</span></div>${finder()}${INDEX.map((g) => `<ul class="links ix">${g.filter((r) => !r[2] || r[2]()).map((r) => `<li><a href="${r[0]}">${r[1]}</a></li>`).join('')}</ul>`).join('')}
       <h2>Display</h2>
       <div class="seg" role="group" aria-label="Display">${[['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Look">${[['v1', 'Old look'], ['v2', 'New look']].map(([k, l]) => `<button type="button" data-setlook="${k}" aria-pressed="${lookPref() === k}">${l}</button>`).join('')}</div>
       <p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>
       <p class="note">The PDF manual is the master copy. This app is a pocket companion.</p>`;
     bindFinder(); checkOffline();
+    $$('[data-setlook]').forEach((b) => b.addEventListener('click', () => { window.PocketTheme.setLook(b.dataset.setlook); $$('[data-setlook]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     $$('[data-ground]').forEach((b) => b.addEventListener('click', () => {
       const go = () => { if (window.PocketTheme) window.PocketTheme.set(b.dataset.ground); renderMore(); };
       const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1108,6 +1110,7 @@
       go();
     }));
   }
+  function lookPref() { return document.documentElement.getAttribute('data-look') === 'v2' ? 'v2' : 'v1'; }
   function groundPref() { return window.PocketTheme ? window.PocketTheme.get() : 'night'; }
   function shutterLine() { const l = D.settings.also_stored.find((x) => /SHUTTER TYPE/.test(x)) || ''; const m = l.match(/(SHOOTING SETTING): (SHUTTER TYPE [A-Z +]+?);/); return m ? `${m[1]} > SHUTTER TYPE. Stored in every look: ${m[2].replace('SHUTTER TYPE ', '')}` : 'SHOOTING SETTING > SHUTTER TYPE'; }
   function renderFix() {
@@ -1156,6 +1159,7 @@
       <h2>My library</h2><p class="note">PDFs are drawn by <a href="https://mozilla.github.io/pdf.js/" rel="noopener noreferrer" target="_blank">pdf.js</a> (Mozilla, Apache-2.0).</p>
       <h2>Place names</h2><p class="note">© OpenStreetMap contributors, Open Database Licence 1.0.</p>
       <h2>Tifinagh letters</h2><p class="note">The Amazigh letters in the phrases use Noto Sans Tifinagh, under the SIL Open Font Licence 1.1. The licence text is in widgets/phrases/fonts/OFL.txt.</p>
+      <div id="look-type"><h2>New look letters</h2><p class="note">Altair Text and Altair Narrow are made from Brygada 1918 and Science Gothic, under the SIL Open Font Licence 1.1. The licence texts are in fonts/OFL-brygada1918.txt and fonts/OFL-ScienceGothic.txt.</p></div>
       <h2>Light times</h2><p class="note">Sunrise, golden light and sunset are calculated on your phone, not taken from the manual. The method follows SunCalc (BSD-2-Clause, Volodymyr Agafonkin); the licence text is in LICENSE-suncalc.txt.</p>
       <p class="note">Build ${esc(D.meta.build || '')}.</p>`;
   }

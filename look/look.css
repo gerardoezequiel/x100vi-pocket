@@ -1,0 +1,90 @@
+/* Altair, the new look (v2): blue ink on snow, one red pencil. Design: fuji-x100vi-68, /tmp/x100vi-app/DESIGN-SYSTEM-v2.md.
+   OFF unless html has data-look="v2" (theme.js, key x100vi-look). Every rule starts with it, so without it nothing here applies.
+   Night and Day still choose the ground. The camera, the map and the practice instruments keep their black body and their type. */
+@font-face { font-family: "Altair Text"; src: url("../fonts/altair-text.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Altair Narrow"; src: url("../fonts/altair-narrow.woff2") format("woff2"); font-weight: 450 700; font-style: normal; font-display: swap; }
+
+html[data-look="v2"] {
+  --bg: #0A1740; --s1: #13214F; --s2: #1C2C61; --s3: #22336B;
+  --line: #4C609F; --edge: #7F92CB; --hair: rgba(220, 230, 255, 0.2);
+  --ink: #DCE6FF; --mute: #A9B9E4; --faint: #A9B9E4;
+  --ok: #DCE6FF; --okbg: #22336B; --ok-ink: #DCE6FF; --ok-deep: #0A1740; --ok-line: #7F92CB;
+  --bad-bg: #13214F; --bad-ink: #FF9A82; --warn: #FF9A82;
+  --gold: #DCE6FF; --focus: #DCE6FF; --tabbar: #0A1740;
+  --r: 2px; --r-1: 2px; --r-2: 2px;
+  --f-eng: "Altair Narrow", "Avenir Next Condensed", "Arial Narrow", -apple-system, sans-serif;
+  --f-num: var(--f-eng);
+  --f-read: "Altair Text", "Iowan Old Style", Georgia, serif;
+  --red: #FF7A5C;   /* red marks only what a person did */
+}
+html[data-look="v2"][data-theme="day"] {
+  --bg: #F2F5F7; --s1: #E4EAF2; --s2: #D5DEEC; --s3: #C6D2E6;
+  --line: #8E9CC6; --edge: #5F71A9; --hair: rgba(11, 42, 138, 0.22);
+  --ink: #0B2A8A; --mute: #3D4F8F; --faint: #3D4F8F;
+  --ok: #0B2A8A; --okbg: #D5DEEC; --ok-ink: #0B2A8A; --ok-deep: #F2F5F7; --ok-line: #0B2A8A;
+  --bad-bg: #E4EAF2; --bad-ink: #A61B0A; --warn: #A61B0A;
+  --gold: #0B2A8A; --focus: #0B2A8A; --red: #C4230F;
+}
+
+/* the tab bar is paper too */
+html[data-look="v2"][data-theme="day"] .tabs:not(#x) {   /* :not(#x): design.css names #l-do in the same rule, which weighs an id */
+  --tabbar: #F2F5F7; --ink: #0B2A8A; --mute: #3D4F8F; --focus: #0B2A8A; --hair: rgba(11, 42, 138, 0.22); color-scheme: light;
+}
+/* every other black body stays as it is, type included */
+html[data-look="v2"] :is(.instrument, #l-do, .camhost, .maphost, .tourhost) {
+  --f-eng: "Plex Cond", "Arial Narrow", -apple-system, "Helvetica Neue", Arial, sans-serif; --f-num: var(--f-eng); --mono: var(--f-eng);
+  --f-read: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; --font: var(--f-read);
+  font-family: var(--f-read);
+}
+/* white status text sits here in the installed app */
+html[data-look="v2"][data-theme="day"] body::before { background: #0B2A8A; }
+
+/* two voices: Text says sentences, Narrow gives values, names and actions */
+html[data-look="v2"] body { font-weight: 450; }
+html[data-look="v2"][data-look] main :is(h1, h2, h3):where(:not(:is(.instrument, #l-do, .camhost, .maphost, .tourhost) *)) { font-family: var(--f-read); font-weight: 500; }
+html[data-look="v2"] :is(.tabs a, .seg button, .seg a.btn, .chips button) { text-transform: none; letter-spacing: 0; font-weight: 475; }
+html[data-look="v2"] :is(.tabs a[aria-current="page"], .seg button[aria-pressed="true"], .seg a.btn[aria-current="true"], .chips button[aria-pressed="true"]) { font-weight: 600; }
+
+/* sentences that were engraved now speak in Text; names, times and buttons stay in Narrow */
+html[data-look="v2"] :is(.key, .w-walk-way span, .w-hello-line, .tl-line, .tl-one p, .w-places-leadtext, .w-places-line, .w-places-claim, .w-places-goal, .w-places-always, .w-places-result):is(*, #x) {
+  font-family: var(--f-read); font-weight: 500; letter-spacing: 0;
+}
+/* the Journal, until its own v2 rules arrive (fuji-x100vi-69, pocket-journal.css): light on purpose, so that those win */
+html[data-look="v2"] :is(.pj-statement, .pj-asks li, .pj-w, .pj-itemtext) { font-family: var(--f-read); font-weight: 500; }
+html[data-look="v2"] :is(.pj-lbl, .pj-media, .pj-role b) { text-transform: none; letter-spacing: 0; }
+/* nothing leans: the word Opinion says it */
+html[data-look="v2"] :is(em, i, .opinion, .flash .h, .w-recipes-opinion):is(*, #x) { font-style: normal; }
+/* no capitals but the painted words */
+html[data-look="v2"] :is(.w-places-segbtn):is(*, #x) { text-transform: none; letter-spacing: 0; }
+html[data-look="v2"] :is(.w-places-seg, .w-places-segbtn, .w-places-leadart, .w-places-tileart):is(*, #x) { border-radius: 2px; }
+/* Narrow is wider than the old engraving: the painted words keep inside their panel */
+html[data-look="v2"] .w-walk-way b { font-size: min(30px, 7.6vw); }
+html[data-look="v2"] .tl-word:not(#x) { font-family: var(--f-eng); }
+html[data-look="v2"] .tl-word span { font-size: min(17vw, 86px); }
+/* drawings lie on the paper itself, not on a cream card */
+html[data-look="v2"] main img[src$=".svg"] { filter: grayscale(1) contrast(1.12); }
+html[data-look="v2"][data-theme="day"] main img[src$=".svg"] { mix-blend-mode: multiply; }
+html[data-look="v2"] main :is(#l-fig .ph, figure img[src$=".svg"]) { background: #F2F5F7; }
+
+/* the hour behind Now, Walk and the line: the same five hours, as papers */
+html[data-look="v2"] :is(.w-now, .w-walk, .tl-field, .tl-tile) { --f: #D5DEEC; --k: #0B2A8A; }
+html[data-look="v2"] :is(.w-now, .w-walk, .tl-field, .tl-tile)[data-light="dawn"] { --f: #F8E8EA; }
+html[data-look="v2"] :is(.w-now, .w-walk, .tl-field, .tl-tile)[data-light="golden"] { --f: #F8EDC2; }
+html[data-look="v2"] :is(.w-now, .w-walk, .tl-field, .tl-tile)[data-light="blue"] { --f: #DBE4F5; }
+html[data-look="v2"] :is(.w-now, .w-walk, .tl-field, .tl-tile)[data-light="night"] { --f: #22336B; --k: #DCE6FF; }
+/* small phones: the Index link keeps its corner */
+@media (max-width: 359px) {
+  html[data-look="v2"][data-look] body:has(.w-idx:not([hidden])) main > h1:first-child, html[data-look="v2"][data-look] body:has(.w-idx:not([hidden])) .top h1 { padding-right: 84px; }
+  html[data-look="v2"] body:has(.w-idx:not([hidden])) .top:has(#offline) { flex-wrap: wrap; row-gap: 4px; }
+  html[data-look="v2"] body:has(.w-idx:not([hidden])) .top #offline:not(.ok) { flex: 0 0 100%; margin-right: 0; }
+}
+/* the red of each paper: 5:1 or better on every one */
+html[data-look="v2"] :is([data-light="day"], [data-paper="day"]) { --red: #C4230F; }
+html[data-look="v2"] :is([data-light="dawn"], [data-light="golden"], [data-light="blue"], [data-paper="dawn"], [data-paper="gold"], [data-paper="blue"]) { --red: #B81D0B; }
+html[data-look="v2"] :is([data-light="night"], [data-paper="night"]) { --red: #FF7A5C; }
+
+/* the emergency numbers: the new letters are wider, so on a small phone the title and the rows are set to stay on fewer lines, all four numbers above the tab bar */
+@media (max-width: 359px) {
+  html[data-look="v2"][data-look] main:has(> .em) h1 { font-size: 26px; }
+  html[data-look="v2"] .em a { font-size: 18px; }
+}

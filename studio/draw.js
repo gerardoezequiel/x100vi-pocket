@@ -1,5 +1,5 @@
 /* Altair, make studio: the drawing engine. Plain canvas, any size, no screen, no storage, no network.
- * Six pieces made only from what was kept: photo, sheet, colours, sound, walk, film.
+ * Seven pieces made only from what was kept: poster, photo, sheet, colours, sound, walk, film.
  *   PocketDraw.paint(ctx, W, H, piece, data, look, opt)
  * data: { items: [{ id, kind, at, no, im, a, text, snd, lat, hour }], snd, line, when, circles: { id: 1 }, seed, broke, paper }
  *   im is anything drawImage takes; snd is what listen() or fromPeaks() returns; lat is used for up and down only, never written.
@@ -17,8 +17,18 @@
       mark: '#D3321A', markDark: '#FF5F3F',                    // red: only for what a person did (the walk, the circle)
       big: ['700', '"Plex Cond", "Arial Narrow", sans-serif'], text: ['500', '"Plex Cond", "Arial Narrow", sans-serif'], num: ['600', '"Plex Cond", "Arial Narrow", sans-serif'],
       lead: 0.98, caps: false
+    },
+    // Design system v2, from design/altair-v2/tokens.css (fuji-x100vi-68). Quiet, archive, in order, ink on pale paper.
+    v2: {
+      id: 'v2',
+      hours: { dawn: ['#F8E8EA', '#0B2A8A'], golden: ['#F8EDC2', '#0B2A8A'], day: ['#F2F5F7', '#0B2A8A'], blue: ['#DBE4F5', '#0B2A8A'], night: ['#0A1740', '#DCE6FF'] },
+      white: ['#F2F5F7', '#0B2A8A'], black: ['#0A1740', '#DCE6FF'],
+      mark: '#B81D0B', markDark: '#FF7A5C',
+      big: ['500', '"Altair Text", "Iowan Old Style", Georgia, serif'], text: ['500', '"Altair Text", "Iowan Old Style", Georgia, serif'], num: ['475', '"Altair Narrow", "Avenir Next Condensed", "Arial Narrow", sans-serif'],
+      lead: 1.08, caps: false
     }
   };
+  var current = 'now';                                     // the switch: PocketDraw.use('v2') when the app itself wears v2
 
   // ------------------------------------------------------------------ small tools
   function rng(seed) { var a = (seed | 0) + 0x6D2B79F5; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -45,7 +55,7 @@
   function mix(a, b, t) { var x = labHex(a), y = labHex(b); return hexOf([lerp(x[0], y[0], t), lerp(x[1], y[1], t), lerp(x[2], y[2], t)]); }
   function lum(h) { return 0.2126 * lin(parseInt(h.slice(1, 3), 16)) + 0.7152 * lin(parseInt(h.slice(3, 5), 16)) + 0.0722 * lin(parseInt(h.slice(5, 7), 16)); }
   function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
-  function inkOn(h, look) { return contrast(h, look.white[1]) >= contrast(h, look.white[0]) ? look.white[1] : look.white[0]; }
+  function inkOn(h, look) { var k = contrast(h, look.white[1]) >= contrast(h, look.white[0]) ? look.white[1] : look.white[0]; return contrast(h, k) >= 4.5 ? k : contrast(h, '#000000') > contrast(h, '#ffffff') ? '#000000' : '#ffffff'; }   // on a middle tone only pure black or white still reads
   function markOn(h, look) { return contrast(h, look.mark) >= contrast(h, look.markDark) ? look.mark : look.markDark; }
 
   // The colours of one photograph: k groups, how much of the picture each takes, and where it sits (y from the top, x from the left).
@@ -196,10 +206,72 @@
     if (D.line) { var ty = (z.y || 0) + z.h + 52 * u, tm = m || 56 * u, bot = H - (tall ? 260 * u : 60 * u); put(c, fit(c, D.line, L.big, W - 2 * tm, Math.max(60 * u, bot - ty), (tall ? 176 : 150) * u, 34 * u, L.lead), tm, ty, pp[1]); }
   };
 
+  // The poster. Half a photograph, whole; half the plan of the town. Where there is no plan: the path the sun took that day, a mark for every moment kept.
+  // Then their words, the town and the date. Again puts the plan on top. Rule: a photo stays whole.
+  // D.plate: one town of plates.json. It shows the whole town and nothing of where anybody was; its credit is always drawn with it.
+  // D.sky: { alt: the sun's height in degrees through the day, at: [where in the day each thing was kept, 0 to 1], me: the photo's own }
+  P.poster = function (c, W, H, D, L, o) {
+    var i = photos(D)[0]; if (!i) return blank(c, W, H, L);
+    var u = Math.min(W, H) / 1080, tall = H / W > 1.55, wide = W > H, m = 64 * u, gap = 48 * u, pp = paperOf(D, L, i), ink = pp[1], a = ratio(i), beside = a < 0.9 && !wide;   // an upright photo has its words beside it, not under it
+    c.fillStyle = pp[0]; c.fillRect(0, 0, W, H);
+    var top = tall ? 190 * u : m, bot = H - (tall ? 250 * u : m), side = wide ? { x: W * 0.56, w: W * 0.44 - m } : { x: m, w: W - 2 * m };
+    var say = D.line && !beside ? fit(c, D.line, L.big, side.w, (wide ? 0.36 : tall ? 0.13 : 0.17) * (bot - top), 104 * u, 38 * u, L.lead) : null, names = D.town || D.when ? 44 * u : 0;
+    var small = D.plate ? (D.plate.credit.length > 60 ? 22 : 26) * W / 1080 : 0;   // a credit is never smaller than this: it must still read on a phone, on as many lines as it takes
+    var lay = function (plate, sky, share) {
+      var cr = plate ? fit(c, plate.credit, L.num, side.w, Infinity, small, small, 1.25) : null, foot = names + (cr ? cr.h + 22 * u : 0), half = share * (bot - top);
+      var low = (foot ? foot + 40 * u : 0) + (say ? say.h + gap : 0) + (half ? half + gap : 0), box = wide ? { w: W * 0.56 - 2 * m, h: H - 2 * m } : { w: beside && D.line ? 0.56 * W : W - 2 * m, h: bot - top - low };
+      return { plate: plate, sky: sky, cr: cr, foot: foot, half: half, box: box, z: inside(a, box.w, box.h) };
+    };
+    // The photo comes first: it keeps a fifth of the sheet. The other half gives way, and is left out before it is a sliver.
+    var share = D.plate ? (wide ? 0.4 : 0.32) : D.sky ? (wide ? 0.3 : 0.17) : 0, G = lay(D.plate, D.plate ? null : D.sky, share);
+    while (!wide && share && G.z.w * G.z.h < 0.21 * W * H) { share -= 0.02; if (share < 0.12) share = 0; G = share ? lay(G.plate, G.sky, share) : lay(null, null, 0); }
+    var plate = G.plate, sky = G.sky, cr = G.cr, foot = G.foot, half = G.half, box = G.box, z = G.z, up = ((D.seed || 0) % 2 === 1) !== !!plate;
+    // A plan takes all the room the photo leaves, to the edges of the sheet, and the photo lies on it. Words beside a photo need plain paper.
+    var under = plate && !wide && !D.broke && !(beside && D.line);
+    if (plate && !wide) half += box.h - z.h;
+    var py = wide ? (H - z.h) / 2 : up ? (plate ? top + half + gap : top + box.h - z.h) : top, y = bot;
+    if (D.broke) cover(c, i.im, 0, up && !wide ? py : 0, wide ? W * 0.56 - m : W, wide ? H : up ? z.h : py + z.h);
+    if (cr) { y -= cr.h; put(c, cr, side.x, y, ink); y -= 22 * u; }
+    if (D.town || D.when) { face(c, L.num, 44 * u); var ns = 44 * u * Math.min(1, (side.w - 56 * u) / (c.measureText(D.town || '').width + c.measureText(D.when || '').width)); y -= 44 * u; if (D.town) one(c, D.town, side.x, y + 6 * u, ns, L.num, ink); if (D.when) one(c, D.when, side.x + side.w, y + 6 * u, ns, L.num, ink, 'right'); }
+    if (foot) y -= 40 * u;
+    if (beside && D.line) { var sx = m + z.w + 44 * u, t = fit(c, D.line, L.big, W - m - sx, z.h, 104 * u, 38 * u, L.lead); put(c, t, sx, py + z.h - t.h, ink); }
+    if (say) { y -= say.h; put(c, say, side.x, y, ink); y -= gap; }
+    if (under) { plan2d(c, plate, 0, 0, W, y, pp); c.fillStyle = pp[0]; c.fillRect(m - 14 * u, py - 14 * u, z.w + 28 * u, z.h + 28 * u); }
+    else if (plate && wide) plan2d(c, plate, side.x, 0, W - side.x, y, pp);
+    else if (plate) { var y0 = up ? 0 : py + z.h + gap; plan2d(c, plate, 0, y0, W, (up ? py - gap : y) - y0, pp); }
+    else if (sky) skyline(c, sky, side.x, y - half, side.w, half, wide ? side.x + side.w : W, pp, u, wide ? side.x : 0);
+    if (!D.broke) cover(c, i.im, m, py, z.w, z.h);
+  };
+  // A town in ink, from its top edge: what is built is hatched, what is open is paper.
+  function plan2d(c, T, x, y, w, h, pp) {
+    var k = Math.max(w / T.w, h / T.h), bottom = (T.y || 0) + T.h, run = bottom / Math.tan(59 * Math.PI / 180), q;
+    c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.translate(x + (w - T.w * k) / 2, y - (T.y || 0) * k); c.scale(k, k); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = pp[1];
+    T.paths.forEach(function (p) {
+      var d = new Path2D(p.d);
+      if (p.f === 'paper') { c.fillStyle = pp[0]; c.fill(d, p.r); }
+      if (p.f === 'hatch') { c.save(); c.clip(d, p.r); c.lineWidth = 1.35; c.beginPath(); for (q = -run; q < T.w; q += 3.4 / Math.sin(59 * Math.PI / 180)) { c.moveTo(q, 0); c.lineTo(q + run, bottom); } c.stroke(); c.restore(); }
+      if (p.w) { c.lineWidth = p.w; c.stroke(d); }
+    });
+    c.restore();
+  }
+  // The sun over one day, midnight to midnight. Above the horizon a full line, below it a thinner one, hatched like earth.
+  function skyline(c, S, x, y, w, h, x1, pp, u, x0) {
+    var hi = Math.max.apply(null, S.alt.concat(1)), lo = -Math.min(hi * 0.3, 14), n = S.alt.length - 1, Y = function (v) { return y + h * (1 - (Math.max(lo, v) - lo) / (hi - lo)); }, X = function (t) { return x + w * t; }, g = Y(0);
+    var high = function (t) { var f = clamp(t, 0, 1) * n, k = Math.min(n - 1, Math.floor(f)); return lerp(S.alt[k], S.alt[k + 1], f - k); }, k;
+    c.save(); c.beginPath(); c.rect(x0, g, x1 - x0, y + h - g); c.clip(); c.strokeStyle = mix(pp[0], pp[1], 0.45); c.lineWidth = 1.5 * u; c.beginPath();
+    var d = y + h - g, run = d / Math.tan(59 * Math.PI / 180); for (k = x0 - run; k < x1; k += 13 * u) { c.moveTo(k, y + h); c.lineTo(k + run, g); } c.stroke(); c.restore();
+    c.strokeStyle = pp[1]; c.lineJoin = 'round'; c.lineWidth = 3 * u; c.beginPath(); for (k = 0; k <= n; k++) { if (S.alt[k] < 0) continue; if (!k || S.alt[k - 1] < 0) c.moveTo(X(k / n), Y(S.alt[k])); else c.lineTo(X(k / n), Y(S.alt[k])); } c.stroke();
+    c.lineWidth = 4 * u; c.beginPath(); c.moveTo(x0, g); c.lineTo(x1, g); c.stroke();
+    c.fillStyle = pp[1]; c.lineWidth = 3 * u; c.beginPath(); S.at.forEach(function (t) { var v = high(t), q = v > 4 ? Y(v) : g - 0.1 * h; c.moveTo(X(t), g); c.lineTo(X(t), q); }); c.stroke();
+    if (S.me != null) { var v = high(S.me); c.beginPath(); c.arc(X(S.me), v > 4 ? Y(v) : g - 0.1 * h, 11 * u, 0, 7); c.fill(); }
+  }
+
   // The contact sheet: everything kept, in order, whole; tall frames lie on their side, as they do on film. A red circle for the ones you keep. Rule: show the best.
   function gridOf(n, W, H, gap, cap) {
     var best = null; for (var cols = 1; cols <= 8; cols++) { var rows = Math.ceil(n / cols), w = (W - gap * (cols - 1)) / cols, h = w / 1.5, all = rows * (h + cap) + gap * (rows - 1); if (all > H) { w *= (H - rows * cap - gap * (rows - 1)) / (rows * h); h = w / 1.5; } if (!best || w > best.w) best = { cols: cols, rows: rows, w: w, h: h }; } return best;
   }
+  // How much of a sheet of this shape n frames cover, 0 to 1.
+  function covers(n, W, H) { if (!n) return 0; var u = Math.min(W, H) / 1080, m = 56 * u, per = Math.ceil(n / sheetPages(n, W, H)), g = gridOf(per, W - 2 * m, H - 2 * m, 10 * u, clamp(W / 1080 * 34, 16 * u, 40 * u)); return per * g.w * g.h / (W * H); }
   function sheetPages(n, W, H) { var r = H / W, per = r > 1.55 ? 21 : r > 1.3 ? 20 : r < 0.8 ? 18 : 16; return Math.max(1, Math.ceil(n / per)); }
   P.sheet = function (c, W, H, D, L, o) {
     var bg = L.black, u = Math.min(W, H) / 1080, tall = H / W > 1.55, m = 56 * u, top = tall ? 210 * u : m, bot = H - (tall ? 250 * u : m), all = D.items.filter(function (i) { return i.kind !== 'photo' || i.im; });
@@ -333,9 +405,9 @@
   };
 
   function blank(c, W, H, L) { c.fillStyle = L.black[0]; c.fillRect(0, 0, W, H); }
-  function paint(c, W, H, piece, D, look, o) { c.save(); try { P[piece](c, W, H, D, look || LOOKS.now, o || {}); } finally { c.restore(); } }
+  function paint(c, W, H, piece, D, look, o) { c.save(); try { P[piece](c, W, H, D, look || LOOKS[current], o || {}); } finally { c.restore(); } }
   // How many pictures a piece makes at this size.
-  function pages(c, W, H, piece, D, look) { if (piece === 'walk') return layWalk(c, D, look || LOOKS.now, W, H).n; if (piece === 'sheet') return sheetPages(D.items.length, W, H); return 1; }
+  function pages(c, W, H, piece, D, look) { if (piece === 'walk') return layWalk(c, D, look || LOOKS[current], W, H).n; if (piece === 'sheet') return sheetPages(D.items.length, W, H); return 1; }
 
-  root.PocketDraw = { LOOKS: LOOKS, paint: paint, pages: pages, layWalk: layWalk, plan: plan, listen: listen, fromPeaks: fromPeaks, island: island, palette: palette, keeps: keeps, inkOn: inkOn, contrast: contrast, mix: mix, paperOf: function (D, L, i) { return paperOf(D, L || LOOKS.now, i); } };
+  root.PocketDraw = { LOOKS: LOOKS, use: function (id) { if (!LOOKS[id]) throw new Error('no look ' + id); current = id; }, look: function () { return LOOKS[current]; }, paint: paint, pages: pages, covers: covers, layWalk: layWalk, plan: plan, listen: listen, fromPeaks: fromPeaks, island: island, palette: palette, keeps: keeps, inkOn: inkOn, contrast: contrast, mix: mix, paperOf: function (D, L, i) { return paperOf(D, L || LOOKS[current], i); } };
 })(typeof window !== 'undefined' ? window : globalThis);

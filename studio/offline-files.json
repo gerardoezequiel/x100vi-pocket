@@ -1,1 +1,1 @@
-{ "note": "Files the make studio needs offline, relative to site/.", "version": "1.1.0", "files": ["studio/studio.js", "studio/draw.js", "studio/film.js", "studio/pick.js", "studio/studio.css"] }
+{ "note": "Files the make studio needs offline, relative to site/.", "version": "1.1.0", "files": ["studio/studio.js", "studio/draw.js", "studio/film.js", "studio/pick.js", "studio/plates.json", "studio/studio.css"] }

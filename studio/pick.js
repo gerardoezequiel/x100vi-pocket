@@ -10,7 +10,7 @@
   var BLACK = 8, WHITE = 247, SPOILT = 0.9;             // spoilt: nine tenths of the frame hold no detail at all
   var LINE = 90;                                        // as long as the field on the piece
   var SENTENCE = /[^.!?\u2026]+(?:[.!?\u2026]+(?!\s|$)[^.!?\u2026]*)*[.!?\u2026]*["'\u2019\u201d)]*/g;
-  var PRIVATE = /https?:|www\.|\S@\S|(?:\+|\b0)\d[\d\s()-]{6,}/i;
+  var PRIVATE = /https?:|www\.|\S@\S|(?:\+|\b0)\d[\d\s()-]{6,}|\d(?:[\s().\/-]{0,2}\d){8,}|\b[\w-]+\.(?:com|ma|net|org|fr|info|co\.uk)\b/i;
 
   function byTime(a, b) { return a.at - b.at; }
 
