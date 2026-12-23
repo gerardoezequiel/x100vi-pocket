@@ -85,9 +85,10 @@
     var k = sky(), dark = k.light === 'night' || k.light === 'blue' || k.light === 'dawn' || (k.sun != null && k.sun > 0 && k.sun < 20);
     var no = high() || dark;
     var time = [20, 40, 60].filter(function (m) { return k.sun == null || k.sun <= 0 || m <= k.sun; });
+    var care = '<p class="tl-how">Public lanes only. Note where you start.</p><ul class="plain note">' + (o.safety || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     view.innerHTML = field(k.light, (o.back || '') + '<h1 class="tl-word"><span>' + (no ? 'Not now' : 'Get lost') + '</span></h1><p class="tl-line">' + (no ? 'Getting lost is for daylight, in a town.' : 'One card at a time. It decides the turns.') + '</p>' +
-      (no ? '<div class="tl-act tl-lead"><a class="btn tl-go" href="#/today">Something for now</a><a class="btn" href="#/line">Draw the line</a></div>' : '<fieldset class="tl-mins"><legend class="tl-vh">How long, in minutes?</legend>' + time.map(function (m, i) { return '<label><input type="radio" name="mins" value="' + m + '"' + (i ? '' : ' checked') + '><span>' + m + '<small> min</small></span></label>'; }).join('') + '</fieldset><button type="button" class="tl-go">Go</button>'), no ? 'tl-live tl-lost' : 'tl-start tl-lost') +
-      (no ? '' : '<p class="tl-how">Public lanes only. Note where you start.</p><ul class="plain note">' + (o.safety || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><ul class="links"><li><a href="#/line"><span>Or walk your own way, and draw the line</span></a></li></ul>');
+      (no ? '<div class="tl-act tl-lead"><a class="btn tl-go" href="#/today">Something for now</a><a class="btn" href="#/line">Draw the line</a></div>' : '<div class="tl-care">' + care + '</div><fieldset class="tl-mins"><legend class="tl-vh">How long, in minutes?</legend>' + time.map(function (m, i) { return '<label><input type="radio" name="mins" value="' + m + '"' + (i ? '' : ' checked') + '><span>' + m + '<small> min</small></span></label>'; }).join('') + '</fieldset><button type="button" class="tl-go">Go</button>'), no ? 'tl-live tl-lost' : 'tl-start tl-lost') +
+      (no ? '' : '<ul class="links"><li><a href="#/line"><span>Or walk your own way, and draw the line</span></a></li></ul>');
     if (no) return;
     q('button.tl-go').addEventListener('click', function () {
       var now = Date.now(), own = !P().now().on;
@@ -121,6 +122,7 @@
       q('.tl-keep').addEventListener('click', function () {
         s.kept = Date.now(); keep();
         q('.tl-act').innerHTML = [['#/journal', 'Photo'], ['#/journal/new/sound', 'Sound'], ['#/journal/new/words', 'Words']].map(function (a) { return '<a class="btn" href="' + a[0] + '">' + a[1] + '</a>'; }).join('') + '<button type="button" class="tl-go">Next card</button>';
+        q('.tl-act a').addEventListener('click', function (e) { var J = root.PocketJournal; if (J && J.shoot) { e.preventDefault(); J.shoot(); } });
         q('.tl-act').classList.add('tl-kept'); q('.tl-act .tl-go').addEventListener('click', function () { more(); acts(); q('.tl-act .tl-go').focus(); }); q('.tl-act a').focus();
       });
     }
@@ -159,12 +161,21 @@
     show(); var tick = setInterval(show, 5000); offs.push(function () { clearInterval(tick); });
   }
 
+  function walked(from) { // what was kept on this walk; an empty list when the Journal does not answer within a second
+    var none = new Promise(function (r) { setTimeout(r, 1000, []); });
+    return Promise.race([none, o.kept ? o.kept().catch(function () { return []; }) : none]).then(function (l) { return l.filter(function (e) { return e.at >= from - MIN; }); });
+  }
   function finish(why) {
-    clear(); var id = s.id, own = s.own, light = sky().light, mine = turn; s = null; set('now', null);
+    clear(); var from = s.start, id = s.id, own = s.own, light = sky().light, mine = turn; s = null; set('now', null);
     if (!why && o.onDone) o.onDone(id);
-    (own && P().now().on ? P().stop() : Promise.resolve(null)).catch(function () { return null; }).then(function (w) {
+    Promise.all([(own && P().now().on ? P().stop() : Promise.resolve(null)).catch(function () { return null; }), walked(from)]).then(function (r) {
       if (mine !== turn) return;
-      view.innerHTML = field(light, '<div class="tl-sheet">' + (w ? L().svg([w], { W: 390, H: 340, pad: [24, 30, 24, 30] }) : '') + '</div><h1 class="tl-card">' + esc(why || 'Sit down somewhere') + '</h1><p class="tl-line tl-last">' + (why ? '' : 'Look at the photos once and keep one.') + '</p><div class="tl-act tl-lead"><a class="btn tl-go" href="#/journal/new/words">Keep a sentence</a>' + (w ? '<a class="btn" href="#/line/' + esc(w.id) + '">The line</a>' : '') + '</div>', 'tl-live tl-lost');
+      var w = r[0], pic = r[1].filter(function (e) { return e.kind === 'photo'; })[0], piece = r[1].filter(function (e) { return e.kind !== 'words' && !e.onlyMe; })[0];
+      var ways = [['#/journal/new/words', 'Keep a sentence']];
+      if (pic) ways.unshift(['#/journal/day/' + pic.day, 'The photos']);
+      if (piece) ways.splice(1, 0, ['#/make/' + piece.day, 'Make']);
+      if (w) ways.push(['#/line/' + w.id, 'The line']);
+      view.innerHTML = field(light, '<div class="tl-sheet">' + (w ? L().svg([w], { W: 390, H: 340, pad: [24, 30, 24, 30] }) : '') + '</div><h1 class="tl-card">' + esc(why || 'Sit down somewhere') + '</h1><p class="tl-line tl-last">' + (!why && pic ? 'Look at the photos once and keep one.' : '') + '</p><div class="tl-act tl-lead">' + ways.map(function (a, i) { return '<a class="btn' + (i ? '' : ' tl-go') + '" href="' + esc(a[0]) + '">' + a[1] + '</a>'; }).join('') + '</div>', 'tl-live tl-lost');
     });
   }
 

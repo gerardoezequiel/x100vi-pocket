@@ -1293,7 +1293,7 @@
     if (full) { q('#pj-lives').textContent = 'Only a smaller copy could be kept here. Save the full size to Photos now.'; q('#pj-lives').hidden = false; }
     (full ? Promise.resolve({ buf: full, mime: full.type || 'image/jpeg' }) : idbGet('media', e.id + ':orig')).then(function (m) {
       if (!m || !b.isConnected) return;
-      file = new File([m.buf], fileBase(e, 1) + '.' + extOf(m.mime), { type: m.mime });
+      file = new File([m.buf], photoName(e, 1) + '.' + extOf(m.mime), { type: m.mime });
       if (!canSend(file)) return;
       b.hidden = false;
       if (full) return;
@@ -2541,7 +2541,7 @@
   // A person with a real walk (D.real, from PocketTrace) gets its runs, separate, with nothing drawn in the gaps; the entries stay as dots on it
   // so photos can carry their numbers. Anyone else keeps the line from entry to entry.
   function drawTrace(c, D, bx, by, bw, bh, pal, thick, dots) {
-    var real = D.real || {}, pts = D.list.filter(function (e) { return e.place && isFinite(e.place.lat); }), P = pts.map(function (e) { return [e.place.lon, e.place.lat]; }).concat(realCoords(real));
+    var real = D.real || {}, ends = D.ends || [], ll = function (e) { return [e.place.lon, e.place.lat]; }, all = D.list.filter(function (e) { return e.place && isFinite(e.place.lat); }), pts = all.filter(function (e) { return clearOf(ends, ll(e)); }), P = pts.map(function (e) { return [e.place.lon, e.place.lat]; }).concat(realCoords(real));
     if (!D.walk || P.length < 2 || (pts.length < 2 && !hasReal(real))) return null;
     var c0 = Math.cos(P[0][1] * Math.PI / 180), X = function (p) { return p[0] * c0; }, Y = function (p) { return -p[1]; };
     var xs = P.map(X), ys = P.map(Y), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
@@ -2556,7 +2556,7 @@
       var col = ids.length > 1 ? (pal.au ? pal.au[person(a).k] : auColor(person(a).k)) : pal.ink, l = by2[a] || [];
       c.strokeStyle = col; c.fillStyle = col;
       if (real[a]) real[a].forEach(function (w) { w.runs.forEach(function (r) { c.beginPath(); r.forEach(function (p, i) { var t = to(p); if (i) c.lineTo(t.x, t.y); else c.moveTo(t.x, t.y); }); c.stroke(); }); });
-      else { c.beginPath(); l.forEach(function (p, i) { if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }); c.stroke(); }
+      else openLine(all.filter(function (e) { return authorId(e) === a; }).map(ll), ends).forEach(function (r) { c.beginPath(); r.forEach(function (p, i) { var t = to(p); if (i) c.lineTo(t.x, t.y); else c.moveTo(t.x, t.y); }); c.stroke(); });
       l.forEach(function (p) { c.beginPath(); c.arc(p.x, p.y, thick * (dots || 1.5), 0, 7); c.fill(); });
     });
     return at;
@@ -2687,11 +2687,55 @@
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.race([Promise.all(['500', '600', '700'].map(function (w) { return document.fonts.load(w + ' 40px "Plex Cond"', 'Aa1'); })), sleep(2500)]).catch(function () {});
   }
+  // Words the app puts on a shared picture by itself leave out sentences with a telephone number, an email address or a link.
+  // Copied from studio/pick.js (PRIVATE, SENTENCE, clean), which is only loaded with Make: change both together.
+  var SENTENCE = /[^.!?\u2026]+(?:[.!?\u2026]+(?!\s|$)[^.!?\u2026]*)*[.!?\u2026]*["'\u2019\u201d)]*/g;
+  var PRIVATE = /https?:|www\.|\S@\S|(?:\+|\b0)\d[\d\s()-]{6,}|\d(?:[\s().\/-]{0,2}\d){8,}|\b[\w-]+\.(?:com|ma|net|org|fr|info|co\.uk)\b/i;
+  function publicText(t) {
+    return String(t || '').split(/\n/).map(function (l) {
+      if (!PRIVATE.test(l)) return l;
+      var kept = (l.match(SENTENCE) || []).filter(function (s) { return !PRIVATE.test(s); }).join('').trim(); return PRIVATE.test(kept) ? '' : kept;
+    }).join('\n').trim();
+  }
+  // The walk on a shared picture. Off until it is turned on for that picture; choosing the design made of the walk turns it on.
+  function walkOn(o) { return o.walk == null ? o.f === 'walk' : !!o.walk; }
+  var ENDS_KM = 0.2;
+  // Where each person's days began and ended: the first and last entry with a place, private ones too, and the ends of the walks recorded here.
+  function dayEnds(list) {
+    var days = daysOf(list), by = {};
+    live().filter(function (e) { return e.place && isFinite(e.place.lat) && days.indexOf(e.day) >= 0; }).sort(function (a, b) { return a.at - b.at; }).forEach(function (e) { var k = e.day + ' ' + authorId(e); (by[k] = by[k] || []).push(e.place); });
+    var ends = Object.keys(by).reduce(function (c, k) { return c.concat(by[k][0], by[k][by[k].length - 1]); }, []);
+    return withTrace(function (T) { return T.list().then(function (l) {
+      return l.filter(function (w) { return !w.cut && days.indexOf(w.day) >= 0; }).reduce(function (c, w) { var r = lineOfWalk(T, w).runs; return r.length ? c.concat([r[0][0], r[r.length - 1].slice(-1)[0]].map(function (p) { return { lon: p[0], lat: p[1] }; })) : c; }, ends);
+    }); }, ends);
+  }
+  // How near the line from a to b ([lon, lat]) comes to a place, in km.
+  function nearKm(a, b, p) {
+    var k = Math.cos(p.lat * Math.PI / 180), ax = (a[0] - p.lon) * k, ay = a[1] - p.lat, dx = (b[0] - a[0]) * k, dy = b[1] - a[1], n = dx * dx + dy * dy, t = n ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / n)) : 0;
+    return km(p, { lat: p.lat + ay + t * dy, lon: p.lon + (ax + t * dx) / k });
+  }
+  function clearOf(ends, a, b) { return ends.every(function (p) { return nearKm(a, b || a, p) > ENDS_KM; }); }
+  // A line in pieces: nothing of it within 200 m of an end, also where the walk passes there again.
+  function openLine(run, ends) {
+    var out = [], cur = [];
+    run.forEach(function (p, i) { if (!clearOf(ends, p)) { cur = []; return; } if (!cur.length || !clearOf(ends, run[i - 1], p)) out.push(cur = [p]); else cur.push(p); });
+    return out.filter(function (r) { return r.length > 1; });
+  }
+  // What may be drawn of the walks of these entries, and whether any line is left: a day spent in one square has none.
+  function walkParts(list) {
+    return Promise.all([realFor(list, true), dayEnds(list)]).then(function (r) {
+      var open = {}, pts = {}, all = [];
+      Object.keys(r[0]).forEach(function (a) { open[a] = r[0][a].map(function (w) { return Object.assign({}, w, { runs: w.runs.reduce(function (l, run) { return l.concat(openLine(run, r[1])); }, []) }); }); });
+      list.forEach(function (e) { var a = authorId(e); if (e.place && isFinite(e.place.lat) && !open[a]) (pts[a] = pts[a] || []).push([e.place.lon, e.place.lat]); });
+      all = Object.keys(pts).reduce(function (c, a) { return c.concat.apply(c, openLine(pts[a], r[1])); }, realCoords(open));
+      return { whole: r[0], real: open, ends: r[1], left: all.length > 1 };
+    });
+  }
   function frameDefaults(scope, list) {
     var photos = list.filter(function (e) { return e.kind === 'photo'; }), n = Math.min(4, photos.length), ids = [];
     for (var i = 0; i < n; i++) ids.push(photos[n < 2 ? 0 : Math.round(i * (photos.length - 1) / (n - 1))].id);
-    var said = list.filter(function (e) { return e.text; }).sort(function (a, b) { return (isMine(b) ? 1 : 0) - (isMine(a) ? 1 : 0) || (b.kind === 'words' ? 1 : 0) - (a.kind === 'words' ? 1 : 0) || b.at - a.at; })[0];
-    return { by: said ? authorId(said) : null, from: said && scope !== 'duet' ? said.id : null, f: scope === 'duet' ? 'seven' : /^d-/.test(scope) ? 'pair' : 'proof', size: 'square', photos: ids, words: scope === 'duet' ? '' : said ? said.text.slice(0, 280) : '', walk: true, place: true, marks: multi(list) };
+    var said = list.filter(function (e) { return publicText(e.text); }).sort(function (a, b) { return (isMine(b) ? 1 : 0) - (isMine(a) ? 1 : 0) || (b.kind === 'words' ? 1 : 0) - (a.kind === 'words' ? 1 : 0) || b.at - a.at; })[0];
+    return { by: said ? authorId(said) : null, from: said && scope !== 'duet' ? said.id : null, f: scope === 'duet' ? 'seven' : /^d-/.test(scope) ? 'pair' : 'proof', size: 'square', photos: ids, words: scope === 'duet' ? '' : said ? publicText(said.text).slice(0, 280) : '', walk: null, place: true, marks: multi(list) };
   }
   function drawFrame(cv, scope, o) {
     var list = frameList(scope), nums = numbersOf(list), head2 = frameHead(scope, list), ids = duetPeople(), fr = FRAMES.filter(function (x) { return x.id === o.f; })[0] || FRAMES[0];
@@ -2699,19 +2743,20 @@
     var W = 1080, H = o.size === 'story' ? 1920 : 1080;
     var chosen = o.photos.map(byId).filter(function (e) { return e && !e.deletedAt && list.indexOf(e) >= 0; }).slice(0, fr.max);
     var load1 = function (e) { return e ? shot(e.id, o.f === 'seven' ? 900 : 1700).then(function (im) { return { e: e, im: im, n: nums[e.id], a: im ? im.width / im.height : 1.5 }; }) : Promise.resolve(null); };
-    var D = { list: list, head: head2, place: o.place ? head2.place : '', words: String(o.words || '').trim(), walk: o.walk, marks: o.marks && multi(list), ids: ids };
+    var D = { list: list, head: head2, place: o.place ? head2.place : '', words: String(o.words || '').trim(), walk: walkOn(o), marks: o.marks && multi(list), ids: ids };
     var mineOf = function (id) { return function (e) { return authorId(e) === id; }; };
     var pairE = ids.map(function (id) { return chosen.filter(mineOf(id))[0] || (/^d-/.test(scope) ? half(list.filter(mineOf(id)).filter(function (e) { return e.kind === 'photo'; })) : firstPhoto(list.filter(mineOf(id)))) || null; });
     while (pairE.length < 2) pairE.push(null);
-    D.own = ids.map(function (id, i) { var e = pairE[i]; if (e && e.text) return e.text; var w = list.filter(mineOf(id)).filter(function (x) { return x.kind === 'words' && x.text; }); return w.length ? w[w.length - 1].text : ''; });
+    D.own = ids.map(function (id, i) { var e = pairE[i]; if (e && publicText(e.text)) return publicText(e.text); var w = list.filter(mineOf(id)).filter(function (x) { return x.kind === 'words' && publicText(x.text); }); return w.length ? publicText(w[w.length - 1].text) : ''; });
     // The words on the screen belong to whoever wrote them: in the pair they stand under that person's photo.
     if (o.by != null && ids.indexOf(o.by) >= 0) D.own[ids.indexOf(o.by)] = D.words;
     D.by = o.by;
     var days = list.map(function (e) { return e.day; }).sort(); D.when = days.length ? (days[0] === days[days.length - 1] ? dayDate(days[0]).getDate() : dayDate(days[0]).getDate() + ' to ' + dayDate(days[days.length - 1]).getDate()) + ' ' + MONTHS[dayDate(days[days.length - 1]).getMonth()] + ' ' + dayDate(days[days.length - 1]).getFullYear() : '';
     var sevenE = o.f === 'seven' ? [1, 2, 3, 4, 5, 6, 7].map(function (n) { var l = list.filter(function (e) { return e.part === n && e.kind === 'photo'; }); return [ids[0], ids[1]].map(function (id) { return id == null ? null : half(l.filter(mineOf(id))); }); }) : [];
-    return Promise.all([fontsReady(), Promise.all(o.f === 'pair' ? pairE.map(load1) : o.f === 'seven' ? [] : chosen.map(load1)), sevenE.reduce(function (pr, two) { return pr.then(function (acc) { return Promise.all(two.map(load1)).then(function (r) { acc.push(r); return acc; }); }); }, Promise.resolve([])), o.walk ? realFor(list, true) : {}]).then(function (r) {
-      D.real = r[3] || {};   // a walk marked "Only for me" is not here: the picture leaves the phone
-      var kms = Object.keys(byAuthor(list)).map(function (a) { return D.real[a] ? realMetres(D.real[a]) / 1000 : walked(byAuthor(list)[a]); }), top = Math.max.apply(null, kms.concat(0)); D.km = o.walk && top >= 0.05 ? top.toFixed(1) : '';
+    return Promise.all([fontsReady(), Promise.all(o.f === 'pair' ? pairE.map(load1) : o.f === 'seven' ? [] : chosen.map(load1)), sevenE.reduce(function (pr, two) { return pr.then(function (acc) { return Promise.all(two.map(load1)).then(function (r) { acc.push(r); return acc; }); }); }, Promise.resolve([])), D.walk ? walkParts(list) : { whole: {}, real: {}, ends: [] }]).then(function (r) {
+      D.walk = D.walk && r[3].left; D.real = r[3].whole;   // a walk marked "Only for me" is not here: the picture leaves the phone
+      var kms = Object.keys(byAuthor(list)).map(function (a) { return D.real[a] ? realMetres(D.real[a]) / 1000 : walked(byAuthor(list)[a]); }), top = Math.max.apply(null, kms.concat(0)); D.km = D.walk && top >= 0.05 ? top.toFixed(1) : '';
+      D.ends = r[3].ends; D.real = r[3].real;
       D.photos = r[1].filter(Boolean); D.pair = r[1]; D.seven = r[2];
       var buf = document.createElement('canvas'); buf.width = W; buf.height = H;
       var c = buf.getContext('2d'); c.fillStyle = (o.f === 'note' ? PAPER : BODY).bg; c.fillRect(0, 0, W, H);
@@ -2742,7 +2787,7 @@
       (frames.length > 1 ? '<div class="pj-minis" role="group" aria-label="Design">' + frames.map(function (x) { return '<button type="button" class="pj-mini" data-frame="' + x.id + '" aria-label="' + esc(x.name + ': ' + x.about) + '"><canvas width="144" height="144" data-mini="' + x.id + '"></canvas><span>' + esc(x.name) + '</span></button>'; }).join('') + '</div>' : '') +
       (scope !== 'duet' && photos.length ? '<div class="pj-picks" id="pj-fph" role="group" aria-label="Photos">' + photos.map(function (e) { return pickBtn(e, 'fph', false, 'Photo from ' + hm(e.at)); }).join('') + '</div>' : '') +
       (said.length > 1 && scope !== 'duet' ? '<div class="pj-chips" role="group" aria-label="Take the words from">' + said.slice(-6).map(function (e) { return '<button type="button" class="pj-chip pj-small pj-said" data-said="' + esc(e.id) + '">' + (two ? auTag(authorId(e)) : '') + '<span>' + esc((e.title || e.text).slice(0, 22)) + '</span></button>'; }).join('') + '</div>' : '') +
-      '<textarea class="pj-text" id="pj-fw" aria-label="' + (scope === 'duet' ? 'Title of the piece' : 'Words') + '" rows="3" maxlength="600" placeholder="' + (scope === 'duet' ? esc(h2.title) : 'One line. Shorter reads larger.') + '">' + esc(o.words) + '</textarea><div class="pj-chips" role="group" aria-label="Show">' + (scope !== 'duet' && lineOf(list).length > 1 ? chip('tog', 'walk', o.walk, 'The walk') : '') + (h2.place ? chip('tog', 'place', o.place, 'The town') : '') + (two ? chip('tog', 'marks', o.marks, 'Our marks') : '') + '</div>' +
+      '<textarea class="pj-text" id="pj-fw" aria-label="' + (scope === 'duet' ? 'Title of the piece' : 'Words') + '" rows="3" maxlength="600" placeholder="' + (scope === 'duet' ? esc(h2.title) : 'One line. Shorter reads larger.') + '">' + esc(o.words) + '</textarea><div class="pj-chips" role="group" aria-label="Show">' + (scope !== 'duet' && lineOf(list).length > 1 ? chip('tog', 'walk', walkOn(o), 'The walk') : '') + (h2.place ? chip('tog', 'place', o.place, 'The town') : '') + (two ? chip('tog', 'marks', o.marks, 'Our marks') : '') + '</div>' +
       '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary" id="pj-fshare" disabled>Drawing...</button></div>';
     paintAll(M.root);
     var cv = q('#pj-fcv'), btn = q('#pj-fshare'), turn = 0, ready = null, t = 0;
@@ -2750,7 +2795,7 @@
       var fr = FRAMES.filter(function (x) { return x.id === o.f; })[0];
       qa('[data-size]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-size') === o.size)); });
       qa('[data-frame]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-frame') === o.f)); });
-      qa('[data-tog]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!o[b.getAttribute('data-tog')])); });
+      qa('[data-tog]').forEach(function (b) { var k = b.getAttribute('data-tog'); b.setAttribute('aria-pressed', String(k === 'walk' ? walkOn(o) : !!o[k])); });
       qa('[data-fph]').forEach(function (b) { var i = o.photos.indexOf(b.getAttribute('data-fph')); b.setAttribute('aria-pressed', String(i >= 0)); b.setAttribute('data-n', i >= 0 && i < fr.max ? i + 1 : ''); b.setAttribute('aria-pressed', String(i >= 0 && i < fr.max)); });
       if (scope !== 'duet') q('#pj-fw').setAttribute('aria-label', o.f === 'pair' && o.by != null && two ? 'Words under the photo by ' + person(o.by).name : 'Words');
       if (q('#pj-fph')) q('#pj-fph').setAttribute('aria-label', o.f === 'pair' ? 'Photos: the first from each of you' : fr.max === 1 ? 'Photo: the first one picked' : 'Photos: up to ' + fr.max);
@@ -2782,10 +2827,17 @@
         }).catch(function (err) { if (btn.isConnected) { btn.textContent = 'Could not draw it'; toast('Could not draw the frame: ' + (err && err.message || err)); } });
       }, now ? 0 : 350);
     };
+    // The walk is offered once there is something of it to draw.
+    var offer = qa('[data-tog="walk"], [data-frame="walk"]'); offer.forEach(function (b) { b.style.display = 'none'; });
+    if (offer.length) walkParts(list).then(function (w) {
+      if (!btn.isConnected) return;
+      if (w.left) { offer.forEach(function (b) { b.style.display = ''; }); return; }
+      if (o.f === 'walk') { o.f = frames[0].id; sync(); draw(true); }
+    }).catch(function () { /* not offered */ });
     sync(); draw(true);
     qa('[data-size]').forEach(function (b) { on(b, 'click', function () { o.size = b.getAttribute('data-size'); keep(['size']); sync(); draw(true); }); });
     qa('[data-frame]').forEach(function (b) { on(b, 'click', function () { o.f = b.getAttribute('data-frame'); keep(['f']); sync(); draw(true); }); });
-    qa('[data-tog]').forEach(function (b) { on(b, 'click', function () { var k = b.getAttribute('data-tog'); o[k] = !o[k]; keep([k]); sync(); draw(true); }); });
+    qa('[data-tog]').forEach(function (b) { on(b, 'click', function () { var k = b.getAttribute('data-tog'); o[k] = !(k === 'walk' ? walkOn(o) : o[k]); keep([k]); sync(); draw(true); }); });
     qa('[data-fph]').forEach(function (b) { on(b, 'click', function () {
       var id = b.getAttribute('data-fph'), i = o.photos.indexOf(id), max = FRAMES.filter(function (x) { return x.id === o.f; })[0].max;
       if (i >= 0) { if (o.photos.length > 1) o.photos.splice(i, 1); }
@@ -2828,7 +2880,7 @@
     var b = q('#pj-origsave'), got = [], lost = [];
     batch.reduce(function (p, e, i) {
       return p.then(function () { return idbGet('media', e.id + ':orig'); }).then(function (m) {
-        if (m) got.push({ id: e.id, name: fileBase(e, i + 1) + '.' + extOf(m.mime), buf: m.buf, mime: m.mime, time: e.at }); else lost.push(e.id);
+        if (m) got.push({ id: e.id, name: photoName(e, i + 1) + '.' + extOf(m.mime), buf: m.buf, mime: m.mime, time: e.at }); else lost.push(e.id);
       });
     }, Promise.resolve()).then(function () {
       if (!b.isConnected) return;
@@ -2903,6 +2955,7 @@
     return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
   }
   function slug(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32); }
+  function photoName(e, n) { return fileBase({ at: e.at, day: e.day, kind: e.kind }, n); }
   function fileBase(e, n) { var d = new Date(e.at); return e.day + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '-' + pad(n) + '-' + e.kind + (e.title ? '-' + slug(e.title) : ''); }
   function lifeLine(e) {
     var bits = [];

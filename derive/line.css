@@ -84,3 +84,27 @@
 #tl-strip { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 var(--gut, 20px); background: var(--ink); color: var(--bg); text-decoration: none; font-family: var(--f-eng); font-size: 17px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
 body:has(#tl-strip) .w-idx { margin-top: 44px; } /* the bar's Index link hangs from the top of the page */
 @media (max-width: 359px) { .tl-field .tl-card { font-size: 32px; } .tl-line { font-size: 25px; } .tl-word { height: 124px; } .tl-field h1 { font-size: 38px; } .tl-one h1 { font-size: 28px; } .tl-one p { font-size: 17px; } .tl-field button { font-size: 18px; } .tl-cap { font-size: 16px; } }
+
+/* Get lost: the safety lines are read before the minutes and Go. On a short phone the title and the space give way, never the words */
+.tl-start:has(.tl-care) .tl-line { margin-bottom: 16px; }
+.tl-care { margin: auto 0 0; padding-top: 12px; border-top: 2px solid var(--k); }
+.tl-care :is(p, ul, li):not(#x) { margin: 0; padding: 0; color: var(--k); font-size: 17px; line-height: 1.32; list-style: none; }
+.tl-care li:not(#x) { margin-top: 8px; }
+.tl-care li::before { content: none; }
+@media (max-height: 740px) {
+  .tl-start:has(.tl-care) { min-height: 0; padding-top: 20px; }
+  .tl-start:has(.tl-care) .tl-word { height: 68px; margin: 0 0 8px; }
+  .tl-start:has(.tl-care) .tl-word span { font-size: 44px; }
+  .tl-start:has(.tl-care) .tl-mins { margin: 14px 0; }
+}
+@media (max-height: 640px) {
+  .tl-start:has(.tl-care) { min-height: 0; padding-top: 12px; padding-bottom: 8px; margin-bottom: 0; }
+  .tl-start:has(.tl-care) .tl-word { height: 44px; margin: 0 0 4px; }
+  .tl-start:has(.tl-care) .tl-word span { font-size: 28px; }
+  .tl-start:has(.tl-care) .tl-line { margin-bottom: 8px; font-size: 18px; line-height: 1.2; }
+  .tl-care { padding-top: 8px; }
+  .tl-care :is(p, ul, li):not(#x) { line-height: 1.24; }
+  .tl-start:has(.tl-care) .tl-mins { margin: 8px 0; }
+  .tl-start:has(.tl-care) .tl-mins span { padding: 9px 0; font-size: 26px; }
+  .tl-start:has(.tl-care) .tl-go { min-height: 48px; }
+}

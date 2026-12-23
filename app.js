@@ -449,7 +449,8 @@
     if (tab === 'ch') {
       const ci = M.intro;
       body = '';
-      CITIES.forEach((city) => {
+      const here = store.get('city', ''); // the chosen town first
+      CITIES.filter((c) => c === here).concat(CITIES.filter((c) => c !== here)).forEach((city) => {
         body += `<h2>${city}</h2>`;
         cityMissions(city).forEach((c) => {
           body += item('ch', c.n, `<span class="n">${c.n}</span>${esc(c.title)}${t.st[c.n] ? ' <span class="star">plus stretch</span>' : ''}`, `<p class="note">${esc(c.place_name)}</p>${strip(c.life, c.title)}
@@ -1329,7 +1330,8 @@
   const lineUp = () => (TAB_OF.derive === 'walk' ? back('#/walk', 'Walk') : back('#/today', 'Today'));
   function renderDerive() { // one card at a time, chosen from the walk
     const V = D.derive, city = store.get('city', '');
-    const o = { place: city, at: SUN[city] || null, back: lineUp(), moves: V.moves, rules: V.rules, safety: V.safety, onDone: (id) => { setTick('dv', String(id), true); } };
+    const o = { place: city, at: SUN[city] || null, back: lineUp(), moves: V.moves, rules: V.rules, safety: V.safety, kept: () => loadJournal().then(mineToday), onDone: (id) => { setTick('dv', String(id), true); } };
+    loadJournal(); // Photo opens the camera straight from the tap
     openModule('derive/pocket-line.js', '', 'Get lost', () => openModule('derive/pocket-lost.js', '', 'Get lost', () => { line = window.PocketLost.mount(view, o); }));
   }
   function renderLine(id) {
