@@ -160,7 +160,8 @@
     return clamp(y, 0, 1);
   }
   function buildScene(cls) {
-    var g = sv('svg', { viewBox: '0 0 300 200', class: 'w-set-scene ' + (cls || ''), role: 'img', 'aria-label': 'A drawn street scene: bright sky with clouds, an arch with a person in the shade, a red door, a yellow awning.' });
+    var v2 = document.documentElement.getAttribute('data-look') === 'v2';
+    var g = sv('svg', { viewBox: '0 0 300 200', class: 'w-set-scene ' + (cls || ''), role: 'img', 'aria-label': 'A drawn street scene: bright sky with clouds, an arch with ' + (v2 ? 'a clay jar' : 'a person') + ' in the shade, a red door, a yellow awning.' });
     var R = {};
     function add(id, el) { R[id] = R[id] || []; R[id].push(el); g.appendChild(el); return el; }
     add('sky', sv('rect', { x: 0, y: 0, width: 300, height: 120 }));
@@ -176,8 +177,8 @@
     add('awn', sv('path', { d: 'M200 92 L290 92 L296 112 L194 112 Z' }));
     add('plant', sv('circle', { cx: 262, cy: 156, r: 13 }));
     add('plant', sv('circle', { cx: 276, cy: 160, r: 10 }));
-    add('shirt', sv('path', { d: 'M132 170 L134 130 Q151 122 168 130 L170 170 Z' }));
-    add('skin', sv('circle', { cx: 151, cy: 116, r: 11 }));
+    add('shirt', sv('path', { d: v2 ? 'M141 170 C122 158 124 134 142 126 L160 126 C178 134 180 158 161 170 Z' : 'M132 170 L134 130 Q151 122 168 130 L170 170 Z' }));
+    add('skin', v2 ? sv('path', { d: 'M142 126 L145 115 H139 V109 H163 V115 H157 L160 126 Z' }) : sv('circle', { cx: 151, cy: 116, r: 11 }));
     var dots = sv('rect', { x: 0, y: 0, width: 300, height: 200, class: 'w-set-grainlayer', 'aria-hidden': 'true' });
     return {
       svg: g, regions: R, grainRect: dots,

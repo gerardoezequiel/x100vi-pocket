@@ -150,22 +150,22 @@
         var sh = shell(root, 'zone');
         var ai = opt.aperture != null ? Math.max(0, AP.indexOf(opt.aperture)) : 4;
         var di = opt.distance === 3.5 ? 'hyp' : (D.indexOf(opt.distance) >= 0 ? D.indexOf(opt.distance) : 2);
-        var seen = {};
+        var seen = {}, v2 = document.documentElement.getAttribute('data-look') === 'v2';
         var T1 = tasks(sh, [
           { id: 'habit', text: 'Set f/8 and 3 m: the 3 m habit' },
-          { id: 'dark', text: 'Switch to f/2 at 3 m: watch the blue bar shrink' },
+          { id: 'dark', text: 'Switch to f/2 at 3 m: watch the ' + (v2 ? '' : 'blue ') + 'bar shrink' },
           { id: 'crowd', text: 'Set f/8 at 1.5 m for a tight crowd' }
         ], opt.onDone);
 
-        var svg = sv('svg', { viewBox: '0 0 350 244', class: 'w-light-svg', role: 'img', 'aria-label': 'Top view of a street. The camera is on the left. A blue bar shows which distances are sharp.' });
+        var svg = sv('svg', { viewBox: '0 0 350 244', class: 'w-light-svg', role: 'img', 'aria-label': 'Top view of a street. The camera is on the left. A ' + (v2 ? '' : 'blue ') + 'bar shows which distances are sharp.' });
         /* ground and field of view */
         svg.appendChild(sv('rect', { class: 'w-light-ground', x: 0, y: 70, width: 350, height: 116, rx: 10 }));
         svg.appendChild(sv('path', { class: 'w-light-fov', d: 'M26 125 L340 78 L340 172 Z' }));
         /* sharp zone: rect scaled and moved by transform only */
-        var band = sv('rect', { class: 'w-light-band', x: 0, y: 70, width: 1, height: 110 });
+        var band = sv('rect', { class: 'w-light-band', x: 0, y: 70, width: 1, height: v2 ? 86 : 110 });
         band.style.transformOrigin = '0 0';
         svg.appendChild(band);
-        var line = sv('line', { class: 'w-light-wline', x1: 0, y1: 62, x2: 0, y2: 188 });
+        var line = sv('line', { class: 'w-light-wline', x1: 0, y1: 62, x2: 0, y2: v2 ? 160 : 188 });
         svg.appendChild(line);
         /* camera */
         svg.appendChild(sv('g', { class: 'w-light-cam', transform: 'translate(8 112)' }, [
@@ -182,14 +182,15 @@
         var folks = [1.5, 3, 6, 12].map(function (d) {
           var x = pos(d), y = d === 1.5 || d === 6 ? 98 : 116;
           var g = sv('g', { class: 'w-light-man', transform: 'translate(' + x + ' ' + y + ')' }, [
-            sv('circle', { cx: 0, cy: 0, r: 8 }), sv('rect', { x: -7, y: 9, width: 14, height: 18, rx: 6 })]);
+            v2 ? sv('path', { 'fill-rule': 'evenodd', d: 'M-11 9 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M-6 9 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 Z' }) : sv('circle', { cx: 0, cy: 0, r: 8 }),
+            v2 ? null : sv('rect', { x: -7, y: 9, width: 14, height: 18, rx: 6 })].filter(Boolean));
           svg.appendChild(g);
-          var lab = sv('text', { class: 'w-light-t w-light-tag', x: x, y: (d === 1.5 || d === 6) ? 180 : 162, 'text-anchor': 'middle', text: '' });
+          var lab = sv('text', { class: 'w-light-t w-light-tag', x: x, y: v2 || d === 1.5 || d === 6 ? (v2 ? 178 : 180) : 162, 'text-anchor': 'middle', text: '' });
           svg.appendChild(lab);
           return { d: d, g: g, lab: lab };
         });
         svg.appendChild(sv('text', { class: 'w-light-t', x: 12, y: 36, text: 'Seen from above' }));
-        svg.appendChild(sv('text', { class: 'w-light-t mute', x: 12, y: 56, text: 'White line: focus. Blue bar: sharp.' }));
+        svg.appendChild(sv('text', { class: 'w-light-t mute', x: 12, y: 56, text: v2 ? 'Line: focus. Bar: sharp.' : 'White line: focus. Blue bar: sharp.' }));
 
         var apc = chips(sh, AP.map(function (a) { return { label: a }; }), ai, function (i) { ai = i; draw(); }, 'Aperture', 'six');
         var dcItems = D.map(function (d) { return { label: m(d) }; }).concat([{ label: 'Hyperfocal', title: 'Hyperfocal distance' }]);
@@ -222,7 +223,7 @@
           folks.forEach(function (p) {
             var inside = c.z ? (p.d >= near && p.d <= far) : null;
             p.g.setAttribute('class', 'w-light-man ' + (inside === null ? '' : inside ? 'in' : 'out'));
-            p.lab.textContent = inside === null ? '' : inside ? 'sharp' : 'soft';
+            p.lab.textContent = inside === null ? '' : inside ? 'sharp' : v2 ? '' : 'soft';
           });
           dc.disable(4, false);
           if (c.hyp && !c.z) {

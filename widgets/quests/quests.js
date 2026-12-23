@@ -70,8 +70,11 @@
     var q = find(id), p = q && DATA.plans[q.place]; if (!p) return '';
     var b = p.box, k = Math.cos((b[1] + b[3]) / 2 * Math.PI / 180), scale = (W - 2 * PAD) / ((b[2] - b[0]) * k), H = Math.round((b[3] - b[1]) * scale + 2 * PAD);
     var x = function (lon) { return (PAD + (lon - b[0]) * k * scale).toFixed(1); }, y = function (lat) { return (PAD + (b[3] - lat) * scale).toFixed(1); };
-    var out = p.lines.map(function (l) {
-      return '<path class="w-quests-line" data-kind="' + esc(l[0]) + '" d="M' + l[1].map(function (c) { return x(c[0]) + ' ' + y(c[1]); }).join('L') + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+    var thin = q.place === 'Toubkal' && document.documentElement.getAttribute('data-look') === 'v2';
+    var south = Math.min.apply(null, q.stops.filter(function (s) { return s.at && s.at[1] >= b[1]; }).map(function (s) { return s.at[1]; }));
+    var lines = !thin ? p.lines : p.lines.map(function (l) { return l[0] === 'water' ? l : [l[0], l[1].filter(function (c) { return c[1] >= south; })]; }).filter(function (l) { return l[1].length > 1; });
+    var out = lines.map(function (l) {
+      return '<path class="w-quests-line' + (thin ? ' w-quests-thin' : '') + '" data-kind="' + esc(l[0]) + '" d="M' + l[1].map(function (c) { return x(c[0]) + ' ' + y(c[1]); }).join('L') + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
     }).join('');
     var taken = {}, t = ticks(), n = progress(id);
     q.stops.forEach(function (s) {
@@ -127,7 +130,13 @@
     var b = el.querySelector('#qs-done'), keep = el.querySelector('#qs-keep');
     function say() { var d = !!ticks()[ref]; b.setAttribute('aria-pressed', String(d)); b.textContent = d ? 'Done. Tap to undo' : k ? 'Done, nothing to keep' : 'Done'; }
     say(); b.addEventListener('click', function () { o.tick(ref, !ticks()[ref]); say(); });
-    if (keep) keep.addEventListener('click', function () { if (!ticks()[ref]) o.tick(ref, true); });
+    function done() { if (!ticks()[ref]) o.tick(ref, true); }
+    if (keep) keep.addEventListener('click', function (e) {
+      var J = root.PocketJournal;
+      if (s.keep !== 'photo' || !J || !J.shoot) { done(); return; }
+      e.preventDefault(); J.shoot();
+      root.addEventListener('hashchange', function () { if (/^#\/journal\/keep\//.test(root.location.hash)) done(); }, { once: true }); // done when a photo is kept, not when the camera opens
+    });
   }
   function mount(el, o) {
     var on = true, alive = function () { return on && el.isConnected; };

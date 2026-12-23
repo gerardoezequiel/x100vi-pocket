@@ -25,7 +25,7 @@
   var LIST = [
     { id: 'camera', still: 'stories/img/still-camera.webp', title: 'Your camera in 60 seconds', line: 'Five controls, five letters. The camera turns to each one.', minutes: 1, steps: 8, lesson: 'cam-tour-controls', file: 'story-camera.js' },
     { id: 'light', still: 'stories/img/still-light.webp', title: 'Light falls', line: 'Lower the sun and watch the shutter, then ISO.', minutes: 2, steps: 7, lesson: 'lf-iso-fall', file: 'story-light.js' },
-    { id: 'zone', still: 'stories/img/still-zone.webp', title: 'The 3 metre zone', line: 'Someone walks from 1 m to 10 m. When are they sharp?', minutes: 2, steps: 7, lesson: 'lf-zone', file: 'story-zone.js' },
+    { id: 'zone', still: 'stories/img/still-zone.webp', title: 'The 3 metre zone', line: 'Five poles, from 1 m to 10 m. Which are sharp?', minutes: 2, steps: 7, lesson: 'lf-zone', file: 'story-zone.js' },
     { id: 'photo', still: 'stories/img/still-photo.webp', title: 'Read a street photo', line: 'One photo from Marrakesh, opened in layers.', minutes: 1, steps: 6, lesson: 'st-read-medina', file: 'story-photo.js' },
     // street stories (fuji-x100vi-39): one real photograph each, they share street.js and street.css, and end in a photo you take
     { id: 'find-stage', still: 'stories/img/still-find-stage.webp', title: 'Find the stage', line: 'Choose the place first. Then let people walk into it.', minutes: 2, steps: 6, lesson: 'ms-hcb', file: 'story-find-stage.js', street: true },

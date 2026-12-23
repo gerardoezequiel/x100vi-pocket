@@ -6,7 +6,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
     get(k, d) { try { const v = localStorage.getItem('xp:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('xp:' + k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
+    set(k, v) { try { localStorage.setItem('xp:' + k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } if (k === 'city' && window.PocketTheme) window.PocketTheme.follow(); }
   };
   const view = $('#view');
   const LETTERS = ['A', 'L', 'I', 'F', 'E'];
@@ -206,7 +206,7 @@
   function dayRow(kept) {
     const h = new Date().getHours(), s = pathLeft()[0], row = (href, a, b) => `<ul class="links" id="day-row"><li><a href="${esc(href)}"><span>${esc(a)}${b ? `<br><small class="mute">${esc(b)}</small>` : ''}</span></a></li></ul>`;
     if (kept && (h >= 18 || h < 3)) return row('#/journal', 'This evening: keep one photo, write one sentence');
-    if (kept) return row(`#/make/${dayKey()}`, 'Make today’s piece');
+    if (kept) return row(`#/make/${dayKey()}`, 'Finish today’s piece');
     return s ? row(s.href, `Next: ${s.title}`, s.minutes ? `${s.minutes} min` : '') : row('#/learn/all', 'Look something up', dueNote());
   }
   // The day that is being lived: until 03:00 the evening before still counts, with what was kept after midnight.
@@ -249,7 +249,7 @@
       if (roll && window.PocketJournal && window.PocketJournal.frames) { if (rollOn) rollOn.destroy(); rollOn = window.PocketRoll.strip(roll); }
       return mineToday();
     }).then((l) => { best = dayRow(canMake(l)); dayPhoto(l, day); return askEvening(l); }).catch(() => { /* the Journal cannot be read: the row keeps the path */ }).then((q) => { if (fill()) putQuestion(day, q); });
-    nowOn = window.PocketNow.mount($('#now-host'), { place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
+    nowOn = window.PocketNow.mount($('#now-host'), { saved: () => unsaved, place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
     checkOffline();
   }
   function renderToday() {
@@ -276,7 +276,7 @@
       ${look ? `<section class="card">
         <h2>The look to use</h2>
         <ul class="looklist"><li><a href="#/looks/${look.slot.toLowerCase()}">
-          <img src="${esc(look.img)}" alt="" width="76" height="96"><span><b>${esc(look.slot)} ${esc(look.name)}</b><br><span class="mute">${esc(look.best_for)}</span></span>
+          <img src="${esc(look.img)}" alt="" width="76" height="96"><span><b>${esc(look.slot)} ${esc(lookName(look.name))}</b><br><span class="mute">${esc(look.best_for)}</span></span>
         </a></li></ul>
         <p class="note mt">Press Fn1, pick ${esc(look.slot)}, press MENU/OK.</p>
       </section>` : ''}
@@ -288,7 +288,7 @@
       <p class="note mt">${esc(D.starts.pocket_notes[2] || '')}</p>`;
     $$('[data-city]').forEach((b) => b.addEventListener('click', () => { store.set('city', b.dataset.city); renderToday(); }));
     if (hasRoll()) { const h = $('#roll-host'); rollOn = window.PocketRoll.strip(h); if (!window.PocketJournal) loadJournal().then(() => { if (h.isConnected && window.PocketJournal && window.PocketJournal.frames) { if (rollOn) rollOn.destroy(); rollOn = window.PocketRoll.strip(h); } }); }
-    if (hasNow()) nowOn = window.PocketNow.mount($('#now-host'), { place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
+    if (hasNow()) nowOn = window.PocketNow.mount($('#now-host'), { saved: () => unsaved, place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
     $('#another').addEventListener('click', () => { another(city); renderToday(); const m = $('#m-title'); if (m) m.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); });
     bindTicks(renderToday);
     checkOffline();
@@ -366,12 +366,12 @@
       ${strip(life, r.main)}
       <ul class="alist">
         ${li('A', life.A, `<span class="note">${nt.A ? esc(/^f\//.test(nt.A) ? nt.A : cap(nt.A)) + '. ' : ''}${esc(thing('A').control)}.</span>`)}
-        ${li('L', life.L + (look ? ' ' + look.name : ''), `<span class="note">${look ? esc(look.best_for) + '. ' : ''}${nt.L ? 'Or: ' + esc(nt.L) + '. ' : ''}Fn1.</span>`)}
+        ${li('L', life.L + (look ? ' ' + lookName(look.name) : ''), `<span class="note">${look ? esc(look.best_for) + '. ' : ''}${nt.L ? 'Or: ' + esc(nt.L) + '. ' : ''}Fn1.</span>`)}
         ${li('I', life.I, `<span class="note">${iso ? `Slowest shutter it aims for: ${esc(iso.slowest)}. Use: ${esc(iso.use)}. ` : ''}${esc(thing('I').control)}.</span>`)}
         ${li('F', life.F, `<span class="note">${esc(focusText(life.F.trim().charAt(0)))} ${esc(thing('F').control)}.</span>`)}
         ${li('E', life.E, `<span class="note">${nt.E ? esc(nt.E) + '. ' : ''}${esc(thing('E').control)}.</span>`)}
       </ul>
-      ${look ? `<a class="btn full" href="#/looks/${look.slot.toLowerCase()}">Open look ${esc(look.slot)} ${esc(look.name)}</a>` : ''}
+      ${look ? `<a class="btn full" href="#/looks/${look.slot.toLowerCase()}">Open look ${esc(look.slot)} ${esc(lookName(look.name))}</a>` : ''}
       ${also ? `<p class="lbl mt">Also read the ${esc(also.situation)} row: look ${esc(splitParen(also.L).main)}, exposure dial ${esc(splitParen(also.E).main)}.</p>${strip(Object.fromEntries(LETTERS.map((L) => [L, splitParen(also[L]).main])), also.situation)}` : ''}
       <p class="note">${esc(D.starts.bw.split('. ')[0])}. ${esc(D.settings.alife.leave_alone)}</p>
       <button type="button" class="full" id="pick-again">Start again</button>
@@ -390,7 +390,9 @@
       });
       return `<li data-at="row-${i}"><p class="lbl">${esc(r.situation)}</p>${strip(life, r.situation)}</li>`;
     }).join('');
-    return `<ul class="startlist">${rows}</ul><p class="lbl">Notes</p><ol class="note fn">${fn.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
+    const list = `<ul class="startlist">${rows}</ul>`;
+    const letters = `<div class="starts-abc" aria-hidden="true">${LETTERS.map((L) => `<span>${L}</span>`).join('')}</div>`;
+    return `${lookPref() === 'v2' ? `<div class="starts">${letters}${list}</div>` : list}<p class="lbl">Notes</p><ol class="note fn">${fn.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
   }
 
   // ------------------------------------------------------------ Looks
@@ -398,10 +400,10 @@
     view.innerHTML = `${D.meta.camera ? back('#/camera', 'Camera') : ''}<h1>The seven looks</h1>
       <p>${esc(thing('L').control)}: press it, pick a look, press MENU/OK.</p>
       <p class="opinion">${esc(D.looks.opinion.replace('Opinion given to the user: ', 'Opinion: '))}</p>
-      <ul class="looklist">${D.looks.looks.map((l) => `<li><a href="#/looks/${l.slot.toLowerCase()}">
+      ${(lookPref() === 'v2' ? [['Main looks', D.looks.looks.filter((l) => l.role === 'Main look')], ['When the light suits', D.looks.looks.filter((l) => l.role !== 'Main look')]] : [['', D.looks.looks]]).map(([head, some]) => `${head ? `<h2>${head}</h2>` : ''}<ul class="looklist${head ? ' looks2' : ''}">${some.map((l) => `<li><a href="#/looks/${l.slot.toLowerCase()}">
         <img src="${esc(l.img)}" alt="" width="76" height="96" loading="lazy">
-        <span><b>${esc(l.slot)} ${esc(l.name)}</b><br><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span><br><span class="mute">${esc(l.best_for)}</span></span>
-      </a></li>`).join('')}</ul>
+        <span><b>${esc(l.slot)} ${esc(lookName(l.name))}</b><br><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span><br><span class="mute">${esc(l.best_for)}</span></span>
+      </a></li>`).join('')}</ul>`).join('')}
       ${D.learn && D.learn.recipes ? '<a class="btn full mt" id="to-recipes" href="#/recipes">Recipes for the seven slots</a>' : ''}
       <p class="note">${esc(D.looks.sample_credit)}</p>`;
   }
@@ -415,7 +417,7 @@
     const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
     const c6 = l.slot === 'C6' ? ' Daylight here, so it turns blue: wrong light on purpose. It is made for lamps at night.' : '';
     view.innerHTML = `${back('#/looks', 'All looks')}
-      <h1>${esc(l.slot)} ${esc(l.name)}</h1>
+      <h1>${esc(l.slot)} ${esc(lookName(l.name))}</h1>
       <p><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span></p>
       <figure><img class="lookimg" src="${esc(l.img)}" alt="A grey stone church under a cloudy sky, developed in the camera with look ${esc(l.slot)}." width="667" height="1000">
         <figcaption>Sample: one plain cloudy scene, developed in your camera with this look. It shows tint and contrast, not dynamic range.${c6}</figcaption></figure>
@@ -514,12 +516,12 @@
 
   // ------------------------------------------------------------ Learn: cards (Leitner), find it, quiz, lessons
   let cardRound = null, findRound = null, quizRound = null;
-  const LEARN_TABS = [['hub', 'Course'], ['cards', 'Cards'], ['find', 'Find it'], ['quiz', 'Quiz']];
+  const LEARN_NAME = { lessons: 'All lessons', cards: 'Cards', find: 'Find it on the camera', quiz: 'Quiz' };
   function learnShell(tab, inner) {
     const find = tab === 'hub' || tab === 'lessons';
     const all = location.hash === '#/learn/all', left = pathLeft().length > 0; // with the path finished #/learn is this same list: no Back between the two
-    view.innerHTML = `${all && (left || backTo('#/learn', 'Learn').href !== '#/learn') ? back('#/learn', 'Learn') : ''}<h1>${all ? 'Look something up' : 'Learn'}</h1>${find ? finder() : ''}<div class="seg" role="group" aria-label="Learn">
-      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k !== 'hub' ? '#/learn/' + k : left ? '#/learn/all' : '#/learn'}" aria-current="${tab === k || (k === 'hub' && tab === 'lessons') ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
+    const up = LEARN_NAME[tab] ? back('#/learn/all', 'Look something up') : all && (left || backTo('#/learn', 'Learn').href !== '#/learn') ? back('#/learn', 'Learn') : '';
+    view.innerHTML = `${up}<h1>${LEARN_NAME[tab] || (all ? 'Look something up' : 'Learn')}</h1>${find ? finder() : ''}${inner}`;
     if (find) bindFinder();
   }
   const deckCards = (deck) => (deck === 'due' ? dueCards() : D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck));
@@ -579,7 +581,7 @@
   function renderFind() {
     const best = store.get('findBest', null);
     if (!findRound) {
-      learnShell('find', `<section class="card"><h2>Find it on the camera</h2><p>Camera in hand. The app names a control; touch it, then tap Found it and check. Eleven controls, against the clock.</p>
+      learnShell('find', `<section class="card"><p>Camera in hand. The app names a control; touch it, then tap Found it and check. Eleven controls, against the clock.</p>
         ${best ? `<p class="mute">Best: ${best.score} of ${best.of} in ${best.secs} s.</p>` : ''}
         <button type="button" class="primary full" id="f-start">Start</button>${D.meta.camera ? '<a class="btn full mt" href="#/camera/drill">No camera to hand? Drill on the virtual one</a>' : ''}</section>
         <p class="note">${esc(D.drills.find_it.length ? 'If a button does the wrong thing: ' + D.drills.find_it_fail : '')}</p>`);
@@ -656,7 +658,7 @@
   const STORIES = [
     { id: 'camera', title: 'Your camera in 60 seconds', line: 'Five controls, five letters. The camera turns to each one.', minutes: 1, lessons: ['cam-tour-controls'], say: 'controls dial ring a life' },
     { id: 'light', title: 'Light falls', line: 'Lower the sun and watch the shutter, then ISO.', minutes: 2, lessons: ['lf-iso-fall'], say: 'sunset shutter iso auto1 auto2 exposure' },
-    { id: 'zone', title: 'The 3 metre zone', line: 'Someone walks from 1 m to 10 m. When are they sharp?', minutes: 2, lessons: ['lf-zone', 'lf-see-3m'], say: 'focus distance sharp f/8 zone' },
+    { id: 'zone', title: 'The 3 metre zone', line: 'Five poles, from 1 m to 10 m. Which are sharp?', minutes: 2, lessons: ['lf-zone', 'lf-see-3m'], say: 'focus distance sharp f/8 zone' },
     { id: 'photo', title: 'Read a street photo', line: 'One photo from Marrakesh, opened in layers.', minutes: 1, lessons: ['st-read-medina'], say: 'layers moment colour medina' },
     { id: 'find-stage', title: 'Find the stage', line: 'Choose the place first. Then let people walk into it.', minutes: 2, lessons: ['ms-hcb', 'st-stage'], street: true, say: 'street stage wait lines background composition' },
     { id: 'low-sun', title: 'Low sun, long shadow', line: 'The shadow can be the picture.', minutes: 2, lessons: ['ms-fanho', 'ms-light'], street: true, say: 'street light shadow squint exposure sun' },
@@ -674,7 +676,8 @@
   const storyList = () => (D.meta.stories ? STORIES : []);
   const STREET = STORIES.filter((x) => x.street);
   const storiesSeen = () => { try { return JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { return {}; } };
-  const storyRow = (href, still, title, done, minutes) => `<li><a href="${href}"><img src="stories/img/still-${still}.webp" alt="" width="112" height="75" loading="lazy">
+  const storyCover = (id) => (lookPref() === 'v2' && ['light', 'zone'].includes(id) ? `look/plates/still-${id}.svg` : `stories/img/still-${id}.webp`);
+  const storyRow = (href, still, title, done, minutes) => `<li><a href="${href}"><img src="${storyCover(still)}" alt="" width="112" height="75" loading="lazy">
         <span>${done ? '<span class="donemark">Done</span> ' : ''}<b>${esc(title)}</b>${minutes ? `<br><span class="mute">${minutes}\u00a0min</span>` : ''}</span></a></li>`;
   function storyRows() {
     const seen = storiesSeen();
@@ -805,17 +808,18 @@
           ${lessonIdea(nx) ? `<p class="idea-sm">${esc(lessonIdea(nx))}</p>` : ''}
           <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start'}</a></section>`
       : '<section class="next"><h2>All lessons done</h2><a class="btn primary full" href="#/learn/cards">Practise with cards</a></section>';
-    learnShell('hub', `${scoreRow()}
-      ${done || points() ? `<p class="mute" id="hub-progress" data-done="${done}">${hubWhere(nx)}${hubWhere(nx) ? ' ' : ''}<a href="#/journey">Your roll</a></p>` : ''}
-      ${pathLeft().length ? '' : nextCard}
-      ${storyRows()}
-      ${levelGroups(nx)}
-      <ul class="links" id="hub-read">
+    learnShell('hub', `<ul class="links" id="hub-read">
+        <li><a href="#/learn/cards"><span>Cards${due ? `<br><small class="mute">${due} due today</small>` : ''}</span></a></li>
+        <li><a href="#/learn/find"><span>Find it on the camera</span></a></li>
+        <li><a href="#/learn/quiz"><span>Quiz</span></a></li>
+        <li><a href="#/learn/lessons"><span>All lessons</span></a></li>
         <li><a href="#/inspiration"><span>Inspiration</span></a></li>
         <li><a href="#/library"><span>My library</span></a></li>
-      </ul>
-      ${due ? `<p class="mt"><a class="btn full" href="#/learn/cards">${due} ${due === 1 ? 'card' : 'cards'} due today</a></p>` : ''}
-      <p class="mt"><a class="btn full" href="#/learn/lessons">All lessons</a></p>`);
+      </ul>${scoreRow()}
+      ${done || points() ? `<p class="mute" id="hub-progress" data-done="${done}">${hubWhere(nx)}${hubWhere(nx) ? ' ' : ''}<a href="#/roll">Your roll</a></p>` : ''}
+      ${pathLeft().length ? '' : nextCard}
+      ${storyRows()}
+      ${levelGroups(nx)}`);
   }
   // Your journey: one dated line for each thing done, from pocket-progress.js
   function deed(id) {
@@ -856,10 +860,16 @@
       ${D.meta.journal ? '<ul class="links mt"><li><a href="#/journal"><span>Journal</span></a></li></ul>' : ''}`;
     journeyDays(() => { $('#jy').innerHTML = `<section class="card"><h2>Nothing yet</h2><p>Finish a lesson or a mission and it is written here, with its date.</p>${nextLesson() ? `<a class="btn primary full" href="#/lesson/${esc(nextLesson().id)}">Start with a lesson</a>` : ''}</section>`; });
   }
+  function chapterRow(c) { // the new look: a chapter opens to its lessons; its bar appears once one is done
+    const on = c.lessons.map((l) => isDone(l.id));
+    const bar = on.some(Boolean) ? `<span class="l-scale" role="img" aria-label="${on.filter(Boolean).length} of ${on.length} done">${on.slice().sort((a, b) => b - a).map((x) => `<i${x ? ' data-done' : ''}></i>`).join('')}</span>` : '';
+    const nx = nextLesson(); // open where they are
+    return `<details class="chap"${nx && c.lessons.some((l) => l.id === nx.id) ? ' open' : ''}><summary><span>${esc(c.title)}${bar}</span></summary><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul></details>`;
+  }
   function renderLessons() {
     const n = COURSE.order.filter((l) => isDone(l.id)).length;
     learnShell('lessons', `${n ? `<p class="mute">${n} of ${COURSE.order.length} done</p>` : ''}
-      ${COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
+      ${lookPref() === 'v2' ? COURSE.chapters.map(chapterRow).join('') : COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
   }
   // One thing to do outside that uses the lesson's idea (now/try.json). Nothing, when it does not suit the chosen place or season.
   function outside(id) {
@@ -956,16 +966,16 @@
     const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
     view.innerHTML = `${back('#/learn', 'Learn')}
       <h1>${esc(l.title)}</h1>
-      <p class="meta">${esc(meta.join('. '))}</p>
+      ${lookPref() === 'v2' ? '' : `<p class="meta">${esc(meta.join('. '))}</p>`}
       <p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
       ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}
       ${libRow(l.id)}
-      ${l.figure && safePath(l.figure) ? `<figure id="l-fig"><img class="ph" src="${esc(l.figure)}" alt="${esc(l.figure_alt || '')}" loading="lazy" decoding="async"></figure>` : ''}
+      ${figureOf(l) ? `<figure id="l-fig"><img class="ph" src="${esc(figureOf(l).src)}" alt="${esc(figureOf(l).alt)}" loading="lazy" decoding="async"></figure>` : ''}
       ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
       ${l.life && !(l.lens && window.PocketHello && window.PocketHello.hand && window.PocketHello.hand() === 'phone') ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
       <section class="card action" id="l-do"><h2>${esc(l.lens ? 'Do this' : d.head || heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
       ${l.care ? `<p class="stretch care"><span class="lbl">Take care:</span> ${esc(l.care)}</p>` : ''}
-      <p class="pass"><span class="lbl">You should see:</span> ${esc(l.success)}</p>
+      <p class="pass"><span class="lbl">You should see:</span> ${esc(seenIn(l))}</p>
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
       ${l.lens && l.art ? `<p class="lens-art"><span class="lbl">On the wall:</span> ${esc(l.art)}</p>` : ''}
       ${l.lens && l.rule ? `<p class="lens-rule"><span class="lbl">Break a rule:</span> ${esc(l.rule.was)} ${esc(l.rule.now)}</p>` : ''}
@@ -976,7 +986,7 @@
         ${related(l)}
         ${l.manual_page ? `<p class="note">Manual page ${esc(l.manual_page)}</p>` : ''}
       </details>
-      ${lessonBar(item)}`;
+      ${lookPref() === 'v2' ? `<p class="meta">${esc(meta.join('. '))}</p>` : ''}${lessonBar(item)}`;
     const fig = $('#l-fig img');
     if (fig) fig.addEventListener('error', () => { const f = $('#l-fig'); if (f) f.remove(); });
     const markDone = bindLessonBar(l.id);
@@ -1094,7 +1104,7 @@
     [['#/map', 'Map', () => D.meta.map], ['#/places', 'Places'], ['#/trip', 'Trip missions'], ['#/quests', 'Quests', () => D.quests], ['#/derive', 'Get lost'], ['#/line', 'The line']],
     [['#/pocket', 'Pocket card'], ['#/fix', 'Fix it'], ['#/looks', 'The seven looks'], ['#/recipes', 'Recipes']],
     [['#/learn/street', 'Street stories'], ['#/inspiration', 'Inspiration'], ['#/library', 'My library']],
-    [['#/journey', 'Your roll'], ['#/make', 'Make something', () => D.meta.journal], ['#/zine', 'Make a zine', () => D.meta.journal]],
+    [['#/roll', 'Your roll'], ['#/make', 'Make something', () => D.meta.journal], ['#/zine', 'Make a zine', () => D.meta.journal]],
     [['#/travel', 'Flight and battery'], ['#/about', 'About, sources and photo credits'], ['#/hello', 'Start again: place and camera']],
   ];
   // The same four numbers, words and sources as the map's search (map/pocket-find.js); test_numbers.mjs compares them
@@ -1111,11 +1121,11 @@
       <div class="seg" role="group" aria-label="Look">${[['v1', 'Old look'], ['v2', 'New look']].map(([k, l]) => `<button type="button" data-setlook="${k}" aria-pressed="${lookPref() === k}">${l}</button>`).join('')}</div>
       ${finder()}${INDEX.map((g) => `<ul class="links ix">${g.filter((r) => !r[2] || r[2]()).map((r) => `<li><a href="${r[0]}">${r[1]}</a></li>`).join('')}</ul>`).join('')}
       <h2>Display</h2>
-      <div class="seg" role="group" aria-label="Display">${[['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
-      <p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>
+      <div class="seg" role="group" aria-label="Display">${(lookPref() === 'v2' ? [['sun', 'By the sun'], ['day', 'Day'], ['night', 'Night']].concat(groundPref() === 'auto' ? [['auto', 'Auto']] : []) : [['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']]).map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
+      ${lookPref() === 'v2' ? '' : '<p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>'}
       <p class="note">The PDF manual is the master copy. This app is a pocket companion.</p>`;
     bindFinder(); checkOffline();
-    $$('[data-setlook]').forEach((b) => b.addEventListener('click', () => { window.PocketTheme.setLook(b.dataset.setlook); $$('[data-setlook]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
+    $$('[data-setlook]').forEach((b) => b.addEventListener('click', () => { window.PocketTheme.setLook(b.dataset.setlook); renderMore(); const now = $(`[data-setlook="${b.dataset.setlook}"]`); if (now) now.focus({ preventScroll: true }); }));
     $$('[data-ground]').forEach((b) => b.addEventListener('click', () => {
       const go = () => { if (window.PocketTheme) window.PocketTheme.set(b.dataset.ground); renderMore(); };
       const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1124,6 +1134,17 @@
     }));
   }
   function lookPref() { return document.documentElement.getAttribute('data-look') === 'v2' ? 'v2' : 'v1'; }
+  const PLATES = { 'st-stage': { src: 'look/plates/stage.svg', alt: 'A doorway in a plain wall. In front of it a place on the ground is marked, and empty.' }, 'st-background': { src: 'look/plates/background.svg', alt: 'From above. In the first place the camera, the head and a pole at the wall stand in one line. One step to the side, the line behind the head meets plain wall.' }, 'st-contrast': { src: 'look/plates/contrast.svg', alt: 'A big dark door, and one small orange on its step.' } };
+  const SEEN = [['A green square for each press', 'A solid square for each press'], ['shows the blue bar', 'shows the bar'], ['The blue bar, what is sharp,', 'The bar, what is sharp,'],
+    ['The person at 1.5 m is sharp and the one at 3 m turns soft.', 'The ring at 1.5 m is sharp and the one at 3 m turns soft.'],
+    ['Only the person at 3 m is sharp.', 'Only the ring at 3 m is sharp.'],
+    ['the person in the arch can be seen', 'the jar in the arch can be seen']];
+  function seenIn(l) { return lookPref() === 'v2' ? SEEN.reduce((t, [a, b]) => t.replace(a, b), l.success) : l.success; }
+  function figureOf(l) { // the new look draws no people: a plate without a figure, or the lesson's photograph alone
+    const own = l.figure && safePath(l.figure) ? { src: l.figure, alt: l.figure_alt || '' } : null;
+    return lookPref() === 'v2' && own && l.figure.indexOf('/con-comp-') > 0 ? PLATES[l.id] || null : own;
+  }
+  function lookName(n) { return lookPref() === 'v2' ? n.toLowerCase().replace(/(^|[\s-])[a-z]/g, (m) => m.toUpperCase()).replace('Tmax', 'T-Max') : n; }
   function groundPref() { return window.PocketTheme ? window.PocketTheme.get() : 'night'; }
   function shutterLine() { const l = D.settings.also_stored.find((x) => /SHUTTER TYPE/.test(x)) || ''; const m = l.match(/(SHOOTING SETTING): (SHUTTER TYPE [A-Z +]+?);/); return m ? `${m[1]} > SHUTTER TYPE. Stored in every look: ${m[2].replace('SHUTTER TYPE ', '')}` : 'SHOOTING SETTING > SHUTTER TYPE'; }
   function renderFix() {
@@ -1152,6 +1173,7 @@
       <ul class="plain">${tr.care.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>Firmware</h2><ul class="plain">${fw ? `<li><b>${esc(cap(fw))}</b></li>` : ''}<li>${esc(tr.camera[1] || '')}</li></ul>`;
   }
+  const fold = (name, inner) => `<details class="chap"><summary><span>${name}</span></summary>${inner}</details>`;
   function renderAbout() {
     const ph = Object.values(D.photos.photos).filter((p) => !p.sample);
     view.innerHTML = `${back('#/more', 'Index')}<h1>Altair</h1>
@@ -1162,18 +1184,19 @@
       <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. The Index shows "Ready offline" when every file is saved.</li></ol>
       <p class="note">Ticks, notes and card boxes stay on this phone. Nothing is sent anywhere. The Home Screen icon and Safari keep separate copies, so use one of them.</p>
       <p class="pass"><b>Never remove the icon from the Home Screen.</b> The iPhone deletes your Journal with it. Export first.</p>
-      <h2>Where the facts come from</h2><ul class="plain">${D.meta.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-      <p class="note">${esc(D.meta.disclaimer)}</p>
-      <h2>Photo credits</h2>
+      ${fold('Where the facts come from', `<ul class="plain">${D.meta.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      <p class="note">${esc(D.meta.disclaimer)}</p>`)}
+      <details class="chap"><summary><span>Photo credits</span></summary>
       <ul class="plain credits">${ph.map((p) => `<li><b>${esc(p.title)}</b> by ${esc(p.author)}. <a href="${esc(p.licence_url)}" rel="noopener noreferrer" target="_blank">${esc(p.licence)}</a>. <a href="${esc(p.source)}" rel="noopener noreferrer" target="_blank">Source</a>. ${esc(p.changes)}.</li>`).join('')}
         ${storyList().length ? '<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. Those pictures have the same licence.</li><li>In the street stories, <b>Along the line</b> by d26b73 (CC BY 2.0) is also shown without the person, <b>Casa sul Canale Maggiore</b> by Carlo Pelagalli (CC BY-SA 3.0) also without the person and in two tones, and <b>Drehort für viele Filme und Serien, 06</b> by Holger Uwe Schmitt (CC BY-SA 4.0) also split into its colours. Pictures made from the last two have the same licence as the photo. <b>Tizi n Toubkal(1)</b> by Toubkal4167 (CC BY-SA 4.0) is also shown brighter and cropped, <b>A04 - Marrakech, bazaar</b> by Misa.stefanovic.07 (CC BY-SA 4.0) also with its distances cut apart and with a soft background, and the photo by Draceane also without the person. All of these keep the licence of their photo.</li><li><b>Safdarjung Tomb - Silhoutte</b> by Sharmeishtha. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Safdarjung_Tomb_-_Silhoutte.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "The dark doorway": resized, also brighter and without the person. Those pictures have the same licence.</li><li><b>A Moroccan traditional market called Souk</b> by مصطفى ملو. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22A_Moroccan_traditional_market_called_%22Souk.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Ask first": resized, and cropped so that the seller cannot be recognised. Same licence.</li><li><b>Food Court Jamaa el Fna (17615333556)</b> by Benh LIEU SONG. <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Food_Court_Jamaa_el_Fna_(17615333556).jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Find the lamp first": resized, also cropped and reduced to its lit parts. Those pictures have the same licence.</li><li><b>A man walking at night - London, England - Black and white street photography (30945945326)</b> by Giuseppe Milo. <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener noreferrer" target="_blank">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:A_man_walking_at_night_-_London,_England_-_Black_and_white_street_photography_(30945945326).jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Find the lamp first": resized.</li><li><b>"Drehort für viele Filme und Serien". 10</b> by Holger Uwe Schmitt. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22Drehort_f%C3%BCr_viele_Filme_und_Serien%22._10.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Nine frames, one keeper": resized and cropped. Same licence.</li><li><b>A street in essaouira</b> by AbdelaliAITHMID. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:A_street_in_essaouira.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "A day in order": resized. Same licence.</li><li><b>Artistic blacksmithing Essaouira (ancienne Mogador) 7</b> by Mounir Neddi. <a href="https://creativecommons.org/publicdomain/zero/1.0" rel="noopener noreferrer" target="_blank">CC0</a>. <a href="https://commons.wikimedia.org/wiki/File:Artistic_blacksmithing_Essaouira_(ancienne_Mogador)_7.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "A day in order": resized.</li><li><b>"Ein Schmelztiegel der Kulturen" 09, 11, 14, 17</b> by Holger Uwe Schmitt. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._09.jpg" rel="noopener noreferrer" target="_blank">Source 09</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._11.jpg" rel="noopener noreferrer" target="_blank">Source 11</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._14.jpg" rel="noopener noreferrer" target="_blank">Source 14</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._17.jpg" rel="noopener noreferrer" target="_blank">Source 17</a>. In the story "A day in order": resized, 11 and 14 also cropped. Same licence.</li>' : ''}
-        <li>${esc(D.looks.sample_credit)}</li></ul>
-      ${D.meta.map_credits ? `<h2>Map</h2><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
-      <h2>My library</h2><p class="note">PDFs are drawn by <a href="https://mozilla.github.io/pdf.js/" rel="noopener noreferrer" target="_blank">pdf.js</a> (Mozilla, Apache-2.0).</p>
-      <h2>Place names</h2><p class="note">© OpenStreetMap contributors, Open Database Licence 1.0.</p>
-      <h2>Tifinagh letters</h2><p class="note">The Amazigh letters in the phrases use Noto Sans Tifinagh, under the SIL Open Font Licence 1.1. The licence text is in widgets/phrases/fonts/OFL.txt.</p>
-      <div id="look-type"><h2>New look letters</h2><p class="note">Altair Text and Altair Narrow are made from Brygada 1918 and Science Gothic, under the SIL Open Font Licence 1.1. The licence texts are in fonts/OFL-brygada1918.txt and fonts/OFL-ScienceGothic.txt.</p></div>
-      <h2>Light times</h2><p class="note">Sunrise, golden light and sunset are calculated on your phone, not taken from the manual. The method follows SunCalc (BSD-2-Clause, Volodymyr Agafonkin); the licence text is in LICENSE-suncalc.txt.</p>
+        <li>${esc(D.looks.sample_credit)}</li></ul></details>
+      <details class="chap"><summary><span>Maps, letters and code</span></summary>
+      ${D.meta.map_credits ? `<h3>Map</h3><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
+      <h3>My library</h3><p class="note">PDFs are drawn by <a href="https://mozilla.github.io/pdf.js/" rel="noopener noreferrer" target="_blank">pdf.js</a> (Mozilla, Apache-2.0).</p>
+      <h3>Place names</h3><p class="note">© OpenStreetMap contributors, Open Database Licence 1.0.</p>
+      <h3>Tifinagh letters</h3><p class="note">The Amazigh letters in the phrases use Noto Sans Tifinagh, under the SIL Open Font Licence 1.1. The licence text is in widgets/phrases/fonts/OFL.txt.</p>
+      <div id="look-type"><h3>New look letters</h3><p class="note">Altair Text and Altair Narrow are made from Brygada 1918 and Science Gothic, under the SIL Open Font Licence 1.1. The licence texts are in fonts/OFL-brygada1918.txt and fonts/OFL-ScienceGothic.txt.</p></div>
+      <h3>Light times</h3><p class="note">Sunrise, golden light and sunset are calculated on your phone, not taken from the manual. The method follows SunCalc (BSD-2-Clause, Volodymyr Agafonkin); the licence text is in LICENSE-suncalc.txt.</p></details>
       <p class="note">Build ${esc(D.meta.build || '')}.</p>`;
   }
   let mapLoading = null;
@@ -1199,7 +1222,9 @@
         isDone: (m) => !!t.ch[m.n],
         onMission: (m) => { location.hash = '#/trip/ch-' + m.n; },
       };
+      const town = CITIES.find((c) => c.toLowerCase() === arg) || store.get('city', 'Marrakesh');
       if (arg && /^\d+$/.test(arg)) opts.focus = { mission: Number(arg) };
+      else opts.place = CITIES.includes(town) ? town.toLowerCase() : 'all';
       window.PocketMap.mount(host, opts);
     }).catch(() => { host.innerHTML = '<p>The map could not start. Everything else works without it.</p>'; });
   }
@@ -1232,6 +1257,7 @@
     const up = (href, name) => (inside ? `<a class="back" href="${esc(href)}"${was && was.hash === href ? ' data-go="-1"' : ''}>${esc(name)}</a>` : back(href, name));
     view.innerHTML = `${s ? up('#/quests/' + q.id, q.title) : q ? up('#/quests', 'Quests') : was && inside ? '<a class="back" href="#/more">Index</a>' : back('#/more', 'Index')}<h1>${esc(s ? s.line : q ? q.title : 'Quests')}</h1><div id="qs-host"></div>`;
     const host = $('#qs-host');
+    if (s && s.keep === 'photo') loadJournal(); // Photo opens the camera straight from the tap
     loadOnce('js', 'widgets/quests/quests.js').then(() => {
       if (!host.isConnected) return;
       window.PocketQuests.use(D.quests);
@@ -1257,9 +1283,10 @@
   const TOUR = ['controls', 'screen', 'settings'];
   const startAgain = () => { const t = (D.starts.pocket_notes[2] || '').replace(/^Lost\?\s*/, ''); return t ? `<p class="note" id="start-again">Start again: ${esc(t.charAt(0).toLowerCase() + t.slice(1))}</p>` : ''; };
   function renderCameraHome(layer, open) { // #/camera, and #/tour/<layer>/<item> for a direct link
-    view.innerHTML = `<h1>Your camera</h1><a class="btn primary full" id="to-pick" href="#/pick">Pick the settings</a><a class="btn full mb" id="to-fix" href="#/fix">Fix it</a>${startAgain()}${finder()}
+    view.innerHTML = `<h1>Your camera</h1><a class="btn primary full" id="to-pick" href="#/pick">Pick the settings</a><ul class="links mt"><li><a id="to-fix" href="#/fix"><span>Fix it</span></a></li></ul>${startAgain()}
       <h2 class="w-now-vh">Camera tour</h2>
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
+      ${finder()}
       <h2>Looks and recipes</h2>
       <ul class="links"><li><a href="#/looks"><span>The seven looks</span></a></li>
         ${D.learn && D.learn.recipes ? '<li><a href="#/recipes"><span>Recipes</span></a></li>' : ''}</ul>
@@ -1298,11 +1325,17 @@
     Promise.all([css ? loadOnce('css', css) : null, loadOnce('js', src)]).then(() => { if (here()) { view.innerHTML = ''; mount(); } })
       .catch(() => { if (here()) view.innerHTML = `<h1>${name}</h1><p>This part could not start. Close the app and open it again. Everything else works without it.</p>`; });
   }
+  function questFrom() { // the quest stop that opened this screen of the Journal, or null
+    const was = here > 0 ? trail[here - 1] : null, m = was && /^#\/quests\/([^/]+)\/([^/]+)$/.exec(was.hash);
+    const q = m && D.quests ? D.quests.quests.find((x) => x.id === m[1]) : null, s = q ? q.stops.find((x) => x.id === m[2]) : null;
+    return s ? { href: was.hash, name: s.name.length > 22 ? 'Back' : s.name, go: -1 } : null;
+  }
   function renderJournal() {
-    const go = () => window.PocketJournal.mount(view, { path: location.hash.replace(/^#\/journal\/?/, ''), base: '#/journal', missions: D.missions.missions, looks: D.looks.looks, prompts: 'prompts/prompts.js' });
+    const from = questFrom();
+    const go = () => window.PocketJournal.mount(view, { from, path: location.hash.replace(/^#\/journal\/?/, ''), base: '#/journal', missions: D.missions.missions, looks: D.looks.looks, prompts: 'prompts/prompts.js' });
     if (window.PocketJournal) go(); else openModule('journal/pocket-journal.js', '', 'Journal', go);
     const n = (location.hash.match(/^#\/journal\/projects\/(\d+)$/) || [])[1]; // from a mission: land on its series
-    if (n) { let k = 0; const at = location.hash, find = () => { const e = view.querySelector(`[data-series="${n}"]`); if (location.hash !== at) return; if (e) { e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } else if (k++ < 50) setTimeout(find, 100); }; setTimeout(find, 60); }
+    if (n) { let k = 0; const at = location.hash, find = () => { const e = view.querySelector(`[data-series="${n}"]`); if (location.hash !== at) return; if (e) { const fold = e.closest('details'); if (fold) fold.open = true; e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } else if (k++ < 50) setTimeout(find, 100); }; setTimeout(find, 60); }
   }
   let studio = null; // the make studio (studio/): reads the Journal, writes nothing in it
   function renderMake(p) { openModule('studio/studio.js', '', 'Make something', () => { studio = window.PocketStudio.mount(view, { path: p || '', base: '#/make', sun: window.PocketSun }); }); }
@@ -1455,7 +1488,14 @@
   }
 
   // ------------------------------------------------------------ offline status, router
+  let unsaved = ''; // the offline status in words while the phone is not ready; empty once it is
   async function checkOffline() {
+    await readOffline();
+    const el = $('#offline'), line = $('#w-now-save'); if (!el) return;
+    unsaved = el.classList.contains('ok') ? '' : el.textContent;
+    if (line) line.textContent = unsaved;
+  }
+  async function readOffline() {
     const el = $('#offline');
     if (!el) return;
     if (!('serviceWorker' in navigator) || !window.caches) { el.textContent = 'No offline support'; return; }
@@ -1475,7 +1515,7 @@
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards, street: renderStreet, all: renderHub }[p] || (/^w-/.test(p || '') ? () => renderPathWord(p) : renderPath))(),
     invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, zine: renderZine, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
-  const TAB_OF = { zine: 'journal', inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'more', travel: 'more', emergency: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { zine: 'journal', inspiration: 'learn', library: 'learn', quests: 'walk', places: 'walk', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'camera', travel: 'more', emergency: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;

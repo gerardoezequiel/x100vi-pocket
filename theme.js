@@ -5,17 +5,27 @@
   var root = document.documentElement;
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   function read() {
-    var v = 'night';
-    try { v = localStorage.getItem(KEY) || 'night'; } catch (e) { /* private mode: stay on night */ }
-    return v === 'day' || v === 'auto' ? v : 'night';
+    var v = '';
+    try { v = localStorage.getItem(KEY) || ''; } catch (e) { /* private mode: the default */ }
+    return v === 'day' || v === 'auto' || v === 'night' ? v : look() === 'v2' ? 'sun' : 'night';
   }
-  /* The new look (look/look.css): off unless this phone chose it. */
+  /* By the sun, the new look's default: the page is light while the sun of the chosen town is above -6 degrees, as in now/pocket-now.js. */
+  var TOWNS = { Essaouira: [31.5142, -9.7724], Marrakesh: [31.62583, -7.98892], Toubkal: [31.13576, -7.91866] };
+  function sunGround() {
+    var town = 'Marrakesh', d = new Date(Date.now()), h = d.getHours() + d.getMinutes() / 60, at;
+    try { town = JSON.parse(localStorage.getItem('xp:city')) || town; } catch (e) { /* no town kept: the default one */ }
+    at = TOWNS[town];
+    if (!at) return h < 6.5 || h >= 19 ? 'night' : 'day'; // Elsewhere has no position: the phone's clock, the hours of now/pocket-now.js
+    return window.PocketSun && window.PocketSun.pos(Date.now(), at[0], at[1]).alt > -6 ? 'day' : 'night';
+  }
+  function follow() { if (read() === 'sun') apply('sun'); }
+  /* The new look (look/look.css), unless this phone chose the old one. */
   function look() {
-    try { return localStorage.getItem(LOOK) === 'v2' ? 'v2' : 'v1'; } catch (e) { return 'v1'; }
+    try { return localStorage.getItem(LOOK) === 'v1' ? 'v1' : 'v2'; } catch (e) { return 'v2'; }
   }
   function applyLook(v) { if (v === 'v2') root.setAttribute('data-look', 'v2'); else root.removeAttribute('data-look'); }
   function apply(pref) {
-    var ground = pref === 'auto' ? (mq && mq.matches ? 'day' : 'night') : pref;
+    var ground = pref === 'sun' ? sunGround() : pref === 'auto' ? (mq && mq.matches ? 'day' : 'night') : pref;
     root.setAttribute('data-theme', ground);
     root.setAttribute('data-theme-pref', pref);
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -31,11 +41,14 @@
     if (mq.addEventListener) mq.addEventListener('change', onChange);
     else if (mq.addListener) mq.addListener(onChange);
   }
+  setInterval(follow, 60000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') follow(); });
   /* Opening: the camera's top plate wakes, lifts away and shows Today. At most once per launch (sessionStorage), only on the
      start route, never under reduced motion, never under automation unless ?intro=1. It never takes a click: pointer-events none
      (design.css), a tap anywhere ends it early, and a timer removes it at 1.6 s whatever happens. Styling and motion: design.css. */
   (function opening() {
     var FLAG = 'x100vi-opened', LIFE = ['A', 'L', 'I', 'F', 'E'];
+    if (look() === 'v2') return; // the new look opens straight on the page
     try {
       var q = location.search || '';
       if (/[?&]intro=0\b/.test(q)) return;
@@ -90,14 +103,15 @@
   window.PocketTheme = {
     get: read,
     look: look,
+    follow: follow,
     setLook: function (v) {
       if (v !== 'v1' && v !== 'v2') return;
-      try { if (v === 'v2') localStorage.setItem(LOOK, v); else localStorage.removeItem(LOOK); } catch (e) { /* not saved, still applied */ }
+      try { if (v === 'v1') localStorage.setItem(LOOK, v); else localStorage.removeItem(LOOK); } catch (e) { /* not saved, still applied */ }
       applyLook(v); apply(read());
     },
     set: function (pref) {
-      if (pref !== 'night' && pref !== 'day' && pref !== 'auto') return;
-      try { localStorage.setItem(KEY, pref); } catch (e) { /* not saved, still applied */ }
+      if (pref !== 'night' && pref !== 'day' && pref !== 'auto' && pref !== 'sun') return;
+      try { if (pref === 'sun') localStorage.removeItem(KEY); else localStorage.setItem(KEY, pref); } catch (e) { /* not saved, still applied */ }
       apply(pref);
     },
   };

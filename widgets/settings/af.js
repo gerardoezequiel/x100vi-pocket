@@ -228,10 +228,10 @@
         var T = tasks(sh, [
           { id: 'single', text: 'Single point on the face (use the sliders or tap the picture): the face is sharp' },
           { id: 'wrong', text: 'Zone 5 x 5 over the person and the post: the zone can catch the post instead' },
-          { id: 'face', text: 'Turn face detection on, with a zone near the face: the white frame snaps to it' }
+          { id: 'face', text: 'Turn face detection on, with a zone near the face: the frame snaps to it' }
         ], opt.onDone);
         var fid = nid('wsa');
-        var svg = sv('svg', { viewBox: '0 0 350 234', class: 'w-set-svg drag clip', role: 'img', 'aria-label': 'A market scene with a dark post in front, a person in the middle and a bright lamp behind. A grid of 117 focus points and a gold focus frame that you can move.' });
+        var svg = sv('svg', { viewBox: '0 0 350 234', class: 'w-set-svg drag clip', role: 'img', 'aria-label': 'A market scene with a dark post in front, a person in the middle and a bright lamp behind. A grid of 117 focus points and a focus frame that you can move.' });
         svg.appendChild(sv('defs', null, [sv('filter', { id: fid, x: '-30%', y: '-30%', width: '160%', height: '160%' }, [sv('feGaussianBlur', { stdDeviation: 3.5 })])]));
         svg.appendChild(sv('rect', { class: 'w-set-frame', x: 0, y: 0, width: 350, height: 234 }));
         for (var i = 0; i < 5; i++) svg.appendChild(sv('rect', { class: 'w-set-ground', x: 20 + i * 62, y: 20, width: 40, height: 150 }));

@@ -161,6 +161,7 @@
       '<p class="' + P + 'or">Or pick by name</p>' +
       '<div class="' + P + 'chips" role="group" aria-label="Controls on this side"></div>';
     var stage = root.querySelector('.' + P + 'stage');
+    if (tour && document.documentElement.getAttribute('data-look') === 'v2') stage.after(root.querySelector('.' + P + 'bar'), root.querySelector('.' + P + 'drill'));
     var chips = root.querySelector('.' + P + 'chips');
     var card = root.querySelector('.' + P + 'card');
     var goalEl = root.querySelector('.' + P + 'goal');

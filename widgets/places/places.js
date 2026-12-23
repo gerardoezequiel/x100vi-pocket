@@ -156,6 +156,12 @@
         opts.forEach(function (x) { var b = btn('segbtn', x[1], function () { if (x[0] !== now) pick(x[0]); }); b.setAttribute('aria-pressed', String(x[0] === now)); add(g, b); });
         return g;
       }
+      function town(opts, now, pick) { // the new look: one word that opens the list, as on Today
+        var l = mk('label', 'town'), s = mk('select'); s.setAttribute('aria-label', 'City');
+        opts.forEach(function (x) { var p = mk('option', '', x[1]); p.value = x[0]; p.selected = x[0] === now; add(s, p); });
+        s.addEventListener('change', function () { pick(s.value); });
+        return add(l, s);
+      }
       function counter(states, text) {
         var w = mk('div', 'segs'), ol = mk('ol'); ol.setAttribute('aria-hidden', 'true');
         states.forEach(function (s) { add(ol, mk('li', s ? 'is-' + s : '')); });
@@ -168,7 +174,7 @@
       function render() {
         halt(); root.textContent = '';
         if (!o.compact && view !== 'card' && !item) {
-          if (D.cities.length > 1) add(root, seg('City', D.cities.map(function (c) { return [c.id, c.name]; }), city.id, function (id) { city = cityOf(D, id); render(); }));
+          if (D.cities.length > 1) add(root, (document.documentElement.getAttribute('data-look') === 'v2' ? town : seg.bind(null, 'City'))(D.cities.map(function (c) { return [c.id, c.name]; }), city.id, function (id) { city = cityOf(D, id); render(); }));
           add(root, seg('Section', TABS, tab, function (t) { tab = t; view = t; render(); }));
         }
         body = mk('div', 'body'); add(root, body);

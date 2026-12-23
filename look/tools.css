@@ -1,0 +1,142 @@
+/* Altair v2: the camera, the looks, the library, the index. Loaded after parts.css. */
+
+/* ---- Camera */
+html[data-look="v2"] :is(.tourhost, .camhost):not(#x) { border: 0; margin-inline: calc(var(--gut) * -1); padding: 16px var(--gut); border-radius: 0; }
+html[data-look="v2"] .w-cameraTour-seg { border: 0; border-radius: 0; padding: 0; gap: 0; box-shadow: inset 0 -1px 0 var(--ink); }
+html[data-look="v2"] .w-cameraTour-seg button:not(#x) { min-height: 48px; }
+html[data-look="v2"] .w-cameraTour-seg b:empty { display: none; }
+html[data-look="v2"] .w-cameraTour-seg span { text-transform: none; font: 475 17px/1.1 var(--f-eng); }
+html[data-look="v2"] .w-cameraTour-seg button[aria-selected="true"]:not(#x) { background: none; color: var(--ink); border-radius: 0; box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-cameraTour-intro { font: 500 20px/1.3 var(--f-read); }
+html[data-look="v2"] .pc { --pc-font: var(--f-eng); }
+html[data-look="v2"] .pc :is(.pc-modes, .pc-modes button, .pc-chip, .pc-card, .pc-say, .pc-quiz, .pc-btn, .pc-lcd, .pc-row, .pc-steps li, .pc-sw-labels button) { border-radius: 2px; }
+html[data-look="v2"] .pc :is(.pc-card, .pc-say, .pc-quiz) { background: none; border-width: 1px 0 0; padding-inline: 0; }
+
+/* ---- Fix it: fault, then cure. No boxes */
+html[data-look="v2"] section.card.fix { padding: 16px 0; margin: 0; box-shadow: inset 0 1px 0 var(--s2); background: none; border-radius: 0; }
+html[data-look="v2"][data-look] section.card.fix > h2:first-child:not(#x) { font: 500 20px/1.25 var(--f-read); margin: 0 0 4px; }
+
+/* ---- looks and recipes: a photograph, its name, what it is for */
+html[data-look="v2"] .looklist b { font: 500 20px/1.25 var(--f-read); letter-spacing: 0; }
+html[data-look="v2"] .looklist a:not(#x) { box-shadow: inset 0 -1px 0 var(--s2); }
+html[data-look="v2"] :is(.tag, .pill, .w-recipes-badge) { background: none; color: var(--mute); padding: 0; border-radius: 0; box-shadow: none; font: 475 17px/1.3 var(--f-eng); }
+html[data-look="v2"] .looks2 .tag:not(#x), html[data-look="v2"] .looks2 .tag + br { display: none; }
+html[data-look="v2"] .w-recipes { --rc-r: 2px; }
+html[data-look="v2"] .w-recipes :is(.w-recipes-h2, .w-recipes-h3, .w-recipes-title, .w-recipes-prog-main) { font-family: var(--f-read); font-weight: 500; letter-spacing: 0; }
+html[data-look="v2"] .w-recipes-item { background: none; margin: 0; box-shadow: inset 0 -1px 0 var(--s2); }
+html[data-look="v2"] .w-recipes-row { padding-inline: 0; }
+html[data-look="v2"] .w-recipes :is(.w-recipes-slot, .w-recipes-chip, .w-recipes-setbtn, .w-recipes-bar) { border-radius: 2px; }
+
+/* ---- a list of what the camera keeps: one line each */
+html[data-look="v2"] .alist .val { font-size: 20px; font-weight: 600; }
+html[data-look="v2"] .bingo button { border-radius: 0; }
+
+/* ---- Library and Index */
+html[data-look="v2"] :is(.lib-reader, .lib-player, .lib-photo):not(#x) { --bg: #0A1740; border-radius: 0; }
+html[data-look="v2"] :is(.lib-pg canvas, .lib-video-el, .lib-photo canvas) { border-radius: 0; }
+html[data-look="v2"] .lib-pg figcaption { color: #A9B9E4; }
+html[data-look="v2"] :is(input[type="search"], .lib-q, .lib-note, .lib-go input):not(#x) { border: 0; background: none; border-radius: 0; box-shadow: inset 0 -1.5px 0 var(--ink); padding-inline: 0; font: 500 20px/1.3 var(--f-read); }
+
+/* ---- the virtual camera: words under the drawing, one ground line under the views */
+html[data-look="v2"] .w-cameraBody-tabs:not(#x) { border: 0; border-radius: 0; padding: 0; gap: 0 8px; }
+html[data-look="v2"] .w-cameraBody-tabs button:not(#x) { background: none; color: var(--mute); border-radius: 0; box-shadow: inset 0 -1px 0 var(--edge); }
+html[data-look="v2"] .w-cameraBody-tabs button[aria-selected="true"]:not(#x) { background: none; color: var(--ink); box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-cameraBody-chips:not(#x) { gap: 0 22px; }
+html[data-look="v2"] .w-cameraBody-chips button:not(#x) { border: 0; border-radius: 0; padding: 0; min-height: 48px; background: none; color: var(--ink); font: 475 17px/1.1 var(--f-eng); }
+html[data-look="v2"] .w-cameraBody-chips button[aria-pressed="true"]:not(#x) { font-weight: 600; box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-cameraBody-chips button.w-cameraBody-seen::after { background: var(--mute); }
+html[data-look="v2"] .w-cameraBody-b:not(#x) { width: 24px; height: 24px; border-radius: 2px; background: var(--ink); color: var(--bg); font: 600 17px/1 var(--f-eng); }
+html[data-look="v2"] :is(.w-cameraBody-card, .w-cameraBody-drill, .w-cameraBody-check, .w-cameraBody-set, .w-cameraBody-alt):not(#x) { background: none; border-radius: 0; padding: 12px 0; }
+html[data-look="v2"] .w-cameraBody-card:not(#x) { box-shadow: inset 0 1px 0 var(--edge); }
+html[data-look="v2"] :is(.w-cameraBody-drillbtn, .w-cameraBody-more):not(#x) { border: 0; background: none; color: var(--ink); padding: 0; min-height: 48px; font: 475 17px/1.1 var(--f-eng); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"] :is(.w-cameraBody-head h3, .w-cameraBody-one):not(#x) { font: 500 20px/1.25 var(--f-read); }
+
+/* ---- recipes: the sets are words on a ground line, each look is a row */
+html[data-look="v2"] .w-recipes-seg:not(#x) { gap: 0; box-shadow: inset 0 -1px 0 var(--ink); }
+html[data-look="v2"] .w-recipes-seg .w-recipes-setbtn:not(#x) { background: none; border-radius: 0; color: var(--mute); font: 475 17px/1.1 var(--f-eng); min-height: 48px; }
+html[data-look="v2"] .w-recipes-seg .w-recipes-setbtn[aria-pressed="true"]:not(#x) { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-recipes-dot:not(#x) { width: 7px; height: 7px; background: var(--ink); }
+html[data-look="v2"] .w-recipes-slot:not(#x) { width: 32px; height: auto; min-height: 25px; justify-content: flex-start; background: none; font: 475 17px/25px var(--f-eng); color: var(--mute); }
+html[data-look="v2"] :is(.w-recipes-chip, .w-recipes-badge):not(#x) { background: none; padding: 0; color: var(--ink); font: 475 17px/1.3 var(--f-eng); }
+html[data-look="v2"] :is(.w-recipes-name, .w-recipes-gate, .w-recipes-opinion):not(#x) { background: none; border-radius: 0; padding: 12px 0; font-style: normal; box-shadow: inset 0 1px 0 var(--s2); }
+html[data-look="v2"] .w-recipes-gate:not(#x) { box-shadow: inset 0 3px 0 var(--ink); }
+html[data-look="v2"] .w-recipes-vals li:not(#x) { background: none; padding-inline: 28px 0; box-shadow: inset 0 -1px 0 var(--s2); }
+html[data-look="v2"] .w-recipes-vals li::before { left: 0; }
+html[data-look="v2"] .w-recipes-vals li.is-tweak:not(#x) { box-shadow: inset 0 -3px 0 var(--ink); }
+html[data-look="v2"] :is(.w-recipes-more, .w-recipes-stepbtn, .w-recipes-typed):not(#x) { background: none; color: var(--ink); border-radius: 0; padding-inline: 0; box-shadow: inset 0 -1px 0 var(--s2); }
+html[data-look="v2"] :is(.w-recipes-stepbtn, .w-recipes-typed)[aria-pressed="true"]:not(#x) { background: var(--s2); padding-inline: 12px; }
+html[data-look="v2"] .w-recipes .w-recipes-box { border-radius: 2px; }
+html[data-look="v2"] .w-recipes-select:not(#x) { background-color: transparent; border: 0; border-radius: 0; padding-inline: 0; font: 475 17px/1.3 var(--f-eng); box-shadow: inset 0 -1.5px 0 var(--ink); }
+html[data-look="v2"] .w-recipes-tabs:not(#x) { gap: 0; box-shadow: inset 0 -1px 0 var(--ink); }
+html[data-look="v2"] .w-recipes .w-recipes-tab:not(#x) { background: none; border-radius: 0; color: var(--mute); font: 475 17px/1.1 var(--f-eng); }
+html[data-look="v2"] .w-recipes .w-recipes-tab[aria-pressed="true"]:not(#x) { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-recipes :is(.w-recipes-usebtn, .w-recipes-cmpbtn):not(#x) { width: auto; min-width: 0; min-height: 48px; justify-content: flex-start; background: none; padding: 0; color: var(--ink); font: 475 17px/1.1 var(--f-eng); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"] :is(.w-recipes-off, .w-recipes-fastopen):not(#x) { background: none; border-radius: 0; padding: 12px 0; box-shadow: inset 0 1px 0 var(--s2); }
+html[data-look="v2"] .w-recipes-off:not(#x) { box-shadow: inset 0 3px 0 var(--ink); }
+html[data-look="v2"] :is(.w-recipes .w-recipes-fastitem, .w-recipes-cmprow):not(#x) { background: none; border-radius: 0; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--s2); }
+html[data-look="v2"] :is(.w-recipes .w-recipes-fastitem.step, .w-recipes-cmprow.diff):not(#x) { box-shadow: inset 0 -3px 0 var(--ink); }
+html[data-look="v2"] .w-recipes-opt:not(.right, .wrong):not(#x) { background: none; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--s2); }
+html[data-look="v2"] .w-recipes-opt.right:not(#x) { background: var(--s2); color: var(--ink); border-radius: 2px; }
+
+/* Find it starts at the left, under the drawing */
+html[data-look="v2"] .w-cameraBody-bar:not(#x) { justify-content: flex-start; gap: 24px; }
+
+/* ---- Six presses (widgets/camera/button-test): no panels; the answers are words, so the lesson keeps its one solid block */
+html[data-look="v2"] :is(.w-buttonTest-card, .w-buttonTest-see, .w-buttonTest-path, .w-buttonTest-fix):not(#x) { background: none; border-radius: 0; padding: 0; }
+html[data-look="v2"] .w-buttonTest-bar li:not(#x) { border-radius: 2px; background: none; color: var(--mute); font: 475 17px/1 var(--f-eng); box-shadow: inset 0 -1px 0 var(--edge); }
+html[data-look="v2"] .w-buttonTest-bar li.w-buttonTest-now:not(#x) { color: var(--ink); font-weight: 600; box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-buttonTest-bar li.w-buttonTest-ok:not(#x) { background: var(--ink); color: var(--bg); box-shadow: none; }
+html[data-look="v2"] .w-buttonTest-bar li.w-buttonTest-no:not(#x) { color: var(--bad-ink); font-weight: 600; box-shadow: inset 0 0 0 2px var(--bad-ink); }
+html[data-look="v2"] .w-buttonTest-card h3:not(#x) { font: 500 24px/1.2 var(--f-read); letter-spacing: 0; }
+html[data-look="v2"] .w-buttonTest-b:not(#x) { width: 24px; height: 24px; border-radius: 2px; background: var(--ink); color: var(--bg); font: 600 17px/1 var(--f-eng); }
+html[data-look="v2"] :is(.w-buttonTest-tag, .w-buttonTest-see b):not(#x) { text-transform: none; letter-spacing: 0; color: inherit; font: 475 17px/1.3 var(--f-eng); }
+html[data-look="v2"] .w-buttonTest-see:not(#x) { padding-top: 12px; box-shadow: inset 0 1px 0 var(--edge); font-size: 20px; line-height: 1.35; }
+html[data-look="v2"] .w-buttonTest-see b:not(#x) { color: var(--mute); }
+html[data-look="v2"] .w-buttonTest-ans:not(#x) { display: flex; flex-wrap: wrap; gap: 0 32px; }
+html[data-look="v2"] :is(.w-buttonTest-yes, .w-buttonTest-nope, .w-buttonTest-again):not(#x) { border: 0; border-radius: 0; padding: 0; min-height: 56px; background: none; color: var(--ink); text-align: left; font: 475 20px/1.1 var(--f-eng); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"] .w-buttonTest-yes:not(#x) { font-weight: 600; text-decoration-thickness: 3px; }
+html[data-look="v2"] .w-buttonTest-again:not(#x) { align-self: flex-start; }
+html[data-look="v2"] .w-buttonTest-path:not(#x) { font: 600 17px/1.35 var(--f-eng); letter-spacing: 0; }
+html[data-look="v2"] .w-buttonTest-fix:not(#x) { list-style: none; gap: 0; }
+html[data-look="v2"] .w-buttonTest-fix li:not(#x) { padding: 12px 0; box-shadow: inset 0 1px 0 var(--edge); }
+
+/* ---- two corrections to parts.css and field.css, found by the release suite */
+html[data-look="v2"] main .btn[hidden]:not(#x):not(#y) { display: none; } /* a done lesson has no Skip */
+@media (max-height: 640px) { html[data-look="v2"] .tl-field .tl-card:not(#x) { font-size: 26px; line-height: 1.18; } } /* the longest card leaves Next card clear of the tabs */
+
+/* ---- the settings practices (widgets/settings): choices are words on a ground line, actions are underlined words, the task has no box */
+html[data-look="v2"] .w-set button:not(#x) { border-radius: 0; background: none; font: 475 17px/1.1 var(--f-eng); }
+html[data-look="v2"] .w-set-chips:not(#x) { gap: 0 6px; }
+html[data-look="v2"] .w-set-chips button:not(#x) { color: var(--mute); box-shadow: inset 0 -1px 0 var(--edge); }
+html[data-look="v2"] .w-set-chips button[aria-pressed="true"]:not(#x) { color: var(--ink); font-weight: 600; box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-set .w-set-btn:not(#x) { justify-content: flex-start; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"] .w-set .w-set-primary:not(#x) { font-size: 20px; font-weight: 600; text-decoration-thickness: 3px; }
+html[data-look="v2"] .w-set .w-set-btn[aria-pressed="true"]:not(#x) { font-weight: 600; text-decoration-thickness: 5px; }
+html[data-look="v2"] .w-set-table button[aria-pressed="true"]:not(#x) { color: var(--ink); font-weight: 600; }
+html[data-look="v2"] .w-set-try:not(#x) { background: none; border-radius: 0; padding: 16px 0 0; box-shadow: inset 0 1px 0 var(--edge); }
+html[data-look="v2"] .w-set-tick:not(#x) { border-radius: 2px; }
+html[data-look="v2"] .w-set-tasks li.done .w-set-tick::after { border-color: var(--bg); }
+html[data-look="v2"] .w-set-t:not(#x) { font-family: var(--f-eng); font-weight: 475; } /* narrow letters: every word stays inside its drawing */
+html[data-look="v2"] .w-set-t:not(.mute):not(#x) { font-weight: 600; }
+html[data-look="v2"] main .w-set:not(#x):not(#y) { --w-gold: var(--ink); --w-red: var(--ink); --w-blue: var(--edge); } /* fixed gold, blue and red cannot be read on snow */
+html[data-look="v2"] .w-set-strokew { stroke: var(--ink); }
+html[data-look="v2"] .w-set-af :is(.w-set-ink, .w-set-mutef[height="234"]) { fill: var(--line); } /* lighter than the frame, which is as wide as the head */
+html[data-look="v2"] .w-set-af .w-set-gold { fill: none; stroke: var(--ink); stroke-width: 2; } /* the lamp: an open ring */
+html[data-look="v2"] .w-light-answers button.right:not(#x) { background: var(--s2); color: var(--ink); font-weight: 600; box-shadow: none; }
+html[data-look="v2"] .w-light-answers button.wrong:not(#x) { background: none; color: var(--mute); text-decoration: line-through; box-shadow: none; }
+
+/* ---- the bingo card (Trip missions): five squares a row at every width, so its letters are the one exception to 17 px */
+html[data-look="v2"] .bingo button:not(#x) { font: 450 16px/1.15 var(--f-eng); letter-spacing: -0.02em; }
+@media (max-width: 374px) { html[data-look="v2"] .bingo button:not(#x) { font-family: "Plex Cond", var(--f-eng); font-weight: 500; } } /* 'reflection' and 'silhouette' need the narrower letters here */
+@media (max-width: 374px) { html[data-look="v2"] .bingo button[aria-pressed="true"]:not(#x) { box-shadow: inset 0 2px 0 var(--ink), inset 0 -2px 0 var(--ink); } } /* no side lines: the words reach the edge */
+
+/* ---- drawn camera screens and keys stay black, as the camera is, so their words stay light by Day too */
+html[data-look="v2"] :is(.w-quickMenu-scr, .w-quickMenu-q, .w-quickMenu-stick button, .w-quickMenu-dial button, .w-menuMap-cam, .w-menuMap-when, .w-cameraBody-mini, .w-cameraScreen-pbscr):not(#x) { --ink: #F3EFE6; --mute: #B5AEA2; --bg: #100F0E; --s1: #1A1917; --s2: #24221F; --line: #4A453F; --ok: #7FC79A; color: var(--ink); }
+html[data-look="v2"] .w-quickMenu-notes:not(#x) { background: none; border-radius: 0; padding: 12px 0; box-shadow: inset 0 1px 0 var(--edge); }
+html[data-look="v2"] .w-quickMenu-notes .w-quickMenu-lbl:not(#x) { color: var(--mute); }
+
+/* ---- marks on a photograph: solid ink, paper words */
+html[data-look="v2"] .w-set-wtag:not(#x):not(#y) { width: auto; height: auto; padding: 4px 8px; border-radius: 2px; background: var(--ink); color: var(--bg); font: 600 17px/1.2 var(--f-eng); }
+html[data-look="v2"] .readphoto-spot:not(#x) { border-radius: 2px; border-color: var(--bg); background: var(--ink); color: var(--bg); font: 600 17px/1 var(--f-eng); }
+html[data-look="v2"] .readphoto-spot.is-found:not(#x) { border-color: var(--ink); background: var(--bg); color: var(--ink); }
+html[data-look="v2"] .readphoto-spot[aria-pressed="true"]:not(#x) { border-color: var(--ink); background: var(--bg); color: var(--ink); box-shadow: 0 0 0 3px var(--ink); }

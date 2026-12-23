@@ -152,6 +152,7 @@
     return q.then(function () { here(); return s ? heard(s) : null; }).then(function (h) {
       here();
       var d = { items: items, line: (ed.line || '').trim(), seed: ed.seed || 0, broke: !!ed.broke, paper: ed.paper || 'hour', circles: ed.circles || {}, when: scope === 'all' ? '' : dated(scope) };
+      if (p === 'sheet') { var top = document.documentElement; d.day = top.getAttribute('data-look') === 'v2' && top.getAttribute('data-theme') === 'day'; }   // the new look has a pale contact sheet by day
       if (p === 'poster' && list[0]) { d.sky = skyOf(list[0]); d.town = ed.town === 0 ? '' : townOf(list[0]); d.when = ed.date === 0 ? '' : dated(list[0].day); }
       if (p === 'poster') return plateOf(list[0] && ed.map !== 0 ? townOf(list[0]) : '').then(function (t) { here(); d.plate = t; return d; });
       if (h) { d.snd = h.snd; d.buf = h.buf; d.sndItem = { hour: hourOf(s) }; } return d;
@@ -198,7 +199,7 @@
       (p === 'film' ? '<button type="button" class="st-btn" id="st-play">Play</button>' : '') +
       (pieces.length > 1 ? '<div class="st-pieces" role="group" aria-label="Piece">' + pieces.map(function (x) { return '<button type="button" data-go="' + x + '" aria-pressed="' + (x === p) + '">' + PIECES[x].name + '</button>'; }).join('') + (photosIn() ? '<a href="#/zine/' + M.day + '">Zine</a>' : '') + '</div>' : '') +
       '<div id="st-more"' + (shut ? ' hidden' : '') + '><div class="st-shapes" role="group" aria-label="Format">' + P.f.map(function (f) { return '<button type="button" data-f="' + f + '" aria-pressed="' + (f === formatOf(p)) + '">' + shape(f) + '<span>' + (f === 'A3' ? 'Print' : f) + '</span></button>'; }).join('') + '</div>' +
-      '<label class="st-line"><span class="st-sr">Words on it</span><input id="st-text" type="text" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="Your words" value="' + esc(ed.line || '') + '"></label>' +
+      '<label class="st-line" data-t="' + esc(ed.line || '') + '"><span class="st-sr">Words on it</span><textarea id="st-text" rows="1" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="Your words">' + esc(ed.line || '') + '</textarea></label>' +
       (said.length ? '<div class="st-said" role="group" aria-label="What you wrote">' + said.map(function (t) { return '<button type="button" aria-pressed="' + (t === ed.line) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
       (p === 'poster' ? '<div class="st-facts" role="group" aria-label="Also on it"></div>' : '') +
       (strip ? '<div class="st-strip" role="group" aria-label="' + (p === 'sheet' ? 'Circle the ones to keep, tap words to put them in' : many ? 'What is in it' : 'Which photo') + '">' + l.map(function (e) { return '<button type="button" ' + (wordy(e) ? 'class="st-words" ' : '') + (e.kind === 'photo' ? 'aria-label="Photo, ' + new Date(e.at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + '" ' : '') + 'data-e="' + esc(e.id) + '">' + (e.kind === 'photo' ? '<canvas width="120" height="80"></canvas>' : '<span>' + esc(e.kind === 'sound' ? 'Sound' : (e.text || e.title).slice(0, 24)) + '</span>') + '</button>'; }).join('') + '</div>' : '') +
@@ -208,6 +209,7 @@
       '<div class="st-end"><div id="st-ask" hidden></div><div class="st-two"><button type="button" class="st-go" id="st-go">Share</button>' + (M.day ? '<button type="button" class="st-btn" id="st-change" aria-expanded="' + !shut + '" aria-controls="st-more">' + (shut ? 'Change' : 'Done') + '</button>' : '') + '</div><p id="st-say" role="status"></p></div></div>';
     if (snds.length && $('#st-snd')) $('#st-snd').value = p === 'film' && ed.snd === 'none' ? 'none' : (soundOf(p) || {}).id || '';
     $$('.st-strip canvas').forEach(function (k) { var id = k.parentNode.dataset.e, e = l.filter(function (x) { return x.id === id; })[0]; thumb(e).then(function (im) { if (im && k.isConnected) { var c = k.getContext('2d'), s = Math.max(120 / im.width, 80 / im.height); c.drawImage(im, 60 - im.width * s / 2, 40 - im.height * s / 2, im.width * s, im.height * s); } }); });
+    var on = $('.st-pieces [aria-pressed="true"]'); if (on) on.parentNode.scrollLeft = (on.previousElementSibling || on).offsetLeft - on.parentNode.firstElementChild.offsetLeft;   // the one before it stands whole at the margin
     wire(p); marks(p); return refresh();
   }
   function marks(p) {
@@ -239,14 +241,14 @@
     // While typing the piece scrolls away. It is pinned again only after the tap that ends the typing, or it would slide under the finger and take the tap.
     on('#st-text', 'focus', function (e) { e.target.closest('.st-room').classList.add('st-typing'); });
     on('#st-text', 'blur', function (e) { var t = e.target, r = t.closest('.st-room'); setTimeout(function off() { if (r.querySelector(':active')) return setTimeout(off, 60); if (document.activeElement !== t) r.classList.remove('st-typing'); }, 60); });
-    on('#st-text', 'input', function () { ed.line = $('#st-text').value; saying(ed); keep(p); begin(); quiet(); M.files = null; ask(null); label(); clearTimeout(M.typing); M.pend = function () { clearTimeout(M.typing); M.pend = null; changed(true); }; M.typing = setTimeout(M.pend, 220); }); on('#st-text', 'keydown', function (e) { if (e.key === 'Enter') e.target.blur(); });
+    on('#st-text', 'input', function () { ed.line = $('#st-text').value.replace(/\s*\n\s*/g, ' '); grow(ed.line); saying(ed); keep(p); begin(); quiet(); M.files = null; ask(null); label(); clearTimeout(M.typing); M.pend = function () { clearTimeout(M.typing); M.pend = null; changed(true); }; M.typing = setTimeout(M.pend, 220); }); on('#st-text', 'keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
     on('#st-snd', 'change', function () { ed.snd = $('#st-snd').value; changed(); });
     on('#st-again', 'click', function () { ed.seed = (ed.seed || 0) + 1; changed(); });
     on('#st-rule', 'click', function () { ed.broke = !ed.broke; var b = $('#st-rule'); b.setAttribute('aria-pressed', !!ed.broke); $('b', b).textContent = ed.broke ? 'Broken' : 'Break it'; changed(); });
-    $$('.st-said button').forEach(function (b) { on(b, 'click', function () { ed.line = b.textContent === ed.line ? '' : b.textContent; $('#st-text').value = ed.line; saying(ed); changed(); }); });
+    $$('.st-said button').forEach(function (b) { on(b, 'click', function () { ed.line = b.textContent === ed.line ? '' : b.textContent; $('#st-text').value = ed.line; grow(ed.line); saying(ed); changed(); }); });
     if (p === 'poster') facts(changed);
     on('#st-change', 'click', function () { M.open = !M.open; $('#st-more').hidden = !M.open; var b = $('#st-change'); b.setAttribute('aria-expanded', M.open); b.textContent = M.open ? 'Done' : 'Change'; if (!M.open) window.scrollTo(0, 0); });
-    var other = function (q) { room(q); var b = $('[data-go="' + q + '"]'); if (b) { b.focus({ preventScroll: true }); b.parentNode.scrollLeft = b.offsetLeft - 60; } };
+    var other = function (q) { room(q); var b = $('[data-go="' + q + '"]'); if (b) { b.focus({ preventScroll: true }); } };
     $$('[data-go]').forEach(function (b) { on(b, 'click', function () { if (b.dataset.go !== M.p) other(b.dataset.go); }); });
     var turn = function (d) { M.page = Math.max(0, Math.min(M.n - 1, M.page + d)); paint(); };
     // A swipe goes through the parts of a piece, and past its last part to the next piece of the day.
@@ -268,9 +270,12 @@
   function refresh(still) {
     var p = M.p, run = begin(); quiet(); M.files = null; if (!still) M.want = false; clearTimeout(M.later); ask(null); if (!M.want) say(''); label();
     return gather(p).then(function (d) {
-      if (gone(run)) return; M.d = d; var f = formatOf(p), z = SIZE[f], k = $('#st-c'), dpr = Math.min(2.5, window.devicePixelRatio || 1), box = k.parentNode.clientWidth || 340, h = Math.min(window.innerHeight * (window.innerHeight < 620 ? 0.38 : 0.46), 520), w = Math.min(box, h * z[0] / z[1]);
+      if (gone(run)) return; M.d = d; var f = formatOf(p), z = SIZE[f], k = $('#st-c'), dpr = Math.min(2.5, window.devicePixelRatio || 1), box = k.parentNode.clientWidth || 340, low = window.innerHeight < 620;
+      M.n = p === 'film' ? 1 : D.pages(k.getContext('2d'), z[0], z[1], p, d); M.page = Math.min(M.page, M.n - 1);
+      var h = Math.min(window.innerHeight * (low ? 0.38 : 0.46), 520) - (low && (M.n > 1 || p === 'film') ? 48 : 0), w =   // on a low screen the row of arrows, or Play, takes its height from the picture
+        Math.min(box, h * z[0] / z[1]);
       k.width = Math.round(w * dpr); k.height = Math.round(k.width * z[1] / z[0]); k.style.width = Math.round(w) + 'px'; k.style.height = 'auto';
-      M.n = p === 'film' ? 1 : D.pages(k.getContext('2d'), z[0], z[1], p, d); M.page = Math.min(M.page, M.n - 1); paint(); papers(d);
+      paint(); papers(d);
       if (p !== 'film' && f !== 'A3') M.later = setTimeout(function () { stills(run).catch(function (e) { if (!gone(run) && e.name !== 'AbortError') say('That did not work. Try again.'); }); }, 450);
     }).catch(function (e) { if (gone(run)) return; if (window.console) console.error(e); say('That did not work. Try again.'); });
   }
@@ -281,6 +286,7 @@
   }
   function papers(d) { var seen = {}, ph = d.items.filter(function (i) { return i.im; })[0]; $$('[data-paper]').forEach(function (b) { var c = $('canvas', b).getContext('2d'); c.fillStyle = D.paperOf({ paper: b.dataset.paper, items: d.items, hour: d.sndItem && d.sndItem.hour }, null, ph || d.sndItem)[0]; c.fillRect(0, 0, 44, 44); var hex = c.fillStyle; b.hidden = !!seen[hex] && b.getAttribute('aria-pressed') !== 'true'; seen[hex] = 1; }); }
   function label() { var p = M.p, f = formatOf(p), b = $('#st-go'), made = !!M.files; if (!b) return; b.disabled = !!M.busy; b.textContent = M.busy ? 'Stop' : made || (p !== 'film' && f !== 'A3') ? 'Share' : p === 'film' ? (F && F.how() === 'frames' ? 'Make the pictures' : 'Make the reel') : 'Make the print'; if (M.busy) b.disabled = false; }
+  function grow(t) { $('.st-line').setAttribute('data-t', t); }   // the field is as tall as its words
   function say(t) { var x = $('#st-say'); if (x) x.textContent = t; }
   function name(ext, i) { return 'altair-' + M.p + (M.scope === 'all' ? '' : '-' + M.scope) + (i == null ? '' : '-' + pad(i + 1)) + '.' + ext; }
   function jpeg(k, q) { return new Promise(function (res, rej) { k.toBlob(function (b) { if (b) res(b); else rej(new Error('too big')); }, 'image/jpeg', q || 0.92); }); }

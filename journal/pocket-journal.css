@@ -437,3 +437,195 @@ button.pj-statement { display: block; width: 100%; min-height: 44px; padding: 0;
 .pj-origgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
 .pj-origgrid canvas { width: 100%; aspect-ratio: 1; display: block; }
 .pj-origbar { padding: 8px 0; border: 0; background: var(--pj-bg); }
+
+/* ------------------------------------------------------------------ the new look, only under html[data-look="v2"] (DESIGN-SYSTEM-v2.md) */
+html[data-look="v2"][data-look] :is(.pj, .pj-toast) { --pj-red: var(--red, #FF7A5C); --pj-wash: var(--pj-s3); --pj-r1: 0; --pj-r2: 2px; --pj-au1: #A9C4F5; --pj-au2: #F3BBAA; --pj-au3: #D5DEEC; }
+html[data-look="v2"][data-look][data-theme="day"] :is(.pj, .pj-toast) { --pj-red: var(--red, #C4230F); --pj-wash: var(--pj-s2); }
+html[data-look="v2"][data-look] .pj { font-size: 18px; line-height: 1.48; font-variant-numeric: lining-nums; }
+/* sentences in the serif, values and actions in the narrow */
+html[data-look="v2"][data-look] .pj h1 { font: 500 34px/1.1 var(--pj-read); letter-spacing: -.012em; }
+html[data-look="v2"][data-look] .pj h2, html[data-look="v2"][data-look] .pj .pj-h3 { font: 500 26px/1.18 var(--pj-read); letter-spacing: -.006em; }
+html[data-look="v2"][data-look] .pj :is(.pj-statement, .pj-itemtitle, .pj-rt, .pj-item-words .pj-itemtext, .pj-theirtitle) { font-family: var(--pj-read); font-weight: 500; letter-spacing: -.006em; }
+html[data-look="v2"][data-look] .pj .pj-rt { font-size: 20px; line-height: 1.25; }
+html[data-look="v2"][data-look] .pj :is(.pj-meta, .pj-status, .pj-rs, .pj-num, .pj-itemline, .pj-from, .pj-place, .pj-lookname, .pj-media) { font: 475 17px/1.25 var(--pj-eng); letter-spacing: 0; text-transform: none; }
+html[data-look="v2"][data-look] .pj :is(.pj-quiet, .pj-fine) { font-size: 17px; line-height: 1.4; }
+html[data-look="v2"][data-look] .pj .pj-lbl { font: 475 17px/1.25 var(--pj-eng); letter-spacing: 0; text-transform: none; margin: 28px 0 4px; }
+
+/* one solid block a screen; every other action is an underlined word */
+html[data-look="v2"][data-look] .pj :is(.pj-btn, .pj-mini) { font: 475 17px/1.25 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj .pj-btn:not(.pj-primary) { justify-content: flex-start; padding: 0; border: 0; color: var(--pj-ink); background: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"][data-look] .pj .pj-btn[disabled]:not(.pj-primary) { opacity: 1; color: var(--pj-mute); text-decoration: none; }
+html[data-look="v2"][data-look] .pj .pj-primary { justify-content: flex-start; min-height: 56px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--pj-ink); color: var(--pj-bg); font: 550 20px/1 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj .pj-primary[disabled] { opacity: 1; background: var(--pj-wash); color: var(--pj-mute); }
+html[data-look="v2"][data-look] .pj :is(.pj-row2, .pj-row3, .pj-acts) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin: 8px 0; }
+html[data-look="v2"][data-look] .pj :is(.pj-row2, .pj-row3) > .pj-primary { flex: 1 1 100%; }
+html[data-look="v2"][data-look] .pj .pj-danger { color: var(--pj-ink); }
+
+/* the block above the tabs is paper, edge to edge */
+html[data-look="v2"][data-look] .pj .pj-bar { margin: 24px calc(var(--gut, 20px) * -1) 0; padding: 12px var(--gut, 20px) 4px; gap: 0; border: 0; border-radius: 0; background: var(--pj-bg); }
+html[data-look="v2"][data-look] .pj .pj-bar1 { padding-bottom: 12px; }
+html[data-look="v2"][data-look] .pj .pj-bar4 { grid-template-columns: auto auto auto; justify-content: space-between; }
+html[data-look="v2"][data-look] .pj .pj-cap { font: 475 17px/1.25 var(--pj-eng); border-radius: 2px; }
+html[data-look="v2"][data-look] .pj .pj-bar4 .pj-cap:first-child { align-items: flex-start; min-height: 56px; padding: 0 16px; font: 550 20px/1 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj .pj-bar4 .pj-cap ~ .pj-cap { min-height: 48px; min-width: 44px; padding: 0; background: none; font-size: 17px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+
+/* the Journal */
+html[data-look="v2"][data-look] .pj h1.pj-date { display: flex; align-items: center; min-height: 48px; margin: 14px 0 8px; padding-right: 72px; font: 475 17px/1.25 var(--pj-eng); letter-spacing: 0; }
+html[data-look="v2"][data-look] .pj .pj-homeshot { display: block; width: auto; max-height: 38vh; max-height: 38svh; margin: 0 calc(var(--gut, 20px) * -1); }
+html[data-look="v2"][data-look] .pj .pj-acts2 { align-items: center; margin: 0; }
+html[data-look="v2"][data-look] .pj .pj-acts2 a { display: inline-flex; align-items: center; min-height: 48px; min-width: 44px; color: inherit; text-decoration: none; }
+html[data-look="v2"][data-look] .pj .pj-acts2 a + a { justify-content: flex-end; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"][data-look] .pj .pj-spark { min-height: 0; margin: 12px 0 8px; }
+html[data-look="v2"][data-look] .pj .pj-spark .pj-statement { margin: 0; font-size: 26px; line-height: 1.18; }
+html[data-look="v2"][data-look] .pj .pj-frame0 { display: grid; align-content: center; min-height: 46vh; min-height: 46svh; margin: 0; padding: 20px; border: 1px solid var(--pj-ink); }
+html[data-look="v2"][data-look] .pj .pj-frame0 .pj-spark .pj-statement { font-size: 34px; line-height: 1.1; letter-spacing: -.012em; }
+html[data-look="v2"][data-look] .pj .pj-roll { margin: 0 calc(var(--gut, 20px) * -1); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+html[data-look="v2"][data-look] .pj .pj-roll::-webkit-scrollbar { display: none; }
+html[data-look="v2"][data-look] .pj .pj-roll .pj-sheet { display: flex; width: max-content; margin: 0; padding: 0 var(--gut, 20px); }
+html[data-look="v2"][data-look] .pj .pj-roll .pj-cell { flex: none; width: 88px; aspect-ratio: 3 / 2; }
+html[data-look="v2"][data-look] .pj .pj-strip { grid-template-columns: repeat(5, 1fr); margin-top: 8px; }
+html[data-look="v2"][data-look] .pj .pj-strip canvas { aspect-ratio: 3 / 2; }
+
+/* frames: nothing is written on a photograph */
+html[data-look="v2"][data-look] .pj .pj-k-photo > :is(.pj-n, .pj-t) { display: none; }
+html[data-look="v2"][data-look] .pj .pj-cell .pj-n, html[data-look="v2"][data-look] .pj .pj-cell .pj-t { padding: 0; background: none; color: inherit; font: 475 17px/1 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj .pj-k-sound { border: 1px solid var(--pj-ink); background: none; }
+html[data-look="v2"][data-look] .pj .pj-k-words { background: var(--pj-wash); color: var(--pj-ink); }
+html[data-look="v2"][data-look] .pj .pj-k-words .pj-w { font: 500 17px/1.25 var(--pj-read); }
+html[data-look="v2"][data-look] .pj .pj-roll .pj-cell :is(.pj-n, .pj-t, .pj-dur) { display: none; }
+html[data-look="v2"][data-look] .pj .pj-roll .pj-w { inset: 6px; -webkit-line-clamp: 2; }
+html[data-look="v2"][data-look] .pj .pj-empty { border: 1px solid var(--pj-mute); }
+html[data-look="v2"][data-look] .pj .pj-role b { font: 550 17px/1.2 var(--pj-eng); letter-spacing: 0; text-transform: none; }
+html[data-look="v2"][data-look] .pj .pj-role { font-size: 17px; }
+
+/* rows on hairlines, no cards */
+html[data-look="v2"][data-look] .pj .pj-rows { border-top: 0; }
+html[data-look="v2"][data-look] .pj .pj-rowlink { min-height: 60px; border-bottom: 1px solid var(--pj-wash); }
+html[data-look="v2"][data-look] .pj .pj-rowlink:not(.pj-static)::after { display: none; }
+html[data-look="v2"][data-look] .pj .pj-rowlink:not(.pj-static) { padding-right: 0; }
+html[data-look="v2"][data-look] .pj :is(.pj-remind, .pj-empty-plate, .pj-plate, .pj-remind.pj-strong) { padding: 12px 0; border: 0; border-top: 3px solid var(--pj-ink); border-radius: 0; background: none; color: var(--pj-ink); }
+/* the reminder is a line, not a second block */
+html[data-look="v2"][data-look] .pj .pj-remind.pj-remind { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 8px; padding: 4px 0; border-top-width: 1px; }
+html[data-look="v2"][data-look] .pj .pj-remind h2.pj-h3 { flex: 1; margin: 0; font-size: 20px; line-height: 1.25; }
+html[data-look="v2"][data-look] .pj .pj-remind .pj-primary { flex: none; width: auto; min-height: 48px; padding: 0; justify-content: flex-start; background: none; color: var(--pj-ink); font: 475 17px/1.25 var(--pj-eng); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"][data-look] .pj .pj-okline { color: var(--pj-mute); }
+html[data-look="v2"][data-look] .pj .pj-recnow { background: none; border: 1.5px solid var(--pj-ink); border-radius: 2px; color: var(--pj-ink); font: 550 20px/1.2 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj .pj-segbar { gap: 0; border: 1px solid var(--pj-ink); }
+html[data-look="v2"][data-look] .pj .pj-segbar i { border-radius: 0; background: none; }
+html[data-look="v2"][data-look] .pj .pj-segbar i + i { border-left: 1px solid var(--pj-ink); }
+html[data-look="v2"][data-look] .pj .pj-segbar i.pj-on { background: var(--pj-ink); }
+
+/* chips and fields */
+/* every choice is a plain word; the chosen one stands on a thick line, as in the tabs */
+html[data-look="v2"][data-look] .pj .pj-chips, html[data-look="v2"][data-look] .pj .pj-feel { gap: 0 4px; margin: 0 -8px; }
+html[data-look="v2"][data-look] .pj .pj-chip { min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 0; background: none; color: var(--pj-ink); font: 475 17px/1 var(--pj-eng); letter-spacing: 0; text-transform: none; }
+html[data-look="v2"][data-look] .pj .pj-chip[aria-pressed="true"], html[data-look="v2"][data-look] .pj .pj-chip[aria-current="true"] { background: none; color: var(--pj-ink); box-shadow: inset 8px 0 0 var(--pj-bg), inset -8px 0 0 var(--pj-bg), inset 0 -5px 0 var(--pj-ink); }
+html[data-look="v2"][data-look] .pj :is(.pj-text, .pj-input, .pj-title) { padding: 8px 0 12px; border: 0; border-bottom: 1.5px solid var(--pj-ink); border-radius: 0; background: none; }
+/* WebKit leaves padding and border out of a placeholder's height and cuts its last row: so the gap and the line stand outside the box, as shadows */
+html[data-look="v2"][data-look] .pj .pj-text { min-height: 76px; margin: 8px 0 14px; padding: 0; border: 0; box-shadow: 0 12px 0 var(--pj-bg), 0 13.5px 0 var(--pj-ink); resize: none; field-sizing: content; font: 500 20px/1.4 var(--pj-read); }
+html[data-look="v2"][data-look] .pj .pj-input { font: 475 18px/1.3 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj .pj-title { font: 500 34px/1.1 var(--pj-read); letter-spacing: -.012em; border-bottom-width: 1px; }
+html[data-look="v2"][data-look] .pj :is(.pj-text, .pj-input, .pj-title, .pj-lifein)::placeholder { color: var(--pj-mute); }
+html[data-look="v2"][data-look] .pj :is(.pj-text, .pj-input, .pj-title):focus { outline: 0; border-bottom-width: 3px; padding-bottom: 10.5px; }
+html[data-look="v2"][data-look] .pj .pj-text:focus { padding: 0; border: 0; box-shadow: 0 12px 0 var(--pj-bg), 0 15px 0 var(--pj-ink); }
+
+/* Keep */
+html[data-look="v2"][data-look] .pj .pj-keep .pj-photo { width: calc(100% + 2 * var(--gut, 20px)); max-width: none; max-height: 50vh; max-height: 50svh; margin-bottom: 0; }
+html[data-look="v2"][data-look] .pj .pj-keep .pj-photo canvas { object-fit: cover; }
+html[data-look="v2"][data-look] .pj .pj-keep .pj-from { margin: 0; padding: 12px 0; }
+html[data-look="v2"][data-look] .pj .pj-keep .pj-text { min-height: 44px; font: 500 26px/1.18 var(--pj-read); letter-spacing: -.006em; }
+html[data-look="v2"][data-look] .pj .pj-keepline { min-height: 48px; }
+/* feelings wrap */
+html[data-look="v2"][data-look] .pj .pj-feel { flex-wrap: wrap; padding: 0; overflow: visible; }
+html[data-look="v2"][data-look] .pj .pj-feel .pj-input { flex: 1 1 96px; width: auto; min-width: 96px; margin: 0 8px; padding: 0; }
+html[data-look="v2"][data-look] .pj .pj-keep .pj-bar1 { position: static; margin-top: 4px; padding: 12px var(--gut, 20px); }
+html[data-look="v2"][data-look] .pj #pj-addsound.pj-live { background: none; color: var(--pj-ink); font-weight: 600; }
+html[data-look="v2"][data-look] .pj .pj-typing .pj-photo { height: 96px; }
+
+/* the recorder and the player are paper too */
+html[data-look="v2"][data-look] .pj :is(.pj-rec, .pj-player) { padding: 0; border: 0; background: none; }
+html[data-look="v2"][data-look] .pj .pj-meta:has(+ .pj-rec) { min-height: 62px; margin: 0 0 24px; color: var(--pj-ink); font: 500 26px/1.18 var(--pj-read); letter-spacing: -.006em; }
+html[data-look="v2"][data-look] .pj .pj-meter { height: 30vh; height: 30svh; gap: 4px; }
+html[data-look="v2"][data-look] .pj .pj-meter i { border-radius: 0; }
+html[data-look="v2"][data-look] .pj .pj-hot .pj-meter i { background: var(--pj-ink); }
+html[data-look="v2"][data-look] .pj .pj-readouts { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid var(--pj-ink); }
+html[data-look="v2"][data-look] .pj .pj-readouts :is(.pj-lbl, .pj-readout:nth-child(2)) { display: none; }
+html[data-look="v2"][data-look] .pj .pj-readouts .pj-big { font: 475 34px/1 var(--pj-eng); font-variant-numeric: tabular-nums; }
+html[data-look="v2"][data-look] .pj .pj-state { font: 475 20px/1.2 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj .pj-hot .pj-state { color: var(--pj-ink); font-weight: 600; }
+html[data-look="v2"][data-look] .pj .pj-playhead { background: var(--pj-red); }
+
+/* a day */
+html[data-look="v2"][data-look] .pj .pj-dayline path[stroke="currentColor"] { stroke: var(--pj-red); }
+html[data-look="v2"][data-look] .pj .pj-item { margin-bottom: 48px; }
+html[data-look="v2"][data-look] .pj .pj-itemline { color: var(--pj-mute); }
+html[data-look="v2"][data-look] .pj .pj-itemtext { font-size: 20px; line-height: 1.45; }
+html[data-look="v2"][data-look] .pj .pj-item-words { padding-top: 12px; border-top: 1px solid var(--pj-wash); }
+html[data-look="v2"][data-look] .pj .pj-item-words .pj-itemtext { font-size: 26px; line-height: 1.25; }
+
+/* the entry */
+html[data-look="v2"][data-look] .pj .pj-head-entry h1.pj-kind { font: 475 17px/1.25 var(--pj-eng); letter-spacing: 0; }
+html[data-look="v2"][data-look] .pj .pj-life { border: 0; border-bottom: 1.5px solid var(--pj-ink); border-radius: 0; }
+html[data-look="v2"][data-look] .pj .pj-lifecell { border: 0; }
+html[data-look="v2"][data-look] .pj .pj-badge, html[data-look="v2"][data-look] .pj-theatre .pj-badge { border-radius: 2px; background: var(--pj-ink); color: var(--pj-bg); }
+html[data-look="v2"][data-look] .pj .pj-title + .pj-meta { margin-top: 8px; }
+html[data-look="v2"][data-look] .pj .pj-lifein { border: 0; font: 475 18px/1.1 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj :is(.pj-au, .pj-pin, .pj-pin canvas, .pj-pin-n, .pj-fprev canvas) { border-radius: 0; }
+/* the two marks, in ink: the square is full, the round is a ring */
+html[data-look="v2"][data-look] :is(.pj, .pj-theatre) .pj-au { box-shadow: 0 0 0 1.5px var(--pj-ink); background: var(--pj-ink); color: var(--pj-bg); font-family: var(--pj-eng); }
+html[data-look="v2"][data-look] :is(.pj, .pj-theatre) .pj-au-2 { border-radius: 50%; background: var(--pj-bg); color: var(--pj-ink); }
+html[data-look="v2"][data-look] .pj .pj-dot { border-radius: 0; background: var(--pj-ink); box-shadow: 0 0 0 1px var(--pj-bg); }
+html[data-look="v2"][data-look] .pj .pj-dot-2 { border-radius: 50%; background: var(--pj-bg); box-shadow: inset 0 0 0 2px var(--pj-ink); }
+/* the week: days with nothing stand side by side on one line */
+html[data-look="v2"][data-look] .pj .pj-week { display: flex; flex-wrap: wrap; justify-content: space-between; }
+html[data-look="v2"][data-look] .pj .pj-wday { flex: 1 1 100%; }
+html[data-look="v2"][data-look] .pj .pj-wday.pj-none { flex: 0 0 auto; display: flex; min-width: 44px; }
+html[data-look="v2"][data-look] .pj-toast { border: 0; border-radius: 2px; }
+
+/* playing a day: the negative */
+html[data-look="v2"][data-look] .pj-theatre { --pj-bg: #0A1740; --pj-s1: #13214F; --pj-s2: #1C2C61; --pj-s3: #22336B; --pj-line: #4C609F; --pj-ink: #DCE6FF; --pj-mute: #A9B9E4; --pj-red: #FF7A5C; background: #0A1740; color: #DCE6FF; }
+html[data-look="v2"][data-look] .pj-theatre :is(.pj-th-card, .pj-th-controls) { background: #0A1740; border-color: #4C609F; border-radius: 0; }
+html[data-look="v2"][data-look] .pj-theatre .pj-th-card { border: 0; }
+html[data-look="v2"][data-look] .pj-theatre .pj-btn { border-radius: 2px; background: #0A1740; color: #DCE6FF; border-color: #4C609F; }
+html[data-look="v2"][data-look] .pj-theatre .pj-primary { background: #DCE6FF; color: #0A1740; }
+html[data-look="v2"][data-look] .pj-theatre .pj-th-segs b { background: #DCE6FF; }
+html[data-look="v2"][data-look] .pj-theatre .pj-th-meta { color: #A9B9E4; font: 475 17px/1.25 var(--pj-eng); }
+html[data-look="v2"][data-look] .pj-theatre :is(.pj-th-title, .pj-th-words) { font-family: var(--pj-read); font-weight: 500; }
+/* nothing kept yet: the buttons follow the question and never cover it */
+html[data-look="v2"][data-look] .pj .pj-inplace { position: static; margin-top: 0; }
+/* a list that opens when asked for */
+html[data-look="v2"][data-look] .pj .pj-fold { border-bottom: 1px solid var(--pj-wash); }
+html[data-look="v2"][data-look] .pj .pj-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; font: 500 20px/1.25 var(--pj-read); cursor: pointer; list-style: none; }
+html[data-look="v2"][data-look] .pj .pj-fold > summary::-webkit-details-marker { display: none; }
+html[data-look="v2"][data-look] .pj .pj-fold > summary::after { content: "Open"; font: 475 17px/1.25 var(--pj-eng); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"][data-look] .pj .pj-fold[open] > summary::after { content: "Close"; transform: none; }
+html[data-look="v2"][data-look] .pj .pj-sentence { font: 450 18px/1.4 var(--pj-read); }
+html[data-look="v2"][data-look] .pj .pj-btn { min-width: 44px; }
+html[data-look="v2"][data-look] .pj .pj-head:has(+ .pj-fprev) { margin-bottom: 12px; }
+html[data-look="v2"][data-look] .pj .pj-wline { flex-wrap: wrap; }
+html[data-look="v2"][data-look] .pj :is(.pj-s7, .pj-wnum) > span { font-size: 17px; }
+/* small titles that are an h2: said here, because the shared `main h2` sets a size and a margin */
+html[data-look="v2"][data-look] .pj h2.pj-h3 { margin: 0 0 8px; }
+html[data-look="v2"][data-look] .pj .pj-sides h2.pj-h3 { margin: 12px 0 8px; font-size: 20px; line-height: 1.25; }
+html[data-look="v2"][data-look] .pj h2.pj-itemtitle { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+html[data-look="v2"][data-look] .pj h2.pj-theirtitle { margin: 16px 0 4px; }
+html[data-look="v2"][data-look] .pj-theatre h2.pj-th-title { margin: 0 0 6px; font-size: 26px; line-height: 1.18; }
+html[data-look="v2"][data-look] .pj-theatre h2.pj-th-big { font-size: 34px; line-height: 1.1; }
+@media (max-width: 340px) {
+  html[data-look="v2"][data-look] .pj h1, html[data-look="v2"][data-look] .pj .pj-title, html[data-look="v2"][data-look] .pj .pj-frame0 .pj-spark .pj-statement { font-size: 28px; line-height: 1.12; }
+  html[data-look="v2"][data-look] .pj .pj-spark .pj-statement, html[data-look="v2"][data-look] .pj .pj-keep .pj-text { font-size: 22px; line-height: 1.2; }
+}
+/* a short phone: the photograph gives way, so that the words, Done and the feelings share the first view */
+@media (max-height: 620px) {
+  /* Frame on a short phone: the sizes and the designs show above Share */
+  html[data-look="v2"][data-look] .pj .pj-fprev canvas, html[data-look="v2"][data-look] .pj .pj-fprev canvas.pj-story { width: auto; height: 26vh; }
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-photo { max-height: 28vh; max-height: 28svh; }
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-from { padding: 8px 0; }
+  html[data-look="v2"][data-look] .pj .pj-meter { height: 12vh; height: 12svh; }
+  html[data-look="v2"][data-look] .pj .pj-meta:has(+ .pj-rec) { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-text { min-height: 36px; }
+}
+/* a phone whose fields do not grow with their words: room for the longest question */
+@supports not (field-sizing: content) {
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-text { min-height: 6em; }
+}

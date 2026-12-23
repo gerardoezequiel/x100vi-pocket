@@ -37,3 +37,23 @@
 /* narrow phones (altair-7) */
 @media (max-width: 359px) { .w-roll-f .w-roll-say { max-height: 1.8em; padding: 0 1px; line-height: 0.88; } }
 @media (max-width: 379px) { .w-roll-strip .w-roll-say { max-height: 1.8em; padding: 0 1px; line-height: 0.88; } }
+/* altair-24, new look: the roll is a contact sheet on the paper. An empty frame is a thin outline; black only where a photograph is. */
+html[data-look="v2"] :is(.w-roll-sheet, .w-roll-film, .w-roll-strip, .w-roll-hold) { --film: transparent; --k: var(--ink); --none: transparent; background: none; }
+html[data-look="v2"] .w-roll-sheet { gap: 12px; padding: 0 8px; }
+html[data-look="v2"] .w-roll-sheet .w-roll-film { padding: 0; }
+html[data-look="v2"] .w-roll-f b { box-shadow: inset 0 0 0 1px var(--hair); }
+html[data-look="v2"] .w-roll-f em { color: var(--ink); }
+html[data-look="v2"] .w-roll-none em { color: var(--mute); }
+html[data-look="v2"] .w-roll-f:not(.w-roll-none) b { background: var(--s2); color: var(--ink); box-shadow: none; } /* only the photographs have colour: no hour colours here */
+html[data-look="v2"] .w-roll-f i { text-transform: none; transform: none; }
+html[data-look="v2"] .w-roll-f:not(.w-roll-none) b:has(canvas) { background: #000; }
+html[data-look="v2"] .w-roll-f svg:not(.w-roll-loop) { stroke: var(--ink); }
+html[data-look="v2"] .w-roll-loop { stroke: var(--red); }
+html[data-look="v2"] .w-roll-pick .w-roll-f:not(.w-roll-none) b { outline: 2px solid var(--ink); outline-offset: 0; }
+@media (max-width: 359px) { /* 17 px words need the room: wider frames, one line for a sentence */
+  html[data-look="v2"] .w-roll-sheet { padding: 0 4px; }
+  html[data-look="v2"] .w-roll-sheet .w-roll-film { gap: 2px; }
+  html[data-look="v2"] .w-roll-f i { letter-spacing: -.02em; }
+  html[data-look="v2"] .w-roll-f .w-roll-say { align-self: center; padding: 0 3px; -webkit-line-clamp: 1; }
+  html[data-look="v2"] .w-roll-pick .w-roll-f:not(.w-roll-none) b { outline-offset: -2px; }
+}

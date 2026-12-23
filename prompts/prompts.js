@@ -34,7 +34,10 @@
   }
 
   // ---------------------------------------------------------------- the place, by a name anyone may know
-  function named(p) { // for the screen of this phone only
+  function named(p) { // for the screen of this phone only; a district in brackets is left out
+    var n = nameOf(p); return n && (n.replace(/\s*\([^)]*\)/g, '').trim() || null);
+  }
+  function nameOf(p) {
     if (!p) return null;
     var clean = function (n) { return n && !PRAYER.test(n) ? n : null; };
     if (/^Between /.test(p.line) && clean(p.line)) return p.line;

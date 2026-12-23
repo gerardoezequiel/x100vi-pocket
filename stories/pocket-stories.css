@@ -176,16 +176,10 @@
 .ps-z-vp { position: absolute; left: 195px; top: 170px; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
 .ps-z-edge { position: absolute; left: -239.4px; width: 478.8px; top: 124.5px; height: 3px; background: #BFE0FA; }
 .ps-z-edge.ps-z-white { background: #FFFDFA; height: 4px; top: 124px; }
-.ps-z-lab { position: absolute; left: -186px; top: 96px; padding: 0 8px; background: #100F0E; color: #F3EFE6; border-radius: 4px; font: 700 20px/26px var(--ps-eng); white-space: nowrap; }
-.ps-z-hide { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: opacity; }
-.ps-z-person { position: absolute; left: -115px; top: -252px; width: 290px; height: 586px; transform-origin: 50% 97%; will-change: transform; }
-.ps-z-sharp { position: absolute; left: 0; top: 0; width: 290px; height: 586px; overflow: visible; will-change: opacity; }
-.ps-z-blur { position: absolute; left: -58px; top: -58px; width: 406px; height: 702px; max-width: none; will-change: opacity; }
-.ps-p-shadow { fill: rgba(11, 10, 9, .4); }
-.ps-p-robe { fill: #34302B; stroke: #100F0E; stroke-width: 1.2; } .ps-p-hood { fill: #46413A; stroke: #100F0E; stroke-width: 1; } .ps-p-str { fill: none; stroke: #A79E8F; stroke-width: 1.7; } .ps-p-seam { fill: none; stroke: #100F0E; stroke-width: 1.1; } .ps-p-foot { fill: #D9CFBB; stroke: #100F0E; stroke-width: 1; }
-.ps-p-skin { fill: #A87F63; stroke: #100F0E; stroke-width: .8; } .ps-p-hair { fill: #1D1916; } .ps-p-cap { fill: #E4DCCB; stroke: #100F0E; stroke-width: 1; }
-.ps-p-b .ps-p-robe { fill: #CDBFA5; } .ps-p-b .ps-p-hood { fill: #B7A88C; } .ps-p-b .ps-p-str { stroke: #6B5F4C; } .ps-p-b .ps-p-foot { fill: #8A6F3E; } .ps-p-b .ps-p-cap { fill: #3A3631; }
-.ps-p-c .ps-p-robe { fill: #5A544B; } .ps-p-c .ps-p-hood { fill: #665F55; } .ps-p-c .ps-p-str { stroke: #8D8578; } .ps-p-c .ps-p-cap { fill: #B3AB9C; }
+.ps-z-lab { position: absolute; padding: 0 8px; background: #100F0E; color: #F3EFE6; border-radius: 4px; font: 700 20px/26px var(--ps-eng); white-space: nowrap; }
+.ps-z-scene { transform-origin: 195px 250px; will-change: transform; }
+.ps-z-post { position: absolute; left: 0; top: 0; width: 390px; height: 440px; will-change: transform, opacity; }
+.ps-z-pole { fill: #F3EFE6; stroke: #100F0E; stroke-width: 1; } .ps-z-dark { fill: #1D1916; }
 .ps-z-frame { position: absolute; left: 6px; top: 40px; width: 374px; height: 257px; border: 3px solid #FFFDFA; border-radius: 4px; box-sizing: content-box; margin: 0; will-change: transform, opacity; }
 .ps-z-hud { position: absolute; left: 0; top: 440px; width: 390px; height: 108px; background: var(--bg); }
 .ps-z-hud::before { content: ""; position: absolute; left: -200px; right: -200px; top: 0; bottom: -320px; background: var(--bg); }
@@ -197,7 +191,6 @@
 .ps-z-unit { position: absolute; left: 242px; top: 50px; font: 600 17px/20px var(--ps-eng); color: var(--mute); }
 .ps-z-bar { position: absolute; left: 0; top: 23px; width: 232px; height: 14px; background: var(--blue); transform-origin: 0 50%; will-change: transform, opacity; }
 .ps-z-focus { position: absolute; top: 14px; width: 4px; height: 32px; margin-left: -2px; background: #FFFDFA; }
-.ps-z-you { position: absolute; left: -7px; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #FFFDFA; border: 3px solid #100F0E; box-sizing: border-box; will-change: transform; }
 
 /* ============================================================ story 2: light falls */
 .ps-l-scene { position: absolute; left: 0; top: 0; width: 390px; height: 356px; }
@@ -214,9 +207,10 @@
 .ps-l-lamps { will-change: opacity; }
 .ps-l-glowwall { fill: #CFC3A6; } .ps-l-goodson { fill: #7C7058; } .ps-l-pool { fill: rgba(232, 222, 200, .26); } .ps-l-bulb { fill: #FFFDF6; } .ps-l-win { fill: #E8DEC8; } .ps-l-towerlit { fill: rgba(232, 222, 200, .2); }
 .ps-l-burn { fill: #FFFDFA; } .ps-l-zebra { fill: none; stroke: #100F0E; stroke-width: 5; }
-.ps-l-walk { position: absolute; left: 0; top: 318px; width: 0; height: 0; will-change: transform; } .ps-l-body { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
-.ps-l-man { position: absolute; left: -42px; top: -106px; width: 84px; height: 109px; display: block; max-width: none; fill: #1A1816; } 
-.ps-l-mansh { fill: #4B453C; } .ps-l-ghost { will-change: transform, opacity; }
+.ps-l-walk { position: absolute; left: 0; top: 344px; width: 0; height: 0; will-change: transform; } .ps-l-body { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.ps-l-cat { position: absolute; left: -64px; top: -104px; width: 136px; height: 106px; display: block; max-width: none; fill: #1A1816; }
+.ps-l-legs { transform-origin: 0 80px; will-change: transform; }
+.ps-l-catsh, .ps-l-catsh * { fill: #4B453C; } .ps-l-ghost { will-change: transform, opacity; }
 .ps-l-grain { position: absolute; left: -115px; top: -120px; width: 620px; height: 480px; background: url("img/grain.webp") 0 0 / 96px 96px; will-change: opacity; }
 
 .ps-l-hud { position: absolute; left: 0; top: 356px; width: 390px; height: 192px; background: var(--bg); }

@@ -1,0 +1,90 @@
+/* Altair v2: outside. Walk, Get lost, The line, missions, Places. Loaded after parts.css. */
+
+/* ---- Walk: the map edge to edge, then four rows on the paper of the hour */
+html[data-look="v2"] .w-walk-map.maphost:not(#x) { padding: 0; margin: 0 calc(var(--gut) * -1); border-radius: 0; }
+html[data-look="v2"] .w-walk { grid-template-columns: 1fr; gap: 0; background: var(--f); padding: 0 var(--gut); }
+html[data-look="v2"] .w-walk-way { min-height: 76px; gap: 2px; padding: 12px 0; justify-content: center; background: none; }
+html[data-look="v2"] .w-walk-way + .w-walk-way { border-top: 1px solid color-mix(in srgb, var(--k) 28%, transparent); }
+html[data-look="v2"] .w-walk-way b { height: auto; margin: 0; transform: none; text-transform: none; font: 500 26px/1.18 var(--f-read); letter-spacing: -0.006em; }
+html[data-look="v2"] .w-walk-way span:not(#x) { font: 475 17px/1.3 var(--f-eng); }
+html[data-look="v2"] .w-walk-way span:empty { display: none; }
+html[data-look="v2"] .w-walk-way:active { background: none; color: var(--k); opacity: 0.7; }
+
+/* ---- Get lost and The line: one instruction, one block. Nothing stretched, nothing in capitals */
+html[data-look="v2"] .tl-word:not(#x) { height: auto; margin: 12px 0; }
+html[data-look="v2"] .tl-word span { font: 500 34px/1.1 var(--f-read); letter-spacing: -0.012em; text-transform: none; transform: none; white-space: normal; }
+html[data-look="v2"] .tl-field :is(h1, .tl-card):not(#x) { font: 500 34px/1.1 var(--f-read); letter-spacing: -0.012em; }
+html[data-look="v2"] .tl-line:not(#x) { font: 500 26px/1.18 var(--f-read); margin-bottom: auto; }
+html[data-look="v2"] :is(.tl-dark b, .tl-field .tl-last):not(#x) { font-family: var(--f-read); font-weight: 500; }
+html[data-look="v2"] :is(.tl-field button, .tl-lost .btn, .tl-mins span) { border-radius: 2px; }
+html[data-look="v2"] .tl-go:not(#x) { font-size: 20px; font-weight: 550; }
+html[data-look="v2"] :is(.tl-stop, .tl-end, .tl-keep, .tl-lost .btn:not(.tl-go)):not(#x) { box-shadow: none; font-size: 17px; font-weight: 475; color: var(--k); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+/* the safety lines, above the time and Go */
+html[data-look="v2"] .tl-start:has(.tl-care) .tl-line:not(#x) { margin-bottom: 16px; }
+html[data-look="v2"] .tl-care { margin: auto 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--k) 28%, transparent); }
+html[data-look="v2"] .tl-care :is(p, ul, li):not(#x) { margin: 0; padding: 0; color: var(--k); font: 450 17px/1.32 var(--f-read); list-style: none; }
+html[data-look="v2"] .tl-care li:not(#x) { margin-top: 8px; }
+html[data-look="v2"] .tl-care li::before { content: none; }
+@media (max-height: 740px) { html[data-look="v2"] .tl-start:has(.tl-care):not(#x) { min-height: 0; padding-top: 20px; } }
+@media (max-height: 640px) { /* a small phone: the title gives the room, so the lines and Go both stand above the tab bar */
+  html[data-look="v2"] .tl-start:has(.tl-care):not(#x) { min-height: 0; padding-top: 12px; padding-bottom: 8px; margin-bottom: 0; }
+  html[data-look="v2"] .tl-start:has(.tl-care) .tl-word:not(#x) { margin: 0; }
+  html[data-look="v2"] .tl-start:has(.tl-care) .tl-word span { font-size: 26px; }
+  html[data-look="v2"] .tl-start:has(.tl-care) .tl-line:not(#x) { margin-bottom: 8px; font-size: 18px; line-height: 1.2; }
+  html[data-look="v2"] .tl-care { padding-top: 8px; }
+  html[data-look="v2"] .tl-care :is(p, ul, li):not(#x) { line-height: 1.24; }
+  html[data-look="v2"] .tl-start:has(.tl-care) .tl-mins:not(#x) { margin: 8px 0; }
+  html[data-look="v2"] .tl-start:has(.tl-care) .tl-mins span { padding: 9px 0; font-size: 26px; }
+  html[data-look="v2"] .tl-start:has(.tl-care) .tl-go:not(#x) { min-height: 48px; }
+}
+html[data-look="v2"] .tl-mins span { box-shadow: inset 0 -1px 0 var(--k); border-radius: 0; font-weight: 475; }
+html[data-look="v2"] .tl-mins input:checked + span { background: none; color: var(--k); font-weight: 600; box-shadow: inset 0 -5px 0 var(--k); }
+html[data-look="v2"] :is(.tl-row, .tl-cap) { font-weight: 475; }
+html[data-look="v2"] .tl-tile { border-radius: 0; }
+
+/* ---- missions: the number is only there to match the pin on the map */
+html[data-look="v2"] main .n { color: var(--mute); font-weight: 475; }
+
+/* ---- Places: the drawing in the ink, the time, the line; then a sheet of drawings */
+html[data-look="v2"] .w-places { font-size: 18px; line-height: 1.48; }
+html[data-look="v2"] .w-places-seg:not(#x) { background: none; padding: 0; gap: 0; border-radius: 0; box-shadow: inset 0 -1px 0 var(--ink); }
+html[data-look="v2"] .w-places button.w-places-segbtn:not(#x) { font: 475 17px/1.1 var(--f-eng); color: var(--mute); background: none; border-radius: 0; min-height: 48px; }
+html[data-look="v2"] .w-places button.w-places-segbtn[aria-pressed="true"]:not(#x) { color: var(--ink); font-weight: 600; box-shadow: inset 0 -5px 0 var(--ink); }
+html[data-look="v2"] .w-places :is(h1, h2).w-places-title:not(#x) { font: 500 26px/1.18 var(--f-read); letter-spacing: -0.006em; }
+html[data-look="v2"] .w-places h1.w-places-title:not(#x) { font-size: 34px; line-height: 1.1; }
+html[data-look="v2"] .w-places h2.w-places-claim:not(#x) { font: 500 26px/1.18 var(--f-read); }
+html[data-look="v2"] .w-places :is(h2, h3, h4).w-places-h:not(#x) { font: 500 20px/1.25 var(--f-read); }
+html[data-look="v2"] :is(.w-places-leadart, .w-places-tileart, .w-places-art):not(#x) { border-radius: 0; }
+html[data-look="v2"] .w-places-leadtime { font: 475 34px/1 var(--f-eng); letter-spacing: 0; }
+html[data-look="v2"] :is(.w-places-tilename, .w-places-rowtitle) { font: 500 20px/1.25 var(--f-read); }
+html[data-look="v2"] :is(.w-places-rowline, .w-places-was, .w-places-cite, .w-places-by, .w-places-lbl, .w-places-time) { font-family: var(--f-eng); font-size: 17px; font-weight: 475; }
+html[data-look="v2"] .w-places-verdict { font: 475 17px/1.25 var(--f-eng); border-radius: 2px; border-color: var(--ink); color: var(--ink); }
+html[data-look="v2"] .w-places-verdict.w-places-is-legend { background: none; color: var(--ink); border-style: dashed; }
+html[data-look="v2"] :is(.w-places-plate, .w-places-stamped, .w-places-warn) { background: none; border: 0; border-radius: 0; padding: 16px 0; box-shadow: inset 0 1px 0 var(--ink); }
+html[data-look="v2"] .w-places-warn { box-shadow: inset 0 3px 0 var(--ink); }
+html[data-look="v2"] .w-places-badge { background: var(--ink); color: var(--bg); border-radius: 2px; }
+html[data-look="v2"] .w-places :is(button, a).w-places-btn:not(.w-places-is-primary):not(#x), html[data-look="v2"] .w-places button.w-places-small:not(#x) { background: none; font: 475 17px/1.1 var(--f-eng); padding: 0; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"] .w-places .w-places-btn.w-places-is-primary { font: 550 20px/1.1 var(--f-eng); border-radius: 2px; }
+html[data-look="v2"] .w-places button.w-places-choice { background: none; border-radius: 0; padding: 0; text-align: left; font: 500 20px/1.25 var(--f-read); box-shadow: inset 0 -1px 0 var(--s2); }
+/* the town: one word, as on Today */
+html[data-look="v2"] .w-places-town { display: block; margin: 0 0 8px; }
+html[data-look="v2"] .w-places-town select:not(#x) { appearance: none; -webkit-appearance: none; width: auto; max-width: 100%; min-height: 48px; margin: 0; padding: 4px 30px 4px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font: 600 26px/1.2 var(--f-eng); }
+html[data-look="v2"] .w-places-town::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: -22px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-5px) rotate(45deg); pointer-events: none; }
+
+/* ---- one paper a screen, never a slab: the page takes the paper of the hour, as on Today (now.css), and the parts lie on it. Night is dark at noon too; Day is paper after dark */
+html[data-look="v2"] :is(.w-now, .w-walk, .tl-field):is([data-light], #x) { --f: var(--bg); --k: var(--ink); }
+html[data-look="v2"][data-theme="night"] .tl-tile[data-light] { --f: var(--s1); --k: var(--ink); }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="dawn"]) { --bg: #F8E8EA; --s2: #EBCFD6; --line: #A98FAF; }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="golden"]) { --bg: #F8EDC2; --s2: #E9D691; --line: #9A93A0; }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="blue"]) { --bg: #DBE4F5; --s2: #B9C8E6; --mute: #33468A; }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="dawn"], main :is(.w-hello, .w-walk, .tl-field)[data-light="golden"], main :is(.w-hello, .w-walk, .tl-field)[data-light="blue"]) .tabs { --tabbar: var(--bg); }
+html[data-look="v2"][data-theme="night"] main :is(.w-now, .w-walk)[data-light] img[src$=".svg"]:not(#x) { filter: url("#ink-night"); }
+html[data-look="v2"][data-theme="day"] main :is(.w-now, .w-walk)[data-light="night"] img[src$=".svg"]:not(#x) { filter: url("#ink-day"); }
+
+/* ---- the full map: one band of paper across the top, tools and notes are paper with a ruled edge */
+html[data-look="v2"] .pm-top:not(#x) { right: 0; max-width: none; }
+html[data-look="v2"] .pm-near .pm-top:not(#x)::before { clip-path: inset(0 0 39px 0); }
+html[data-look="v2"] .pm-print :is(.pm-tools, .pm-hint):not(#x) { border-radius: 2px; background: var(--pm-paper); box-shadow: none; border: 1px solid var(--pm-ink); }
+html[data-look="v2"] .pm-print .pm-hint button:not(#x) { color: var(--pm-ink); }
+html[data-look="v2"] .pm-print :is(.pm-plate, .pm-toast, .pm-btn, .pm-close):not(#x) { border-radius: 2px; }
+html[data-look="v2"] .pm-print :is(.pm-sheet, .pm-lt):not(#x) { border-radius: 0; box-shadow: 0 -1px 0 var(--pm-ink); }

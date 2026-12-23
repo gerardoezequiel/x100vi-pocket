@@ -135,7 +135,7 @@
           { id: 'big', text: 'Go to f/2: the hole is big, the zone is thin' },
           { id: 'small', text: 'Go to f/8: the hole is small, the zone is deep' }
         ], opt.onDone);
-        var svg = sv('svg', { viewBox: '0 0 350 190', class: 'w-light-svg', role: 'img', 'aria-label': 'On the left, the hole in the lens. On the right, a person in front of soft lights.' });
+        var svg = sv('svg', { viewBox: '0 0 350 190', class: 'w-light-svg', role: 'img', 'aria-label': 'On the left, the hole in the lens. On the right, ' + (document.documentElement.getAttribute('data-look') === 'v2' ? 'a clay jar' : 'a person') + ' in front of soft lights.' });
         svg.appendChild(sv('rect', { class: 'w-light-frame', x: 0, y: 0, width: 160, height: 190, rx: 8 }));
         svg.appendChild(sv('circle', { class: 'w-light-blade', cx: 80, cy: 95, r: 70 }));
         var hole = sv('circle', { class: 'w-light-hole', cx: 80, cy: 95, r: 70 });
@@ -148,8 +148,9 @@
           c.style.transformOrigin = p[0] + 'px ' + p[1] + 'px';
           svg.appendChild(c); return c;
         });
-        svg.appendChild(sv('g', { class: 'w-light-fig', transform: 'translate(263 150)' }, [
-          sv('circle', { cx: 0, cy: -34, r: 9 }), sv('rect', { x: -10, y: -23, width: 20, height: 40, rx: 8 })]));
+        svg.appendChild(sv('g', { class: 'w-light-fig', transform: 'translate(263 150)' }, document.documentElement.getAttribute('data-look') === 'v2'
+          ? [sv('path', { d: 'M-8 17 C-22 4 -18 -18 -7 -24 L-10 -31 H10 L7 -24 C18 -18 22 4 8 17 Z' })]
+          : [sv('circle', { cx: 0, cy: -34, r: 9 }), sv('rect', { x: -10, y: -23, width: 20, height: 40, rx: 8 })]));
         svg.appendChild(sv('text', { class: 'w-light-t mute', x: 263, y: 182, 'text-anchor': 'middle', text: 'The background' }));
 
         var apc = chips(sh, AP.map(function (a) { return { label: a }; }), ai, function (i) { ai = i; draw(); }, 'Aperture', 'six');

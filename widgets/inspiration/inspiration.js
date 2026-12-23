@@ -119,8 +119,9 @@
 
   // ------------------------------------------------------------------ Ideas: thirteen ways of seeing, seven styles
   function ideaTab(D) {
-    return `<h2>Ways of seeing</h2>${D.ideas.map((it) => row(it, 'idea', `${plural(it.works.length, 'picture')}${isDone(it.id) ? '. Done' : ''}`)).join('')}
-      <h2>Styles</h2>${D.styles.map((it) => row(it, 'style', `${plural(it.works.length, 'picture')}${isDone(it.id) ? '. Done' : ''}`)).join('')}`;
+    const told = (it) => (document.documentElement.getAttribute('data-look') === 'v2' ? (isDone(it.id) ? 'Done' : '') : `${plural(it.works.length, 'picture')}${isDone(it.id) ? '. Done' : ''}`);
+    return `<h2>Ways of seeing</h2>${D.ideas.map((it) => row(it, 'idea', told(it))).join('')}
+      <h2>Styles</h2>${D.styles.map((it) => row(it, 'style', told(it))).join('')}`;
   }
   // ------------------------------------------------------------------ Photographers
   function whoTab(D) {

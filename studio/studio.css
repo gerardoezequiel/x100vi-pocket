@@ -3,7 +3,7 @@
 [data-theme="day"] .st { --st-red: #C22B14; }
 .st h1 { font-family: var(--st-eng); }
 .st-back { display: inline-flex; align-items: center; min-height: 48px; color: var(--st-mute); }
-.st button, .st select, .st input { font: 600 17px/1.2 var(--st-eng); color: var(--st-ink); }
+.st button, .st select, .st textarea, .st .st-line::after { font: 600 17px/1.2 var(--st-eng); color: var(--st-ink); }
 .st button { -webkit-user-select: none; user-select: none; touch-action: manipulation; cursor: pointer; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
 .st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -53,10 +53,14 @@
 .st-shapes button[aria-pressed="true"] { color: var(--st-ink); }
 .st-shapes button[aria-pressed="true"] rect { fill: currentColor; }
 
-.st-line { display: block; }
-.st .st-line input { width: 100%; min-height: 56px; padding: 0 14px; border: 0; border-radius: 0; background: var(--s1, #1A1917); font-size: 24px; font-weight: 700; }
-.st-line input::placeholder { color: var(--faint, #A39C90); opacity: 1; }
-.st-line input:focus { outline: none; box-shadow: inset 0 -3px 0 var(--st-ink); }
+.st-line { display: grid; }
+.st-line > :not(.st-sr), .st-line::after { grid-area: 1 / 1; }
+.st-line::after { content: attr(data-t) ' '; visibility: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.st .st-line textarea { display: block; resize: none; overflow: hidden; }
+.st .st-line textarea, .st .st-line::after { box-sizing: border-box; margin: 0; line-height: 1.2; width: 100%; min-height: 56px; padding: 13px 14px; border: 0; border-radius: 0; background: var(--s1, #1A1917); font-size: 24px; font-weight: 700; }
+.st .st-line::after { padding: 13px 17px; } /* Safari keeps about 3 px inside a textarea on each side: the copy that sets the height must never be the wider one */
+.st-line textarea::placeholder { color: var(--faint, #A39C90); opacity: 1; }
+.st-line textarea:focus { outline: none; box-shadow: inset 0 -3px 0 var(--st-ink); }
 
 .st-strip { display: flex; gap: 8px; overflow-x: auto; margin: 20px calc(-1 * var(--gut, 20px)) 0; padding: 4px var(--gut, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
 .st-strip::-webkit-scrollbar { display: none; }
@@ -104,10 +108,11 @@ html[data-look="v2"] .st :is(.st-stage, .st-tile) canvas { box-shadow: 0 0 0 1px
 html[data-look="v2"] .st-tile { font-weight: 475; font-size: 17px; }
 html[data-look="v2"] .st .st-go { font-weight: 550; font-size: 20px; }
 html[data-look="v2"] .st .st-two .st-btn { border: 0; padding: 0 12px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-html[data-look="v2"] .st .st-line input { padding: 0; background: none; box-shadow: inset 0 -1.5px 0 var(--st-edge); font: 500 26px/1.18 var(--st-text); }
-html[data-look="v2"] .st .st-line input:focus { box-shadow: inset 0 -3px 0 var(--st-ink); }
+html[data-look="v2"] .st .st-line textarea, html[data-look="v2"] .st .st-line::after { padding: 12px 0; background: none; box-shadow: inset 0 -1.5px 0 var(--st-edge); font: 500 26px/1.18 var(--st-text); }
+html[data-look="v2"] .st .st-line::after { padding: 12px 3px; }
+html[data-look="v2"] .st .st-line textarea:focus { box-shadow: inset 0 -3px 0 var(--st-ink); }
 html[data-look="v2"] .st .st-said button { font: 500 20px/1.25 var(--st-text); }
 html[data-look="v2"] .st .st-rule { padding: 0; background: none; box-shadow: inset 0 1px 0 var(--st-edge); font: 500 20px/1.25 var(--st-text); }
 html[data-look="v2"] .st .st-rule b { font: 475 17px/1.2 var(--st-eng); color: var(--st-ink); }
 html[data-look="v2"] .st #st-ask p { font: 500 26px/1.18 var(--st-text); }
-@media (max-width: 340px) { html[data-look="v2"] .st h1 { font-size: 28px; } html[data-look="v2"] .st .st-line input, html[data-look="v2"] .st #st-ask p { font-size: 22px; } }
+@media (max-width: 340px) { html[data-look="v2"] .st h1 { font-size: 28px; } html[data-look="v2"] .st .st-line textarea, html[data-look="v2"] .st .st-line::after, html[data-look="v2"] .st #st-ask p { font-size: 22px; } }

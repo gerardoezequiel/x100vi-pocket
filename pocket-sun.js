@@ -30,7 +30,7 @@
     if (ms == null) return '';
     var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
-  function left(ms) { var m = Math.max(0, Math.round(ms / 60000)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2) + ' min'; }
+  function left(ms) { var m = Math.max(0, Math.round(ms / 60000)); return m < 60 ? m + '\u00a0min' : Math.floor(m / 60) + '\u00a0h ' + ('0' + m % 60).slice(-2) + '\u00a0min'; }
   var DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
   function dir(deg) { return DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8]; }
   // What the light does now and next: { now, line }. Low light = sun under 6 degrees, dusk = 6 degrees below the horizon.

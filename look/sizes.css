@@ -1,0 +1,51 @@
+/* Altair v2: nothing is smaller than 17 px. Written by work/art3/learn2/sizes.py from the 15 and 16 px rules of each file. */
+/* app.css */
+html[data-look="v2"] :is(small, .mute, .pill, .eyebrow, .note, figcaption, .strip span.v, .tag, table, sup, .prog p, .bingo button, .bingo button .bn) { font-size: 17px; }
+/* design.css */
+html[data-look="v2"] :is(.note, small, .mute, .meta, .eyebrow, figcaption, .seg button, .seg a.btn, .chips button, .links a small, .links a .mute, .ct .mute, table, .tag, .prog p > span:last-child, .open .n, .next > h2 + .mute, .action > h2, .action > h3, html body .w-cameraBody-scr, html body .w-cameraBody-line, html body .w-cameraBody-grid i, html body .w-cameraScreen-pi, html body .w-cameraScreen-pginfo, .lvl-meta, .bdg-row p, html body .pm-count, html .w-set-t.s, html .w-ms-n, html .pm-place span, html .pm-count, html .pm-pin span) { font-size: 17px; }
+/* now/roll.css */
+html[data-look="v2"] :is(.w-roll-f em, .w-roll-f i, .w-roll-f .w-roll-say) { font-size: 17px; }
+/* camera/pocket-camera.css */
+html[data-look="v2"] :is(.pc-cap, .pc-modes button, .pc-b, .pc-tag, .pc-chip, .pc-where, .pc-check, .pc-val, .pc-fnhint, .pc-lcd-title, .pc-row, .pc-steps li, .pc-wheel-cap, .pc-sw-labels button, .pc-osd, .pc-dist-n, .pc-say-sub, .pc-blur-h, .pc-blur-row, .pc-btn, .pc-q-head, .pc-q-sub) { font-size: 17px; }
+/* stories/pocket-stories.css */
+html[data-look="v2"] :is(.ps .ps-small) { font-size: 17px; }
+/* widgets/camera/button-test.css */
+html[data-look="v2"] :is(.w-buttonTest-bar li, .w-buttonTest-n, .w-buttonTest-where, .w-buttonTest-last, .w-buttonTest-tag, .w-buttonTest-see b, .w-buttonTest-b) { font-size: 17px; }
+/* widgets/camera/camera-body.css */
+html[data-look="v2"] :is(.w-cameraBody-lbl, .w-cameraBody-goal, .w-cameraBody-tabs button, .w-cameraBody-where, .w-cameraBody-hint, .w-cameraBody-again, .w-cameraBody-check, .w-cameraBody-or, .w-cameraBody-chips button, .w-cameraBody-b, .w-cameraBody-segs b, .w-cameraBody-set, .w-cameraBody-alt, .w-cameraBody-more) { font-size: 17px; }
+/* widgets/camera/camera-screen.css */
+html[data-look="v2"] :is(.w-cameraScreen-lbl, .w-cameraScreen-tabs button, .w-cameraScreen-pbctl button, .w-cameraScreen-state, .w-cameraScreen-detail, .w-cameraScreen-hint, .w-cameraScreen-note, .w-cameraScreen-more, .w-cameraScreen-or, .w-cameraScreen-h, .w-cameraScreen-chips button, .w-cameraScreen-b) { font-size: 17px; }
+/* widgets/camera/camera-top.css */
+html[data-look="v2"] :is(.w-cameraTop-say span, .w-cameraTop-fb) { font-size: 17px; }
+/* widgets/camera/camera-tour.css */
+html[data-look="v2"] :is(.w-cameraTour-seg span, .w-cameraTour-seg b) { font-size: 17px; }
+/* widgets/camera/menu-map.css */
+html[data-look="v2"] :is(.w-menuMap-lbl, .w-menuMap-segs b, .w-menuMap-fb, .w-menuMap-hint, .w-menuMap-tabs button, .w-menuMap-crumb, .w-menuMap-back, .w-menuMap-intro, .w-menuMap-row, .w-menuMap-val, .w-menuMap-meta, .w-menuMap-opt, .w-menuMap-opt b, .w-menuMap-legend, .w-menuMap-switch, .w-menuMap-how, .w-menuMap-must, .w-menuMap-path, .w-menuMap-musttxt, .w-menuMap-readout .w-menuMap-more) { font-size: 17px; }
+/* widgets/camera/quick-menu.css */
+html[data-look="v2"] :is(.w-quickMenu-lbl, .w-quickMenu-segs b, .w-quickMenu-fb, .w-quickMenu-small, .w-quickMenu-tname, .w-quickMenu-tile i, .w-quickMenu-tile b, .w-quickMenu-stick button, .w-quickMenu-dial span, .w-quickMenu-grp, .w-quickMenu-card dt, .w-quickMenu-notes ul, .w-quickMenu-plan) { font-size: 17px; }
+/* widgets/inspiration/inspiration.css */
+html[data-look="v2"] :is(.insp-t small) { font-size: 17px; }
+/* widgets/iphone/iphone.css */
+html[data-look="v2"] :is(.w-iphone-lab, .w-iphone-say, .w-iphone-lens span) { font-size: 17px; }
+/* widgets/library/library.css */
+html[data-look="v2"] :is(.lib-add input, .lib-prog-t, .lib-pg figcaption, .lib-note-h, .lib-del, .lib-choice small, .lib-facts) { font-size: 17px; }
+/* widgets/light/light.css */
+html[data-look="v2"] :is(.w-light-lab, .w-light-note, .w-light-t, .w-light-ladder, .w-light-badge, .w-light-tag, .w-light-mark text) { font-size: 17px; }
+/* widgets/masters/masters.css */
+html[data-look="v2"] :is(.w-ms-n, .w-ms .w-ms-tally, .w-ms-ends, .w-ms-sheet span, .w-ms-links a small, .w-ms-note, .w-ms .w-ms-seg button, .w-ms .w-ms-manners, .w-ms-quote figcaption) { font-size: 17px; }
+/* widgets/phrases/phrases.css */
+html[data-look="v2"] :is(.w-phrases-mute, .w-phrases-segbtn, .w-phrases-where, .w-phrases-meta, .w-phrases-hint, .w-phrases-line .w-phrases-say, .w-phrases-formlbl, .w-phrases-note, .w-phrases-other, .w-phrases-check, .w-phrases-markrule, .w-phrases-rowtext, .w-phrases-src) { font-size: 17px; }
+/* widgets/places/places.css */
+html[data-look="v2"] :is(.w-places-mute, .w-places button.w-places-segbtn, .w-places-cite, .w-places-verdict, .w-places-rowline, .w-places-was, .w-places button.w-places-small, .w-places-by, .w-places-hint) { font-size: 17px; }
+/* widgets/recipes/recipes.css */
+html[data-look="v2"] :is(.w-recipes-note, .w-recipes-badge, .w-recipes-mark, .w-recipes-chip, .w-recipes-line, .w-recipes-dial, .w-recipes-kind, .w-recipes-lab, .w-recipes-two dt, .w-recipes-vl, .w-recipes-tweak, .w-recipes-meta, .w-recipes-gate-k, .w-recipes-howto, .w-recipes-hint, .w-recipes-cmpfig figcaption, .w-recipes-nosample, .w-recipes .w-recipes-diffbtn, .w-recipes-cmprow dt, .w-recipes-light, .w-recipes-fastk, .w-recipes-fastwas) { font-size: 17px; }
+/* widgets/settings/settings.css */
+html[data-look="v2"] :is(.w-set-lab, .w-set-note, .w-set-t, .w-set-read span, .w-set-badge, .w-set-cap, .w-set-table, .w-set-table td, .w-set-wtag) { font-size: 17px; }
+/* widgets/street/alife-timer.css */
+html[data-look="v2"] :is(.alifetimer-meta, .alifetimer-lab, .alifetimer-opt, .alifetimer-btns button, .alifetimer-ans, .alifetimer-best) { font-size: 17px; }
+/* widgets/street/bingo.css */
+html[data-look="v2"] :is(.bingo-cell, .bingo-status, .bingo-reset) { font-size: 17px; }
+/* widgets/street/flip-cards.css */
+html[data-look="v2"] :is(.flipcards-count, .flipcards-hint, .flipcards-btns button) { font-size: 17px; }
+/* widgets/street/read-photo.css */
+html[data-look="v2"] :is(.readphoto-spot, .readphoto-note, .readphoto-count) { font-size: 17px; }

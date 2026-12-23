@@ -121,7 +121,6 @@ html[data-look="v2"] #path-other { width: auto; min-width: 48px; min-height: 48p
 /* altair-26, old look on a short phone: Go stands above the tab bar */
 @media (max-height: 640px) {
   html:not([data-look="v2"]) main:has(#now-host) { padding-top: 8px; }
-  html:not([data-look="v2"]) body:has(#now-host) .w-idx { top: calc(env(safe-area-inset-top) + 2px); }
   html:not([data-look="v2"]) main:has(#now-host) .top h1 { margin: 6px 0 4px; font-size: 32px; }
   html:not([data-look="v2"]) #now-host #light { margin: 0 0 10px; line-height: 1.2; }
   html:not([data-look="v2"]) #now-host .w-now { margin-top: 0; padding-top: 10px; padding-bottom: 14px; }
@@ -132,3 +131,12 @@ html[data-look="v2"] #path-other { width: auto; min-width: 48px; min-height: 48p
   html:not([data-look="v2"]) #now-host .w-now h2 { margin: 8px 0 4px; font-size: 27px; }
   html:not([data-look="v2"]) #now-host .w-now-meta { margin-bottom: 8px; }
 }
+/* altair-23: not ready offline yet, said where there is room; the Index says it on a short screen */
+#w-now-save { display: none; }
+#w-now-save + .w-now { margin-top: 16px; } /* as #light + .w-now was */
+@media (min-height: 700px) { html[data-look="v2"] #w-now-save:not(:empty) { display: block; margin: -8px 0 12px; font: 600 17px/1.25 var(--f-eng); } }
+/* Elsewhere: the light stands under the name, as for a town, not on the button */
+html:not([data-look="v2"]) #light:has(.w-now-lt), html[data-look="v2"] #now-host .w-now-meta:not(.w-now-only) { display: none; }
+/* the town in focus: a thick line under it, so the ring does not cut the light line. Learn: no edge of the old card, air under the title */
+html[data-look="v2"] #place:focus-visible { outline: none; border-radius: 0; box-shadow: inset 0 -4px 0 var(--focus); }
+html[data-look="v2"] #view .pw-next { margin-top: 24px; box-shadow: none; }

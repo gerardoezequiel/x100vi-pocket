@@ -3,7 +3,7 @@
  * A square at the end of the day. Three tapes of numbers under fixed index lines, one place = one stop of light on all three,
  * so every stop the sun takes away has to appear on one of them: first the shutter, then (at the ISO mode's stop) the ISO.
  * Facts: FACTS 12 (full sun, f/8, ISO 250: about 1/1000; one stop = half the light; DR200 needs ISO 250), 4 (AUTO1 1/250, AUTO2 1/125,
- * AUTO3 1/500, max 12800, order of events), 11 (walker 5.6 mm at 1/250, 11.2 mm at 1/125), 9 (dark, people still: f/2, AUTO2, S),
+ * AUTO3 1/500, max 12800, order of events), 11 (walking pace: 5.6 mm at 1/250, 11.2 mm at 1/125), 9 (dark, people still: f/2, AUTO2, S),
  * 7 (LIVE VIEW HIGHLIGHT ALERT); pages/03 (f/8 to f/2 is four stops; blinking wall or face: -1/3, then -2/3; a blinking lamp is fine).
  */
 (function () {
@@ -26,6 +26,9 @@
   }
   var PALM = '<path class="ps-l-trunk" d="M-3 0L-2 -118H3L4 0Z"/><path class="ps-l-leaf" d="M0 -118C-14 -140 -34 -140 -46 -122C-34 -128 -18 -126 0 -116C-20 -120 -36 -112 -40 -96C-28 -108 -14 -112 1 -114C14 -112 28 -108 40 -94C36 -112 22 -120 2 -116C18 -126 34 -128 46 -120C34 -140 14 -140 0 -118ZM0 -118C-6 -136 -2 -150 8 -156C6 -146 8 -132 2 -117Z"/>';
   var STALL = '<path class="ps-l-stall" d="M282 262V196H372V262Z"/><path class="ps-l-awn" d="M272 196L286 168H370L384 196Z"/><path class="ps-l-awnl" d="M300 196L308 168M328 196V168M356 196L348 168"/><path class="ps-l-cnt" d="M278 262V236H378V262Z"/><path class="ps-l-goods" d="M286 236A9 9 0 0 1 304 236ZM308 236A9 9 0 0 1 326 236ZM332 236A9 9 0 0 1 350 236ZM354 236A8 8 0 0 1 370 236Z"/>';
+  // a cat, side on, feet at 0,0, one unit = one pixel; two pairs of legs that swing against each other
+  var CAT = '<path d="M-30 -38C-18 -43 4 -42 17 -43C24 -46 27 -53 29 -59L30 -70L37 -63L43 -63L49 -70L51 -58C56 -53 55 -46 48 -43C42 -41 39 -38 36 -33C33 -25 28 -21 20 -20C4 -16 -14 -16 -24 -19C-34 -22 -37 -32 -30 -38Z"/><path d="M-29 -35C-43 -41 -49 -54 -45 -74C-44 -81 -37 -80 -38 -73C-41 -57 -36 -48 -24 -41Z"/>';
+  var LEGS = ['<path d="M-32 -30L-18 -24L-25 -13L-24 -3L-20 0H-29L-31 -13ZM20 -28L32 -30L28 -13L28 -3L32 0H23L22 -13Z"/>', '<path d="M-24 -26L-12 -22L-18 -12L-17 -3L-13 0H-22L-24 -12ZM12 -24L24 -26L20 -12L20 -3L24 0H15L14 -12Z"/>'];
   function lamps() {
     return '<path class="ps-l-glowwall" d="M282 236V196H372V236Z"/><path class="ps-l-goodson" d="M286 236A9 9 0 0 1 304 236ZM308 236A9 9 0 0 1 326 236ZM332 236A9 9 0 0 1 350 236ZM354 236A8 8 0 0 1 370 236Z"/><path class="ps-l-pool" d="M278 262H378L420 330H214Z"/>'
       + '<path class="ps-l-bulb" d="M322 198h12l3 14h-18z"/><path class="ps-l-win" d="M224 196h10v18h-10zM258 186h12v20h-12zM72 56h8v12h-8z"/><path class="ps-l-towerlit" d="M50 262V76H102V262Z"/><path class="ps-l-towerlit" d="M62 76V46H90V76Z"/>';
@@ -61,17 +64,25 @@
     var veil = mk('i', 'ps-l-veil', scene); add(veil, [[0.6, op(0)], [2, op(0.2)], [3, op(0.52)], [5, op(0.8)]]);
     var lit = crop([46, 40, 380, 294], lamps(), 'ps-l-full ps-l-lamps', scene); add(lit, [[2.7, op(0)], [3.3, op(1)]]);
 
-    // someone crosses the square the whole time: a dark shape on the bright stall in the end
-    var walk = mk('div', 'ps-l-walk', scene), body = mk('div', 'ps-l-body', walk);
-    var MAN = '<path d="M-7 0L-5 -22H0L-1 -3H3L2 -22H6L8 0H3L1 -14L-1 0Z"/><path d="M-10 -20C-11 -38 -9 -52 -6 -55C-3 -57 3 -57 6 -55C9 -52 11 -38 10 -20Q0 -17 -10 -20Z"/><circle cx="0" cy="-64" r="6.6"/><path d="M-7 -66A7 7 0 0 1 7 -66Z"/>';
-    var own = mk('div', 'ps-l-sh', walk); k.svg([-30, -76, 60, 78], MAN, 'ps-l-man ps-l-mansh', own); stretch(own, 1.5);
+    // a cat crosses the square close by, the whole time: a dark shape on the pool of light in the end
+    var walk = mk('div', 'ps-l-walk', scene), body = mk('div', 'ps-l-body', walk), DB = [-64, -104, 136, 106];
+    var REST = LEGS[0] + LEGS[1] + CAT;
+    var own = mk('div', 'ps-l-sh', walk); k.svg(DB, REST, 'ps-l-cat ps-l-catsh', own); stretch(own, 1.2);
     walk.appendChild(body);
-    var g1 = k.svg([-30, -76, 60, 78], MAN, 'ps-l-man', body), g2 = k.svg([-30, -76, 60, 78], MAN, 'ps-l-man ps-l-ghost', body), g3 = k.svg([-30, -76, 60, 78], MAN, 'ps-l-man ps-l-ghost', body); void g1;
-    var x = function (t) { return 20 + 300 * t / 6; }, wf = [], bf = [], j;
-    for (j = 0; j <= 72; j++) { var t = 6 * j / 72, a = x(t); wf.push([t, { transform: 'translate3d(' + a.toFixed(1) + 'px,0,0)' }]); bf.push([t, { transform: 'translateY(' + (-2 * Math.abs(Math.sin(a / 9))).toFixed(2) + 'px) rotate(' + (2 * Math.sin(a / 9)).toFixed(2) + 'deg)' }]); }
-    add(walk, wf); add(body, bf);
-    add(g2, [[4.76, { opacity: 0, transform: 'translateX(0px)' }, E], [4.95, { opacity: 0.5, transform: 'translateX(-7px)' }], [5.3, { opacity: 0.5, transform: 'translateX(-7px)' }, E], [5.5, { opacity: 0, transform: 'translateX(0px)' }]]);
-    add(g3, [[4.76, { opacity: 0, transform: 'translateX(0px)' }, E], [4.95, { opacity: 0.5, transform: 'translateX(7px)' }], [5.3, { opacity: 0.5, transform: 'translateX(7px)' }, E], [5.5, { opacity: 0, transform: 'translateX(0px)' }]]);
+    var legs = LEGS.map(function (l) { return k.svg(DB, l, 'ps-l-cat ps-l-legs', body); });
+    k.svg(DB, CAT, 'ps-l-cat', body);
+    var g2 = k.svg(DB, REST, 'ps-l-cat ps-l-ghost', body), g3 = k.svg(DB, REST, 'ps-l-cat ps-l-ghost', body);
+    var x = function (t) { return 20 + 270 * t / 6; }, wf = [], bf = [], lf = [[], []], j;
+    for (j = 0; j <= 72; j++) {
+      var t = 6 * j / 72, a = x(t), u = Math.sin(a / 9);
+      wf.push([t, { transform: 'translate3d(' + a.toFixed(1) + 'px,0,0)' }]); bf.push([t, { transform: 'translateY(' + (-1.4 * Math.abs(u)).toFixed(2) + 'px)' }]);
+      lf[0].push([t, { transform: 'skewX(' + (13 * u).toFixed(1) + 'deg)' }]); lf[1].push([t, { transform: 'skewX(' + (-13 * u).toFixed(1) + 'deg)' }]);
+    }
+    add(walk, wf); add(body, bf); add(legs[0], lf[0]); add(legs[1], lf[1]);
+    [[g2, -7], [g3, 7]].forEach(function (g) {
+      var on = { opacity: 0.5, transform: 'translateX(' + g[1] + 'px)' }, off = { opacity: 0, transform: 'translateX(0px)' };
+      add(g[0], [[4.76, off, E], [4.95, on], [5.3, on, E], [5.5, off]]);
+    });
 
     // the wall of the stall burns out and blinks; it blinks because you scroll, and stops at -2/3
     var hot = crop([280, 194, 94, 44], '<path class="ps-l-burn" d="M282 236V196H372V236Z"/><path class="ps-l-zebra" d="M284 214L300 198M284 234L320 198M302 236L340 198M322 236L360 198M342 236L370 208M362 236L370 228"/>', 'ps-l-full ps-l-lamps', scene);
@@ -112,14 +123,14 @@
   }
 
   window.PocketStories.stories.light = {
-    alt: 'The sun goes down over a square. The shutter slows from 1/1000 to 1/250, then ISO climbs from 250 to 4000. Opening the ring to f/2 brings ISO back to 250.',
+    alt: 'The sun goes down over a square while a cat walks across it. The shutter slows from 1/1000 to 1/250, then ISO climbs from 250 to 4000. Opening the ring to f/2 brings ISO back to 250.',
     steps: [
       { h: 'Light falls', p: 'Noon: f/8, ISO 250, about 1/1000. Scroll, and the sun goes down.' },
       { h: 'The shutter slows first', p: 'Half the light, so twice the time: 1/500. ISO stays as low as it can.' },
       { b: 'I', h: 'AUTO1 stops it at 1/250', p: 'Fast enough for people walking. The shutter meets its stop and waits there.' },
       { b: 'I', h: 'Now ISO climbs', p: '500, 1000, 2000, 4000. More grain, but sharp. It can go up to 12800.' },
       { b: 'A', h: 'Open the ring: f/2', p: 'Four stops of light back at once. ISO falls from 4000 to 250.' },
-      { b: 'I', h: 'People still? AUTO2', p: 'Shutter 1/125, one stop less ISO. But a walker now moves 11.2 mm, not 5.6 mm.' },
+      { b: 'I', h: 'People still? AUTO2', p: 'Shutter 1/125, one stop less ISO. But at walking pace a cat now moves 11.2 mm, not 5.6 mm.' },
       { b: 'E', h: 'A wall blinks? Minus', p: 'Blinking parts have lost their detail. Turn to -1/3, then -2/3. A blinking lamp is fine.' }
     ],
     end: {

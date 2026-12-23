@@ -45,3 +45,6 @@ html[data-look="v2"] .w-hello .w-hello-go { min-height: 56px; border-radius: 2px
   html[data-look="v2"] .w-hello .w-hello-pick { min-height: 52px; }
   html[data-look="v2"] .w-hello-1 .w-hello-line { font-size: 28px; }
 }
+html[data-look="v2"] .w-hello-plate { padding: 0; } /* altair-23: as wide as the block under it */
+html[data-look="v2"] .w-hello-plate .strip:not(#x):not(#y):not(#z) { grid-template-columns: repeat(5, auto); justify-content: space-between; } /* edge to edge; "M, 3 m" stays on one line at 320 */
+html[data-look="v2"] .w-hello-plate .strip span.v { white-space: nowrap; }

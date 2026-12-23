@@ -1,0 +1,9 @@
+/* Words as they are written: no capitals by rule, no stretched letters. */
+html[data-look="v2"] :is(.w-cameraBody-lbl, .w-cameraBody-tabs button, .w-cameraBody-or, .w-quickMenu-lbl, .w-quickMenu-card dt, .w-menuMap-lbl, .w-menuMap-must, .w-buttonTest-tag, .w-buttonTest-see b, .w-cameraScreen-lbl, .w-cameraScreen-tabs button, .w-cameraScreen-or, .w-cameraScreen-h, .w-phrases-segbtn, .w-ms-seg button):is(*, #x) { text-transform: none; letter-spacing: 0; font-family: var(--f-eng); font-size: 17px; font-weight: 550; }
+html[data-look="v2"] .w-roll-f i:is(*, #x) { text-transform: none; transform: none; font-size: 17px; font-weight: 550; }
+/* the town's name on the map, and the list of places */
+html[data-look="v2"] .pm-name-t:is(*, #x) { font: 500 40px/78px var(--f-read); letter-spacing: -.012em; text-transform: none; transform: none; }
+html[data-look="v2"] .pm-names button:is(*, #x) { height: 60px; }
+html[data-look="v2"] .pm-names span:is(*, #x) { font: 500 34px/60px var(--f-read); letter-spacing: -.012em; text-transform: none; transform: none; }
+/* the town on Walk's small map, as it is written */
+html[data-look="v2"] .pm-print .pm-place span:not(#x) { text-transform: none; transform: none; font: 500 26px/30px var(--f-read); letter-spacing: 0; }

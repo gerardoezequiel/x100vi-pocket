@@ -90,7 +90,9 @@
     var s = max, ls, ok = false; text = String(text || '').trim(); if (!text) return null; lh = lh || 1.04;
     for (; s >= min; s *= 0.95) { face(c, f, s); ls = wrap(c, text, W); if (0.7 * s + (ls.length - 1) * s * lh <= H && ls.every(function (l) { return c.measureText(l).width <= W; })) { ok = true; break; } }
     if (!ok) { s = min; face(c, f, s); ls = wrap(c, text, W); var n = Math.max(1, Math.floor((H - 0.7 * s) / (s * lh)) + 1); if (ls.length > n) { ls = ls.slice(0, n); ls[n - 1] = ls[n - 1].replace(/[\s,.;:]+$/, '') + '\u2026'; } ls = ls.map(function (l) { while (l.length > 2 && c.measureText(l).width > W) l = l.slice(0, -2) + '\u2026'; return l; }); }
-    else if (ls.length > 1) { var lo = W * 0.4, hi = W; for (var k = 0; k < 7; k++) { var mid = (lo + hi) / 2, t = wrap(c, text, mid); if (t.length <= ls.length && t.every(function (l) { return c.measureText(l).width <= mid; })) hi = mid; else lo = mid; } var bal = wrap(c, text, hi); if (bal.length === ls.length) ls = bal; }   // even lines
+    else if (ls.length > 1) { var lo = W * 0.4, hi = W; for (var k = 0; k < 7; k++) { var mid = (lo + hi) / 2, t = wrap(c, text, mid); if (t.length <= ls.length && t.every(function (l) { return c.measureText(l).width <= mid; })) hi = mid; else lo = mid; } var best = ls, low = Infinity;   // even lines: of all breaks with as many lines, the one with the least air; the last line may be shorter
+      for (k = 0; k <= 12; k++) { var b = wrap(c, text, hi + (W - hi) * k / 12); if (b.length !== ls.length) continue; var ws = b.map(function (l) { return c.measureText(l).width; }), top = Math.max.apply(null, ws), air = ws.reduce(function (a, v, n) { return a + (top - v) * (top - v) * (n === ws.length - 1 ? 0.25 : 1); }, 0); if (air < low && top <= W) { low = air; best = b; } }
+      ls = best; }
     return { f: f, s: s, lh: lh, lines: ls, h: 0.7 * s + (ls.length - 1) * s * lh, w: Math.max.apply(null, ls.map(function (l) { return c.measureText(l).width; })) };
   }
   function put(c, t, x, y, col, align) { if (!t) return; face(c, t.f, t.s); c.fillStyle = col; c.textAlign = align || 'left'; c.textBaseline = 'alphabetic'; t.lines.forEach(function (l, i) { c.fillText(l, x, y + 0.7 * t.s + i * t.s * t.lh); }); c.textAlign = 'left'; }
@@ -212,31 +214,36 @@
   // D.sky: { alt: the sun's height in degrees through the day, at: [where in the day each thing was kept, 0 to 1], me: the photo's own }
   P.poster = function (c, W, H, D, L, o) {
     var i = photos(D)[0]; if (!i) return blank(c, W, H, L);
-    var u = Math.min(W, H) / 1080, tall = H / W > 1.55, wide = W > H, m = 64 * u, gap = 48 * u, pp = paperOf(D, L, i), ink = pp[1], a = ratio(i), beside = a < 0.9 && !wide;   // an upright photo has its words beside it, not under it
+    var u = Math.min(W, H) / 1080, tall = H / W > 1.55, wide = W > H, square = !wide && H / W < 1.1, pair = wide && D.plate && !D.broke, m = 64 * u, gap = 48 * u, pp = paperOf(D, L, i), ink = pp[1], a = ratio(i), beside = a < 0.9 && !wide;   // an upright photo has its words beside it, not under it
     c.fillStyle = pp[0]; c.fillRect(0, 0, W, H);
-    var top = tall ? 190 * u : m, bot = H - (tall ? 250 * u : m), side = wide ? { x: W * 0.56, w: W * 0.44 - m } : { x: m, w: W - 2 * m };
-    var say = D.line && !beside ? fit(c, D.line, L.big, side.w, (wide ? 0.36 : tall ? 0.13 : 0.17) * (bot - top), 104 * u, 38 * u, L.lead) : null, names = D.town || D.when ? 44 * u : 0;
+    var top = tall ? 190 * u : m, bot = H - (tall ? 250 * u : m), side = pair ? { x: W * 0.56 + m, w: W * 0.44 - 2 * m } : wide ? { x: W * 0.56, w: W * 0.44 - m } : { x: m, w: W - 2 * m };
+    var say = D.line && !beside ? fit(c, D.line, L.big, side.w, (wide ? 0.36 : tall ? 0.13 : square && D.plate ? 0.13 : 0.17) * (bot - top), 104 * u, 38 * u, L.lead) : null, nz = (pair ? 66 : 44) * u, both = pair && D.town && D.when, names = D.town || D.when ? nz * (both ? 2.1 : 1) : 0;
     var small = D.plate ? (D.plate.credit.length > 60 ? 22 : 26) * W / 1080 : 0;   // a credit is never smaller than this: it must still read on a phone, on as many lines as it takes
     var lay = function (plate, sky, share) {
       var cr = plate ? fit(c, plate.credit, L.num, side.w, Infinity, small, small, 1.25) : null, foot = names + (cr ? cr.h + 22 * u : 0), half = share * (bot - top);
-      var low = (foot ? foot + 40 * u : 0) + (say ? say.h + gap : 0) + (half ? half + gap : 0), box = wide ? { w: W * 0.56 - 2 * m, h: H - 2 * m } : { w: beside && D.line ? 0.56 * W : W - 2 * m, h: bot - top - low };
-      return { plate: plate, sky: sky, cr: cr, foot: foot, half: half, box: box, z: inside(a, box.w, box.h) };
+      var low = (foot ? foot + 40 * u : 0) + (say ? say.h + gap : 0) + (half ? half + gap : 0), box = wide ? { w: W * 0.56 - 2 * m, h: pair ? 0.7 * H : H - 2 * m } : { w: beside && D.line ? 0.56 * W : W - 2 * m, h: bot - top - low };
+      return { plate: plate, sky: sky, cr: cr, foot: foot, half: half, box: box, z: inside(a, box.w, square && plate ? Math.min(box.h, Math.sqrt(0.212 * W * H / a)) : box.h) };
     };
     // The photo comes first: it keeps a fifth of the sheet. The other half gives way, and is left out before it is a sliver.
     var share = D.plate ? (wide ? 0.4 : 0.32) : D.sky ? (wide ? 0.3 : 0.17) : 0, G = lay(D.plate, D.plate ? null : D.sky, share);
     while (!wide && share && G.z.w * G.z.h < 0.21 * W * H) { share -= 0.02; if (share < 0.12) share = 0; G = share ? lay(G.plate, G.sky, share) : lay(null, null, 0); }
     var plate = G.plate, sky = G.sky, cr = G.cr, foot = G.foot, half = G.half, box = G.box, z = G.z, up = ((D.seed || 0) % 2 === 1) !== !!plate;
     // A plan takes all the room the photo leaves, to the edges of the sheet, and the photo lies on it. Words beside a photo need plain paper.
-    var under = plate && !wide && !D.broke && !(beside && D.line);
+    var under = plate && (!wide || pair) && !D.broke && !(beside && D.line);
     if (plate && !wide) half += box.h - z.h;
-    var py = wide ? (H - z.h) / 2 : up ? (plate ? top + half + gap : top + box.h - z.h) : top, y = bot;
+    var py = pair && plate ? (up ? H - m - z.h : m) : wide ? (H - z.h) / 2 : up ? (plate ? top + half + gap : top + box.h - z.h) : top, y = bot;
     if (D.broke) cover(c, i.im, 0, up && !wide ? py : 0, wide ? W * 0.56 - m : W, wide ? H : up ? z.h : py + z.h);
     if (cr) { y -= cr.h; put(c, cr, side.x, y, ink); y -= 22 * u; }
-    if (D.town || D.when) { face(c, L.num, 44 * u); var ns = 44 * u * Math.min(1, (side.w - 56 * u) / (c.measureText(D.town || '').width + c.measureText(D.when || '').width)); y -= 44 * u; if (D.town) one(c, D.town, side.x, y + 6 * u, ns, L.num, ink); if (D.when) one(c, D.when, side.x + side.w, y + 6 * u, ns, L.num, ink, 'right'); }
+    if (both) { y -= names; one(c, D.town, side.x, y + 6 * u, nz, L.num, ink); one(c, D.when, side.x, y + 6 * u + 1.1 * nz, nz, L.num, ink); }
+    else if (D.town || D.when) { face(c, L.num, nz); var ns = nz * Math.min(1, (side.w - 56 * u) / (c.measureText(D.town || '').width + c.measureText(D.when || '').width)); y -= nz; if (D.town) one(c, D.town, side.x, y + 6 * u, ns, L.num, ink); if (D.when) one(c, D.when, side.x + side.w, y + 6 * u, ns, L.num, ink, 'right'); }
     if (foot) y -= 40 * u;
     if (beside && D.line) { var sx = m + z.w + 44 * u, t = fit(c, D.line, L.big, W - m - sx, z.h, 104 * u, 38 * u, L.lead); put(c, t, sx, py + z.h - t.h, ink); }
     if (say) { y -= say.h; put(c, say, side.x, y, ink); y -= gap; }
-    if (under) { plan2d(c, plate, 0, 0, W, y, pp); c.fillStyle = pp[0]; c.fillRect(m - 14 * u, py - 14 * u, z.w + 28 * u, z.h + 28 * u); }
+    if (under) {
+      // On a wide sheet the drawing runs the full width above the words, and beside them it ends where the photo ends.
+      c.save(); if (wide) { c.beginPath(); c.rect(0, 0, W, y); c.rect(0, 0, m + z.w, H); c.clip(); }
+      plan2d(c, plate, 0, 0, W, wide ? H : y, pp); c.restore(); c.fillStyle = pp[0]; c.fillRect(m - 14 * u, py - 14 * u, z.w + 28 * u, z.h + 28 * u);
+    }
     else if (plate && wide) plan2d(c, plate, side.x, 0, W - side.x, y, pp);
     else if (plate) { var y0 = up ? 0 : py + z.h + gap; plan2d(c, plate, 0, y0, W, (up ? py - gap : y) - y0, pp); }
     else if (sky) skyline(c, sky, side.x, y - half, side.w, half, wide ? side.x + side.w : W, pp, u, wide ? side.x : 0);
@@ -274,12 +281,16 @@
   function covers(n, W, H) { if (!n) return 0; var u = Math.min(W, H) / 1080, m = 56 * u, per = Math.ceil(n / sheetPages(n, W, H)), g = gridOf(per, W - 2 * m, H - 2 * m, 10 * u, clamp(W / 1080 * 34, 16 * u, 40 * u)); return per * g.w * g.h / (W * H); }
   function sheetPages(n, W, H) { var r = H / W, per = r > 1.55 ? 21 : r > 1.3 ? 20 : r < 0.8 ? 18 : 16; return Math.max(1, Math.ceil(n / per)); }
   P.sheet = function (c, W, H, D, L, o) {
-    var bg = L.black, u = Math.min(W, H) / 1080, tall = H / W > 1.55, m = 56 * u, top = tall ? 210 * u : m, bot = H - (tall ? 250 * u : m), all = D.items.filter(function (i) { return i.kind !== 'photo' || i.im; });
+    var bg = D.day ? L.white : L.black, u = Math.min(W, H) / 1080, tall = H / W > 1.55, m = 56 * u, top = tall ? 210 * u : m, bot = H - (tall ? 250 * u : m), all = D.items.filter(function (i) { return i.kind !== 'photo' || i.im; });
     var pages = sheetPages(all.length, W, H), pg = o.page || 0, per = Math.ceil(all.length / pages), list = all.slice(pg * per, pg * per + per);
     c.fillStyle = bg[0]; c.fillRect(0, 0, W, H); if (!list.length) return;
     var cap = clamp(W / 1080 * 34, 16 * u, 40 * u), gap = 10 * u, say = D.line && !pg, g = gridOf(list.length, W - 2 * m, bot - top - (say ? 150 * u : 0), gap, cap), gw = g.cols * g.w + (g.cols - 1) * gap, gh = g.rows * (g.h + cap + gap) - gap, late = [];
-    var x0 = say ? m : (W - gw) / 2, y0 = say ? top : top + Math.max(0, (bot - top - gh) / 2);
-    if (say) put(c, fit(c, D.line, L.big, W - 2 * m, bot - y0 - gh - 34 * u, 240 * u, 40 * u, L.lead), m, y0 + gh + 34 * u, bg[1]);
+    // On a wide sheet the frames keep their full size and the words stand beside them, when there is room.
+    var f = say && W > H && gridOf(list.length, W - 2 * m, bot - top, gap, cap), fw = f ? f.cols * f.w + (f.cols - 1) * gap : 0, room = W - 2 * m - fw - 44 * u, beside = f && room >= 0.22 * W;
+    if (beside) { g = f; gw = fw; gh = g.rows * (g.h + cap + gap) - gap; }
+    var x0 = say ? m : (W - gw) / 2, y0 = say && !beside ? top : top + Math.max(0, (bot - top - gh) / 2);
+    if (beside) { var t = fit(c, D.line, L.big, room, gh - cap, 104 * u, 38 * u, L.lead); put(c, t, x0 + gw + 44 * u, y0 + gh - cap - t.h, bg[1]); }
+    else if (say) put(c, fit(c, D.line, L.big, W - 2 * m, bot - y0 - gh - 34 * u, 240 * u, 40 * u, L.lead), m, y0 + gh + 34 * u, bg[1]);
     list.forEach(function (i, n) {
       var x = x0 + (n % g.cols) * (g.w + gap), y = y0 + Math.floor(n / g.cols) * (g.h + cap + gap), kept = D.circles && D.circles[i.id], hide = D.broke && kept;
       c.save(); c.beginPath(); c.rect(x, y, g.w, g.h); c.clip(); c.fillStyle = hide ? bg[0] : mix(bg[0], bg[1], 0.09); c.fillRect(x, y, g.w, g.h);

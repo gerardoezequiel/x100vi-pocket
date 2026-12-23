@@ -14,9 +14,9 @@
     var alive = true, off = null, w = ways(o.place, Date.now());
     el.innerHTML = '<h1>Walk</h1><div class="w-walk-map maphost" id="w-walk-map"></div><div class="w-walk" data-light="' + w.light + '">' +
       w.tiles.map(function (t) { return '<a class="w-walk-way" data-way="' + t.sense + '" href="' + esc(t.href) + '"><b>' + esc(t.word) + '</b><span>' + esc(t.line) + '</span></a>'; }).join('') +
-      '<a class="w-walk-way" data-way="missions" href="#/trip"><b>Missions</b><span>' + o.done + ' of ' + o.total + ' done</span></a></div>';
+      '<a class="w-walk-way" data-way="missions" href="#/trip"><b>Missions</b><span>' + (o.done || document.documentElement.getAttribute('data-look') !== 'v2' ? o.done + ' of ' + o.total + ' done' : '') + '</span></a></div>';
     el.querySelector('#w-walk-map').addEventListener('click', function (e) { // a place's label opens the full map, where its missions have room
-      if (e.target.closest('.pm-place')) { e.stopPropagation(); location.hash = '#/map'; }
+      var town = e.target.closest('.pm-place'); if (town) { e.stopPropagation(); town = /essaouira|marrakesh|toubkal/.exec((town.getAttribute('aria-label') || '').toLowerCase()); location.hash = '#/map' + (town ? '/' + town[0] : ''); }
     }, true);
     Promise.resolve(o.map(el.querySelector('#w-walk-map'))).then(function (c) { if (typeof c === 'function') { if (alive) off = c; else c(); } }).catch(function () { /* the app says so in the frame */ });
     return { destroy: function () { alive = false; if (off) off(); } };

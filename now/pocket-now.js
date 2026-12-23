@@ -78,7 +78,7 @@
   function dayKey(ms) { var d = new Date(ms); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function where(place) { var p = DATA.places[place]; return p && p.at ? p.at : [null, null]; }
   function lightLine(place, ms) {
-    var at = where(place); if (at[0] == null || !root.PocketSun) return '';
+    var at = where(place); if (at[0] == null) return '<b class="w-now-lt">' + LIGHT_NAME[light(ms, null, null)] + '.</b>'; if (!root.PocketSun) return '';
     var l = root.PocketSun.next(ms, at[0], at[1]);
     return '<b>' + esc(l.now) + '.</b> ' + esc(l.line) + (RIDGE[place] || '');
   }
@@ -99,7 +99,7 @@
       var ms = Date.now(), at = where(place), names = Object.keys(DATA.places);
       key = [place, dayKey(ms), light(ms, at[0], at[1])].join('|');
       el.innerHTML = '<label class="w-now-place"><span class="w-now-vh">Where are you?</span><select id="place">' + names.map(function (n) { return '<option' + (n === place ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>' +
-        '<p id="light">' + lightLine(place, ms) + '</p>' + field(DATA, place, ms, step());
+        '<p id="light">' + lightLine(place, ms) + '</p><p id="w-now-save" aria-hidden="true">' + esc(o.saved ? o.saved() : '') + '</p>' + field(DATA, place, ms, step());
       hang();
       el.querySelector('#place').addEventListener('change', function (e) { place = e.target.value; draw('#place'); if (o.onPlace) o.onPlace(place); });
       var other = el.querySelector('#w-now-other');

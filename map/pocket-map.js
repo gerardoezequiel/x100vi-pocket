@@ -182,6 +182,13 @@
     toubkal: { water: '#3255A4', built: '#914E72', green: '#67B346', sand: '#F2CDCF', ghost: '#3255A4' },
     all: { water: '#0074A2', built: '#FF6C2F', green: '#19975D', sand: '#F2CDCF', ghost: '#FF6C2F' }
   };
+  // The new look (html data-look="v2"): one ink on the page's own paper, tints instead of colours. Red is only the person's own mark.
+  var ONE = {
+    day: { paper: '#F2F5F7', ink: '#0B2A8A', soft: '#3D4F8F', lane: '#FFFFFF', minor: '#B9C8E6', raise: '#E4EAF2', hair: 'rgba(11,42,138,.22)', water: '#B9C8E6', built: '#0B2A8A', green: '#5F7CC0', sand: '#D5DEEC', ghost: '#0B2A8A', path: '#3D4F8F', snow: '#FFFFFF', mark: '#C4230F' },
+    night: { paper: '#0A1740', ink: '#DCE6FF', soft: '#A9B9E4', lane: '#4C609F', minor: '#33468A', raise: '#13214F', hair: 'rgba(220,230,255,.2)', water: '#5F7CC0', built: '#A9B9E4', green: '#7F92CB', sand: '#DCE6FF', ghost: '#A9B9E4', path: '#7F92CB', snow: '#22336B', mark: '#FF7A5C' }
+  };
+  var LANES_FROM = 13.1;
+  function one(ground) { return document.documentElement.getAttribute('data-look') === 'v2' ? ONE[ground] || ONE.night : null; }
   var RELIEF = [-7.997, 31.013, -7.837, 31.197]; // where there are contours: Imlil to the summit
   function rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
   function mix(a, b, k) { // k of a over b, as an ink of that strength on that stock
@@ -189,18 +196,18 @@
     return '#' + x.map(function (v, i) { return ('0' + Math.round(v * k + y[i] * (1 - k)).toString(16)).slice(-2); }).join('');
   }
   function inksFor(id, ground) {
-    var s = STOCK[ground] || STOCK.night, i = INKS[id] || INKS.all, day = s === STOCK.day;
+    var v2 = one(ground), s = v2 || STOCK[ground] || STOCK.night, i = v2 || INKS[id] || INKS.all, day = ground === 'day';
     return {
       day: day, paper: s.paper, ink: s.ink, soft: s.soft, raise: s.raise, hair: s.hair, second: i.ghost,
       sea: day ? i.water : mix(i.water, s.paper, 0.42), water: day ? i.water : mix(i.water, s.paper, 0.6),
       land: s.paper, urban: mix(i.built, s.paper, day ? 0.1 : 0.12),
       park: mix(i.green, s.paper, day ? 0.42 : 0.3), parkDot: mix(i.green, s.paper, day ? 0.95 : 0.62),
       wood: mix(i.green, s.paper, day ? 0.16 : 0.14), sand: day ? mix(i.sand, s.paper, 0.55) : mix(i.sand, s.paper, 0.1), sandDot: day ? mix(i.built, s.paper, 0.45) : mix(i.sand, s.paper, 0.3),
-      square: day ? '#FFFFFF' : mix(i.sand, s.paper, 0.16), rock: mix(i.built, s.paper, day ? 0.12 : 0.14), snow: day ? '#FFFFFF' : '#3A3732',
+      square: day ? '#FFFFFF' : mix(i.sand, s.paper, 0.16), rock: mix(i.built, s.paper, day ? 0.12 : 0.14), snow: v2 ? v2.snow : day ? '#FFFFFF' : '#3A3732',
       building: mix(i.built, s.paper, day ? 0.62 : 0.46), buildingLine: mix(i.built, s.paper, day ? 0.8 : 0.6), ghostK: day ? 0.24 : 0.2, waterK: i.water, builtK: i.built, greenK: i.green,
       contour: mix(i.built, s.paper, day ? 0.42 : 0.4), contourMain: mix(i.built, s.paper, day ? 0.85 : 0.75), contourText: day ? mix(i.built, s.ink, 0.75) : mix(i.built, s.ink, 0.35),
-      minor: s.minor, lane: s.lane, path: day ? '#5E584E' : '#8F887C', major: s.ink, majorCase: s.paper, rail: s.soft,
-      mark: day ? '#D4200C' : '#FF5A36', label: s.ink, hood: s.soft, halo: s.paper, service: s.soft
+      minor: s.minor, lane: s.lane, path: v2 ? v2.path : day ? '#5E584E' : '#8F887C', major: s.ink, majorCase: s.paper, rail: s.soft,
+      mark: v2 ? v2.mark : day ? '#D4200C' : '#FF5A36', label: s.ink, hood: s.soft, halo: s.paper, service: s.soft
     };
   }
   var C = inksFor('all', 'night');
@@ -727,7 +734,7 @@
     this.opts = opts || {};
     this.bare = !!this.opts.bare;
     this.full = !this.bare && (this.opts.full != null ? !!this.opts.full : el.id === 'map-host' && !this.opts.height);
-    this.ground = this.opts.ground || (this.full || this.bare ? pageGround() : 'night');
+    this.ground = this.opts.ground || (this.full || this.bare || one('day') ? pageGround() : 'night');
     this.markers = { missions: [], photos: [], places: [], me: null };
     this.layers = Object.assign({ missions: true, spots: true, photos: true }, lsGet(LAYER_KEY, {}));
     this.placing = null;
@@ -793,7 +800,7 @@
     if (window.ResizeObserver) { this.ro = new ResizeObserver(function () { if (self.map) self.map.resize(); }); this.ro.observe(this.mapEl); }
     this.keyHandler = function (e) { if (e.key === 'Escape') { if (self.placing) self.stopPlacing(); else self.closeSheet(); } };
     document.addEventListener('keydown', this.keyHandler);
-    if (!this.opts.ground && (this.full || this.bare) && window.MutationObserver) {
+    if (!this.opts.ground && (this.full || this.bare || one('day')) && window.MutationObserver) {
       this.mo = new MutationObserver(function () { var g = pageGround(); if (g !== self.ground) { self.ground = g; self.root.setAttribute('data-ground', g); self.ink(self.inkOf || 'all'); } });
       this.mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
@@ -870,6 +877,7 @@
     first = first || (saved && saved.place) || 'all';
     if (this.opts.focus && this.opts.focus.mission != null) missions.forEach(function (m) { if (String(m.n) === String(self.opts.focus.mission) && m.placeId) first = m.placeId; });
     C = inksFor(first, this.ground);
+    if (one('day')) { FACE = ['Altair Narrow Semibold,Altair Narrow']; FACE_M = ['Altair Narrow Medium,Altair Narrow']; } else { FACE = ['Plex Cond Semibold,Plex Cond']; FACE_M = ['Plex Cond Medium,Plex Cond']; }
     this.inkOf = first;
     var map = this.map = new maplibregl.Map({
       container: this.mapEl,
@@ -951,8 +959,13 @@
       pad = { top: top, bottom: low, left: 20, right: right };
     }
     var box = map.getContainer().getBoundingClientRect();
-    if (box.height < 320) pad = 16;
-    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad, bearing: bearing == null ? map.getBearing() : bearing, animate: !instant && !still(), duration: 1400, essential: true });
+    if (box.height < 320) pad = one('day') && id === 'all' ? { top: 32, bottom: 32, left: 64, right: 128 } : 16; // the three names whole, clear of the buttons
+    var turned = bearing == null ? map.getBearing() : bearing, moves = !instant && !still(), area = [[b[0], b[1]], [b[2], b[3]]];
+    if (one('day') && box.height < 320 && id !== 'all' && id !== 'toubkal') { // the lanes of a medina are drawn from zoom 13: a small map never opens below it
+      var cam = map.cameraForBounds(area, { padding: pad, bearing: turned });
+      if (cam && cam.zoom < LANES_FROM) { map.easeTo({ center: cam.center, zoom: LANES_FROM, bearing: turned, animate: moves, duration: 1400, essential: true }); return; }
+    }
+    map.fitBounds(area, { padding: pad, bearing: turned, animate: moves, duration: 1400, essential: true });
   };
 
   // ------------------------------------------------------------ turn: south up
@@ -1190,7 +1203,7 @@
     var tools = list.length && !this.full && this.root.querySelector('.pm-tools'), q = tools && tools.getBoundingClientRect();
     if (q && q.width) clear(99, q, map.unproject([q.left - o.left + q.width / 2, q.top - o.top + q.height / 2]));
     if (T && T.width) { // on the full map no name slides under the paper of the title; close in, that paper is only behind the way back (map.css)
-      var near = this.root.classList.contains('pm-near'), tw = near ? T.width / 2 + 15 : T.width, th = near ? T.height - 39 : T.height;
+      var near = this.root.classList.contains('pm-near'), tw = near && !one('day') ? T.width / 2 + 15 : T.width, th = near ? T.height - 39 : T.height;
       clear(98, { left: T.left, top: T.top, width: tw, height: th }, map.unproject([T.left - o.left + tw / 2, T.top - o.top + th / 2]));
     }
     (this.keptBoxes || []).forEach(function (b, i) { clear(200 + i, { left: o.left + b[0], top: o.top + b[1], width: b[2] - b[0], height: b[3] - b[1] }, map.unproject([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])); });
@@ -1704,7 +1717,7 @@
   // The labels are drawn once and kept, so the face has to be there first; without it the map still comes, in the phone's own face.
   function labelFace() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    return Promise.race([Promise.all([document.fonts.load('600 48px "Plex Cond"'), document.fonts.load('500 48px "Plex Cond"')]), new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {});
+    return Promise.race([Promise.all([document.fonts.load('600 48px "Plex Cond"'), document.fonts.load('500 48px "Plex Cond"')].concat(one('day') ? [document.fonts.load('600 48px "Altair Narrow"')] : [])), new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {});
   }
 
   function mount(el, opts) {

@@ -36,3 +36,10 @@ html body .w-walk-map .pm-root .pm-place { display: flex; } /* stronger than the
   html:not([data-look="v2"]) .w-walk .w-walk-way b { margin-bottom: 31px; }
   html:not([data-look="v2"]) .w-walk .w-walk-way span { display: none; }
 }
+/* altair-22: on a short phone the four ways are four names, all above the tab bar */
+@media (max-height: 700px) {
+  html[data-look="v2"] .w-walk { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; }
+  html[data-look="v2"] .w-walk .w-walk-way { min-height: 48px; padding-top: 0; padding-bottom: 0; justify-content: center; }
+  html[data-look="v2"] .w-walk .w-walk-way b { height: auto; margin: 0; transform: none; text-transform: none; font-size: 26px; line-height: 1.18; }
+  html[data-look="v2"] .w-walk .w-walk-way span:not(#x) { display: none; }
+}
