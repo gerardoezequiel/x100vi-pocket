@@ -20,6 +20,7 @@
 .w-recipes button:disabled { cursor: default; }
 .w-recipes :focus-visible { outline: 3px solid var(--rc-warn); outline-offset: 3px; }
 .w-recipes a { color: var(--rc-ink); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.w-recipes [hidden] { display: none !important; } /* a button's own display would show it */
 .w-recipes-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .w-recipes-note { color: var(--rc-mute); font-size: 16px; }
 .w-recipes-h2 { font-size: 25px; line-height: 1.16; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 8px; text-wrap: balance; }

@@ -389,10 +389,15 @@
     else {
       T = Math.min(clamp(n * 1.8, 5, 27), Math.max(3, s.dur - (s.dur > 8 ? END : 0)));
       var best = -1; [0].concat(s.on.map(function (q) { return Math.max(0, q.t - 0.7); })).forEach(function (a) { if (a + T > s.dur + 0.01 && a > 0) return; var v = s.on.reduce(function (x, q) { return x + (q.t > a && q.t < a + T ? q.s : 0); }, 0); if (v > best + 0.01) { best = v; s0 = a; } });
-      var loud = s.on.filter(function (q) { return q.t > s0 + 0.5 && q.t < s0 + T - 0.5; }).sort(function (a, b) { return b.s - a.s; }), at = [];
-      loud.forEach(function (q) { if (at.length < n - 1 && at.every(function (v) { return Math.abs(v - (q.t - s0)) >= 0.44; })) at.push(q.t - s0); });
+      // No photo flashes by, and the first one is seen before anything moves.
+      var least = clamp(0.5 * T / n, 0.7, 1.1), open = Math.max(least, Math.min(1.4, 0.8 * T / n));
+      var loud = s.on.filter(function (q) { return q.t >= s0 + open && q.t <= s0 + T - least; }).sort(function (a, b) { return b.s - a.s; }), at = [];
+      loud.forEach(function (q) { if (at.length < n - 1 && at.every(function (v) { return Math.abs(v - (q.t - s0)) >= least; })) at.push(q.t - s0); });
       cuts = [0].concat(at.sort(function (a, b) { return a - b; }), T);
-      while (cuts.length < n + 1) { var g = 0, w = 0; for (i = 0; i < cuts.length - 1; i++) if (cuts[i + 1] - cuts[i] > w) { w = cuts[i + 1] - cuts[i]; g = i; } if (w < 0.8) break; cuts.splice(g + 1, 0, cuts[g] + w / 2); }
+      while (cuts.length < n + 1) {                                                   // too few sounds: the longest stretch is halved, the first one only when both parts are long enough
+        var g = -1, w = 0; for (i = 0; i < cuts.length - 1; i++) { var len = cuts[i + 1] - cuts[i]; if (len > w && len >= (i ? 2 * least : open + least)) { w = len; g = i; } }
+        if (g < 0) break; cuts.splice(g + 1, 0, cuts[g] + (g ? w / 2 : Math.max(w / 2, open)));
+      }
     }
     var shots = []; for (i = 0; i < cuts.length - 1; i++) shots.push({ i: ph[i], a: cuts[i], b: cuts[i + 1], dir: i % 2 ? -1 : 1 });
     return { dur: T + END, s0: s0, end: T, shots: shots, snd: s };

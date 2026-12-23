@@ -115,7 +115,12 @@
       '<p class="' + P + 'or">Or pick by name</p>' +
       '<div class="' + P + 'chips" role="group" aria-label="Items on this screen"></div>' +
       '<div class="' + P + 'extra"></div>';
-    var stage = root.querySelector('.' + P + 'stage');
+    var stage = root.querySelector('.' + P + 'stage'), pick = null;
+    if (document.documentElement.getAttribute('data-look') === 'v2') { // one row of tabs a screen
+      root.querySelector('.' + P + 'tabs').outerHTML = '<label class="pickword"><span></span><select aria-label="Which screen"><option value="shoot">Shooting</option><option value="play">Playback</option></select></label>';
+      pick = root.querySelector('.pickword select');
+      on(pick, 'change', function () { scr = pick.value; sel = null; draw(); renderCard(false); });
+    }
     var card = root.querySelector('.' + P + 'card');
     var chips = root.querySelector('.' + P + 'chips');
     var extra = root.querySelector('.' + P + 'extra');
@@ -131,6 +136,7 @@
     }
 
     function draw() {
+      if (pick) { pick.value = scr; pick.previousSibling.textContent = pick.options[pick.selectedIndex].text; }
       root.querySelectorAll('[data-scr]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.scr === scr)); });
       if (scr === 'shoot') {
         stage.className = P + 'stage';

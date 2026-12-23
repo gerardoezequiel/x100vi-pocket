@@ -164,13 +164,17 @@
 
   // ------------------------------------------------------------------ the first screen: six things, drawn from today
   function back(h, n) { return '<a class="back st-back" href="' + esc(h) + '">' + esc(n) + '</a>'; }
+  // On a low screen the shapes would start cut under Share: then the piece goes to the top, where it stays, and the row is whole.
+  function clear() { var s = $('.st-stage'), y = window.scrollY; return $('.st-shapes').getBoundingClientRect().bottom <= $('.st-end').getBoundingClientRect().top ? y : Math.max(y, Math.round(s.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(s).top) || 0))); }
+  // The zine has its own screen. Its tile is the sheet: eight pages, the folds, the cut in the middle, the cover at the lower right.
+  function sheet() { return '<a href="#/zine/' + (M.scope === 'all' ? '' : M.scope + '/') + 'wall" class="st-tile st-sheet"><svg viewBox="0 0 297 210" aria-hidden="true"><path class="st-cover" d="M222.75 105H297V210H222.75Z"/><path d="M74.25 0V210M148.5 0V210M222.75 0V210M0 105H297"/><path class="st-cut" d="M74.25 105H222.75"/></svg><span>Zine</span></a>'; }
   function home() {
     var sc = scopes(), b = M.base, el = M.el;
     if (!sc.length) { el.innerHTML = '<div class="st">' + back('#/journal', 'Journal') + '<h1>Make something</h1><p>Keep one photo in the Journal and six things can be made from it.</p><p><a class="st-go" href="#/journal">Open the Journal</a></p></div>'; return Promise.resolve(); }
     if (!sc.some(function (s) { return s[0] === M.scope; })) M.scope = sc[sc[0][0] === 'all' && sc.length > 1 ? 1 : 0][0];
     var ps = ORDER.filter(can), done = M.scope === 'all' ? [] : ready(), to = function (p) { return b + '/' + (done.indexOf(p) >= 0 ? M.scope + '/' : '') + p; };   // a day's tile opens the finished piece
     el.innerHTML = '<div class="st">' + back('#/journal', 'Journal') + '<h1>Make something</h1>' + (sc.length > 1 ? '<div class="st-days" role="group" aria-label="From which day">' + sc.map(function (s) { return '<button type="button" data-day="' + s[0] + '" aria-pressed="' + (s[0] === M.scope) + '">' + esc(s[1]) + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="st-wall">' + columns(ps, function (p) { var z = SIZE[formatOf(p)]; return z[1] / z[0] + 0.28; }, window.innerWidth >= 560 ? 3 : 2).map(function (c) { return '<div>' + c.map(function (p) { return '<a href="' + to(p) + '" class="st-tile" data-p="' + p + '"><canvas aria-hidden="true"></canvas><span>' + PIECES[p].name + '</span></a>'; }).join('') + '</div>'; }).join('') + '</div>' +
+      '<div class="st-wall">' + columns(ps.concat(photosIn() ? 'zine' : []), function (p) { var z = p === 'zine' ? [297, 210] : SIZE[formatOf(p)]; return z[1] / z[0] + 0.28; }, window.innerWidth >= 560 ? 3 : 2).map(function (c) { return '<div>' + c.map(function (p) { return p === 'zine' ? sheet() : '<a href="' + to(p) + '" class="st-tile" data-p="' + p + '"><canvas aria-hidden="true"></canvas><span>' + PIECES[p].name + '</span></a>'; }).join('') + '</div>'; }).join('') + '</div>' +
       (ps.length ? '' : '<p>That day has only words. Choose another day, or add a photo.</p>') + '</div>';
     $$('[data-day]').forEach(function (x) { x.addEventListener('click', function () { M.scope = x.dataset.day; M.memo.scope = M.scope; var at = $('.st-days').scrollLeft; home(); var n = $('.st-days'); if (n) n.scrollLeft = at; var a = $('[data-day="' + M.scope + '"]'); if (a) a.focus({ preventScroll: true }); }); });
     var run = begin(), q = prepare();
@@ -187,17 +191,19 @@
   function finished(want) {
     var ps = ready(), p = [want, M.memo.last[M.scope]].filter(function (x) { return ps.indexOf(x) >= 0; })[0] || C.opens({ photos: photosIn() }, ps);
     if (p) return room(p);
-    M.el.innerHTML = '<div class="st">' + back('#/journal', 'Journal') + '<h1>' + esc(dayName(M.scope)) + '</h1><p>' + (inScope().length ? 'That day has only words. Add a photo or a sound and a piece can be made from it.' : 'Nothing is kept from that day yet. One photo is enough for a first piece.') + '</p><p><a class="st-go" href="#/journal">Open the Journal</a></p></div>'; return Promise.resolve();
+    M.el.innerHTML = '<div class="st">' + (inScope().length ? back('#/journal/day/' + M.day, 'Day') : back('#/journal', 'Journal')) + '<h1>' + esc(dayName(M.scope)) + '</h1><p>' + (inScope().length ? 'That day has only words. Add a photo or a sound and a piece can be made from it.' : 'Nothing is kept from that day yet. One photo is enough for a first piece.') + '</p><p><a class="st-go" href="#/journal">Open the Journal</a></p></div>'; return Promise.resolve();
   }
   function lines(p) { return C.lines(inScope().filter(function (e) { return e.text || e.title; }), chosen(p)).slice(0, 6); }
   function room(p) {
     var P = PIECES[p], ed = edit(p), l = eligible(p).filter(function (e) { return p !== 'sound'; }), many = !single(p) && p !== 'sound', snds = p === 'sound' || p === 'film' ? inScope().filter(function (e) { return e.kind === 'sound'; }) : [];
     var strip = p !== 'sound' && (many ? l.length > 1 : l.length > 1);
     var said = lines(p), pieces = M.day ? ready() : [], shut = M.day && !M.open; M.p = p; M.page = 0; if (M.day) M.memo.last[M.scope] = p;
-    M.el.innerHTML = '<div class="st st-room" data-piece="' + p + '">' + (M.day ? (M.asked ? back(M.base, 'Make') : back('#/journal', 'Journal')) + '<h1>' + esc(dayName(M.scope)) : back(M.base, 'Make') + '<h1>' + P.name) + '</h1>' +
+    // Two more that have their own screens. Arrange is Frame: it opens with photos or words, on one day; in the old look the day page keeps it.
+    var links = !M.day ? '' : (photosIn() ? '<a href="#/zine/' + M.day + '">Zine</a>' : '') + (document.documentElement.getAttribute('data-look') === 'v2' && inScope().some(function (e) { return e.kind !== 'sound'; }) ? '<a href="#/journal/frame/' + M.day + '">Arrange</a>' : '');
+    M.el.innerHTML = '<div class="st st-room" data-piece="' + p + '">' + (M.day ? (M.asked ? back(M.base, 'Make') : back('#/journal/day/' + M.day, 'Day')) + '<h1>' + esc(dayName(M.scope)) : back(M.base, 'Make') + '<h1>' + P.name) + '</h1>' +
       '<div class="st-stage"><canvas id="st-c" role="img"></canvas></div><div class="st-turn" hidden><button type="button" id="st-prev" aria-label="Before">\u2190</button><span id="st-pg"></span><button type="button" id="st-next" aria-label="Next">\u2192</button></div>' +
       (p === 'film' ? '<button type="button" class="st-btn" id="st-play">Play</button>' : '') +
-      (pieces.length > 1 ? '<div class="st-pieces" role="group" aria-label="Piece">' + pieces.map(function (x) { return '<button type="button" data-go="' + x + '" aria-pressed="' + (x === p) + '">' + PIECES[x].name + '</button>'; }).join('') + (photosIn() ? '<a href="#/zine/' + M.day + '">Zine</a>' : '') + '</div>' : '') +
+      (pieces.length > 1 || links ? '<div class="st-pieces" role="group" aria-label="Piece">' + pieces.map(function (x) { return '<button type="button" data-go="' + x + '" aria-pressed="' + (x === p) + '">' + PIECES[x].name + '</button>'; }).join('') + links + '</div>' : '') +
       '<div id="st-more"' + (shut ? ' hidden' : '') + '><div class="st-shapes" role="group" aria-label="Format">' + P.f.map(function (f) { return '<button type="button" data-f="' + f + '" aria-pressed="' + (f === formatOf(p)) + '">' + shape(f) + '<span>' + (f === 'A3' ? 'Print' : f) + '</span></button>'; }).join('') + '</div>' +
       '<label class="st-line" data-t="' + esc(ed.line || '') + '"><span class="st-sr">Words on it</span><textarea id="st-text" rows="1" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="Your words">' + esc(ed.line || '') + '</textarea></label>' +
       (said.length ? '<div class="st-said" role="group" aria-label="What you wrote">' + said.map(function (t) { return '<button type="button" aria-pressed="' + (t === ed.line) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
@@ -247,7 +253,7 @@
     on('#st-rule', 'click', function () { ed.broke = !ed.broke; var b = $('#st-rule'); b.setAttribute('aria-pressed', !!ed.broke); $('b', b).textContent = ed.broke ? 'Broken' : 'Break it'; changed(); });
     $$('.st-said button').forEach(function (b) { on(b, 'click', function () { ed.line = b.textContent === ed.line ? '' : b.textContent; $('#st-text').value = ed.line; grow(ed.line); saying(ed); changed(); }); });
     if (p === 'poster') facts(changed);
-    on('#st-change', 'click', function () { M.open = !M.open; $('#st-more').hidden = !M.open; var b = $('#st-change'); b.setAttribute('aria-expanded', M.open); b.textContent = M.open ? 'Done' : 'Change'; if (!M.open) window.scrollTo(0, 0); });
+    on('#st-change', 'click', function () { M.open = !M.open; $('#st-more').hidden = !M.open; var b = $('#st-change'); b.setAttribute('aria-expanded', M.open); b.textContent = M.open ? 'Done' : 'Change'; window.scrollTo(0, M.open ? clear() : 0); });
     var other = function (q) { room(q); var b = $('[data-go="' + q + '"]'); if (b) { b.focus({ preventScroll: true }); } };
     $$('[data-go]').forEach(function (b) { on(b, 'click', function () { if (b.dataset.go !== M.p) other(b.dataset.go); }); });
     var turn = function (d) { M.page = Math.max(0, Math.min(M.n - 1, M.page + d)); paint(); };

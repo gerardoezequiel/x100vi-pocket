@@ -502,7 +502,7 @@
     if (waits(function () { renderHome(then); })) return;
     var pack = M.pack = build(), ed = curEdit(), run = ++M.run, names = ed.names || 'initials';
     var cell = function (n) { var fixed = n === 1 || n === 8; return (fixed ? '<span class="zn-pg" role="img" aria-label="' + esc(pageLabel(pack, n)) + '">' : '<a class="zn-pg" href="' + M.base + '/page/' + n + '" aria-label="' + esc(pageLabel(pack, n)) + '. Change it">') + '<canvas data-page="' + n + '"></canvas>' + (fixed ? '</span>' : '</a>'); };
-    M.root.innerHTML = header('Make a zine', 'From ' + esc(counts(pack)) + '. One sheet of A4.', ['#/journal', 'Journal']) +
+    M.root.innerHTML = header('Make a zine', 'From ' + esc(counts(pack)) + '. One sheet of A4.', M.from ? [M.from, 'Make'] : ['#/journal', 'Journal']) +
       '<div class="zn-chips" role="group" aria-label="What goes in">' + list.map(function (s) { return '<button type="button" class="zn-chip" data-scope="' + esc(s.id) + '" aria-pressed="' + (s.id === M.scope) + '">' + esc(s.name) + '</button>'; }).join('') + '</div>' +
       '<div class="zn-book"><div class="zn-spread">' + cell(8) + cell(1) + '</div>' + [[2, 3], [4, 5], [6, 7]].map(function (s) { return '<div class="zn-spread">' + cell(s[0]) + cell(s[1]) + '</div>'; }).join('') + '</div>' +
       '<p class="zn-quiet" id="zn-notes" hidden></p>' +
@@ -586,7 +586,9 @@
   function render() {
     if (!M.root || !M.root.isConnected) return;
     var p = M.path.split('/').filter(Boolean);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(p[0] || '')) { M.scope = p[0]; M.path = ''; }   // #/zine/2026-12-23 opens on that day, if something is kept from it
+    // The address chooses on arrival only: back from a page, the choice made here stays.
+    if (/^\d{4}-\d{2}-\d{2}$/.test(p[0] || '')) { if (M.arrived) M.scope = p[0]; M.path = ''; }   // #/zine/2026-12-23 opens on that day, if something is kept from it
+    else if (p[0] === 'wall') { if (M.arrived) M.scope = (scopes()[0] || { id: '' }).id; M.path = ''; }   // from Everything: the widest choice there is
     if (p[0] === 'page' && +p[1]) renderPage(+p[1]); else renderHome();
     named();
   }
@@ -595,6 +597,8 @@
   function mount(el, opts) {
     if (!el) throw new Error('PocketZine.mount needs an element');
     opts = opts || {}; M.base = opts.base || '#/zine'; M.path = String(opts.path || '');
+    // Make opens the zine from a day's piece, or from its wall (.../wall): Back returns there, also after a page was changed. From anywhere else it is the Journal.
+    if (/^(\d{4}-\d{2}-\d{2}\/)?wall$/.test(M.path)) M.from = '#/make'; else if (/^\d{4}-\d{2}-\d{2}$/.test(M.path)) M.from = '#/make/' + M.path; else if (!M.path && !/^page\//.test(M.last || '')) M.from = ''; M.arrived = M.path !== M.last && !/^page\//.test(M.last || ''); M.last = M.path;
     if (M.el !== el || !M.root || !M.root.isConnected) { el.innerHTML = ''; M.root = document.createElement('div'); M.root.className = 'zn'; el.appendChild(M.root); M.el = el; M.root.innerHTML = '<h1>Make a zine</h1><p class="zn-quiet">Opening the journal...</p>'; }
     var first = !M.path, mine = M.root;
     var ready = Promise.all([loadCss(), window.ZineCore ? null : loadScript(abs('zine-core.js')), window.PocketDraw ? null : loadScript(new URL('studio/draw.js', SITE).href), window.PocketPick ? null : loadScript(new URL('studio/pick.js', SITE).href), M.plates ? null : getJson(new URL('studio/plates.json', SITE).href).then(function (d) { M.plates = d; }), window.PocketSun ? null : loadScript(new URL('pocket-sun.js', SITE).href).catch(function () {}), M.duets ? null : getJson(new URL('journal/prompts.json', SITE).href).then(function (d) { M.duets = d || {}; }), M.inv ? null : getJson(new URL('now/invitations.json', SITE).href).then(function (d) { M.inv = d || {}; })])
@@ -604,7 +608,7 @@
       });
     return { ready: ready, destroy: unmount };
   }
-  function unmount() { M.run++; Object.keys(thumbs).forEach(function (k) { thumbs[k].then(function (b) { if (b && b.close) b.close(); }); }); thumbs = {}; if (M.root) M.root.remove(); M.root = M.el = null; M.J = M.seen = null; }
+  function unmount() { M.run++; Object.keys(thumbs).forEach(function (k) { thumbs[k].then(function (b) { if (b && b.close) b.close(); }); }); thumbs = {}; if (M.root) M.root.remove(); M.root = M.el = null; M.J = M.seen = null; M.last = ''; }
   var api = { version: VERSION, mount: mount, unmount: unmount, files: ['pocket-zine.js', 'pocket-zine.css', 'zine-core.js'].map(abs),
     test: { build: function () { return build(); }, sheet: function () { return fontsReady().then(function () { return renderSheet(build(), 300); }); }, back: function () { return renderBack(build(), 300); }, pack: function (p) { return makePackZip(p); }, pdf: pdf } };
   window.PocketZine = api;

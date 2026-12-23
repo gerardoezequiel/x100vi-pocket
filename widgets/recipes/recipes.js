@@ -97,6 +97,18 @@
 
     /* ---------- build ---------- */
     var el = {};
+    var folds = document.documentElement.getAttribute('data-look') === 'v2'; // the new look: one set on the page, the other tools one tap away
+    function put(sec, title) {
+      if (!folds) { shell.appendChild(sec); return; }
+      var tog = h('button', { type: 'button', class: 'w-recipes-more', 'aria-expanded': 'false' }, [h('span', { text: title }), h('span', { class: 'w-recipes-chev', 'aria-hidden': 'true' })]);
+      sec.hidden = true;
+      on(tog, 'click', function () { sec.hidden = !sec.hidden; tog.setAttribute('aria-expanded', String(!sec.hidden)); });
+      shell.appendChild(h('div', { class: 'w-recipes-fold' }, [h('h2', {}, [tog]), sec]));
+    }
+    function go(sec, how) {
+      if (folds && sec.hidden) sec.parentNode.querySelector('.w-recipes-more').click();
+      (folds ? sec.parentNode : sec).scrollIntoView(how);
+    }
     function build() {
       shell.textContent = '';
       refs = { typedBtns: [], rowMarks: [] };
@@ -143,11 +155,12 @@
         shell.appendChild(how);
       }
 
-      if (data.load && data.load.fast) shell.appendChild(buildFast());
-      shell.appendChild(buildCompare());
-      shell.appendChild(buildSend());
+      if (data.load && data.load.fast) put(buildFast(), data.load.fast.title);
+      put(buildCompare(), 'Compare two recipes');
+      put(buildSend(), 'Send a set with FUJISTYLE');
+      if (folds) el.sendTog.click(); // the fold is the one press
       el.quizHost = h('section', { class: 'w-recipes-sec w-recipes-quiz', 'aria-labelledby': 'w-recipes-q-h' + id });
-      shell.appendChild(el.quizHost);
+      put(el.quizHost, 'Which look now?');
       shell.appendChild(buildNot());
 
       renderSet();
@@ -155,10 +168,10 @@
       refreshTyped();
       drawCompare();
       if (el.fastSec) drawFast();
-      if (options.section === 'send') { el.sendTog.click(); el.sendSec.scrollIntoView(); }
-      else if (options.section === 'compare') el.cmpSec.scrollIntoView();
-      else if (options.section === 'fast' && el.fastSec) el.fastSec.scrollIntoView();
-      else if (options.section === 'practice') el.quizHost.scrollIntoView();
+      if (options.section === 'send') { if (!folds) el.sendTog.click(); go(el.sendSec); }
+      else if (options.section === 'compare') go(el.cmpSec);
+      else if (options.section === 'fast' && el.fastSec) go(el.fastSec);
+      else if (options.section === 'practice') go(el.quizHost);
     }
 
     function selectSet(i) {
@@ -268,7 +281,7 @@
 
       if (r.load) c.appendChild(loadPanel(r));
       var cb = h('button', { type: 'button', class: 'w-recipes-cmpbtn', text: 'Compare with another recipe' });
-      on(cb, 'click', function () { setCompare(r.id, null); el.cmpSec.scrollIntoView({ block: 'start' }); el.cmpA.focus({ preventScroll: true }); });
+      on(cb, 'click', function () { setCompare(r.id, null); go(el.cmpSec, { block: 'start' }); el.cmpA.focus({ preventScroll: true }); });
       c.appendChild(cb);
 
       c.appendChild(h('p', { class: 'w-recipes-meta', text: r.made_for + '. Published ' + r.published + '.' }));
@@ -351,7 +364,7 @@
           if (L.camera_source) body.appendChild(h('p', { class: 'w-recipes-note', text: 'Source: ' + L.camera_source + '.' }));
           if (el.fastSec) {
             var fb2 = h('button', { type: 'button', class: 'w-recipes-cmpbtn', text: 'Fast entry: only the lines that change' });
-            on(fb2, 'click', function () { setFast(null, r.id); el.fastSec.scrollIntoView({ block: 'start' }); });
+            on(fb2, 'click', function () { setFast(null, r.id); go(el.fastSec, { block: 'start' }); });
             body.appendChild(fb2);
           }
         }

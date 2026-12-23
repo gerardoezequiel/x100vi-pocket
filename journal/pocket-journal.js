@@ -882,8 +882,9 @@
     var lead = byId(leadOf(pick(o.today))), n = o.today.length;
     var shot = lead ? '<a class="pj-photo pj-homeshot" href="' + href('e/' + lead.id) + '" aria-label="' + esc('Photo, ' + hm(lead.at)) + '"><canvas data-thumb="' + esc(lead.id) + '" data-which="main" data-cover></canvas></a>' : '';
     var line = n ? '<p class="pj-from pj-acts2"><a href="' + href('day/' + o.day) + '">' + (lead ? hm(lead.at) + ', ' : '') + counts(o.today) + '</a>' + (canMake(o.today) ? '<a href="#/make/' + o.day + '">Make</a>' : '') + '</p>' : '';
-    return '<h1 class="pj-date"><span class="pj-sr">Journal, </span>' + esc(dayLong(o.day)) + '</h1><span class="pj-sr" id="pj-status"></span>' + o.rec + o.first + shot + line + whoChips(o.today) +
-      (n ? o.spark : '<div class="pj-frame0">' + o.spark + '</div>' + captureBar(null).replace('pj-bar4', 'pj-bar4 pj-inplace')) +
+    var early = !!(n && o.first && window.innerHeight < 620);
+    return '<h1 class="pj-date"><span class="pj-sr">Journal, </span>' + esc(dayLong(o.day)) + '</h1><span class="pj-sr" id="pj-status"></span>' + o.rec + o.first + (early ? o.spark : '') + shot + line + whoChips(o.today) +
+      (early ? '' : n ? o.spark : '<div class="pj-frame0">' + o.spark + '</div>' + captureBar(null).replace('pj-bar4', 'pj-bar4 pj-inplace')) +
       (n > 1 || n && !lead ? '<div class="pj-roll">' + sheet(pick(o.today), { nums: numbersOf(o.today), two: multi(o.today) }) + '</div>' : '') +
       o.days + o.rest + (n ? captureBar(null) : '');
   }
@@ -962,6 +963,8 @@
   // Photographs in full with their words and sounds under them, in the order of the day. A sound that belongs to a photo stands with it.
   // Make opens on something: a photo or a sound that is mine and not "Only for me", the studio's own rule.
   function canMake(list) { return list.some(function (e) { return shareable(e) && (e.kind === 'photo' || e.kind === 'sound'); }); }
+  function inMake(list) { return v2() && canMake(list) && list.some(function (e) { return isMine(e) && !e.deletedAt && !e.onlyMe && (e.kind === 'photo' || (e.kind === 'words' || e.kind === 'note') && (e.text || e.title)); }); }   // Make then shows Arrange in its own row (studio.js, the same test)
+  function arrange() { return v2() ? 'Arrange' : 'Frame'; }
   function renderDay(key) {
     var full = live().filter(function (e) { return e.day === key; }), list = pick(full), two = multi(full), nums = numbersOf(full), ids = {};
     list.forEach(function (e) { if (e.kind === 'photo') ids[e.id] = []; });
@@ -971,7 +974,7 @@
       (list.length ? '<a class="pj-dayline" id="pj-dayline" href="' + href('map/' + key) + '" aria-label="The walk of the day, on the map"' + (lineOf(list).length > 1 ? '' : ' hidden') + '></a>' +
         '<div class="pj-dayread">' + own.map(function (e) { return dayItem(e, ids[e.id] || [], nums, two); }).join('') + '</div>' +
         (canMake(full) ? '<a class="pj-btn pj-primary pj-full" href="#/make/' + key + '">Make</a>' : '') +
-        '<div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('play/' + key) + '">Play</a><a class="pj-btn" href="' + href('frame/' + key) + '">Frame</a><a class="pj-btn" href="' + href('export/' + key) + '">Export</a></div>' +
+        '<div class="' + (inMake(full) ? 'pj-row2' : 'pj-row3') + ' pj-acts"><a class="pj-btn" href="' + href('play/' + key) + '">Play</a>' + (inMake(full) ? '' : '<a class="pj-btn" href="' + href('frame/' + key) + '">' + arrange() + '</a>') + '<a class="pj-btn" href="' + href('export/' + key) + '">Export</a></div>' +
         '<p class="pj-meta" id="pj-sum">' + esc([counts(list), kmText(list)].filter(Boolean).join(dot())) + '</p>'
         : '<p class="pj-quiet">Nothing on this day.</p>');
     bindWho(); bindDaySounds(); paintNear(M.root);
@@ -1419,16 +1422,16 @@
     var mis = (S.missions || []);
     M.root.innerHTML = head('Projects', v2() ? '' : 'A project gathers photos, sounds and words around one idea.', [href(''), 'Journal']) +
       (mine.length ? '<div class="pj-rows">' + mine.map(projRow).join('') + '</div>' : '') +
-      (duet() ? '' : duetRow() ? '<h2>For two</h2><div class="pj-rows">' + duetRow() + '</div>' : '') +
+      (duet() ? '' : duetRow() ? (v2() ? '' : '<h2>For two</h2>') + '<div class="pj-rows">' + duetRow() + '</div>' : '') +
       '<h2>Start from an idea</h2><div class="pj-chips" role="group" aria-label="Place">' + cityChip('any', 'All') + cityChip('essaouira', 'Essaouira') + cityChip('marrakesh', 'Marrakesh') + cityChip('toubkal', 'Toubkal') + '</div>' +
       '<div class="pj-rows">' + ideas.map(function (p) {
         return '<a class="pj-rowlink" href="' + href('idea/' + p.id) + '"><span class="pj-rt">' + esc(p.title) + '</span><span class="pj-rs pj-sentence">' + esc(p.line) + '</span>' + (v2() ? '' : '<span class="pj-media">' + (p.media || []).map(function (m) { return esc(KIND[m] || m); }).join(dot()) + (p.count ? dot() + p.count + ' frames' : '') + '</span>') + '</a>';
       }).join('') + '</div>' +
       ((S.series || []).length ? (v2() ? '<details class="pj-fold"><summary>A series of nine</summary><div class="pj-rows">' : '<h2>Start from a series of nine</h2><p class="pj-quiet">One look, one aperture, nine frames that tell one story: opener, wide, middle, detail, closer.</p><div class="pj-rows">') + S.series.map(function (t) {
-        return '<button type="button" class="pj-rowlink" data-series="' + t.n + '"><span class="pj-rt">' + esc(t.name) + '</span><span class="pj-rs">' + esc(t.intro) + '</span>' + (v2() ? '' : '<span class="pj-media">' + esc([t.life && t.life.L, t.life && t.life.A, t.row].filter(Boolean).join(dot())) + '</span>') + '</button>';
+        return '<button type="button" class="pj-rowlink" data-series="' + t.n + '"><span class="pj-rt">' + esc(t.name) + '</span><span class="pj-rs' + (v2() ? ' pj-sentence' : '') + '">' + esc(t.intro) + '</span>' + (v2() ? '' : '<span class="pj-media">' + esc([t.life && t.life.L, t.life && t.life.A, t.row].filter(Boolean).join(dot())) + '</span>') + '</button>';
       }).join('') + (v2() ? '</div></details>' : '</div>') : '') +
       (mis.length ? (v2() ? '<details class="pj-fold"><summary>A mission</summary><div class="pj-rows">' : '<h2>Start from a mission</h2><div class="pj-rows">') + mis.map(function (m) {
-        return '<button type="button" class="pj-rowlink" data-mission="' + m.n + '"><span class="pj-rt"><span class="pj-num">' + pad(m.n) + '</span> ' + esc(m.title) + '</span><span class="pj-rs">' + (v2() ? '' : esc(m.city) + dot()) + esc(m.goal) + '</span></button>';
+        return '<button type="button" class="pj-rowlink" data-mission="' + m.n + '"><span class="pj-rt"><span class="pj-num">' + pad(m.n) + '</span> ' + esc(m.title) + '</span><span class="pj-rs' + (v2() ? ' pj-sentence' : '') + '">' + (v2() ? '' : esc(m.city) + dot()) + esc(m.goal) + '</span></button>';
       }).join('') + (v2() ? '</div></details>' : '</div>') : '') +
       '<h2>Your own</h2><div class="pj-own"><input class="pj-input" id="pj-newname" placeholder="Name it: Blue hours, Hands at work" autocomplete="off"><button type="button" class="pj-btn pj-primary" id="pj-newproj">Start</button></div>';
     qa('[data-city]').forEach(function (b) { on(b, 'click', function () { M.filter = b.getAttribute('data-city'); render(); }); });
@@ -1894,7 +1897,7 @@
       moveTo(i, false);
       stepDur = durFor(e); stepStart = performance.now(); remaining = stepDur;
       var photo = w.querySelector('.pj-th-photo canvas');
-      if (photo && !calm()) { photo.style.transitionDuration = stepDur + 'ms'; requestAnimationFrame(function () { requestAnimationFrame(function () { photo.classList.add('pj-drift'); }); }); }
+      if (photo && !calm()) { photo.style.transitionDuration = stepDur + 'ms, 320ms'; requestAnimationFrame(function () { requestAnimationFrame(function () { photo.classList.add('pj-drift'); }); }); }
       if (e.kind === 'sound') {
         var ph = w.querySelector('.pj-playhead');
         playSound(e.id, function (f) { if (ph) ph.style.transform = 'scaleX(' + f + ')'; }, function () { if (at === i && !paused) step(i + 1); })
@@ -1956,16 +1959,16 @@
   function auTag(id) { var p = person(id); return '<span class="pj-au pj-au-' + p.k + '" aria-hidden="true">' + esc(initial(p.name)) + '</span>'; }
   function multi(list) { var a = null, two = false; list.forEach(function (e) { var x = authorId(e); if (a === null) a = x; else if (x !== a) two = true; }); return two; }
   // The author filter (Both, or one person), kept while the app is open. It only acts where two people have entries.
-  function pick(list) { if (!M.who || !multi(list)) return list; var f = list.filter(function (e) { return authorId(e) === M.who; }); return f.length ? f : list; }
+  function pick(list) { if (M.who == null || !multi(list)) return list; var f = list.filter(function (e) { return authorId(e) === M.who; }); return f.length ? f : list; }
   function whoChips(list) {
     if (!multi(list)) return '';
     var ids = {}; list.forEach(function (e) { ids[authorId(e)] = 1; });
-    var who = M.who && ids[M.who] ? M.who : '';
+    var who = M.who != null && ids[M.who] ? M.who : null;
     var ps = Object.keys(ids).map(person).sort(function (a, b) { return (b.mine ? 1 : 0) - (a.mine ? 1 : 0); });
-    return '<div class="pj-chips" role="group" aria-label="Whose entries"><button type="button" class="pj-chip" data-who="" aria-pressed="' + !who + '">' + (ps.length > 2 ? 'All' : 'Both') + '</button>' +
+    return '<div class="pj-chips" role="group" aria-label="Whose entries"><button type="button" class="pj-chip" data-who="*" aria-pressed="' + (who === null) + '">' + (ps.length > 2 ? 'All' : 'Both') + '</button>' +
       ps.map(function (p) { return '<button type="button" class="pj-chip pj-whochip" data-who="' + esc(p.id) + '" aria-pressed="' + (who === p.id) + '">' + auTag(p.id) + '<span>' + esc(p.name) + '</span></button>'; }).join('') + '</div>';
   }
-  function bindWho() { qa('[data-who]').forEach(function (b) { on(b, 'click', function () { M.who = b.getAttribute('data-who') || ''; render(); }); }); }
+  function bindWho() { qa('[data-who]').forEach(function (b) { on(b, 'click', function () { var w = b.getAttribute('data-who'); M.who = w === '*' ? null : w; render(); }); }); }
   // Frame numbers always come from the whole list, so a filtered view keeps them.
   function numbersOf(list) { var n = {}; list.forEach(function (e, i) { n[e.id] = i + 1; }); return n; }
   // Kilometres between entries, each person's own walk; from the walk itself (its metres, gaps left out) when this person has one.
@@ -2358,6 +2361,7 @@
       var ph = l.filter(function (e) { return e.kind === 'photo'; }), pics = ids.map(function (a) { return firstPhoto(by[a]); }).filter(Boolean).slice(0, 2);
       if (ids.length === 1) pics = ph.length > 2 ? [ph[0], ph[Math.floor(ph.length / 2)], ph[ph.length - 1]] : ph;
       var place = placeOfList(l), task = duo[k] ? duo[k].title : '';
+      if (v2() && !l.length && !task) return '';   // its place is in the line of seven
       var said = dayLong(k) + (place ? ', ' + place : '') + ': ' + counts(l) + (two && l.length ? ' (' + ids.map(function (a) { return person(a).name + ' ' + by[a].length; }).join(', ') + ')' : '') + (task ? '. Together: ' + task : '');
       return '<a class="pj-wday' + (k === today ? ' pj-today' : '') + (l.length ? '' : ' pj-none') + (future ? ' pj-future' : '') + '" href="' + href('day/' + k) + '" aria-label="' + esc(said) + '"' + (k === today ? ' aria-current="date"' : '') + '>' +
         '<span class="pj-wnum"><b class="pj-num">' + d.getDate() + '</b><span>' + DAYS[d.getDay()].slice(0, 3) + '</span></span><span class="pj-winfo">' +
@@ -2366,9 +2370,9 @@
     }).join('');
     var km = kmText(all);
     M.root.innerHTML = head(weekTitle(mon), '', [href(''), 'Journal']) +
-      '<div class="pj-week">' + rows + '</div>' +
+      (v2() ? weekStrip(mon) : '') + '<div class="pj-week">' + rows + '</div>' +
       (km ? '<p class="pj-quiet" id="pj-wkm">' + esc(km.replace(' between entries', '')) + '</p>' : '') +
-      (all.length ? '<div class="pj-row3"><a class="pj-btn pj-primary" href="' + href('play/w-' + mon) + '">Play</a><a class="pj-btn" href="' + href('map/w-' + mon) + '">Map</a><a class="pj-btn" href="' + href('frame/w-' + mon) + '">Frame</a></div>' : '') +
+      (all.length ? '<div class="pj-row3"><a class="pj-btn pj-primary" href="' + href('play/w-' + mon) + '">Play</a><a class="pj-btn" href="' + href('map/w-' + mon) + '">Map</a><a class="pj-btn" href="' + href('frame/w-' + mon) + '">' + arrange() + '</a></div>' : '') +
       '<div class="pj-row2"><a class="pj-btn pj-ghost" href="' + href('week/' + addDays(mon, -7)) + '">Week before</a>' + (addDays(mon, 7) <= today ? '<a class="pj-btn pj-ghost" href="' + href('week/' + addDays(mon, 7)) + '">Week after</a>' : '') + '</div>';
     paintAll(M.root);
     realFor(all).then(function (real) {
@@ -2380,8 +2384,8 @@
     });
   }
   // Home: the week at a glance, seven small cells with a mark for each person who added something.
-  function weekStrip() {
-    var today = dayKey(Date.now()), mon = mondayOf(today), all = weekList(mon);
+  function weekStrip(of) {
+    var today = dayKey(Date.now()), mon = of || mondayOf(today), all = weekList(mon);
     return '<div class="pj-strip7">' + weekDays(mon).map(function (k) {
       var l = all.filter(function (e) { return e.day === k; }), ids = inMarkOrder(Object.keys(byAuthor(l))), d = dayDate(k);
       return '<a class="pj-s7' + (k === today ? ' pj-today' : '') + (l.length ? '' : ' pj-none') + '" href="' + href('day/' + k) + '" aria-label="' + esc(dayLong(k) + ': ' + counts(l)) + '"' + (k === today ? ' aria-current="date"' : '') + '><span>' + DAYS[d.getDay()].slice(0, 2) + '</span><b class="pj-num">' + d.getDate() + '</b>' +
@@ -2449,7 +2453,7 @@
       segs(done, d.days.length) + '<div class="pj-pairs">' + d.days.map(function (x) {
         return '<a class="pj-pairrow" href="' + href('duet/' + x.n) + '"><span class="pj-paircap"><span class="pj-num">' + x.n + '</span> ' + esc(x.title) + '</span>' + pairHtml(x.n) + '</a>';
       }).join('') + '</div>' +
-      (done ? '<a class="pj-btn pj-primary pj-full" href="' + href('frame/duet') + '">Make one sheet of it</a>' : '') +
+      (done ? '<a class="pj-btn pj-primary pj-full" href="' + href('frame/duet') + '">' + (v2() ? 'Arrange them on one sheet' : 'Make one sheet of it') + '</a>' : '') +
       '<details class="pj-details"><summary class="pj-lbl">How it works</summary>' + how + '<button type="button" class="pj-btn pj-danger pj-full" id="pj-duetdel">Remove the project (its entries stay in the journal)</button></details>';
     paintAll(M.root);
     on(q('#pj-duetdel'), 'click', function () { p.deletedAt = Date.now(); saveProject(p).then(function () { toast('Project removed. Its entries are still in the journal.', 'Undo', function () { p.deletedAt = null; saveProject(p).then(function () { go('duet'); }); }); go('projects'); }); });
@@ -2464,7 +2468,7 @@
     M.root.innerHTML = head(x.n + '. ' + x.title, '', [href('duet'), p.title]) +
       '<p class="pj-statement">' + esc(x.photo) + '</p>' + pairHtml(n, true) +
       '<ul class="pj-asks">' + (x.sound ? '<li><span class="pj-mark pj-mark-sound" aria-hidden="true"></span><span>' + esc(x.sound) + '</span></li>' : '') + (x.words ? '<li><span class="pj-mark pj-mark-words" aria-hidden="true"></span><span>' + esc(x.words) + '</span></li>' : '') + '</ul>' +
-      (mine.length && theirs.length ? '<section class="pj-evening"><p class="pj-statement">' + esc(x.evening) + '</p><div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('frame/d-' + n) + '">Frame this pair</a></div></section>' : '') +
+      (mine.length && theirs.length ? '<section class="pj-evening"><p class="pj-statement">' + esc(x.evening) + '</p><div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('frame/d-' + n) + '">' + arrange() + ' this pair</a></div></section>' : '') +
       (l.length > (half(mine) ? 1 : 0) + (half(theirs) ? 1 : 0) ? sheet(l) : '') +
       (mine.filter(function (e) { return e.kind === 'photo'; }).length > 1 ? '<div class="pj-picks" role="group" aria-label="Which photo stands for you">' + mine.filter(function (e) { return e.kind === 'photo'; }).map(function (e) { return pickBtn(e, 'lead', chosen === e, 'Use this photo in the pair'); }).join('') + '</div>' : '') +
       (loose.length ? '<span class="pj-lbl">From the journal</span><div class="pj-picks">' + loose.map(function (e) { return pickBtn(e, 'take', false, 'Use the photo from ' + dayShort(e.day) + ', ' + hm(e.at)); }).join('') + '</div>' : '') +
@@ -2803,8 +2807,8 @@
   function renderFrame(scope) {
     scope = scope || dayKey(Date.now());
     var list = frameList(scope), h2 = frameHead(scope, list), photos = list.filter(function (e) { return e.kind === 'photo'; }), said = list.filter(function (e) { return e.text; });
-    var back = scope === 'duet' ? [href('duet'), h2.title] : /^d-/.test(scope) ? [href('duet/' + scope.slice(2)), h2.title] : /^w-/.test(scope) ? [href('week/' + scope.slice(2)), 'The week'] : [href('day/' + scope), h2.title];
-    if (!photos.length && !said.length) { M.root.innerHTML = head('Make a frame', live().some(function (e) { return e.onlyMe && (scope === 'duet' || /^d-/.test(scope) ? e.project === DUET : /^w-/.test(scope) ? weekList(scope.slice(2)).indexOf(e) >= 0 : e.day === scope); }) ? 'What is marked Only for me stays out of a frame.' : 'Add a photo or a few words first.', back); addToday(scope); return; }
+    var back = scope === 'duet' ? [href('duet'), h2.title] : /^d-/.test(scope) ? [href('duet/' + scope.slice(2)), h2.title] : /^w-/.test(scope) ? [href('week/' + scope.slice(2)), 'The week'] : fromStop() || [href('day/' + scope), h2.title];
+    if (!photos.length && !said.length) { M.root.innerHTML = head(v2() ? 'Arrange' : 'Make a frame', live().some(function (e) { return e.onlyMe && (scope === 'duet' || /^d-/.test(scope) ? e.project === DUET : /^w-/.test(scope) ? weekList(scope.slice(2)).indexOf(e) >= 0 : e.day === scope); }) ? (v2() ? 'What is marked Only for me stays out of it.' : 'What is marked Only for me stays out of a frame.') : 'Add a photo or a few words first.', back); addToday(scope); return; }
     // Only what the user changed is kept, so a frame opened at noon still follows the day. Words taken from an entry go when that entry goes or becomes private.
     var key = 'frame:' + scope, mine = Object.assign({}, S.meta[key] || {}), two = multi(list);
     var keep = function (ks) { ks.forEach(function (k) { mine[k] = o[k]; }); setMeta(key, Object.assign({}, mine)).catch(function () {}); };
@@ -2815,7 +2819,7 @@
     var frames = FRAMES.filter(function (x) { return scope === 'duet' ? x.id === 'seven' : x.id !== 'seven' && (x.id !== 'pair' || two || /^d-/.test(scope)) && (x.id !== 'walk' || lineOf(list).length > 1); });
     if (!frames.some(function (x) { return x.id === o.f; })) o.f = frames[0].id;
     var chip = function (attr, v, on, label) { return '<button type="button" class="pj-chip" data-' + attr + '="' + v + '" aria-pressed="' + !!on + '">' + esc(label) + '</button>'; };
-    M.root.innerHTML = head('Frame', '', back) +
+    M.root.innerHTML = head(arrange(), '', back) +
       '<div class="pj-fprev"><canvas id="pj-fcv" width="1080" height="1080" role="img" aria-label="Preview of the frame"></canvas></div>' +
       '<div class="pj-chips" role="group" aria-label="Size">' + chip('size', 'square', o.size !== 'story', 'Square') + chip('size', 'story', o.size === 'story', 'Story') + '</div>' +
       (frames.length > 1 ? '<div class="pj-minis" role="group" aria-label="Design">' + frames.map(function (x) { return '<button type="button" class="pj-mini" data-frame="' + x.id + '" aria-label="' + esc(x.name + ': ' + x.about) + '"><canvas width="144" height="144" data-mini="' + x.id + '"></canvas><span>' + esc(x.name) + '</span></button>'; }).join('') + '</div>' : '') +

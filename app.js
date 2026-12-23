@@ -1155,16 +1155,17 @@
   }
   function renderPocket() {
     const s = D.settings, ft = s.focus.table, strip_txt = (x) => x.replace(/\s*\([^)]*\.txt\)/g, '');
+    const part = (name, inner) => (lookPref() === 'v2' ? fold(name, inner) : `<h2>${name}</h2>${inner}`);
     view.innerHTML = `${back('#/more', 'Index')}<h1>Pocket card</h1>
       <h2>Starting points</h2>${startsTable()}
       ${D.starts.pocket_notes.map((n) => `<p>${esc(n)}</p>`).join('')}
-      <h2>The five controls</h2><ul class="alist">${s.alife.rows.map((r) => `<li>${badge(r.letter)}<div><b>${esc(r.thing)}</b><br>${esc(r.control)}<br><span class="note">${esc(r.values)}</span></div></li>`).join('')}</ul>
-      <p class="note">${esc(s.alife.leave_alone)} ${esc(s.alife.before_leaving)}</p>
-      <h2>ISO modes</h2><table><thead><tr><th>Mode</th><th>Use</th><th>Slowest shutter it aims for</th></tr></thead><tbody>${s.iso.map((r) => `<tr><td><b>${esc(r.mode)}</b></td><td>${esc(r.use)}</td><td>${esc(r.slowest)}</td></tr>`).join('')}</tbody></table>
-      <p class="note mt">ISO ${esc(s.iso[0].default)} to ${esc(s.iso[0].max)} in all three. ${esc(strip_txt(s.iso_notes.join(' ')))}</p>
-      <h2>Sharp zone</h2><p class="note">${esc(s.focus.title)}. Swipe the table sideways for more columns.</p>
+      ${part('The five controls', `<ul class="alist">${s.alife.rows.map((r) => `<li>${badge(r.letter)}<div><b>${esc(r.thing)}</b><br>${esc(r.control)}<br><span class="note">${esc(r.values)}</span></div></li>`).join('')}</ul>
+      <p class="note">${esc(s.alife.leave_alone)} ${esc(s.alife.before_leaving)}</p>`)}
+      ${part('ISO modes', `<table><thead><tr><th>Mode</th><th>Use</th><th>Slowest shutter it aims for</th></tr></thead><tbody>${s.iso.map((r) => `<tr><td><b>${esc(r.mode)}</b></td><td>${esc(r.use)}</td><td>${esc(r.slowest)}</td></tr>`).join('')}</tbody></table>
+      <p class="note mt">ISO ${esc(s.iso[0].default)} to ${esc(s.iso[0].max)} in all three. ${esc(strip_txt(s.iso_notes.join(' ')))}</p>`)}
+      ${part('Sharp zone', `<p class="note">${esc(s.focus.title)}. Swipe the table sideways for more columns.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr>${Object.keys(ft[0]).map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${ft.map((r) => `<tr>${Object.values(r).map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
-      ${s.focus.notes.map((n) => `<p class="note">${esc(strip_txt(n))}</p>`).join('')}`;
+      ${s.focus.notes.map((n) => `<p class="note">${esc(strip_txt(n))}</p>`).join('')}`)}`;
   }
   function renderTravel() {
     const tr = D.settings.travel;
@@ -1325,8 +1326,9 @@
     Promise.all([css ? loadOnce('css', css) : null, loadOnce('js', src)]).then(() => { if (here()) { view.innerHTML = ''; mount(); } })
       .catch(() => { if (here()) view.innerHTML = `<h1>${name}</h1><p>This part could not start. Close the app and open it again. Everything else works without it.</p>`; });
   }
-  function questFrom() { // the quest stop that opened this screen of the Journal, or null
+  function questFrom() { // the quest stop, or Make for its Arrange, that opened this screen of the Journal, or null
     const was = here > 0 ? trail[here - 1] : null, m = was && /^#\/quests\/([^/]+)\/([^/]+)$/.exec(was.hash);
+    if (was && /^#\/make(\/|$)/.test(was.hash) && /^#\/journal\/frame\//.test(location.hash)) return { href: was.hash, name: 'Make', go: -1 };
     const q = m && D.quests ? D.quests.quests.find((x) => x.id === m[1]) : null, s = q ? q.stops.find((x) => x.id === m[2]) : null;
     return s ? { href: was.hash, name: s.name.length > 22 ? 'Back' : s.name, go: -1 } : null;
   }

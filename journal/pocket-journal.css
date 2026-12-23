@@ -623,9 +623,28 @@ html[data-look="v2"][data-look] .pj-theatre h2.pj-th-big { font-size: 34px; line
   html[data-look="v2"][data-look] .pj .pj-keep .pj-from { padding: 8px 0; }
   html[data-look="v2"][data-look] .pj .pj-meter { height: 12vh; height: 12svh; }
   html[data-look="v2"][data-look] .pj .pj-meta:has(+ .pj-rec) { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
-  html[data-look="v2"][data-look] .pj .pj-keep .pj-text { min-height: 36px; }
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-text { min-height: 44px; }
 }
 /* a phone whose fields do not grow with their words: room for the longest question */
 @supports not (field-sizing: content) {
   html[data-look="v2"][data-look] .pj .pj-keep .pj-text { min-height: 6em; }
 }
+/* app.css centres what stands in a button; a row in a list starts at the left, both looks */
+.pj .pj-rowlink { justify-content: stretch; }
+/* seven days in one line, each a full touch target on a phone 320 wide; the line marks today, the row need not */
+html[data-look="v2"][data-look] .pj .pj-strip7 { gap: 0; margin: 8px -14px; }
+html[data-look="v2"][data-look] .pj .pj-week .pj-wday.pj-today .pj-wnum { padding: 0; margin: 0; background: none; color: var(--pj-mute); }
+html[data-look="v2"][data-look] .pj .pj-week .pj-wday.pj-today .pj-wnum b { color: var(--pj-ink); }
+@media (max-width: 340px) {
+  /* All and the three places on one line */
+  html[data-look="v2"][data-look] .pj .pj-chips { gap: 0; }
+  html[data-look="v2"][data-look] .pj .pj-chip { padding: 0 6px; }
+  html[data-look="v2"][data-look] .pj .pj-chip + .pj-chip:is([aria-pressed="true"], [aria-current="true"]) { box-shadow: inset 6px 0 0 var(--pj-bg), inset -6px 0 0 var(--pj-bg), inset 0 -5px 0 var(--pj-ink); }
+}
+@media (max-height: 620px) {
+  /* the last photograph gives way to the question under it; the recorder's meter to its last line */
+  html[data-look="v2"][data-look] .pj .pj-homeshot { width: calc(100% + 2 * var(--gut, 20px)); max-width: none; max-height: 26vh; max-height: 26svh; }
+  html[data-look="v2"][data-look] .pj .pj-meter { height: 8vh; height: 8svh; }
+}
+/* a design whose name takes two lines stays level with the others */
+html[data-look="v2"][data-look] .pj .pj-minis { align-items: start; }

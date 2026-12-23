@@ -160,7 +160,13 @@
       '<div class="' + P + 'card" aria-live="polite"></div>' +
       '<p class="' + P + 'or">Or pick by name</p>' +
       '<div class="' + P + 'chips" role="group" aria-label="Controls on this side"></div>';
-    var stage = root.querySelector('.' + P + 'stage');
+    var stage = root.querySelector('.' + P + 'stage'), side = null;
+    if (tour && views.length > 1 && document.documentElement.getAttribute('data-look') === 'v2') { // one row of tabs a screen: the side is a word to change, like the town
+      root.querySelector('.' + P + 'tabs').outerHTML = '<label class="pickword"><span></span><select aria-label="Side of the camera">' +
+        views.map(function (v) { return '<option value="' + v + '">' + VIEW_LONG[v].charAt(0).toUpperCase() + VIEW_LONG[v].slice(1) + '</option>'; }).join('') + '</select></label>';
+      side = root.querySelector('.pickword select');
+      on(side, 'change', function () { view = side.value; draw(); });
+    }
     if (tour && document.documentElement.getAttribute('data-look') === 'v2') stage.after(root.querySelector('.' + P + 'bar'), root.querySelector('.' + P + 'drill'));
     var chips = root.querySelector('.' + P + 'chips');
     var card = root.querySelector('.' + P + 'card');
@@ -193,6 +199,7 @@
         return '<button type="button" data-ctl="' + k + '"' + (tour && seen.indexOf(k) >= 0 ? ' class="' + P + 'seen"' : '') + '>' + badge(C[k]) + '<span>' + esc(C[k].name) + '</span></button>';
       }).join('');
       root.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.view === view)); });
+      if (side) { side.value = view; side.previousSibling.textContent = side.options[side.selectedIndex].text; }
       if (sel && !V.shapes[sel]) sel = null;
       mark();
       renderCard(false);

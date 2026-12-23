@@ -146,3 +146,5 @@ html[data-look="v2"] .w-light-svg .w-light-t { font-family: var(--f-eng); font-w
 /* ---- the teaching drawings: corners as everywhere else */
 html[data-look="v2"] :is(.w-light, .w-set) svg rect:is(.w-light-frame, .w-light-ground, .w-light-blinkbox, .w-set-ground, .w-set-frame, .w-set-card) { rx: 2px; ry: 2px; }
 html[data-look="v2"] :is(.w-set-scene, .w-set-svg.clip, .w-set-photo, .w-set-read):not(#x) { border-radius: 2px; }
+/* with altair-39 'Leave this behind' follows a fold, whose own line is enough */
+html[data-look="v2"] .w-ms-fold + .w-ms-care:not(#x) { margin-top: 12px; box-shadow: none; }

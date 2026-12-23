@@ -223,7 +223,7 @@
           { id: 'm', text: 'On M, walk: nothing follows. Press AEL/AFL and it focuses once' }
         ], opt.onDone);
         var fid = nid('wsf');
-        var svg = sv('svg', { viewBox: '0 0 350 214', class: 'w-set-svg', role: 'img', 'aria-label': 'Top: the photo of a person, sharp or soft. Below: the camera on the left, a person walking towards it, and a gold line where the focus is set.' });
+        var svg = sv('svg', { viewBox: '0 0 350 214', class: 'w-set-svg', role: 'img', 'aria-label': 'Top: the photo of a person, sharp or soft. Below: the camera on the left, a person walking towards it, and a line where the focus is set.' });
         svg.appendChild(sv('defs', null, [sv('filter', { id: fid, x: '-50%', y: '-50%', width: '200%', height: '200%' }, [sv('feGaussianBlur', { stdDeviation: 4 })])]));
         svg.appendChild(sv('text', { class: 'w-set-t', x: 0, y: 16, text: 'Your photo' }));
         svg.appendChild(sv('rect', { class: 'w-set-frame', x: 0, y: 24, width: 130, height: 90, rx: 6 }));

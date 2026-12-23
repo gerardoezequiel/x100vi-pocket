@@ -90,6 +90,6 @@ html[data-look="v2"] .zn .zn-spread:not(.zn-one), html[data-look="v2"] .zn .zn-o
 html[data-look="v2"] .zn .zn-more summary { font: 500 20px/1.25 var(--zn-text); }
 html[data-look="v2"] .zn .zn-btn { border-radius: 2px; }
 html[data-look="v2"] .zn .zn-btn:not(.zn-primary) { background: none; font-weight: 475; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-html[data-look="v2"] .zn .zn-primary { font-size: 20px; font-weight: 550; }
+html[data-look="v2"] .zn .zn-primary { justify-content: flex-start; padding-inline: 16px; font-size: 20px; font-weight: 550; }
 html[data-look="v2"] .zn .zn-bar { padding: 8px 0; border: 0; border-radius: 0; background: var(--bg); }
 html[data-look="v2"] .zn #zn-asks { font: 500 20px/1.25 var(--zn-text); }
