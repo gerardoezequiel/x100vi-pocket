@@ -30,3 +30,9 @@ html body .w-walk-map .pm-root .pm-place { display: flex; } /* stronger than the
   .w-walk-map.maphost { margin-bottom: 8px; }
   .w-walk-way { padding-top: 10px; gap: 4px; }
 }
+/* altair-26, old look on a short phone: four painted names, all above the tab bar */
+@media (max-height: 700px) {
+  html:not([data-look="v2"]) .w-walk .w-walk-way { min-height: 80px; padding-top: 10px; padding-bottom: 6px; gap: 0; }
+  html:not([data-look="v2"]) .w-walk .w-walk-way b { margin-bottom: 31px; }
+  html:not([data-look="v2"]) .w-walk .w-walk-way span { display: none; }
+}

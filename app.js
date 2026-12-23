@@ -225,6 +225,17 @@
     a.firstElementChild.textContent = q.text; a.href = q.media === 'sound' ? '#/journal/new/sound' : '#/journal/new/words';
     a.addEventListener('click', () => { window.PocketAsk = { id: q.id, text: q.text }; }); // the next screen asks the same question
   }
+  // The new look: their last photograph of today shares the plate with the plan. One marked "only me" is never shown here.
+  function dayPhoto(list, day) {
+    const e = list.filter((x) => x.kind === 'photo' && !x.onlyMe).sort((a, b) => b.at - a.at)[0];
+    if (!e || document.documentElement.getAttribute('data-look') !== 'v2' || !window.createImageBitmap) return;
+    window.PocketJournal.media(e.id, 'main').then((m) => (m ? createImageBitmap(new Blob([m.buf], { type: m.mime || 'image/jpeg' })) : null)).then((bmp) => {
+      if (!bmp) return; if (!day.isConnected || !nowOn || !nowOn.photo) { bmp.close(); return; }
+      const k = Math.min(1, 1200 / bmp.width), c = document.createElement('canvas'), a = document.createElement('a');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+      a.className = 'w-now-pic'; a.href = `#/journal/e/${e.id}`; a.setAttribute('aria-label', 'Your last photograph today'); a.appendChild(c); nowOn.photo(a);
+    }).catch(() => { /* it cannot be read: the plan stands alone */ });
+  }
   function renderThree() {
     const city = store.get('city', 'Marrakesh');
     view.innerHTML = `<div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
@@ -237,7 +248,7 @@
       if (!day.isConnected) return [];
       if (roll && window.PocketJournal && window.PocketJournal.frames) { if (rollOn) rollOn.destroy(); rollOn = window.PocketRoll.strip(roll); }
       return mineToday();
-    }).then((l) => { best = dayRow(canMake(l)); return askEvening(l); }).catch(() => { /* the Journal cannot be read: the row keeps the path */ }).then((q) => { if (fill()) putQuestion(day, q); });
+    }).then((l) => { best = dayRow(canMake(l)); dayPhoto(l, day); return askEvening(l); }).catch(() => { /* the Journal cannot be read: the row keeps the path */ }).then((q) => { if (fill()) putQuestion(day, q); });
     nowOn = window.PocketNow.mount($('#now-host'), { place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
     checkOffline();
   }

@@ -86,19 +86,21 @@
     var at = (data.places[place] || {}).at || [null, null], lt = light(ms, at[0], at[1]);
     var x = pick(data, { place: place, light: lt, day: dayNumber(ms), step: step });
     if (!x) return '';
-    return '<section class="w-now" data-light="' + lt + '" data-inv="' + esc(x.id) + '" aria-labelledby="w-now-line">' +
+    return '<section class="w-now" data-light="' + lt + '" data-place="' + esc(place) + '" data-inv="' + esc(x.id) + '" aria-labelledby="w-now-line">' +
       '<div class="w-now-head"><p class="w-now-word w-now-' + x.sense + '"><span>' + esc(data.words[x.sense]) + '</span></p>' + ring(ms, at[0], at[1]) + '</div>' +
-      '<h2 id="w-now-line">' + esc(x.line) + '</h2><p class="w-now-meta">' + (at[0] == null ? LIGHT_NAME[lt] + '. ' : '') + x.minutes + ' minutes</p>' +
-      '<div class="w-now-go"><a class="btn w-now-main" href="#/invite/' + esc(x.id) + '">Go</a><button type="button" id="w-now-other">Another</button></div></section>';
+      '<h2 id="w-now-line">' + esc(x.line) + '</h2><p class="w-now-meta' + (at[0] == null ? '">' + LIGHT_NAME[lt] + '. ' : ' w-now-only">') + '<span class="w-now-min">' + x.minutes + ' minutes</span></p>' +
+      '<div class="w-now-go"><a class="btn w-now-main" href="#/invite/' + esc(x.id) + '"><span class="w-now-v1">Go</span><span class="w-now-v2"><span>' + esc(data.words[x.sense]) + '</span> <span>' + x.minutes + ' min</span></span></a><button type="button" id="w-now-other">Another</button></div></section>';
   }
   function mount(el, o) {
-    var place = DATA.places[o.place] ? o.place : 'Elsewhere', key = '';
+    var place = DATA.places[o.place] ? o.place : 'Elsewhere', key = '', pic = null;
+    function hang() { var h = el.querySelector('.w-now-head'); if (pic && h) h.appendChild(pic); }
     function step() { var s = get('step'); return s && s.key === key ? s.n : 0; }
     function draw(focus) {
       var ms = Date.now(), at = where(place), names = Object.keys(DATA.places);
       key = [place, dayKey(ms), light(ms, at[0], at[1])].join('|');
       el.innerHTML = '<label class="w-now-place"><span class="w-now-vh">Where are you?</span><select id="place">' + names.map(function (n) { return '<option' + (n === place ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>' +
         '<p id="light">' + lightLine(place, ms) + '</p>' + field(DATA, place, ms, step());
+      hang();
       el.querySelector('#place').addEventListener('change', function (e) { place = e.target.value; draw('#place'); if (o.onPlace) o.onPlace(place); });
       var other = el.querySelector('#w-now-other');
       if (other) other.addEventListener('click', function () { set('step', { key: key, n: step() + 1 }); draw('#w-now-other'); });
@@ -106,7 +108,7 @@
     }
     function wake() { if (root.document.visibilityState === 'visible') draw(root.document.activeElement && root.document.activeElement.id === 'w-now-other' ? '#w-now-other' : ''); } // the light may have changed in the pocket
     draw(); root.document.addEventListener('visibilitychange', wake);
-    return { destroy: function () { root.document.removeEventListener('visibilitychange', wake); } };
+    return { photo: function (node) { pic = node; hang(); }, destroy: function () { root.document.removeEventListener('visibilitychange', wake); } }; // photo: today's last one, kept through every redraw
   }
 
   // ---------------------------------------------------------------- one invitation, step by step

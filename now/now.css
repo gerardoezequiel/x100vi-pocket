@@ -42,3 +42,93 @@
 #light + .w-now { margin-top: 16px; }
 .w-now-end .links { margin-top: 24px; }
 .w-now h1:focus, .w-now h1:focus-visible { outline: none; } /* the heading takes focus for screen readers only */
+/* altair-20: the new look for the tab bar, Today, one invitation and Learn's first screen. */
+.w-now-v2 { display: none; }
+/* the whole of Today takes the paper of the hour, when the ground is Day */
+html[data-look="v2"][data-theme="day"]:has(#now-host .w-now[data-light="dawn"]) { --bg: #F8E8EA; --s2: #EBCFD6; --line: #A98FAF; }
+html[data-look="v2"][data-theme="day"]:has(#now-host .w-now[data-light="golden"]) { --bg: #F8EDC2; --s2: #E9D691; --line: #9A93A0; }
+html[data-look="v2"][data-theme="day"]:has(#now-host .w-now[data-light="blue"]) { --bg: #DBE4F5; --s2: #B9C8E6; --mute: #33468A; }
+html[data-look="v2"][data-theme="day"]:has(#now-host .w-now[data-light="dawn"]) .tabs { --tabbar: #F8E8EA; }
+html[data-look="v2"][data-theme="day"]:has(#now-host .w-now[data-light="golden"]) .tabs { --tabbar: #F8EDC2; }
+html[data-look="v2"][data-theme="day"]:has(#now-host .w-now[data-light="blue"]) .tabs { --tabbar: #DBE4F5; }
+
+/* the tab bar: words on a ground line, thick where you are */
+html[data-look="v2"] .tabs { box-shadow: inset 0 1px 0 var(--ink); }
+html[data-look="v2"] .tabs a { font-size: 17px; }
+html[data-look="v2"] .tabs[style*="--tick-x"]::after { width: 44px; height: 5px; margin-left: -22px; border-radius: 0; }
+html[data-look="v2"] .tabs a::before { width: 44px; height: 5px; margin-left: -22px; border-radius: 0; }
+@media (max-width: 359px) { html[data-look="v2"] .tabs a { font-size: 16px; } }
+
+/* Today: town and light, the plan, one sentence, one block. The plan takes the room that is left */
+html[data-look="v2"] main:has(#now-host) { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100vh - env(safe-area-inset-top)); min-height: calc(100dvh - env(safe-area-inset-top)); padding: 8px var(--gut) calc(var(--tabh) + 8px + env(safe-area-inset-bottom)); }
+html[data-look="v2"] body:has(#now-host) .w-idx { top: calc(env(safe-area-inset-top) + 8px); }
+html[data-look="v2"] main:has(#now-host) .top { min-height: 48px; align-items: center; }
+html[data-look="v2"] main:has(#now-host) .top h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the town and Index fill the line, at 390 too; the Index says if the phone is ready offline (altair-21) */
+html[data-look="v2"] main:has(#now-host) .top:has(#offline) #offline { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-look="v2"] #now-host { flex: 1 0 auto; display: flex; flex-direction: column; margin-top: -48px; }
+html[data-look="v2"] #now-host .w-now-place { align-self: flex-start; margin: 0; }
+html[data-look="v2"] #now-host #light { margin: 0 0 12px; font: 475 17px/1.25 var(--f-eng); }
+html[data-look="v2"] #now-host #light b { font-weight: 600; }
+html[data-look="v2"] #now-host .w-now { --f: var(--bg); --k: var(--ink); flex: 1 0 auto; display: flex; flex-direction: column; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 8px; }
+html[data-look="v2"] #now-host .w-now-head { position: relative; flex: 1 0 104px; height: auto; margin: 0 calc(var(--gut) * -1) 16px; }
+html[data-look="v2"] #now-host .w-now-head > :not(.w-now-pic) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+html[data-look="v2"] #now-host .w-now-head::before { content: ""; position: absolute; inset: 0; background: var(--k); -webkit-mask: var(--plate) center / cover no-repeat; mask: var(--plate) center / cover no-repeat; }
+/* a photograph of today: half photograph, half plan, side by side on a short screen. The plate keeps its size */
+.w-now-pic { display: none; }
+html[data-look="v2"] .w-now-pic { display: block; position: absolute; inset: 0 0 50%; }
+html[data-look="v2"] .w-now-pic canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+html[data-look="v2"] #now-host .w-now-head:has(.w-now-pic)::before { inset: 50% 0 0; }
+@media (max-height: 700px) { html[data-look="v2"] .w-now-pic { inset: 0 50% 0 0; } html[data-look="v2"] #now-host .w-now-head:has(.w-now-pic)::before { inset: 0 0 0 50%; } }
+#now-host .w-now { --plate: url("hour-day.svg"); }
+#now-host .w-now[data-light="dawn"] { --plate: url("hour-dawn.svg"); }
+#now-host .w-now[data-light="golden"] { --plate: url("hour-gold.svg"); }
+#now-host .w-now[data-light="blue"] { --plate: url("hour-blue.svg"); }
+#now-host .w-now[data-light="night"] { --plate: url("hour-night.svg"); }
+#now-host .w-now[data-place="Essaouira"] { --plate: url("plan-essaouira.svg"); }
+#now-host .w-now[data-place="Marrakesh"] { --plate: url("plan-marrakesh.svg"); }
+#now-host .w-now[data-place="Toubkal"] { --plate: url("ridge-toubkal.svg"); }
+html[data-look="v2"] #now-host .w-now h2 { margin: 0 0 16px; font-size: 34px; line-height: 1.1; letter-spacing: -.012em; }
+html[data-look="v2"] #now-host .w-now-meta { margin: 0; font: 475 17px/1.25 var(--f-eng); }
+html[data-look="v2"] #now-host .w-now-min, html[data-look="v2"] .w-now-v1 { display: none; }
+html[data-look="v2"] #now-host .w-now-only { display: none; }
+html[data-look="v2"] #now-host .w-now-go { grid-template-columns: 1fr auto; gap: 20px; }
+html[data-look="v2"] #now-host .w-now-main { padding: 0 16px; border-radius: 2px; }
+html[data-look="v2"] .w-now-v2 { display: flex; flex: 1; justify-content: space-between; gap: 12px; font: 550 20px/1 var(--f-eng); }
+html[data-look="v2"] .w-now-v2 span:last-child { font-weight: 475; font-size: 17px; line-height: 20px; }
+html[data-look="v2"] :is(#w-now-other, #path-other) { padding: 0; background: transparent; box-shadow: none; color: var(--ink); font: 475 18px/1.2 var(--f-eng); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+html[data-look="v2"] #day-host { min-height: 60px; }
+html[data-look="v2"] #roll-host .w-roll-strip { margin-bottom: 0; }
+html[data-look="v2"] #day-row { margin: 0; }
+html[data-look="v2"] :is(#day-row, .links:has(#learn-all)) a { min-height: 60px; background: transparent; font: 500 20px/1.25 var(--f-read); }
+html[data-look="v2"] #day-row a { box-shadow: inset 0 1px 0 var(--line); }
+html[data-look="v2"] #day-row a > span { display: flex; flex: 1; justify-content: space-between; align-items: baseline; gap: 16px; }
+html[data-look="v2"] #day-row br { display: none; }
+html[data-look="v2"] #day-row small { flex: none; margin-right: 12px; font: 475 17px/1.25 var(--f-eng); }
+@media (max-height: 700px), (max-width: 359px) { html[data-look="v2"] #now-host .w-now h2 { font-size: 28px; margin-bottom: 12px; } }
+
+/* one invitation */
+html[data-look="v2"] .w-now-open .w-now-word { height: auto; margin: 12px 0 0; }
+html[data-look="v2"] .w-now-open .w-now-word span { font: 600 20px/1.25 var(--f-eng); letter-spacing: 0; text-transform: none; transform: none; }
+html[data-look="v2"] .w-now-open h1 { margin-top: 8px; font-size: 34px; line-height: 1.1; letter-spacing: -.012em; }
+html[data-look="v2"] .w-now-open :is(.w-now-how li, .w-now-care) { box-shadow: inset 0 1.5px 0 var(--k); }
+
+/* Learn: the next lesson on the paper itself, one block, then the six words */
+html[data-look="v2"] .pw-next { padding: 0; margin: 0 0 32px; background: transparent; border-radius: 0; }
+html[data-look="v2"] main .next.pw-next h2 { margin: 0 0 20px; font-size: 34px; line-height: 1.1; letter-spacing: -.012em; }
+html[data-look="v2"] .pw-next .btn.primary { min-height: 56px; border-radius: 2px; font: 550 20px/1 var(--f-eng); }
+html[data-look="v2"] #path-other { width: auto; min-width: 48px; min-height: 48px; margin: 4px 0 0; }
+/* altair-26, old look on a short phone: Go stands above the tab bar */
+@media (max-height: 640px) {
+  html:not([data-look="v2"]) main:has(#now-host) { padding-top: 8px; }
+  html:not([data-look="v2"]) body:has(#now-host) .w-idx { top: calc(env(safe-area-inset-top) + 2px); }
+  html:not([data-look="v2"]) main:has(#now-host) .top h1 { margin: 6px 0 4px; font-size: 32px; }
+  html:not([data-look="v2"]) #now-host #light { margin: 0 0 10px; line-height: 1.2; }
+  html:not([data-look="v2"]) #now-host .w-now { margin-top: 0; padding-top: 10px; padding-bottom: 14px; }
+  html:not([data-look="v2"]) #now-host .w-now-head { height: 56px; }
+  html:not([data-look="v2"]) #now-host .w-now-word { height: 56px; }
+  html:not([data-look="v2"]) #now-host .w-now-word span { line-height: 56px; transform: none; }
+  html:not([data-look="v2"]) #now-host .w-now-ring { width: 56px; height: 56px; margin: 0; }
+  html:not([data-look="v2"]) #now-host .w-now h2 { margin: 8px 0 4px; font-size: 27px; }
+  html:not([data-look="v2"]) #now-host .w-now-meta { margin-bottom: 8px; }
+}
