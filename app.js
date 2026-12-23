@@ -610,6 +610,9 @@
     { id: 'door-frame', title: 'The dark doorway', line: 'Step back until the wall draws the frame.', minutes: 2, lessons: ['ms-frame', 'st-frame'], street: true, say: 'street frame arch door edge composition' },
     { id: 'dark-shapes', title: 'Dark shapes', line: 'No face, no name, and you still know the walk.', minutes: 2, lessons: ['ms-silhouette', 'ms-reflection', 'st-silhouette'], street: true, say: 'street silhouette reflection puddle exposure shape' },
     { id: 'ask-first', title: 'Ask first', line: 'Three phrases, and a no that counts.', minutes: 2, lessons: ['st-pe-phrases', 'st-mo-portraits', 'lang-darija'], street: true, say: 'street consent permission portrait darija phrases salam shukran' },
+    { id: 'hands', title: 'Watch the hands', line: 'Every gesture has a top. Press there.', minutes: 2, lessons: ['ms-gesture', 'st-gesture'], street: true, say: 'street gesture hands moment verb tea' },
+    { id: 'two-ideas', title: 'Two ideas', line: 'Hide one half, and the photo stops working.', minutes: 2, lessons: ['ms-juxtaposition', 'st-contrast'], street: true, say: 'street juxtaposition contrast scale snow toubkal' },
+    { id: 'near-far', title: 'Near, middle, far', line: 'Three distances, and air between them.', minutes: 2, lessons: ['ms-layers', 'st-layers'], street: true, say: 'street layers depth focus zone aperture' },
   ];
   const storyList = () => (D.meta.stories ? STORIES : []);
   const STREET = STORIES.filter((x) => x.street);

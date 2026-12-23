@@ -33,7 +33,10 @@
     { id: 'two-colours', still: 'stories/img/still-two-colours.webp', title: 'Two colours', line: 'Why a crowded harbour can look calm.', minutes: 2, steps: 6, lesson: 'ms-colour', file: 'story-two-colours.js', street: true },
     { id: 'door-frame', still: 'stories/img/still-door-frame.webp', title: 'The dark doorway', line: 'Step back until the wall draws the frame.', minutes: 2, steps: 6, lesson: 'ms-frame', file: 'story-door-frame.js', street: true },
     { id: 'dark-shapes', still: 'stories/img/still-dark-shapes.webp', title: 'Dark shapes', line: 'No face, no name, and you still know the walk.', minutes: 2, steps: 6, lesson: 'ms-silhouette', file: 'story-dark-shapes.js', street: true },
-    { id: 'ask-first', still: 'stories/img/still-ask-first.webp', title: 'Ask first', line: 'Three phrases, and a no that counts.', minutes: 2, steps: 6, lesson: 'st-pe-phrases', file: 'story-ask-first.js', street: true }
+    { id: 'ask-first', still: 'stories/img/still-ask-first.webp', title: 'Ask first', line: 'Three phrases, and a no that counts.', minutes: 2, steps: 6, lesson: 'st-pe-phrases', file: 'story-ask-first.js', street: true },
+    { id: 'hands', still: 'stories/img/still-hands.webp', title: 'Watch the hands', line: 'Every gesture has a top. Press there.', minutes: 2, steps: 6, lesson: 'ms-gesture', file: 'story-hands.js', street: true },
+    { id: 'two-ideas', still: 'stories/img/still-two-ideas.webp', title: 'Two ideas', line: 'Hide one half, and the photo stops working.', minutes: 2, steps: 6, lesson: 'ms-juxtaposition', file: 'story-two-ideas.js', street: true },
+    { id: 'near-far', still: 'stories/img/still-near-far.webp', title: 'Near, middle, far', line: 'Three distances, and air between them.', minutes: 2, steps: 6, lesson: 'ms-layers', file: 'story-near-far.js', street: true }
   ];
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
 
