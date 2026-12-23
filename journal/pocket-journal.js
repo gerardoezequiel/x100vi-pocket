@@ -909,7 +909,7 @@
     var del = S.entries.filter(function (e) { return e.deletedAt; }).length;
     return '<section class="pj-foot"><p class="pj-quiet" id="pj-store"></p>' +
       '<div class="pj-rows">' +
-      (live().length ? '<a class="pj-rowlink" href="' + href('export/all') + '"><span class="pj-rt">Back up everything</span></a>' : '') +
+      (live().length ? '<a class="pj-rowlink" href="' + href('export/all') + '"><span class="pj-rt">Back up everything</span></a>' : '') + origsRow() +
       '<label class="pj-rowlink pj-restore"><input type="file" accept=".zip,application/zip,.json" class="pj-restore-file"><span class="pj-rt">Restore a backup</span></label>' +
       (del ? '<a class="pj-rowlink" href="' + href('trash') + '"><span class="pj-rt">Recently deleted</span><span class="pj-rs">' + plural(del, 'entry', 'entries') + ' you can bring back</span></a>' : '') +
       '</div></section>';
@@ -2806,6 +2806,47 @@
   }
 
 
+  // ------------------------------------------------------------------ Full-size photos: to Photos, a few at a time (one file with all of them could be too much for the phone's memory)
+  var BATCH = 10, BATCH_BYTES = 40 * 1048576;
+  function origsLeft() {
+    var out = S.meta.origOut || {};
+    return live().filter(function (e) { return isMine(e) && e.media && e.media.orig && !out[e.id]; }).sort(function (a, b) { return a.at - b.at; });
+  }
+  function origsSize(l) { return mb(l.reduce(function (s, e) { return s + e.media.orig; }, 0)); }
+  function origsRow() {
+    var l = origsLeft();
+    return l.length ? '<a class="pj-rowlink" id="pj-origs" href="' + href('originals') + '"><span class="pj-rt">Save full-size photos</span><span class="pj-rs">' + l.length + ' only in this app, ' + origsSize(l) + '</span></a>' : '';
+  }
+  function renderOriginals() {
+    var left = origsLeft(), size = 0, batch = left.filter(function (e, i) { size += e.media.orig; return i < BATCH && (i === 0 || size <= BATCH_BYTES); });
+    M.root.innerHTML = head('Full-size photos', left.length ? left.length + ' to save, ' + origsSize(left) : 'All saved.', [href(''), 'Journal']) +
+      (batch.length ? '<div class="pj-origgrid">' + batch.map(function (e) { return '<canvas data-thumb="' + esc(e.id) + '" data-cover></canvas>'; }).join('') + '</div>' +
+        '<p class="pj-quiet" id="pj-origstate" role="status"></p><div class="pj-bar pj-bar1 pj-origbar"><button type="button" class="pj-btn pj-primary" id="pj-origsave" disabled>Getting them ready</button></div>' : '');
+    paintAll(M.root);
+    if (!batch.length) return;
+    // Read before the tap: iOS opens the sheet only straight from it.
+    var b = q('#pj-origsave'), got = [], lost = [];
+    batch.reduce(function (p, e, i) {
+      return p.then(function () { return idbGet('media', e.id + ':orig'); }).then(function (m) {
+        if (m) got.push({ id: e.id, name: fileBase(e, i + 1) + '.' + extOf(m.mime), buf: m.buf, mime: m.mime, time: e.at }); else lost.push(e.id);
+      });
+    }, Promise.resolve()).then(function () {
+      if (!b.isConnected) return;
+      if (lost.length) q('#pj-origstate').textContent = plural(lost.length, 'full-size file') + ' could not be found. The smaller copy is still in the Journal.';
+      var ids = got.map(function (f) { return f.id; }).concat(lost), n = got.length;
+      var next = function () { markOut(ids).then(function () { if (b.isConnected) render(); }, function () { toast('Saved, but the Journal could not note it. It will offer them again.'); }); };
+      b.disabled = false;
+      if (!n) { b.textContent = 'Go on'; on(b, 'click', next); return; }
+      var files = window.File ? got.map(function (f) { return new File([f.buf], f.name, { type: f.mime }); }) : [];
+      var can = false; try { can = !!(files.length && navigator.canShare && navigator.canShare({ files: files })); } catch (e) { /* no share sheet here: a ZIP instead */ }
+      b.textContent = can ? 'Save ' + n + ' to Photos' : 'Save ' + n + ' as a ZIP';
+      on(b, 'click', function () {
+        if (!can) { download(makeZip(got), 'altair-photos-' + batch[0].day + '.zip'); next(); return; }
+        navigator.share({ files: files }).then(next, function (err) { if (!err || err.name !== 'AbortError') toast('Could not open the share sheet. Try again.'); });
+      });
+    }).catch(function (err) { if (b.isConnected) { b.textContent = 'Try again'; b.disabled = false; on(b, 'click', render); } toast('Could not read the photos: ' + (err && err.message || err)); });
+  }
+
   // ------------------------------------------------------------------ Export: files or one ZIP, then share or download
   var CRC = null;
   function crc32(u8) {
@@ -2967,9 +3008,9 @@
     var title = scopeTitle(scope);
     var shareFiles = !!(navigator.canShare && window.File);
     M.root.innerHTML = head('Export', esc(title) + ' · ' + counts(list), [href(''), 'Journal']) +
-      (list.length ? '<section class="pj-plate"><p>Makes copies you keep outside the app: every photo and sound, your words as notes, the walk as a GeoJSON line, and a journal file this app can restore from.</p>' +
+      (list.length ? '<section class="pj-plate"><p>Makes copies you keep outside the app: every photo (2,048 pixels) and sound, your words as notes, the walk as a GeoJSON line, and a journal file this app can restore from.</p>' +
         '<ol class="pj-how"><li>Tap Prepare. Nothing leaves the phone yet.</li><li>Tap Share, then Save to Files (or AirDrop it to a laptop).</li><li>Do it each evening. The journal itself stays here as well.</li></ol></section>' +
-        '<p class="pj-quiet" id="pj-xstate">Not prepared yet.</p>' +
+        origsRow() + '<p class="pj-quiet" id="pj-xstate">Not prepared yet.</p>' +
         '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary" id="pj-prep">Prepare ' + plural(list.length, 'entry', 'entries') + '</button></div>' +
         '<div id="pj-xready" hidden><div class="pj-rows">' +
         '<button type="button" class="pj-rowlink" id="pj-zip"><span class="pj-rt">One ZIP file (best)</span><span class="pj-rs" id="pj-zipsize">Everything in one file for Files or a laptop</span></button>' +
@@ -3124,6 +3165,7 @@
       else if (v === 'play') renderPlay(parts[1]);
       else if (v === 'export') renderExport(parts[1]);
       else if (v === 'trash') renderTrash();
+      else if (v === 'originals') renderOriginals();
       else if (v === 'together') renderTogether();
       else if (v === 'week') renderWeek(parts[1]);
       else if (v === 'duet') renderDuet(parts[1]);

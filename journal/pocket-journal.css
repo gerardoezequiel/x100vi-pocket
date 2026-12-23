@@ -433,3 +433,7 @@ button.pj-cap { border: 0; }
 /* the question on the Journal: tap it to answer */
 button.pj-statement { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-align: left; -webkit-user-select: none; user-select: none; }
 .pj-waiting { visibility: hidden; }
+/* full-size photos waiting to be saved */
+.pj-origgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.pj-origgrid canvas { width: 100%; aspect-ratio: 1; display: block; }
+.pj-origbar { padding: 8px 0; border: 0; background: var(--pj-bg); }

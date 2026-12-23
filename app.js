@@ -505,8 +505,9 @@
   const LEARN_TABS = [['hub', 'Course'], ['cards', 'Cards'], ['find', 'Find it'], ['quiz', 'Quiz']];
   function learnShell(tab, inner) {
     const find = tab === 'hub' || tab === 'lessons';
-    view.innerHTML = `<h1>Learn</h1>${find ? finder() : ''}<div class="seg" role="group" aria-label="Learn">
-      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k === 'hub' ? '#/learn/all' : '#/learn/' + k}" aria-current="${tab === k || (k === 'hub' && tab === 'lessons') ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
+    const all = location.hash === '#/learn/all', left = pathLeft().length > 0; // with the path finished #/learn is this same list: no Back between the two
+    view.innerHTML = `${all && (left || backTo('#/learn', 'Learn').href !== '#/learn') ? back('#/learn', 'Learn') : ''}<h1>${all ? 'Look something up' : 'Learn'}</h1>${find ? finder() : ''}<div class="seg" role="group" aria-label="Learn">
+      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k !== 'hub' ? '#/learn/' + k : left ? '#/learn/all' : '#/learn'}" aria-current="${tab === k || (k === 'hub' && tab === 'lessons') ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
     if (find) bindFinder();
   }
   const deckCards = (deck) => (deck === 'due' ? dueCards() : D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck));
@@ -668,10 +669,10 @@
     return storyList().length ? `<h2>Stories</h2>
       <ul class="looklist stories">${STORIES.filter((x) => !x.street).map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id], x.minutes)).join('')}${storyRow('#/learn/street', 'two-colours', 'Street stories', STREET.every((x) => seen[x.id]))}</ul>` : '';
   }
-  function renderStreet() { // the way back is always Learn: after a story opened by its address, the screen before this one is that story
+  function renderStreet() { // the way back is the screen of Learn that opened it, else Learn: after a story opened by its address, the screen before this one is that story, and backTo would make a loop
     if (!storyList().length) { renderPath(); return; }
-    const seen = storiesSeen(), was = trail[here - 1];
-    view.innerHTML = `<a class="back" href="#/learn"${was && was.hash === '#/learn' ? ' data-go="-1"' : ''}>Learn</a><h1>Street stories</h1>
+    const seen = storiesSeen(), was = trail[here - 1], up = was && ['#/learn', '#/learn/all', '#/more'].includes(was.hash) ? was : null;
+    view.innerHTML = `<a class="back" href="${up ? up.hash : '#/learn'}"${up ? ' data-go="-1"' : ''}>${esc((up && up.name) || 'Learn')}</a><h1>Street stories</h1>
       <ul class="looklist stories">${STREET.map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id])).join('')}</ul>`;
   }
   function buildCourse(idx, files) {
@@ -792,7 +793,7 @@
           ${lessonIdea(nx) ? `<p class="idea-sm">${esc(lessonIdea(nx))}</p>` : ''}
           <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start'}</a></section>`
       : '<section class="next"><h2>All lessons done</h2><a class="btn primary full" href="#/learn/cards">Practise with cards</a></section>';
-    learnShell('hub', `${pathLeft().length ? back('#/learn', 'Learn') : ''}${scoreRow()}
+    learnShell('hub', `${scoreRow()}
       ${done || points() ? `<p class="mute" id="hub-progress" data-done="${done}">${hubWhere(nx)}${hubWhere(nx) ? ' ' : ''}<a href="#/journey">Your roll</a></p>` : ''}
       ${pathLeft().length ? '' : nextCard}
       ${storyRows()}
@@ -1075,23 +1076,31 @@
   }
 
   // ------------------------------------------------------------ More: map, fix, pocket, travel, about
+  // The Index names every feature, in five groups: help, outside, the camera, looking and learning, what you kept, the app itself
+  const INDEX = [
+    [['#/emergency', 'Emergency numbers']],
+    [['#/map', 'Map', () => D.meta.map], ['#/places', 'Places'], ['#/trip', 'Trip missions'], ['#/quests', 'Quests', () => D.quests], ['#/derive', 'Get lost'], ['#/line', 'The line']],
+    [['#/pocket', 'Pocket card'], ['#/fix', 'Fix it'], ['#/looks', 'The seven looks'], ['#/recipes', 'Recipes']],
+    [['#/learn/street', 'Street stories'], ['#/inspiration', 'Inspiration'], ['#/library', 'My library']],
+    [['#/journey', 'Your roll'], ['#/make', 'Make something', () => D.meta.journal]],
+    [['#/travel', 'Flight and battery'], ['#/about', 'About, sources and photo credits'], ['#/hello', 'Start again: place and camera']],
+  ];
+  // The same four numbers, words and sources as the map's search (map/pocket-find.js); test_numbers.mjs compares them
+  const CALLS = [['Ambulance and fire', '150'], ['Police, in towns', '190'], ['Royal Gendarmerie, outside towns', '177'], ['Police or gendarmerie, from a mobile', '112']];
+  function renderEmergency() {
+    view.innerHTML = `${back('#/more', 'Index')}<h1>Emergency numbers in Morocco</h1>
+      <ul class="links em">${CALLS.map((c) => `<li><a href="tel:${c[1]}"><span>${c[0]}</span><b>${c[1]}</b></a></li>`).join('')}</ul>
+      <p>If one does not answer, call 112.</p>
+      ${D.meta.map ? '<ul class="links"><li><a href="#/map"><span>Map<br><small class="mute">Search hospital or police</small></span></a></li></ul>' : ''}
+      <p class="note">150, 190 and 177 are from GOV.UK, 112 from Morocco\u2019s health ministry, checked 22 December 2026.</p>`;
+  }
   function renderMore() {
-    view.innerHTML = `<h1>Index</h1>${finder()}<ul class="links">
-      <li><a href="#/pocket">Pocket card</a></li>
-      <li><a href="#/fix">Fix it</a></li>
-      <li><a href="#/places">Places</a></li>
-      <li><a href="#/journey">Your roll</a></li>
-      <li><a href="#/library">My library</a></li>
-      ${D.quests ? '<li><a href="#/quests">Quests</a></li>' : ''}
-      ${D.meta.journal ? '<li><a href="#/make">Make something</a></li>' : ''}
-      <li><a href="#/travel">Flight and battery</a></li>
-      <li><a href="#/about">About, sources and photo credits</a></li>
-      <li><a href="#/hello">Start again: place and camera</a></li></ul>
+    view.innerHTML = `<div class="top"><h1>Index</h1><span class="pill" id="offline">Checking offline</span></div>${finder()}${INDEX.map((g) => `<ul class="links ix">${g.filter((r) => !r[2] || r[2]()).map((r) => `<li><a href="${r[0]}">${r[1]}</a></li>`).join('')}</ul>`).join('')}
       <h2>Display</h2>
       <div class="seg" role="group" aria-label="Display">${[['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
       <p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>
       <p class="note">The PDF manual is the master copy. This app is a pocket companion.</p>`;
-    bindFinder();
+    bindFinder(); checkOffline();
     $$('[data-ground]').forEach((b) => b.addEventListener('click', () => {
       const go = () => { if (window.PocketTheme) window.PocketTheme.set(b.dataset.ground); renderMore(); };
       const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1134,7 +1143,7 @@
       <p>A star. Its name comes from the Arabic for "the flying eagle", and sailors find their way by it. In late December it stands in the west, half an hour after sunset.</p>
       <section class="card"><p class="key">The PDFs are the master.</p><p>If the app and the X100VI street manual differ, follow the PDF.</p></section>
       <h2>Offline on iPhone</h2>
-      <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. Today shows "Ready offline" when every file is saved.</li></ol>
+      <ol class="plain"><li>Open this page in Safari while online.</li><li>Share, then Add to Home Screen.</li><li>Open it once from the Home Screen icon while still online. The Index shows "Ready offline" when every file is saved.</li></ol>
       <p class="note">Ticks, notes and card boxes stay on this phone. Nothing is sent anywhere. The Home Screen icon and Safari keep separate copies, so use one of them.</p>
       <p class="pass"><b>Never remove the icon from the Home Screen.</b> The iPhone deletes your Journal with it. Export first.</p>
       <h2>Where the facts come from</h2><ul class="plain">${D.meta.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -1326,10 +1335,13 @@
   };
   const SKIP = /^(a|an|the|my|is|are|it|its|to|too|of|in|on|at|how|do|does|i|what|when|why|and|or|for|with|photo|photos|picture|pictures|camera)$/;
   const plainText = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // One of these words, whole, anywhere in what was typed, and the emergency numbers come first (search)
+  const URGENT = new Set('emergency emergencies urgent urgence urgences urgencias sos help rescue avalanche ambulance ambulances hospital hospitals hopital hopitaux clinic doctor doctors medecin medico samu injured injury hurt accident accidents fire pompiers bomberos police policia gendarme gendarmes gendarmerie stolen theft thief thieves robbed robbery attacked attack 112 150 177 190'.split(' '));
   const SCREENS = [
+    ['Emergency numbers', 'The four to call in Morocco', '#/emergency', ''],
     ['Pick the settings', 'Three taps: light, movement, people', '#/pick', 'starting point which settings'], ['Fix it', 'Something looks wrong', '#/fix', 'problem wrong help broken'], ['Pocket card', 'Starting points, ISO modes, sharp zone', '#/pocket', 'table'],
     ['Flight and battery', 'Care on the plane and in the cold', '#/travel', 'battery charge firmware airplane'], ['The seven looks', 'C1 to C7', '#/looks', 'film simulation recipe colour'], ['Recipes', 'Sample photos, and how to load each one', '#/recipes', 'film simulation fujistyle'], ['Fast entry on the camera', 'Only the lines that change, slot by slot', '#/recipes/fast', 'recipe load type custom setting slot c1 c7'], ['Compare two recipes', 'Side by side, with what differs', '#/recipes/compare', 'recipe difference film simulation'], ['Trip missions', 'Missions in every place, drills and bingo', '#/trip', 'ideas challenge'],
-    ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Get lost', 'One card at a time. It decides the turns', '#/derive', 'derive drift ideas walk bored random'], ['The line', 'Your walk, drawn as one stroke', '#/line', 'draw trace track gpx route walk record organic maps'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
+    ['Make something', 'Posts, a film, posters from your Journal', '#/make', 'share social instagram story reel video post poster print pdf export square carousel contact sheet colours island'], ['Your roll', 'What you did, day by day', '#/journey', 'progress journey history diary done badges points streak frames contact sheet'], ['Get lost', 'One card at a time. It decides the turns', '#/derive', 'derive drift ideas walk bored random'], ['The line', 'Your walk, drawn as one stroke', '#/line', 'draw trace track gpx route walk record organic maps'], ['Map', 'Missions, spots and your photos', '#/map', 'where place offline pharmacy chemist toilets toilet wc water cash atm bank'], ['Cards', 'Questions that come back', '#/learn/cards', 'practise remember'], ['Quiz', 'Three minutes', '#/learn/quiz', 'test'], ['Display: Night, Day or Auto', 'For hard sun or dark souks', '#/more', 'glare bright theme mode'],
     ['Inspiration', 'The masters\' real pictures and films, by idea, photographer and place', '#/inspiration', 'masters photographers museum films videos watch examples ideas styles spots places'],
     ['My library', 'Your own course PDFs and videos, kept on this phone', '#/library', 'course workbook pdf video files own import notes offline'],
   ];
@@ -1361,6 +1373,7 @@
     if (!index) buildIndex();
     const all = plainText(q).split(/[^a-z0-9/+.-]+/).filter(Boolean), some = all.filter((w) => !SKIP.test(w)), words = some.length ? some : all;
     if (!words.length) return [];
+    const first = all.some((w) => URGENT.has(w)) ? index.filter((x) => x.href === '#/emergency') : [];
     const ways = words.map((w) => {
       const stem = w.length > 4 ? w.replace(/(ing|ies|ed|es|s|y)$/, '') : w;
       return [[w, 1]].concat(stem !== w ? [[stem, 0.8]] : [], (SAY[w] || '').split(' ').filter(Boolean).map((s, i) => [s.replace(/_/g, ' '), i ? 0.5 : 0.7]));
@@ -1368,7 +1381,7 @@
     const phrase = all.length > 1 ? all.join(' ') : ''; // "black and white" as it stands beats the three words apart
     const scored = index.map((x) => { const each = ways.map((v) => Math.max(...v.map(([w, k]) => wordScore(x, w) * k))); return { x, n: each.filter(Boolean).length, s: each.reduce((a, b) => a + b, 0) + x.w + (phrase ? wordScore(x, phrase) * 2 : 0) + near(x.a, words[0]) }; }).filter((r) => r.n);
     const most = Math.max(0, ...scored.map((r) => r.n));
-    return scored.filter((r) => r.n === most).sort((a, b) => b.s - a.s).map((r) => r.x);
+    return first.concat(scored.filter((r) => r.n === most && !first.includes(r.x)).sort((a, b) => b.s - a.s).map((r) => r.x));
   }
   const finder = () => `<div class="finder" role="search"><label class="sr" for="find-in">Search the whole app</label><input id="find-in" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search: blurry, souk, ISO" value="${esc((trail[here] || {}).q)}"><p class="mute" id="find-n" role="status"></p><ul class="links" id="find-out"></ul></div>`;
   function bindFinder() {
@@ -1396,7 +1409,7 @@
   // Going back returns to that place; a back link is named after the screen it leads to.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const trail = []; let here = -1, returning = null, stamp = 0;
-  const kindOf = (hash) => { const x = hash.replace(/^#\/?/, '').split('/'); return x[0] + (x[1] && x[0] !== 'places' && x[0] !== 'inspiration' ? '/' : ''); }; // Places is one screen: its way back leaves it
+  const kindOf = (hash) => { const x = hash.replace(/^#\/?/, '').split('/'); if (x[0] === 'learn' && x[1] === 'all') return 'learn/all'; return x[0] + (x[1] && x[0] !== 'places' && x[0] !== 'inspiration' ? '/' : ''); }; // Places is one screen: its way back leaves it
   function keepPlace() { const t = trail[here]; if (t) { t.y = window.scrollY; t.open = $$('details', view).map((d) => d.open); } }
   function enterPlace() {
     const k = history.state && history.state.k, at = k ? trail.findIndex((t) => t.k === k) : -1;
@@ -1408,8 +1421,8 @@
     if (!k) history.replaceState({ k: trail[here].k }, '');
   }
   function backTo(href, name) { // skips screens of the same kind: from the fifth lesson, back leads to the course
-    const now = kindOf(location.hash);
-    for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now) return { href: trail[i].hash, name: trail[i].name || name, go: i - here };
+    const now = kindOf(location.hash), below = (k) => { const n = k.replace(/\/.*/, ''); return now === 'learn/all' && k !== 'learn' && (TAB_OF[n] || n) === 'learn'; }; // Look something up never leads back into what was opened from it
+    for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now && !below(kindOf(trail[i].hash))) return { href: trail[i].hash, name: trail[i].name || name, go: i - here };
     return { href, name, go: 0 };
   }
   function back(href, name) { const b = backTo(href, name); return `<a class="back" href="${esc(b.href)}"${b.go ? ` data-go="${b.go}"` : ''}>${esc(b.name)}</a>`; }
@@ -1439,11 +1452,11 @@
     library: renderLibrary,
     inspiration: renderInspiration,
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
-    pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
+    pocket: renderPocket, travel: renderTravel, emergency: renderEmergency, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
     learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards, street: renderStreet, all: renderHub }[p] || (/^w-/.test(p || '') ? () => renderPathWord(p) : renderPath))(),
     invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
-  const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'more', travel: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
+  const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'more', travel: 'more', emergency: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
   function tabTick() { // one index tick that glides to the current tab (design.css draws it); without this each tab keeps its own
     const tabs = $('.tabs'), cur = $('.tabs a[aria-current="page"]');
     if (!tabs) return;
@@ -1490,7 +1503,7 @@
     moved = true;
   }
   let moved = false;
-  const SHORT = { inspiration: 'Inspiration', library: 'My library', invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'Index', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
+  const SHORT = { inspiration: 'Inspiration', library: 'My library', invite: 'Invitation', roll: 'Roll', walk: 'Walk', today: 'Today', pick: 'Pick', camera: 'Camera', tour: 'Camera', learn: 'Learn', journal: 'Journal', more: 'Index', emergency: 'Emergency numbers', looks: 'Looks', trip: 'Trip missions', map: 'Map' };
   ROUTES.line = renderLine; TAB_OF.line = TAB_OF.derive; SHORT.line = 'The line'; SHORT.derive = 'Get lost';
   // screen change: View Transitions where supported, a plain fade-and-rise otherwise; none when motion is reduced
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
