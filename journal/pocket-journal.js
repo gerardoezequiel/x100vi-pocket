@@ -286,7 +286,7 @@
           if (!r || !r.line) { unnamed[e.id + p.lat + p.lon] = 1; return null; }
           if (e.place !== p) return null;
           p.label = String(r.line).slice(0, 120); p.share = String(r.share || '').slice(0, 120);
-          var el = document.getElementById('pj-place'); if (el && M.path === 'e/' + e.id) el.textContent = placeLine(p);
+          var el = document.getElementById('pj-place'); if (el && M.path === 'e/' + e.id) el.textContent = placeLine(p); keepFrom(e);
           return tx(['entries'], 'readwrite', function (t) { var st = t.objectStore('entries'), g = st.get(e.id); g.onsuccess = function () { var c = g.result; if (c && c.place && c.place.lat === p.lat && c.place.lon === p.lon) { c.place.label = p.label; c.place.share = p.share; st.put(c); } }; });
         }).catch(function () { unnamed[e.id + p.lat + p.lon] = 1; });
       });
@@ -391,6 +391,7 @@
         var e = newEntry('photo', { at: p.at, place: p.place, src: sig, project: extra && extra.project || null, part: extra && extra.part || null, mission: extra && extra.mission || null,
           media: { mime: 'image/jpeg', w: p.main.w, h: p.main.h, size: p.main.buf.byteLength, name: f.name, camera: p.camera } });
         if (p.exp) e.exp = p.exp;
+        if (extra && extra.invitation) e.invitation = extra.invitation;
         return tx(['media', 'entries'], 'readwrite', function (t) {
           t.objectStore('media').put({ id: e.id + ':main', buf: p.main.buf, mime: 'image/jpeg' });
           t.objectStore('media').put({ id: e.id + ':thumb', buf: p.thumb.buf, mime: 'image/jpeg' });
@@ -398,6 +399,7 @@
         }).then(function () {
           S.entries.push(e); have[sig] = e; res.added.push(e); if (e.place) res.located++;
           thumbCache.delete(e.id);
+          if (extra && extra.camera) return keepFull(e, f);
         });
       }).catch(function (err) { res.failed++; res.lastError = err && err.name === 'QuotaExceededError' ? 'the phone\'s storage is full' : err && err.message; }).then(next);
     }
@@ -474,11 +476,11 @@
       try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 128000 } : undefined); }
       catch (e) { rec = new MediaRecorder(stream); }
       var R = Rec = { id: uid('e'), stream: stream, rec: rec, ctx: ctx, an: null, mime: rec.mimeType || mime || 'audio/mp4', seq: 0, mem: [],
-        startedAt: Date.now(), place: null, project: extra && extra.project || null, part: extra && extra.part || null, mission: extra && extra.mission || null, writes: [] };
+        startedAt: Date.now(), place: null, project: extra && extra.project || null, part: extra && extra.part || null, mission: extra && extra.mission || null, about: extra && extra.about || undefined, writes: [] };
       if (ctx) {
         try { var srcN = ctx.createMediaStreamSource(stream); R.an = ctx.createAnalyser(); R.an.fftSize = 2048; srcN.connect(R.an); } catch (e) { R.an = null; }
       }
-      idbPut('meta', { k: 'rec:' + R.id, v: { id: R.id, startedAt: R.startedAt, mime: R.mime, project: R.project, part: R.part, mission: R.mission } }).catch(function () {});
+      idbPut('meta', { k: 'rec:' + R.id, v: { id: R.id, startedAt: R.startedAt, mime: R.mime, about: R.about, project: R.project, part: R.part, mission: R.mission } }).catch(function () {});
       rec.ondataavailable = function (ev) {
         if (!ev.data || !ev.data.size) return;
         var seq = R.seq++;
@@ -492,7 +494,7 @@
       R.timer = setTimeout(function () { if (Rec === R) stopRecording(); }, MAX_REC_S * 1000);
       if (!(extra && extra.noPlace)) here(12000).then(function (p) {
         R.place = p;
-        idbPut('meta', { k: 'rec:' + R.id, v: { id: R.id, startedAt: R.startedAt, mime: R.mime, project: R.project, part: R.part, mission: R.mission, place: p } }).catch(function () {});
+        idbPut('meta', { k: 'rec:' + R.id, v: { id: R.id, startedAt: R.startedAt, mime: R.mime, about: R.about, project: R.project, part: R.part, mission: R.mission, place: p } }).catch(function () {});
       }, function () {});
       askPersist();
       return R;
@@ -531,7 +533,7 @@
         Promise.all(R.writes).then(function () {
           var blob = new Blob(R.mem, { type: R.mime });
           if (!blob.size) { Rec = null; return idbDel('meta', 'rec:' + R.id).then(function () { res(null); }); }
-          return saveSound(R.id, blob, R.mime, { at: R.startedAt, place: R.place, project: R.project, part: R.part, mission: R.mission })
+          return saveSound(R.id, blob, R.mime, { at: R.startedAt, place: R.place, project: R.project, part: R.part, mission: R.mission, about: R.about })
             .then(function (e) { Rec = null; S.recErr = null; res(e); }, function (err) { Rec = null; S.recErr = err || new Error('save failed'); res(null); });
         });
       };
@@ -558,7 +560,7 @@
   function saveSound(id, blob, mime, o) {
     return blob.arrayBuffer().then(function (buf) {
       return analyse(buf).then(function (an) {
-        var e = newEntry('sound', { id: id, at: o.at, place: o.place || null, project: o.project || null, part: o.part || null, mission: o.mission || null, title: o.title || '',
+        var e = newEntry('sound', { id: id, at: o.at, place: o.place || null, project: o.project || null, part: o.part || null, mission: o.mission || null, about: o.about || undefined, title: o.title || '',
           media: { mime: mime, size: buf.byteLength, dur: an ? Math.round(an.dur * 10) / 10 : null, peaks: an ? an.peaks : null } });
         if (o.recovered) e.tags = ['recovered'];
         return tx(['media', 'entries', 'chunks', 'meta'], 'readwrite', function (t) {
@@ -583,7 +585,7 @@
             var m = (r[1] && r[1].v) || {};
             if (!parts.length) return null;
             var mime = m.mime || 'audio/mp4';
-            return saveSound(id, new Blob(parts, { type: mime }), mime, { at: m.startedAt || Date.now(), place: m.place || null, project: m.project, part: m.part, mission: m.mission, title: 'Recovered recording', recovered: true });
+            return saveSound(id, new Blob(parts, { type: mime }), mime, { at: m.startedAt || Date.now(), place: m.place || null, project: m.project, part: m.part, mission: m.mission, about: m.about, title: 'Recovered recording', recovered: true });
           });
         }).catch(function () { /* try again next time */ });
       }, Promise.resolve());
@@ -668,32 +670,88 @@
   }
   function captureBar(project, part) {
     var p = project ? '/p-' + project + (part ? '/' + part : '') : '';
-    return '<div class="pj-bar" role="group" aria-label="Add to the journal">' +
-      '<label class="pj-cap"><input type="file" accept="image/*" multiple class="pj-file"' + (project ? ' data-project="' + esc(project) + '"' + (part ? ' data-part="' + part + '"' : '') : '') + '><span class="pj-mark pj-mark-photo" aria-hidden="true"></span>Photo</label>' +
-      '<a class="pj-cap" href="' + href('new/sound' + p) + '"><span class="pj-mark pj-mark-sound" aria-hidden="true"></span>Sound</a>' +
-      '<a class="pj-cap" href="' + href('new/words' + p) + '"><span class="pj-mark pj-mark-words" aria-hidden="true"></span>Words</a></div>';
+    return '<div class="pj-bar pj-bar4" role="group" aria-label="Add to the journal"' + (project ? ' data-project="' + esc(project) + '"' + (part ? ' data-part="' + part + '"' : '') : '') + '>' +
+      '<button type="button" class="pj-cap" data-cap="cam">Photo</button>' +
+      '<button type="button" class="pj-cap" data-cap="lib">From Photos</button>' +
+      '<a class="pj-cap" href="' + href('new/sound' + p) + '">Sound</a>' +
+      '<a class="pj-cap" href="' + href('new/words' + p) + '">Words</a></div>';
   }
+
+  // The camera and the picker are two file inputs made once, outside every screen. The home is drawn again when the app comes back to
+  // the front; an input inside it would be gone by then, and the photo with it.
+  var Cap = { cam: null, lib: null, to: null, out: false, full: null };
+  var SHOT_KEY = 'pj-shot', SHOT_MS = 10 * 60000;
+  function capInput(which) {
+    if (Cap[which] && Cap[which].isConnected) return Cap[which];
+    var inp = Cap[which] = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+    if (which === 'cam') { inp.className = 'pj-cam'; inp.setAttribute('capture', 'environment'); } else { inp.className = 'pj-file'; inp.multiple = true; }
+    inp.addEventListener('change', function () { var list = Array.prototype.slice.call(inp.files || []); inp.value = ''; shotBack(); if (list.length) keepPhotos(list, which); });
+    inp.addEventListener('cancel', shotBack);
+    document.body.appendChild(inp);
+    return inp;
+  }
+  function barScope() { var b = q('.pj-bar4'); return { project: b && b.getAttribute('data-project') || null, part: b && +b.getAttribute('data-part') || null }; }
+  // Straight from a tap, here or on another screen of the app: shoot({ invitation, project, part }).
+  function openCamera(to) {
+    Cap.to = to || {}; Cap.out = true;
+    try { localStorage.setItem(SHOT_KEY, JSON.stringify({ at: Date.now(), to: Cap.to })); } catch (e) { /* full: only the message after a reload is lost */ }
+    document.addEventListener('pointerdown', shotBack, { capture: true, once: true }); // an older iPhone does not say that the camera was closed
+    capInput('cam').click();
+  }
+  function shotBack() { Cap.out = false; try { localStorage.removeItem(SHOT_KEY); } catch (e) { /* no storage */ } }
+  // The app was loaded again behind the camera, and the photo with it is gone: say so, once.
+  function lostShot() {
+    var s = null;
+    if (Cap.out) return;
+    try { s = JSON.parse(localStorage.getItem(SHOT_KEY)); } catch (e) { s = null; }
+    if (!s) return;
+    shotBack();
+    if (Date.now() - s.at < SHOT_MS) toast('The photo did not come back. Take it again?', 'Photo', function () { openCamera(s.to); }, 12000);
+  }
+  function keepPhotos(list, which) {
+    var cam = which === 'cam', to = Cap.to || barScope(), from = location.hash; Cap.to = null;
+    loadCss();
+    toast(cam ? 'Keeping the photo...' : 'Keeping ' + plural(list.length, 'photo') + ' on this phone...', null, null, 60000);
+    load().then(function () {
+      return importPhotos(list, { project: to.project || null, part: to.part || null, invitation: to.invitation || null, camera: cam }, function (i, n) { if (n > 1) toast('Keeping photo ' + i + ' of ' + n + '...', null, null, 60000); });
+    }).then(function (r) {
+      var one = cam || !to.part && r.added.length === 1 ? r.added[0] : null, bits = [];
+      if (cam && r.failed) { shotFailed(list[0], r.lastError); return; }
+      if (cam && r.added[0] && !r.added[0].place) findPlace(r.added[0]);
+      if (r.added.length) bits.push(plural(r.added.length, 'photo') + ' kept');
+      if (!cam && r.added.length && r.located < r.added.length) bits.push((r.added.length - r.located) + ' without a place: add one from the photo');
+      if (r.moved) bits.push(plural(r.moved, 'photo') + ' from the journal added here');
+      if (r.skipped) bits.push(r.skipped + ' already in the journal');
+      if (r.failed) bits.push(r.failed + ' could not be read' + (r.lastError ? ' (' + r.lastError + ')' : ''));
+      // Only move on if the user is still where they started. Keep says by itself that the photo is kept; a message would lie over its field.
+      if (cam && one && location.hash === from) { if (toastEl) toastEl.classList.remove('pj-in'); location.hash = href('keep/' + one.id); return; }
+      toast(bits.join('. ') + '.');
+      if (location.hash !== from) return;
+      if (one) location.hash = href('e/' + one.id); else if (M.root && M.root.isConnected) render();
+    }).catch(function (err) { if (cam) shotFailed(list[0], err && err.message); else toast('Could not keep the photos: ' + (err && err.message || err)); });
+  }
+  // The full-size file comes after the photo is safe, in a save of its own: on a full phone only this part is missing.
+  // Until the app is closed Keep can still send the file to Photos (Cap.full).
+  function keepFull(e, f) {
+    return f.arrayBuffer().then(function (buf) {
+      var rec = JSON.parse(JSON.stringify(e)); rec.media.orig = buf.byteLength;
+      return tx(['media', 'entries'], 'readwrite', function (t) {
+        t.objectStore('media').put({ id: e.id + ':orig', buf: buf, mime: f.type || 'image/jpeg' });
+        t.objectStore('entries').put(rec);
+      }).then(function () { e.media.orig = buf.byteLength; });
+    }).catch(function (err) { Cap.full = { id: e.id, file: f }; if (window.console) console.warn('Journal, full-size file:', err && err.message); });
+  }
+  // The photo is still in memory: it can go to Photos instead of being lost.
+  function shotFailed(file, why) {
+    var can = canSend(file);
+    toast('The photo was not kept' + (why ? ' (' + why + ')' : '') + '.' + (can ? ' Save it to Photos now.' : ''), can ? 'Save to Photos' : null, function () { navigator.share({ files: [file] }).catch(function () { shotFailed(file, why); }); }, 60000);
+  }
+  function canSend(file) { try { return !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; } }
   function bindCapture() {
-    qa('.pj-file').forEach(function (inp) {
-      on(inp, 'change', function () {
-        var files = inp.files; if (!files || !files.length) return;
-        var project = inp.getAttribute('data-project') || null, part = +inp.getAttribute('data-part') || null;
-        var list = Array.prototype.slice.call(files); inp.value = '';
-        var fromPath = M.path;
-        toast('Keeping ' + plural(list.length, 'photo') + ' on this phone...', null, null, 60000);
-        importPhotos(list, { project: project, part: part }, function (i, n) { if (n > 1) toast('Keeping photo ' + i + ' of ' + n + '...', null, null, 60000); }).then(function (r) {
-          var bits = [];
-          if (r.added.length) bits.push(plural(r.added.length, 'photo') + ' kept');
-          if (r.added.length && r.located < r.added.length) bits.push((r.added.length - r.located) + ' without a place: add one from the photo');
-          if (r.moved) bits.push(plural(r.moved, 'photo') + ' from the journal added here');
-          if (r.skipped) bits.push(r.skipped + ' already in the journal');
-          if (r.failed) bits.push(r.failed + ' could not be read' + (r.lastError ? ' (' + r.lastError + ')' : ''));
-          toast(bits.join('. ') + '.');
-          // Only move on if the user is still where they started the import.
-          if (!M.root || !M.root.isConnected || M.path !== fromPath) return;
-          if (r.added.length === 1 && !part) go('e/' + r.added[0].id); else render();
-        }, function (err) { toast('Could not keep the photos: ' + (err && err.message || err)); });
-      });
+    capInput('cam'); capInput('lib');
+    qa('[data-cap]').forEach(function (b) {
+      on(b, 'click', function () { if (b.getAttribute('data-cap') === 'cam') openCamera(barScope()); else { Cap.to = barScope(); capInput('lib').click(); } });
     });
   }
 
@@ -721,8 +779,6 @@
     }
     return '<div class="pj-sheet' + (opts.lead ? ' pj-led' : '') + '">' + cells.join('') + '</div>';
   }
-  // The light plate in the capture bar follows the prompt: Words, Sound or Photo (Photo when any will do).
-  function leadBar(s) { var b = q('.pj-bar'); if (b) b.setAttribute('data-lead', s && KIND[s.media] ? s.media : 'photo'); }
   function leadOf(list) { var p = list.filter(function (e) { return e.kind === 'photo'; }).pop(); return p ? p.id : null; }
   function segs(done, total) {
     var s = '';
@@ -757,6 +813,52 @@
     return list.length ? list[Math.floor(Math.random() * list.length)] : null;
   }
 
+  // ------------------------------------------------------------------ Prompts: one question at a time, made on this phone. Without the engine the sparks stand in.
+  var asked = {}, nextAsk = null, looks = {};
+  function hasEngine() { return !!(window.PocketPrompts || M.opts.prompts); }
+  // The question that was tapped goes with the person to the screen that answers it. Only its id is kept: the text may name a place.
+  // Today can hand one over too: window.PocketAsk = { id, text }, used once.
+  function takeAsk(media) {
+    var a = nextAsk, w = window.PocketAsk; nextAsk = null; window.PocketAsk = null;
+    if (w && typeof w.text === 'string' && w.text) return { id: /^[a-z0-9-]{1,40}$/i.test(w.id) ? w.id : null, text: w.text.slice(0, 120) };
+    return a && a.media === media ? a : null;
+  }
+  function lookOf(e, P) {
+    if (!looks[e.id]) looks[e.id] = thumbBitmap(e.id).then(function (b) { return b ? P.look(b) : null; }).catch(function () { delete looks[e.id]; return null; });
+    return looks[e.id];
+  }
+  function dayFor(P) {
+    var today = dayKey(Date.now()), l = live().filter(function (e) { return e.day === today; });
+    return l.reduce(function (p, e) {
+      return p.then(function (out) { return (e.kind === 'photo' ? lookOf(e, P) : Promise.resolve(null)).then(function (k) { return out.concat({ id: e.id, ms: e.at, kind: e.kind, look: k, place: e.place }); }); });
+    }, Promise.resolve([]));
+  }
+  // -> Promise of a function: step -> prompt or null. null as a whole when there is no engine or it cannot answer.
+  function asker(moment) {
+    return engine().then(function (r) {
+      if (!r) return null;
+      return (moment === 'evening' ? dayFor(r.P) : Promise.resolve([])).then(function (day) { return r.P.context(Object.assign({ ms: Date.now(), day: day }, whereNow())); })
+        .then(function (c) { return function (step) { return r.P.pick(r.d, c, moment, step); }; });
+    }).catch(function (err) { if (window.console) console.warn('Journal prompts:', err && err.message); return null; });
+  }
+  function bindSpark(spark) {
+    var t = q('#pj-spark-text'), now = spark, step = 0, ask = null;
+    if (!t) return;
+    var show = function (p) { now = p; t.textContent = p.text; };
+    nextAsk = null;
+    on(q('#pj-spark-new'), 'click', function () { step++; var p = (ask && ask(step)) || sparkFor(); if (p) { show(p); pulse(t); } });
+    on(t, 'click', function () {
+      if (now.media === 'photo') { openCamera({}); return; }
+      nextAsk = now; go(now.media === 'sound' ? 'new/sound' : 'new/words');
+    });
+    if (!hasEngine()) return;
+    asker(new Date().getHours() >= 18 && live().some(function (e) { return e.day === dayKey(Date.now()); }) ? 'evening' : 'before').then(function (f) {
+      if (!t.isConnected) return;
+      ask = f; var p = f && f(step); if (p) show(p);
+      t.classList.remove('pj-waiting');
+    });
+  }
+
   // ------------------------------------------------------------------ Home
   function renderHome() {
     var L = live(), today = dayKey(Date.now());
@@ -775,25 +877,28 @@
     }
     var recBanner = Rec ? '<a class="pj-recnow" href="' + href('new/sound') + '">Recording now. Open the recorder</a>' : '';
     var spark = sparkFor();
-    var sparkHtml = spark ? '<section class="pj-spark' + (L.length ? '' : ' pj-fresh') + '"><p class="pj-statement" id="pj-spark-text">' + esc(spark.text) + '</p><button type="button" class="pj-btn pj-ghost" id="pj-spark-new">Another</button></section>' : '';
+    var sparkHtml = spark ? '<section class="pj-spark' + (L.length ? '' : ' pj-fresh') + '"><button type="button" class="pj-statement' + (hasEngine() ? ' pj-waiting' : '') + '" id="pj-spark-text">' + esc(spark.text) + '</button><button type="button" class="pj-btn pj-ghost" id="pj-spark-new">Another</button></section>' : '';
     var projRows = S.projects.filter(function (p) { return !p.deletedAt && p.kind !== 'duet'; }).sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); }).slice(0, 4).map(projRow).join('');
     M.root.innerHTML = head('Journal', esc(dayLong(today)) + ' · ' + (todayList.length ? counts(todayList) : 'nothing yet')) +
       recBanner + (un.length && (evening || un.length >= 12) ? remind : '') +
       (todayList.length ? whoChips(todayList) + sheet(pick(todayList), { nums: numbersOf(todayList), two: multi(todayList), lead: leadOf(pick(todayList)) }) +
-        '<div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('play/' + today) + '">Play</a><a class="pj-btn" href="' + href('map/' + today) + '">Map</a><a class="pj-btn" href="' + href('frame/' + today) + '">Frame</a></div>'
+        '<div class="' + (canMake(todayList) ? 'pj-row3 pj-acts"><a class="pj-btn" href="#/make/' + today + '">Make</a>' : 'pj-row2 pj-acts">') + '<a class="pj-btn" href="' + href('day/' + today) + '">Read</a><a class="pj-btn" href="' + href('play/' + today) + '">Play</a></div>'
         : '') +
       sparkHtml + '<div class="pj-rows pj-two">' + togetherRow() + duetRow() + '</div>' + (un.length && (evening || un.length >= 12) ? '' : remind) +
       '<h2><a class="pj-hlink" href="' + href('week') + '">This week</a></h2>' + weekStrip() +
       (dayKeys.length ? '<h2>Days</h2><div class="pj-rows">' + dayKeys.map(function (k) {
         var l = days[k], pl = placeOfList(l);
-        return '<a class="pj-rowlink" href="' + href('day/' + k) + '"><span class="pj-rt">' + esc(dayLong(k)) + '</span><span class="pj-rs">' + (pl ? esc(pl) + ' · ' : '') + counts(l) + '</span></a>';
+        return '<a class="pj-rowlink" href="' + href('day/' + k) + '"><span class="pj-rt">' + esc(dayLong(k)) + '</span><span class="pj-rs">' + (pl ? esc(pl) : counts(l)) + '</span>' + stripOf(l) + '</a>';
       }).join('') + '</div>' : '') +
       '<h2>Projects</h2>' + (projRows ? '<div class="pj-rows">' + projRows + '</div>' : '') +
       '<a class="pj-btn pj-full" href="' + href('projects') + '">' + (projRows ? 'All projects and ideas' : 'Start a project') + '</a>' +
       footer() + captureBar(null);
     paintAll(M.root); bindCapture(); bindFooter(); bindWho();
-    leadBar(spark);
-    on(q('#pj-spark-new'), 'click', function () { var s = sparkFor(); if (s) { var t = q('#pj-spark-text'); t.textContent = s.text; leadBar(s); pulse(t); } });
+    bindSpark(spark);
+  }
+  function stripOf(l) {
+    var p = l.filter(function (e) { return e.kind === 'photo'; }); if (!p.length) return '';
+    return '<span class="pj-strip">' + p.slice(-5).map(function (e) { return '<canvas data-thumb="' + esc(e.id) + '" data-cover></canvas>'; }).join('') + '</span>';
   }
   function projRow(p) {
     var l = live().filter(function (e) { return e.project === p.id; });
@@ -822,18 +927,82 @@
   }
   function pulse(el) { if (calm() || !el || !el.animate) return; el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.2,0,0,1)' }); }
 
-  // ------------------------------------------------------------------ Day
+  // ------------------------------------------------------------------ Day: read from top to bottom, nothing to open
+  // Photographs in full with their words and sounds under them, in the order of the day. A sound that belongs to a photo stands with it.
+  // Make opens on something: a photo or a sound that is mine and not "Only for me", the studio's own rule.
+  function canMake(list) { return list.some(function (e) { return shareable(e) && (e.kind === 'photo' || e.kind === 'sound'); }); }
   function renderDay(key) {
-    var full = live().filter(function (e) { return e.day === key; }), list = pick(full), two = multi(full);
-    var pl = placeOfList(list);
-    M.root.innerHTML = head(dayLong(key), [pl, counts(list), kmText(list)].filter(Boolean).map(esc).join(' · '), [href(''), 'Journal']) + whoChips(full) +
-      (list.length ? sheet(list, { nums: numbersOf(full), two: two }) : '<p class="pj-quiet">Nothing on this day.</p>') +
-      (list.length ? '<div class="pj-row2"><a class="pj-btn pj-primary" href="' + href('play/' + key) + '">Play the day</a><a class="pj-btn pj-primary" href="' + href('frame/' + key) + '">Make a frame</a><a class="pj-btn" href="' + href('map/' + key) + '">Map</a><a class="pj-btn" href="' + href('export/' + key) + '">Export</a></div>' : '') +
-      (list.some(function (e) { return e.kind === 'words' || e.text; }) ? '<h2>Words of the day</h2><div class="pj-read">' + list.filter(function (e) { return e.title || e.text; }).map(function (e) {
-        return '<p>' + (two ? auTag(authorId(e)) + ' ' : '') + '<span class="pj-num pj-at">' + hm(e.at) + (two ? ', ' + esc(person(authorId(e)).name) : '') + '</span> ' + (e.title ? '<b>' + esc(e.title) + '.</b> ' : '') + esc(e.text) + '</p>';
-      }).join('') + '</div>' : '');
-    paintAll(M.root); bindWho();
-    kmLater(list, function (k) { return [pl, counts(list), k].filter(Boolean).join(' · '); });
+    var full = live().filter(function (e) { return e.day === key; }), list = pick(full), two = multi(full), nums = numbersOf(full), ids = {};
+    list.forEach(function (e) { if (e.kind === 'photo') ids[e.id] = []; });
+    list.forEach(function (e) { if (e.kind === 'sound' && ids[e.about]) ids[e.about].push(e); });
+    var own = list.filter(function (e) { return !(e.kind === 'sound' && ids[e.about]); });
+    M.root.innerHTML = head(dayLong(key), esc(placeOfList(list)), [href(''), 'Journal']) + whoChips(full) +
+      (list.length ? '<a class="pj-dayline" id="pj-dayline" href="' + href('map/' + key) + '" aria-label="The walk of the day, on the map"' + (lineOf(list).length > 1 ? '' : ' hidden') + '></a>' +
+        '<div class="pj-dayread">' + own.map(function (e) { return dayItem(e, ids[e.id] || [], nums, two); }).join('') + '</div>' +
+        (canMake(full) ? '<a class="pj-btn pj-primary pj-full" href="#/make/' + key + '">Make</a>' : '') +
+        '<div class="pj-row3 pj-acts"><a class="pj-btn" href="' + href('play/' + key) + '">Play</a><a class="pj-btn" href="' + href('frame/' + key) + '">Frame</a><a class="pj-btn" href="' + href('export/' + key) + '">Export</a></div>' +
+        '<p class="pj-meta" id="pj-sum">' + esc([counts(list), kmText(list)].filter(Boolean).join(' · ')) + '</p>'
+        : '<p class="pj-quiet">Nothing on this day.</p>');
+    bindWho(); bindDaySounds(); paintNear(M.root);
+    realFor(list).then(function (real) {
+      var box = q('#pj-dayline'); if (!box || !box.isConnected || M.path !== 'day/' + key) return;
+      var svg = daySvg(list, real); box.innerHTML = svg; box.hidden = !svg;
+      if (hasReal(real)) q('#pj-sum').textContent = [counts(list), kmText(list, real)].filter(Boolean).join(' · ');
+    });
+  }
+  function dayItem(e, sounds, nums, two) {
+    var n = pad(nums[e.id]), words = (e.title ? '<h2 class="pj-itemtitle">' + esc(e.title) + '</h2>' : '') + (e.text ? '<p class="pj-itemtext">' + esc(e.text) + '</p>' : '') + (isMine(e) && e.feelings && e.feelings.length ? '<p class="pj-quiet pj-itemfeel">' + esc(e.feelings.join(', ')) + '</p>' : ''), to = href('e/' + e.id);
+    var line = '<a class="pj-itemline" href="' + to + '" aria-label="' + esc(kindName(e) + ' ' + n + ', ' + hm(e.at) + (two ? ', by ' + person(authorId(e)).name : '')) + '"><span class="pj-num">' + n + '</span>' + (two ? auTag(authorId(e)) : '') + '<span class="pj-num pj-itemtime">' + hm(e.at) + '</span></a>';
+    var shot = e.kind === 'photo' ? '<a class="pj-photo pj-k-photo" href="' + to + '" tabindex="-1" aria-hidden="true"><canvas data-near="' + esc(e.id) + '"' + (e.media && e.media.w ? ' width="' + (+e.media.w) + '" height="' + (+e.media.h) + '"' : '') + '></canvas></a>' : '';
+    return '<article class="pj-item pj-item-' + e.kind + '">' + shot + line + (e.kind === 'sound' ? daySound(e) : '') + words + sounds.map(daySound).join('') + '</article>';
+  }
+  function daySound(e) {
+    var d = mmss(e.media && e.media.dur);
+    return '<button type="button" class="pj-daysound" data-play="' + esc(e.id) + '" data-dur="' + d + '" aria-label="Play the sound, ' + d + '"><span class="pj-daywave">' + waveSvg(e.media && e.media.peaks) + '<span class="pj-playhead" aria-hidden="true"></span></span><span class="pj-num">' + d + '</span></button>';
+  }
+  function bindDaySounds() {
+    var idle = function (b) { b.querySelector('.pj-playhead').style.transform = 'scaleX(0)'; b.lastChild.textContent = b.getAttribute('data-dur'); b.setAttribute('aria-label', 'Play the sound, ' + b.getAttribute('data-dur')); };
+    qa('[data-play]').forEach(function (b) {
+      on(b, 'click', function () {
+        var again = Play.id === b.getAttribute('data-play');
+        stopSound(); qa('[data-play]').forEach(idle);
+        if (again) return;
+        b.setAttribute('aria-label', 'Stop the sound');
+        playSound(b.getAttribute('data-play'), function (f, s) { b.querySelector('.pj-playhead').style.transform = 'scaleX(' + f + ')'; b.lastChild.textContent = mmss(s); }, function () { idle(b); }).catch(function (err) { idle(b); toast(err.message); });
+      });
+    });
+  }
+  // A day of 40 photographs is too much for the phone's memory at once: each is drawn when it comes near the screen, one at a time,
+  // and let go again when it is far away.
+  function paintNear(rootEl) {
+    var row = Promise.resolve(), near = new Set();
+    var io = new IntersectionObserver(function (seen) {
+      seen.forEach(function (s) {
+        var cv = s.target;
+        if (!s.isIntersecting) { if (near.delete(cv) && cv.classList.contains('pj-painted')) { cv.classList.remove('pj-painted'); cv.width = 1; cv.height = 1; } return; }
+        near.add(cv);
+        row = row.then(function () { return near.has(cv) && cv.isConnected ? thumbBitmap(cv.getAttribute('data-near'), 'main') : null; }).then(function (b) { if (!b) return; if (near.has(cv)) paint(cv, b, false); if (b.close) b.close(); }).catch(function () { /* the frame stays empty, the entry still opens */ });
+      });
+    }, { rootMargin: '900px 0px' });
+    Array.prototype.forEach.call(rootEl.querySelectorAll('canvas[data-near]'), function (cv) {
+      var w = +cv.getAttribute('width'), h = +cv.getAttribute('height'); if (w && h) cv.parentNode.style.aspectRatio = w + ' / ' + h;
+      cv.width = 1; cv.height = 1; io.observe(cv);
+    });
+    later(function () { io.disconnect(); near.clear(); });
+  }
+  // The walk as one line: solid where it was recorded, dashed where it only joins one entry to the next.
+  function daySvg(list, real) {
+    var W = 360, H = 150, P = 10, ws = walksOf(list, real), dots = list.filter(function (e) { return e.place; }).map(function (e) { return [e.place.lon, e.place.lat]; });
+    Object.keys(real).forEach(function (a) { if (!ws.some(function (w) { return w.a === a; })) ws.push({ a: a, c: auColor(0), runs: real[a].reduce(function (c, w) { return c.concat(w.runs); }, []) }); });
+    var lines = []; ws.forEach(function (w) { (w.runs || [w.coords]).forEach(function (r) { if (r.length > 1) lines.push({ r: r, c: w.c, solid: !!w.runs }); }); });
+    if (!lines.length) return '';
+    var all = lines.reduce(function (c, l) { return c.concat(l.r); }, dots), k = Math.cos(all[0][1] * Math.PI / 180), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    all.forEach(function (p) { x0 = Math.min(x0, p[0] * k); x1 = Math.max(x1, p[0] * k); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    if (Math.max(x1 - x0, y1 - y0) < 0.0003) return ''; // under about 30 m there is no walk to draw
+    var s = Math.min((W - 2 * P) / (x1 - x0 || 1e-9), (H - 2 * P) / (y1 - y0 || 1e-9)), ox = (W - (x1 - x0) * s) / 2, oy = (H - (y1 - y0) * s) / 2;
+    var at = function (p) { return (ox + (p[0] * k - x0) * s).toFixed(1) + ' ' + (oy + (y1 - p[1]) * s).toFixed(1); };
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + lines.map(function (l) { return '<path d="M' + l.r.map(at).join('L') + '" fill="none" stroke="' + esc(multi(list) && l.c || 'currentColor') + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"' + (l.solid ? '' : ' stroke-dasharray="1 6"') + '/>'; }).join('') +
+      dots.map(function (p) { var c = at(p).split(' '); return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="currentColor"/>'; }).join('') + '</svg>';
   }
 
   // ------------------------------------------------------------------ Entry editor
@@ -864,7 +1033,7 @@
       media +
       '<input class="pj-title" id="pj-title" value="' + esc(e.title) + '" placeholder="Title" aria-label="Title" autocomplete="off">' +
       '<p class="pj-meta" id="pj-when">' + esc(dayShort(e.day) + ', ' + hm(e.at)) + (cityOf(e.place) ? ' · ' + esc(cityOf(e.place).name) : '') + '</p>' +
-      '<textarea class="pj-text" id="pj-text" rows="' + (e.kind === 'words' ? 7 : 3) + '" placeholder="' + esc(ph) + '" aria-label="Note">' + esc(e.text) + '</textarea>' +
+      '<textarea class="pj-text" id="pj-text" rows="' + (e.kind === 'words' ? 7 : 3) + '" placeholder="' + esc(asked[e.id] || ph) + '" aria-label="Note">' + esc(e.text) + '</textarea>' +
       '<label class="pj-lbl" for="pj-tags">Tags</label><input class="pj-input" id="pj-tags" value="' + esc((e.tags || []).join(', ')) + '" placeholder="light, doors, wind" autocomplete="off" autocapitalize="none">' +
       '<div class="pj-chips pj-tagchips">' + TAGS.map(function (t) { return '<button type="button" class="pj-chip pj-small" data-tag="' + t + '" aria-pressed="' + ((e.tags || []).indexOf(t) >= 0) + '">' + t + '</button>'; }).join('') + '</div>' +
       '<span class="pj-lbl">Place</span><p class="pj-place" id="pj-place">' + esc(placeLine(e.place)) + '</p>' +
@@ -973,13 +1142,173 @@
     S.entries = S.entries.filter(function (x) { return x !== e; });
     var w = readWip(); delete w[e.id]; writeWip(w);
     clearTimeout(timers[e.id]); delete timers[e.id]; delete pending[e.id];
-    return tx(['entries', 'media'], 'readwrite', function (t) { t.objectStore('entries').delete(e.id); t.objectStore('media').delete(e.id + ':main'); t.objectStore('media').delete(e.id + ':thumb'); }).catch(function () {});
+    return tx(['entries', 'media'], 'readwrite', function (t) { t.objectStore('entries').delete(e.id); t.objectStore('media').delete(e.id + ':main'); t.objectStore('media').delete(e.id + ':thumb'); t.objectStore('media').delete(e.id + ':orig'); }).catch(function () {});
+  }
+
+  // ------------------------------------------------------------------ Keep: one photo, just kept, and what goes with it
+  // iOS takes the position out of a photo taken from a web page, so the phone is asked instead.
+  var finding = {};
+  function findPlace(e) {
+    finding[e.id] = 1;
+    var done = function () { delete finding[e.id]; var row = document.getElementById('pj-addplace'); if (row && M.path === 'keep/' + e.id) row.hidden = !!e.place; keepFrom(e); };
+    here(15000).then(function (p) { if (!e.place && !e.deletedAt && byId(e.id)) { e.place = p; saveEntry(e, false, ['place']); nameSoon(); } done(); }, done);
+  }
+  // The prompts engine, when the app has one: { P, d }. null without it, and the field asks its own question.
+  function engine() {
+    if (!window.PocketPrompts && !M.opts.prompts) return Promise.resolve(null);
+    return (window.PocketPrompts ? Promise.resolve() : loadScript(site(M.opts.prompts))).then(function () { return window.PocketPrompts.load(); })
+      .then(function (d) { return { P: window.PocketPrompts, d: d }; }).catch(function () { return null; });
+  }
+  // What the prompts may know without asking the phone: the place of something kept in the last half hour, else the town of the last day and a half.
+  function whereNow() {
+    var now = Date.now(), last = live().filter(function (e) { return isMine(e) && e.place && e.at <= now + 60000 && now - e.at < 36 * 3600000; }).sort(function (a, b) { return b.at - a.at; })[0], c = last && cityOf(last.place);
+    return { place: last && now - last.at < 30 * 60000 ? last.place : null, town: c ? [c.lat, c.lon] : null };
+  }
+  function soundOf(e) { return live().filter(function (x) { return x.kind === 'sound' && x.about === e.id; }).pop() || null; }
+
+  // Under the photograph: the place and the light, as the phone knows them. What it does not know is not there.
+  var LIGHTS = { dawn: 'dawn', golden: 'golden light', blue: 'blue hour', night: 'night' };
+  function keepFrom(e) {
+    var row = q('#pj-from'); if (!row || M.path !== 'keep/' + e.id) return;
+    var p = e.place, c = cityOf(p), l = p && window.PocketNow && window.PocketNow.light ? LIGHTS[window.PocketNow.light(e.at, p.lat, p.lon)] : '';
+    row.firstChild.textContent = p ? p.label || (c ? c.name : '') : '';
+    row.lastChild.textContent = hm(e.at) + (l ? ', ' + l : '');
+  }
+  function renderKeep(id) {
+    var e = byId(id);
+    if (!e || e.deletedAt || !isMine(e) || e.kind !== 'photo') { go(e ? 'e/' + id : '', true); return; }
+    var asks = 'What did you see? Why this frame?';
+    M.root.innerHTML = '<section class="pj-keep"><h1 class="pj-sr">Photo kept</h1>' +
+      '<div class="pj-photo"><canvas data-thumb="' + esc(id) + '" data-which="main"></canvas></div><p class="pj-from pj-keepmore" id="pj-from"><span></span><span></span></p>' +
+      '<textarea class="pj-text" id="pj-text" rows="3" placeholder="' + esc(asks) + '" aria-label="Your words">' + esc(e.text) + '</textarea>' +
+      '<div class="pj-keepline"><span class="pj-status" id="pj-status"></span><button type="button" class="pj-btn pj-ghost" id="pj-useline" hidden>Use this line</button><button type="button" class="pj-btn pj-ghost" id="pj-another" hidden>Another</button></div>' +
+      '<div class="pj-keepmore"><button type="button" class="pj-btn pj-full" id="pj-addsound"></button>' +
+      '<div class="pj-feel" id="pj-feel" role="group" aria-label="How it felt" hidden></div>' +
+      '<a class="pj-rowlink" id="pj-addplace" href="' + href('place/' + id) + '"' + (e.place || finding[id] ? ' hidden' : '') + '>No place. Add it?</a></div>' +
+      '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary" id="pj-done">Done</button></div>' +
+      '<div class="pj-row3 pj-acts pj-keepmore"><button type="button" class="pj-btn" id="pj-tophotos" hidden>Save to Photos</button><a class="pj-btn" href="' + href('e/' + id) + '">More</a></div>' +
+      '<p class="pj-quiet pj-keepmore" id="pj-lives" hidden>This photo lives in the Journal. Save it to Photos if you want it there too.</p></section>';
+    statusEl = q('#pj-status');
+    var box = q('.pj-photo'), text = q('#pj-text');
+    if (e.media && e.media.w && e.media.h) box.style.aspectRatio = e.media.w + ' / ' + e.media.h;
+    paintAll(M.root);
+    keepFrom(e); nameSoon();
+    bindKeepWords(e, text, asks);
+    var finishSound = bindKeepSound(e);
+    bindToPhotos(e);
+    var leave = function () { go(e.project === DUET && e.part ? 'duet/' + e.part : e.project ? 'p/' + e.project : '', true); };
+    on(q('#pj-done'), 'mousedown', function (ev) { ev.preventDefault(); }); // the field keeps the focus, so the button does not move away under the finger
+    on(q('#pj-done'), 'click', function () { flush(); finishSound().then(leave); });
+    later(function () { flush(); });
+  }
+
+  // The field, the question inside it and the feelings. An empty field asks; a full one is only the person's words.
+  // A feeling has a field of its own and is never sent: tags go out with Share my day.
+  function bindKeepWords(e, text, asks) {
+    var keep = q('.pj-keep'), feel = q('#pj-feel'), use = q('#pj-useline'), step = 0, now = null, feeling = (e.feelings || []).slice(-1)[0] || '', ctx = null, en = null;
+    on(text, 'focus', function () { keep.classList.add('pj-typing'); });
+    on(text, 'blur', function () { setTimeout(function () { if (document.activeElement !== text) keep.classList.remove('pj-typing'); }, 250); });
+    on(text, 'input', function () {
+      var f = ['text'];
+      if (now && !e.text) { e.prompt = now.id; f.push('prompt'); } // the prompt's id, never its text: it may name a place
+      e.text = text.value; use.hidden = true;
+      saveEntry(e, false, f);
+    });
+    // The second Another offers what was measured in the picture as a first line, to use and change, or not.
+    var ask = function () {
+      if (!en || !ctx) return;
+      var line = step === 2 && ctx.photo;
+      now = line ? null : en.P.pick(en.d, Object.assign({}, ctx, { feeling: feeling }), 'photo', step > 2 && ctx.photo ? step - 1 : step);
+      text.placeholder = line ? en.P.say(ctx.photo) : now ? now.text : asks;
+      use.hidden = !line || !!text.value;
+    };
+    on(q('#pj-another'), 'click', function () { step++; ask(); });
+    on(use, 'click', function () { text.value = text.placeholder; text.dispatchEvent(new Event('input')); text.focus(); });
+    var feels = function (list, f) { e.feelings = list.slice(-12); saveEntry(e, false, ['feelings']); feeling = f; step = 0; if (!text.value) ask(); };
+    var chip = function (f) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pj-chip'; b.setAttribute('data-feel', f); b.textContent = f;
+      b.setAttribute('aria-pressed', String((e.feelings || []).indexOf(f) >= 0));
+      on(b, 'click', function () {
+        var had = e.feelings || [], add = had.indexOf(f) < 0;
+        b.setAttribute('aria-pressed', String(add)); feels(add ? had.concat(f) : had.filter(function (x) { return x !== f; }), add ? f : '');
+      });
+      return b;
+    };
+    engine().then(function (r) {
+      if (!r || !text.isConnected) return null;
+      en = r;
+      var known = r.d.feelings.map(function (f) { return f[0]; }), own = document.createElement('input');
+      known.concat((e.feelings || []).filter(function (f) { return known.indexOf(f) < 0; })).forEach(function (f) { feel.appendChild(chip(f)); });
+      Object.assign(own, { className: 'pj-input', id: 'pj-ownfeel', placeholder: 'your own', autocomplete: 'off', maxLength: 24 }); own.setAttribute('aria-label', 'Your own word for it'); own.setAttribute('autocapitalize', 'none');
+      feel.appendChild(own); feel.hidden = false; q('#pj-another').hidden = false;
+      on(own, 'change', function () {
+        var f = own.value.replace(/\s+/g, ' ').trim().slice(0, 24), had = e.feelings || []; own.value = '';
+        if (!f || had.indexOf(f) >= 0) return;
+        feels(had.concat(f), f); // first, so that the new word stands there chosen
+        var old = qa('[data-feel]').filter(function (b) { return b.getAttribute('data-feel') === f; })[0];
+        if (old) old.setAttribute('aria-pressed', 'true'); else feel.insertBefore(chip(f), own);
+      });
+      return thumbBitmap(e.id).then(function (b) { return r.P.context({ ms: e.at, place: e.place, town: whereNow().town, photo: b ? r.P.look(b) : null }); }).then(function (c) { ctx = c; ask(); });
+    }).catch(function (err) { if (window.console) console.warn('Journal prompts:', err && err.message); });
+  }
+
+  // One button: record the sound of the place, stop, open it. Returns what Done must wait for.
+  function bindKeepSound(e) {
+    var b = q('#pj-addsound'), mine = function () { return Rec && Rec.about === e.id; };
+    var say = function () {
+      var s = soundOf(e), t;
+      if (mine()) t = Rec.stopping ? 'Saving' : 'Stop, ' + mmss((Date.now() - Rec.startedAt) / 1000);
+      else t = s ? 'Sound, ' + mmss(s.media && s.media.dur) : 'Add the sound';
+      if (b.textContent !== t) b.textContent = t;
+      b.classList.toggle('pj-live', !!mine());
+    };
+    var stop = function () {
+      if (!mine()) return Promise.resolve();
+      var p = stopRecording().then(function (s) { if (!s) toast(S.recErr ? 'The sound could not be saved yet. It is kept on this phone and comes back when you open the journal again.' : 'Nothing was recorded. Try again.', null, null, 8000); say(); });
+      say();
+      return p;
+    };
+    on(b, 'click', function () {
+      if (mine()) { stop(); return; }
+      if (Rec) { go('new/sound'); return; }            // another recording is running: show it
+      if (soundOf(e)) { go('e/' + soundOf(e).id); return; }
+      b.disabled = true;
+      startRecording({ about: e.id, project: e.project, part: e.part }).then(function () { b.disabled = false; say(); }, function (err) { b.disabled = false; toast(err.message, null, null, 8000); });
+    });
+    var t = setInterval(say, 500); later(function () { clearInterval(t); });
+    say();
+    return stop;
+  }
+
+  // Which full-size files the person has saved: kept beside the entries, so saving one does not make the entry look edited to Export and Share.
+  function markOut(ids) {
+    var o = Object.assign({}, S.meta.origOut || {}); ids.forEach(function (id) { o[id] = Date.now(); });
+    return setMeta('origOut', o);
+  }
+  // The full-size file goes to Photos through the share sheet. Read before the tap: iOS opens the sheet only straight from it.
+  function bindToPhotos(e) {
+    var b = q('#pj-tophotos'), file = null;
+    var full = !(e.media && e.media.orig) && Cap.full && Cap.full.id === e.id ? Cap.full.file : null; // it did not fit in the Journal
+    if (!(e.media && e.media.orig || full) || !window.File) return;
+    if (full) { q('#pj-lives').textContent = 'Only a smaller copy could be kept here. Save the full size to Photos now.'; q('#pj-lives').hidden = false; }
+    (full ? Promise.resolve({ buf: full, mime: full.type || 'image/jpeg' }) : idbGet('media', e.id + ':orig')).then(function (m) {
+      if (!m || !b.isConnected) return;
+      file = new File([m.buf], fileBase(e, 1) + '.' + extOf(m.mime), { type: m.mime });
+      if (!canSend(file)) return;
+      b.hidden = false;
+      if (full) return;
+      if (!S.meta.livesTold) { q('#pj-lives').hidden = false; setMeta('livesTold', true).catch(function () {}); }
+    }).catch(function () { /* the copy in the Journal is there; only this button is missing */ });
+    on(b, 'click', function () {
+      navigator.share({ files: [file] }).then(function () { markOut([e.id]).catch(function () { /* saved all the same; it is only offered again */ }); }, function (err) { if (!err || err.name !== 'AbortError') toast('Could not open the share sheet. Try again.'); });
+    });
   }
 
   // ------------------------------------------------------------------ New words, new sound
   function newWords(projectScope, part) {
     var project = projectScope && /^p-/.test(projectScope) ? projectScope.slice(2) : null;
-    var e = newEntry('words', { project: project, part: project && +part || null });
+    var e = newEntry('words', { project: project, part: project && +part || null }), a = takeAsk('words');
+    if (a) { asked[e.id] = a.text; if (a.id) e.prompt = a.id; }
     S.entries.push(e);
     saveEntry(e, true).catch(function () {});
     go('e/' + e.id, true);
@@ -989,7 +1318,7 @@
   }
   function renderRecorder(projectScope, part) {
     var project = projectScope && /^p-/.test(projectScope) ? projectScope.slice(2) : null;
-    var spark = sparkFor('sound');
+    var given = takeAsk('sound'), spark = given || sparkFor('sound'), wait = !given && !Rec && hasEngine();
     var bars = ''; for (var i = 0; i < 48; i++) bars += '<i></i>';
     M.root.innerHTML = head('Record a sound', spark ? esc(spark.text) : 'Stand still, hold the phone away from the wind, and listen first.', [project ? href(project === DUET ? 'duet' + (part ? '/' + part : '') : 'p/' + project) : href(''), project && projById(project) ? projById(project).title : 'Journal']) +
       '<section class="pj-rec instrument" id="pj-rec"><div class="pj-meter" id="pj-meter" aria-hidden="true">' + bars + '</div>' +
@@ -999,6 +1328,8 @@
       '<p class="pj-quiet pj-fine" id="pj-rhint">Level in dBFS: aim between -30 and -12. If it says Too loud, step back.</p></section>' +
       '<p class="pj-quiet">Saved every second while you record. Leaving the app stops the recording and keeps it.</p>' +
       '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary pj-recbtn" id="pj-recbtn">' + (Rec ? 'Stop and keep' : 'Record') + '</button></div>';
+    var line = q('.pj-meta');
+    if (wait) { line.classList.add('pj-waiting'); asker('sound').then(function (f) { if (!line.isConnected) return; var p = f && f(0); if (p) { spark = p; line.textContent = p.text; } line.classList.remove('pj-waiting'); }); }
     var btn = q('#pj-recbtn'), meterBars = qa('#pj-meter i'), hist = [], raf = 0, last = 0;
     var tEl = q('#pj-rtime'), dbEl = q('#pj-rdb'), stEl = q('#pj-rstate'), box = q('#pj-rec');
     var loop = function (now) {
@@ -1037,6 +1368,7 @@
         cancelAnimationFrame(raf);
         stopRecording().then(function (e) {
           box.classList.remove('pj-live');
+          if (e && spark && spark.id) { e.prompt = spark.id; saveEntry(e, false, ['prompt']); }
           if (e) { press(btn); toast('Sound kept' + (e.media.dur ? ': ' + mmss(e.media.dur) : '') + '.'); if (M.root && M.root.isConnected && M.path === fromPath) go('e/' + e.id, true); }
           else { btn.disabled = false; btn.textContent = 'Record'; toast(S.recErr ? 'The sound could not be saved yet. It is kept on this phone and comes back when you open the journal again.' : 'Nothing was recorded. Try again.', null, null, 8000); }
         });
@@ -1719,6 +2051,7 @@
       name: str(m.name, 200) || null, camera: str(m.camera, 80) || null, peaks: Array.isArray(m.peaks) ? m.peaks.slice(0, 200).map(function (x) { return Math.max(0, Math.min(1, Number(x) || 0)); }) : null } : null;
     if (r.exp !== undefined) { o.exp = cleanExp(r.exp); if (!o.exp) delete o.exp; }
     o.author = id(r.author); o.onlyMe = !!r.onlyMe;
+    o.feelings = Array.isArray(r.feelings) ? r.feelings.filter(function (f) { return typeof f === 'string' && f; }).slice(0, 12).map(function (f) { return f.slice(0, 24); }) : undefined; o.prompt = id(r.prompt) || undefined;
     delete o.file; delete o.withdrawn;
     return o;
   }
@@ -2602,6 +2935,7 @@
         share: /^mine-/.test(scope) || undefined, walks: W.json, goneWalks: W.gone.length ? W.gone : undefined, gone: /^mine-/.test(scope) ? goneIds() : undefined,
         entries: list.concat(gone).map(function (e) {
           var o = Object.assign({}, e, { author: authorId(e) || null });
+          if (scope !== 'all' && scope !== 'new') { delete o.feelings; delete o.prompt; }
           if (/^mine-/.test(scope) && o.place) { o.place = Object.assign({}, o.place); delete o.place.label; }   // the other phone names it itself
           return o;
         }), projects: S.projects.filter(function (p) { return scope === 'all' || projIds[p.id] || (p.kind === 'duet' && !p.deletedAt && /^mine-/.test(scope)); }),
@@ -2780,6 +3114,7 @@
       else if (v === 'new' && parts[1] === 'words') newWords(parts[2], parts[3]);
       else if (v === 'new' && parts[1] === 'sound') renderRecorder(parts[2], parts[3]);
       else if (v === 'e') renderEntry(parts[1]);
+      else if (v === 'keep') renderKeep(parts[1]);
       else if (v === 'day') renderDay(parts[1]);
       else if (v === 'projects') renderProjects();
       else if (v === 'idea') renderIdea(parts[1]);
@@ -2799,7 +3134,7 @@
       if (window.console) console.error(err);
     }
     // A recording keeps going while you look at other journal screens: always say so, with the way back.
-    if (Rec && !(v === 'new' && parts[1] === 'sound') && v !== '' && !M.root.querySelector('.pj-recnow')) M.root.insertAdjacentHTML('afterbegin', '<a class="pj-recnow" href="' + href('new/sound') + '">Recording now. Open the recorder</a>');
+    if (Rec && !(v === 'new' && parts[1] === 'sound') && !(v === 'keep' && Rec.about === parts[1]) && v !== '' && !M.root.querySelector('.pj-recnow')) M.root.insertAdjacentHTML('afterbegin', '<a class="pj-recnow" href="' + href('new/sound') + '">Recording now. Open the recorder</a>');
     statusEl = document.getElementById('pj-status'); nameSoon();
     var h = M.root.querySelector('h1');
     if (h) document.title = h.textContent + ' | Altair';
@@ -2829,7 +3164,7 @@
     else teardown();
     M.el = el; M.opts = opts; M.path = opts.path || '';
     if (!S.entries.length && !S.ready) M.root.innerHTML = '<p class="pj-quiet pj-pad">Opening the journal...</p>';
-    return Promise.all([load(), loadData()]).then(function () { render(); return api; }, function (err) {
+    return Promise.all([load(), loadData()]).then(function () { render(); lostShot(); return api; }, function (err) {
       M.root.innerHTML = '<div class="pj-head"><h1>Journal</h1></div><p>The journal could not open its storage on this phone: ' + esc(err && err.message || err) + '.</p><p class="pj-quiet">If this is a private window, open the app from the Home Screen instead. Nothing has been deleted.</p>';
       throw err;
     });
@@ -2878,7 +3213,7 @@
     });
   }
   // The stored record { buf, mime } of a photo or sound; which is 'main' or 'thumb'. null when there is none.
-  function apiMedia(id, which) { return kept().then(function (yes) { return yes ? idbGet('media', id + ':' + (which === 'thumb' ? 'thumb' : 'main')) : null; }).then(function (m) { return m || null; }); }
+  function apiMedia(id, which) { return kept().then(function (yes) { return yes ? idbGet('media', id + ':' + (which === 'thumb' || which === 'orig' ? which : 'main')) : null; }).then(function (m) { return m || null; }); }
   // The roll of film: what this phone's person kept, not the days added from the other phone. Reads only; [] and nothing created if the Journal was never opened.
   function apiFrames() {
     return kept().then(function (yes) {
@@ -2890,7 +3225,7 @@
     });
   }
   var api = {
-    read: apiRead, media: apiMedia, add: apiAdd, frames: apiFrames,
+    shoot: openCamera, read: apiRead, media: apiMedia, add: apiAdd, frames: apiFrames,
     version: VERSION,
     mount: mount,
     unmount: unmount,

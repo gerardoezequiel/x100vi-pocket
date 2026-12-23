@@ -400,3 +400,18 @@ h1:focus { outline: none; }
 .looklist.stories img { height: 75px; }
 .looklist.stories { margin: 0 0 16px; }
 #l-story { margin: 0 0 16px; }
+
+/* the path on Learn (altair-15): each word stands on a scale bar, one length for each step (markup of design/altair-v2) */
+.a-word { display: grid; gap: 8px; width: 100%; }
+.a-word b { font-weight: 500; font-size: 20px; line-height: 1.25; }
+[aria-current="step"] .a-word b { font-weight: 800; }
+.a-scale { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 7px; border: 1px solid var(--ink); }
+.a-scale i + i { border-left: 1px solid var(--ink); }
+.a-scale i[data-done] { background: var(--ink); }
+.pw-one { margin: 0 0 16px; } .pw-one b { display: none; }
+.next.pw-next h2 { font-size: 30px; line-height: 1.1; color: var(--ink); text-wrap: balance; }
+.pw-list { list-style: none; margin: 24px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+.pw-list a { display: flex; align-items: center; min-height: 60px; color: var(--ink); text-decoration: none; }
+
+/* Today (altair-16): the place of the row is kept until it is known */
+#day-host { min-height: 64px; }

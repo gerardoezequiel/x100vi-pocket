@@ -1,0 +1,117 @@
+{
+ "about": "Prompts for words, photos and sounds, chosen on the phone by prompts/prompts.js. Written for this app; no third-party text. Each one asks and never answers. At most 90 characters once filled in. Never: walk, follow or go closer (Get lost does that, with its own limits), a stranger's feelings, a face, a fact about a place.",
+ "light": {
+  "dawn": [
+   ["First light. What can you see now that you could not ten minutes ago?", "words"],
+   ["The day has no colour yet. Which one arrives first?", "photo"],
+   ["What is already awake here?", "sound"]
+  ],
+  "golden": [
+   ["The sun is low, in the {dir}. What does it touch, and what does it miss?", "photo"],
+   ["Long shadows now. Which one is better than the thing that makes it?", "photo"],
+   ["What will this wall look like when the light has gone?", "words"],
+   ["The day is turning. Which sound is packing up?", "sound"]
+  ],
+  "day": [
+   ["Where does the shade begin? Look at its edge.", "photo"],
+   ["What colour is the shade? It is rarely grey.", "words"],
+   ["What is the light doing that nobody here is looking at?", "photo"],
+   ["Stand still for ten seconds. What is nearest, and what is furthest?", "sound"]
+  ],
+  "noon": [
+   ["The sun is at its highest today. Where do the shadows hide?", "photo"],
+   ["Short shadows, flat walls. What still has a shape?", "photo"],
+   ["The middle of the day. What has gone quiet?", "sound"]
+  ],
+  "blue": [
+   ["The sun has set and the sky still has colour. What is lit from inside?", "photo"],
+   ["Blue above, lamps below. Where do the two meet?", "photo"],
+   ["What does the evening sound like before it is dark?", "sound"]
+  ],
+  "night": [
+   ["One lamp. Where does its light stop?", "photo"],
+   ["What can you hear now that the day was covering?", "sound"],
+   ["What did the dark take away, and what did it leave?", "words"]
+  ]
+ },
+ "place": [
+  ["{place}. What should someone listen for here?", "sound"],
+  ["{place}. What is here that no map would mark?", "words"],
+  ["{place}. One smell, one sound, one colour.", "words"],
+  ["{place}. What is worn smooth, and by what?", "photo"],
+  ["{place}. What would you draw to explain it to a friend?", "words"]
+ ],
+ "picture": {
+  "dark": ["Most of this is dark. What are you leaving in there?", "What does the dark part keep to itself?"],
+  "light": ["This is nearly all light. What holds it down?", "So much light. What is the smallest dark thing in it?"],
+  "contrast": ["Bright against dark. Which side are you on?", "The light stops hard somewhere. What is on the line?"],
+  "soft": ["No hard edges here. What was the air like?", "Everything is close in tone. What did you notice first?"],
+  "side": ["The light is {side}. What is on the other side?", "It is brightest {side}. Was that why you stopped?"],
+  "two": ["{colour} leads, with some {second}. Which did you see first?", "{colour} and {second}. Did you find them, or wait for them?"],
+  "one": ["{colour}, almost everywhere. Where does it give up?", "If this {lower} had a sound, what would it be?"],
+  "accent": ["{colour}, and not much else. Is it the reason for the picture?", "{colour}, a little of it. What would be left without it?"],
+  "none": ["Almost no colour. What were you looking at instead?", "Without colour, what is this picture about?"],
+  "any": ["What is just outside the frame?", "What happened one second later?", "Cover half of it with your hand. Which half do you miss?"]
+ },
+ "feelings": [
+  ["calm", "quiet"], ["curious", "awake"], ["amused", "awake"], ["amazed", "awake"], ["tender", "quiet"], ["grateful", "quiet"],
+  ["small", "quiet"], ["restless", "awake"], ["tired", "heavy"], ["uneasy", "heavy"], ["homesick", "heavy"], ["lost", "heavy"]
+ ],
+ "feeling": {
+  "quiet": ["“{feeling}”. What in the picture is doing that?", "“{feeling}”. Was it like that before you stopped?", "“{feeling}”. Where in the frame does it sit?"],
+  "awake": ["“{feeling}”. What were you about to do next?", "“{feeling}”. What would you ask this place?", "“{feeling}”. Which detail started it?"],
+  "heavy": ["“{feeling}”. Say it plainly, or leave it there. Both are fine.", "“{feeling}”. What would make the next hour easier?"],
+  "own": ["“{feeling}”. What in the picture is doing that?", "“{feeling}”. Is there a second word under that one?"]
+ },
+ "topics": {
+  "frame": ["Today was frames inside frames. What does yours keep out?", "What is the first edge you see here, and what is behind it?"],
+  "layers": ["Near, middle, far. Which one carries this?", "Take one layer away. Is it still the same picture?"],
+  "light": ["Today was light first. What would be left if the sun went in?", "Did you choose the light here, or the thing?"],
+  "shape": ["Today was shapes. Could someone read this one with no detail at all?", "What does the outline say that the detail would not?"],
+  "colour": ["Today was colour. Which one would you take out?", "One wall, one accent. Which is which here?"],
+  "lines": ["Follow the strongest line. Where does it leave you?", "Which line would you straighten, and which would you leave alone?"],
+  "reflection": ["Two worlds in one frame. Which one is telling the truth?", "Turn it upside down. What changes?"],
+  "space": ["How much of this is empty? Could it be emptier?", "What is the empty part for?"],
+  "moment": ["A second earlier, or a second later? Say why.", "What were you waiting for, and did it come?"],
+  "contrast": ["Two things that do not belong together. Who brought them here?", "Which of the two would you keep?"],
+  "focus": ["What did you decide before you lifted the camera?", "What is sharp here, and is it the right thing?"],
+  "movement": ["What is moving here, and what refuses to?", "How would you show the speed without the thing that has it?"],
+  "dark": ["What did you let go black, and was it worth it?", "Where is the lamp? Say it even if it is out of the frame."],
+  "sound": ["Which sound was furthest away?", "Keynote, signal, soundmark. Which one is this?"],
+  "words": ["Say it again without an adjective.", "What you saw first. Then, on a new line, what you think it means."],
+  "drift": ["Where did the mood of the street change?", "Draw today’s walk in your head. Which corner is missing?"],
+  "walls": ["Read the wall from the ground up. Where was it mended?", "What did the wind, the sun or a hand take off this surface?"],
+  "food": ["What came before this moment, and what comes after it?", "One taste you can name, and one you cannot."],
+  "edit": ["Which one would you print? One reason only.", "Which picture is weakest today? What would replace it?"]
+ },
+ "lessons": {
+  "frame": ["ms-frame", "st-frame", "pl-doors", "pl-gate"],
+  "layers": ["ms-layers", "st-layers", "ms-leiter", "ms-webb", "ms-meyerowitz"],
+  "light": ["ms-light", "st-light-patch", "st-tt-light-first", "ms-fanho", "st-mo-medina-sun", "st-read-medina", "lf-dial", "lf-histogram", "pl-grid", "ms-parke"],
+  "shape": ["ms-silhouette", "st-silhouette", "ms-ground", "ms-geometry", "ms-sty-minimal", "ll-see-squint"],
+  "colour": ["ms-colour", "ms-gruyaert", "ms-sty-colour", "ms-barbey", "pl-chermoula", "st-mo-essaouira"],
+  "lines": ["ms-lines", "st-lines"],
+  "reflection": ["ms-reflection", "st-reflection"],
+  "space": ["ms-space", "st-mo-toubkal", "st-read-snow", "pl-slope"],
+  "moment": ["ms-moment", "ms-hcb", "ms-gesture", "st-gesture", "st-stage", "ms-levitt"],
+  "contrast": ["ms-juxtaposition", "st-contrast", "ms-stuart"],
+  "focus": ["lf-zone", "lf-see-3m", "lf-crowd", "lf-scm", "lf-hyperfocal", "ip-focus", "ip-lock"],
+  "movement": ["lf-shutter", "lf-pan", "ip-long", "cam-curtain", "ip-burst"],
+  "dark": ["lf-dark", "lf-spot", "st-mo-jemaa", "st-read-night", "st-mo-souk", "ip-night", "cam-wall"],
+  "sound": ["ll-sound-still", "ll-sound-wind", "ll-sound-distance", "ll-listen-far", "ll-listen-words", "ll-listen-silent", "pl-soundmap", "ip-voice"],
+  "words": ["ll-ordinary-sentence", "pl-notes"],
+  "drift": ["ll-drift-what", "ll-drift-safe", "ll-drift-edge", "ll-map-line", "ll-map-yours"],
+  "walls": ["pl-stone", "pl-bands", "pl-pise", "ll-ordinary-worn"],
+  "food": ["pl-sardine", "pl-argan", "pl-tea", "pl-tanjia", "pl-bread"],
+  "edit": ["st-evening-edit", "st-sequence", "st-rate", "st-ch-series-rules"]
+ },
+ "day": {
+  "pair": ["Hours apart, and nearly the same colours. Do these two belong together?"],
+  "ends": ["The lightest and the darkest of the day. Which one was the day?"],
+  "dark": ["{n} of today’s {of} are mostly dark. What kept you in the shade?"],
+  "colour": ["{colour} in {n} of today’s {of}. Did you follow it, or did it follow you?"],
+  "silent": ["Pictures, and no sound yet. What did today sound like?"],
+  "wordless": ["{of} pictures and no words. Which one needs a sentence?"],
+  "any": ["What did you nearly photograph today?", "Which picture would the other one of you not have taken?", "What will you have forgotten about today in a month?"]
+ }
+}

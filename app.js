@@ -201,8 +201,49 @@
     if (!hasNow()) { location.replace('#/today'); return; }
     nowOn = window.PocketNow.screen(view, id, { place: store.get('city', 'Marrakesh'), back: back('#/today', 'Today'), journal: !!D.meta.journal });
   }
+  // Today (altair-16): the invitation, the roll, one row that follows the day. Without the invitation module the older Today below stands in.
+  const dueNote = () => { const n = dueCards().length; return n ? `${n} card${n === 1 ? '' : 's'} due` : ''; };
+  function dayRow(kept) {
+    const h = new Date().getHours(), s = pathLeft()[0], row = (href, a, b) => `<ul class="links" id="day-row"><li><a href="${esc(href)}"><span>${esc(a)}${b ? `<br><small class="mute">${esc(b)}</small>` : ''}</span></a></li></ul>`;
+    if (kept && (h >= 18 || h < 3)) return row('#/journal', 'This evening: keep one photo, write one sentence');
+    if (kept) return row(`#/make/${dayKey()}`, 'Make today’s piece');
+    return s ? row(s.href, `Next: ${s.title}`, s.minutes ? `${s.minutes} min` : '') : row('#/learn/all', 'Look something up', dueNote());
+  }
+  // The day that is being lived: until 03:00 the evening before still counts, with what was kept after midnight.
+  function dayKeys() { const d = new Date(), y = new Date(d); if (d.getHours() >= 3) return [dayKey(d)]; y.setDate(y.getDate() - 1); return [dayKey(y), dayKey(d)]; }
+  // Its entries of this phone's person; and whether one of them can become a piece: the rule of the Journal's Make.
+  const mineToday = () => (window.PocketJournal && window.PocketJournal.read ? window.PocketJournal.read().then((r) => { const t = dayKeys(); return r.entries.filter((e) => t.includes(e.day) && (!e.author || !!(r.me && e.author === r.me.id))); }) : Promise.resolve([]));
+  const canMake = (l) => l.some((e) => e.kind !== 'words' && !e.onlyMe);
+  const ROW_WAIT = 1000; // ms for the Journal to answer; then the row is filled with what is known
+  // The evening row asks one question about the day being lived (prompts.js). Without the engine, or when it knows nothing, the row stays as it is.
+  function askEvening(list) { // a note under a photograph counts as words
+    const h = new Date().getHours(), P = window.PocketPrompts; if (!P || !canMake(list) || (h < 18 && h >= 3)) return Promise.resolve(null);
+    return P.load().then((d) => P.context({ town: SUN[store.get('city', 'Marrakesh')], day: list.concat(list.filter((e) => e.kind !== 'words' && e.text).map((e) => ({ ...e, kind: 'words' }))).map((e) => ({ id: e.id, ms: e.at, kind: e.kind })) }).then((c) => P.pick(d, c, 'evening', 0)));
+  }
+  function putQuestion(day, q) {
+    const a = $('#day-row a', day); if (!q || !a) return;
+    a.firstElementChild.textContent = q.text; a.href = q.media === 'sound' ? '#/journal/new/sound' : '#/journal/new/words';
+    a.addEventListener('click', () => { window.PocketAsk = { id: q.id, text: q.text }; }); // the next screen asks the same question
+  }
+  function renderThree() {
+    const city = store.get('city', 'Marrakesh');
+    view.innerHTML = `<div class="top"><h1>Today</h1><span class="pill" id="offline">Checking offline</span></div>
+      <div id="now-host"></div>${hasRoll() ? '<div id="roll-host"></div>' : ''}<div id="day-host"></div>`;
+    const roll = $('#roll-host'), day = $('#day-host'); let best = dayRow(false);
+    const fill = () => { if (day.firstChild || !day.isConnected) return false; day.innerHTML = best; return true; }; // once: the row never changes under a finger
+    setTimeout(fill, ROW_WAIT);
+    if (roll) rollOn = window.PocketRoll.strip(roll);
+    loadJournal().then(() => {
+      if (!day.isConnected) return [];
+      if (roll && window.PocketJournal && window.PocketJournal.frames) { if (rollOn) rollOn.destroy(); rollOn = window.PocketRoll.strip(roll); }
+      return mineToday();
+    }).then((l) => { best = dayRow(canMake(l)); return askEvening(l); }).catch(() => { /* the Journal cannot be read: the row keeps the path */ }).then((q) => { if (fill()) putQuestion(day, q); });
+    nowOn = window.PocketNow.mount($('#now-host'), { place: city, onPlace: (p) => { store.set('city', p); renderToday(); $('#place').focus({ preventScroll: true }); } });
+    checkOffline();
+  }
   function renderToday() {
     nowOff();
+    if (hasNow()) { renderThree(); return; }
     const city = store.get('city', 'Marrakesh');
     const st = todayState(city);
     const c = cityMissions(city)[st.ch];
@@ -465,7 +506,7 @@
   function learnShell(tab, inner) {
     const find = tab === 'hub' || tab === 'lessons';
     view.innerHTML = `<h1>Learn</h1>${find ? finder() : ''}<div class="seg" role="group" aria-label="Learn">
-      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k === 'hub' ? '#/learn' : '#/learn/' + k}" aria-current="${tab === k || (k === 'hub' && tab === 'lessons') ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
+      ${LEARN_TABS.map(([k, l]) => `<a class="btn" href="${k === 'hub' ? '#/learn/all' : '#/learn/' + k}" aria-current="${tab === k || (k === 'hub' && tab === 'lessons') ? 'true' : 'false'}">${l}</a>`).join('')}</div>${inner}`;
     if (find) bindFinder();
   }
   const deckCards = (deck) => (deck === 'due' ? dueCards() : D.drills.flashcards.filter((c) => deck === 'all' || String(c.sheet) === deck));
@@ -628,7 +669,7 @@
       <ul class="looklist stories">${STORIES.filter((x) => !x.street).map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id], x.minutes)).join('')}${storyRow('#/learn/street', 'two-colours', 'Street stories', STREET.every((x) => seen[x.id]))}</ul>` : '';
   }
   function renderStreet() { // the way back is always Learn: after a story opened by its address, the screen before this one is that story
-    if (!storyList().length) { renderHub(); return; }
+    if (!storyList().length) { renderPath(); return; }
     const seen = storiesSeen(), was = trail[here - 1];
     view.innerHTML = `<a class="back" href="#/learn"${was && was.hash === '#/learn' ? ' data-go="-1"' : ''}>Learn</a><h1>Street stories</h1>
       <ul class="looklist stories">${STREET.map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id])).join('')}</ul>`;
@@ -696,6 +737,51 @@
     const c = got(cs[i]) || !i ? cs[i] : cs[i - 1], n = got(c);
     return n ? `${esc(c.title)}, ${n === c.lessons.length ? `all ${n}` : `${n} of ${c.lessons.length}`} done.` : ''; // titles hold colons: a comma here
   }
+  // The path (altair-15): six words, four steps each. Every step is a lesson of the course, read from the same ticks; nothing new is stored.
+  const PATH = [
+    ['Ready', ['st-mo-not-photograph', 'cam-before-leaving', 'cam-before-leaving-fe', 'lf-zone']],
+    ['Light', ['st-tt-light-first', 'st-light-patch', 'lf-dial', 'ms-light']],
+    ['Wait', ['st-stage', 'st-background', 'ms-moment', 'ms-hcb']],
+    ['Listen', ['ll-sound-still', 'll-listen-far', 'll-sound-distance', 'll-ordinary-sentence']],
+    ['Near', ['st-pe-phrases', 'll-see-breaths', 'st-gesture', 'lens:ethnographer']],
+    ['Tell', ['st-evening-edit', 'ms-colour', 'st-sequence', 'make']],
+  ];
+  const PATH_PHONE = {'cam-before-leaving': 'ip-clean', 'cam-before-leaving-fe': 'ip-hold', 'lf-zone': 'ip-exposure', 'lf-dial': 'ip-focus'};
+  let pathSkip = 0;
+  function pathStep(id) {
+    if (id === 'make') { let ok = false; try { ok = !!(localStorage.getItem('ps-ok') || localStorage.getItem('ps-edit')); } catch (e) { /* storage off: not made yet */ } return D.meta.journal ? { id, title: 'Make something from today', minutes: 0, href: '#/make', done: ok } : null; }
+    if (id === 'lens:ethnographer') { // the ethnographer's lesson of the town chosen on Today
+      const town = store.get('city', 'Marrakesh').toLowerCase(), ls = COURSE.order.filter((l) => l.raw.lens === 'ethnographer'), l = ls.find((x) => x.raw.place === town); // none for this town: the word has three steps
+      return l ? { id: l.id, title: l.title, minutes: l.minutes, href: `#/lesson/${l.id}`, done: ls.some((x) => isDone(x.id)) } : null;
+    }
+    const alt = PATH_PHONE[id], l = COURSE.byId[hand() === 'phone' && alt ? alt : id];
+    return l ? { id: l.id, title: l.title, minutes: l.minutes, href: `#/lesson/${l.id}`, done: isDone(l.id) || !!(alt && isDone(id)) } : null;
+  }
+  const pathWords = () => PATH.map(([word, ids]) => ({ word, steps: ids.map(pathStep).filter(Boolean) }));
+  const pathLeft = () => pathWords().flatMap((w) => w.steps.filter((s) => !s.done).map((s) => ({ ...s, word: w })));
+  // After a lesson of the path comes the next step not done. Any other lesson: null, and the course goes on as before.
+  const pathNext = (id) => (pathWords().some((w) => w.steps.some((s) => s.id === id)) ? pathLeft().find((s) => s.id !== id) : null) || null;
+  function pathWord(w) { // a word on its scale bar, one length for each step
+    const n = w.steps.filter((x) => x.done).length;
+    return `<span class="a-word" role="img" aria-label="${esc(w.word)}, ${n} of ${w.steps.length} steps done"><b aria-hidden="true">${esc(w.word)}</b><span class="a-scale" aria-hidden="true">${w.steps.map((x, k) => (k < n ? '<i data-done></i>' : '<i></i>')).join('')}</span></span>`;
+  }
+  const pathHref = (w) => `#/learn/w-${w.word.toLowerCase()}`;
+  function renderPath() {
+    const left = pathLeft(); if (!left.length) { renderHub(); return; }
+    const s = left[pathSkip % left.length];
+    view.innerHTML = `<h1>Learn</h1>
+      <section class="next pw-next" aria-labelledby="next-t"><h2 id="next-t">${esc(s.title)}</h2>
+        <a class="btn primary full" id="next-lesson" href="${esc(s.href)}">Start${s.minutes ? `, ${esc(s.minutes)} min` : ''}</a>
+        ${left.length > 1 ? '<button type="button" class="full mt" id="path-other">Another</button>' : ''}</section>
+      <ul class="pw-list">${pathWords().map((w) => `<li><a href="${pathHref(w)}"${w.word === s.word.word ? ' aria-current="step"' : ''}>${pathWord(w)}</a></li>`).join('')}</ul>
+      <ul class="links"><li><a id="learn-all" href="#/learn/all"><span>Look something up${dueNote() ? `<br><small class="mute">${dueNote()}</small>` : ''}</span></a></li></ul>`;
+    const b = $('#path-other'); if (b) b.addEventListener('click', () => { pathSkip += 1; renderPath(); $('#path-other').focus({ preventScroll: true }); });
+  }
+  function renderPathWord(p) {
+    const w = pathWords().find((x) => x.word.toLowerCase() === p.slice(2)); if (!w) { renderPath(); return; }
+    view.innerHTML = `${back('#/learn', 'Learn')}<h1>${esc(w.word)}</h1><p class="pw-one">${pathWord(w)}</p>
+      <ul class="links">${w.steps.map((s) => `<li><a href="${esc(s.href)}"><span>${s.done ? '<span class="donemark">Done</span> ' : ''}${esc(s.title)}</span></a></li>`).join('')}</ul>`;
+  }
   function renderHub() {
     const total = COURSE.order.length, done = COURSE.order.filter((l) => isDone(l.id)).length;
     const nx = nextLesson();
@@ -706,9 +792,9 @@
           ${lessonIdea(nx) ? `<p class="idea-sm">${esc(lessonIdea(nx))}</p>` : ''}
           <a class="btn primary full" id="next-lesson" href="#/lesson/${esc(nx.id)}">${done ? 'Continue' : 'Start'}</a></section>`
       : '<section class="next"><h2>All lessons done</h2><a class="btn primary full" href="#/learn/cards">Practise with cards</a></section>';
-    learnShell('hub', `${scoreRow()}
+    learnShell('hub', `${pathLeft().length ? back('#/learn', 'Learn') : ''}${scoreRow()}
       ${done || points() ? `<p class="mute" id="hub-progress" data-done="${done}">${hubWhere(nx)}${hubWhere(nx) ? ' ' : ''}<a href="#/journey">Your roll</a></p>` : ''}
-      ${nextCard}
+      ${pathLeft().length ? '' : nextCard}
       ${storyRows()}
       ${levelGroups(nx)}
       <ul class="links" id="hub-read">
@@ -771,8 +857,8 @@
   }
   // The lesson's action bar. Not done yet: "Skip" and "Done, next lesson" (marks it, then moves on). Done: "Done" (tap to undo) and "Next lesson".
   function lessonBar(l) {
-    const i = COURSE.order.indexOf(l), next = i >= 0 ? COURSE.order[i + 1] : null;
-    const href = next ? `#/lesson/${esc(next.id)}` : '#/learn';
+    const i = COURSE.order.indexOf(l), next = pathNext(l.id) || (i >= 0 ? COURSE.order[i + 1] : null);
+    const href = next ? esc(next.href || `#/lesson/${next.id}`) : '#/learn';
     return `<div class="actionbar" data-next="${esc(next ? next.title : '')}"><a class="btn full" id="l-skip" href="${href}">Skip</a><button type="button" class="full" id="l-done"></button><a class="btn primary full" id="l-next" href="${href}"></a></div>`;
   }
   function bindLessonBar(id) {
@@ -1143,8 +1229,9 @@
   // the Camera tab: the Camera tour first (controls, screen, settings), then looks and recipes, then the top-plate model
   const CAM_ROW = { explore: 'Explore the top plate', drill: 'Find the control, eight at a time', simulator: 'Change A LIFE, watch the photo' };
   const TOUR = ['controls', 'screen', 'settings'];
+  const startAgain = () => { const t = (D.starts.pocket_notes[2] || '').replace(/^Lost\?\s*/, ''); return t ? `<p class="note" id="start-again">Start again: ${esc(t.charAt(0).toLowerCase() + t.slice(1))}</p>` : ''; };
   function renderCameraHome(layer, open) { // #/camera, and #/tour/<layer>/<item> for a direct link
-    view.innerHTML = `<h1>Your camera</h1><a class="btn primary full" id="to-pick" href="#/pick">Pick the settings</a><a class="btn full mb" id="to-fix" href="#/fix">Fix it</a>${finder()}
+    view.innerHTML = `<h1>Your camera</h1><a class="btn primary full" id="to-pick" href="#/pick">Pick the settings</a><a class="btn full mb" id="to-fix" href="#/fix">Fix it</a>${startAgain()}${finder()}
       <h2 class="w-now-vh">Camera tour</h2>
       <div id="tour-host" class="instrument tourhost"><p class="mute">Loading the camera tour…</p></div>
       <h2>Looks and recipes</h2>
@@ -1186,7 +1273,7 @@
       .catch(() => { if (here()) view.innerHTML = `<h1>${name}</h1><p>This part could not start. Close the app and open it again. Everything else works without it.</p>`; });
   }
   function renderJournal() {
-    const go = () => window.PocketJournal.mount(view, { path: location.hash.replace(/^#\/journal\/?/, ''), base: '#/journal', missions: D.missions.missions, looks: D.looks.looks });
+    const go = () => window.PocketJournal.mount(view, { path: location.hash.replace(/^#\/journal\/?/, ''), base: '#/journal', missions: D.missions.missions, looks: D.looks.looks, prompts: 'prompts/prompts.js' });
     if (window.PocketJournal) go(); else openModule('journal/pocket-journal.js', '', 'Journal', go);
     const n = (location.hash.match(/^#\/journal\/projects\/(\d+)$/) || [])[1]; // from a mission: land on its series
     if (n) { let k = 0; const at = location.hash, find = () => { const e = view.querySelector(`[data-series="${n}"]`); if (location.hash !== at) return; if (e) { e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } else if (k++ < 50) setTimeout(find, 100); }; setTimeout(find, 60); }
@@ -1353,7 +1440,7 @@
     inspiration: renderInspiration,
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
-    learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards, street: renderStreet }[p] || renderHub)(),
+    learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards, street: renderStreet, all: renderHub }[p] || (/^w-/.test(p || '') ? () => renderPathWord(p) : renderPath))(),
     invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
   const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', pick: 'camera', story: 'learn', journey: 'journal', fix: 'camera', pocket: 'more', travel: 'more', about: 'more', map: 'walk', derive: 'walk', trip: 'walk', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };

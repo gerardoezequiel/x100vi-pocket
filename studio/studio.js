@@ -1,22 +1,25 @@
 /* Altair, make studio: the screen. Six things to make from what the Journal kept, drawn by draw.js, filmed by film.js.
  * It reads the Journal and never writes to it. Nothing leaves the phone except through the share sheet, after a tap.
  *   PocketStudio.mount(el, { path, base, back, sun }) -> { ready, destroy }
+ * #/make: the wall. #/make/photo: one piece with its controls. #/make/2026-12-23 (or /today), and /2026-12-23/reel: the piece of that day, finished. The first goes back to the Journal, the second to the wall.
  * Its own keys in localStorage: ps-edit (choices), ps-ok (photos and sounds already answered for, in one piece only: small on a contact sheet is not full size). */
 (function () {
   'use strict';
   var HERE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
   var SIZE = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '3:2': [1620, 1080], A3: [1240, 1754] };
   var PIECES = {
-    photo: { name: 'One photo', f: ['4:5', '1:1', '9:16', '3:2', 'A3'], rule: 'A photo hangs the right way up.', need: 'photo' },
+    photo: { name: 'Post', f: ['4:5', '1:1', '9:16', '3:2', 'A3'], rule: 'A photo hangs the right way up.', need: 'photo' },
     sheet: { name: 'Contact sheet', f: ['4:5', '9:16', '1:1', '3:2', 'A3'], rule: 'Show only the best.', need: 'photo' },
     walk: { name: 'The walk', f: ['4:5', '1:1', '9:16', 'A3'], rule: 'Start at the beginning.', need: 'two' },
-    film: { name: 'Film', f: ['9:16', '4:5', '1:1'], rule: 'A film needs pictures.', need: 'photo' },
+    film: { name: 'Reel', f: ['9:16', '4:5', '1:1'], rule: 'A film needs pictures.', need: 'photo' },
     colours: { name: 'Colours', f: ['4:5', '9:16', '1:1', '3:2', 'A3'], rule: 'Colours only, no picture.', need: 'photo' },
     sound: { name: 'Sound', f: ['1:1', '4:5', '9:16', '3:2', 'A3'], rule: 'A sound cannot be seen.', need: 'sound' }
   };
   var ORDER = ['film', 'sheet', 'walk', 'colours', 'sound', 'photo'], PAPERS = [['hour', 'Colour of the hour'], ['photo', 'Colour of the photo'], ['white', 'White'], ['black', 'Black']], NO_PAPER = { sheet: 1 };
+  // The finished piece of a day: in this order, only with enough photos for it. GOOD: how many the app takes by itself; more can be tapped in.
+  var READY = ['photo', 'film', 'sheet', 'walk', 'colours', 'sound'], ENOUGH = { film: 2, sheet: 3, colours: 2 }, GOOD = { film: 9, walk: 9, colours: 6 }, ALIAS = { post: 'photo', reel: 'film' }, MEASURED = 80;
   var MAX = { photo: 1, sheet: 60, walk: 18, film: 14, colours: 8, sound: 1 };
-  var M = null, D, F, loads = {}, TICK = 0;   // TICK never restarts: a job started in one screen can never pass for a job of the next
+  var M = null, D, F, C, loads = {}, TICK = 0;   // TICK never restarts: a job started in one screen can never pass for a job of the next
 
   function begin() { return (M.run = ++TICK); }
   function gone(run) { return !M || M.run !== run; }
@@ -71,7 +74,8 @@
   }
 
   // ------------------------------------------------------------------ what there is
-  function dayName(k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12), t = new Date(), T = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); return k === T ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
+  function today() { var t = new Date(); return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); }
+  function dayName(k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12); return k === today() ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
   function dated(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }   // on paper a day has its date: tomorrow it is no longer today
   // Only what was made on this phone, as in the Journal's isMine: the other person posts their own.
   function mine(e) { var m = M.me; return !e.author || !!(m && (e.author === m.id || (m.also || []).indexOf(e.author) >= 0)); }
@@ -86,15 +90,30 @@
   function eligible(p) { return inScope().filter(function (e) { return e.kind === 'photo' || (e.kind === 'sound' && (p === 'sheet' || p === 'walk')) || (e.kind !== 'sound' && (p === 'sheet' || p === 'walk')); }); }
   // Spread over the day when there is more than a piece can hold, never only its first hour.
   function spread(l, n) { if (l.length <= n) return l; return Array.from({ length: n }, function (_, i) { return l[Math.round(i * (l.length - 1) / Math.max(1, n - 1))]; }); }
+  // What the app can know about a photo before it chooses: numbers from the small copy, and what the person did with it.
+  function prepare() {
+    var me = M, l = inScope().filter(function (e) { return e.kind === 'photo' && !M.look[e.id]; }); if (l.length < 2 || l.length > MEASURED) return Promise.resolve();
+    var k = document.createElement('canvas'); k.width = 36; k.height = 32; var c = k.getContext('2d', { willReadFrequently: true });
+    return l.reduce(function (q, e) { return q.then(function () { return M === me ? thumb(e) : null; }).then(function (im) { if (!im || M !== me) return; c.drawImage(im, 0, 0, 36, 32); M.look[e.id] = C.measure(c.getImageData(0, 0, 36, 32).data, 36, 32); }); }, Promise.resolve()).then(function () { k.width = 0; });
+  }
+  function known(e) {
+    var m = e.media || {}, circles = edit('sheet').circles || {};
+    return { id: e.id, at: e.at, ratio: m.w && m.h ? m.w / m.h : 0, look: M.look[e.id], circled: !!circles[e.id], said: !!(e.text || e.title), heard: M.J.some(function (x) { return x.kind === 'sound' && !x.deletedAt && x.about === e.id; }), asked: !!(e.invitation || e.mission) };
+  }
+  function picked(p, l, n) {
+    if (p === 'sheet') return spread(l, n);
+    n = Math.min(n, GOOD[p]); var snd = spread(l.filter(function (e) { return e.kind === 'sound'; }), Math.floor(n / 3)), ph = C.choose(l.filter(function (e) { return e.kind === 'photo'; }).map(known), n - snd.length).map(function (x) { return x.id; });
+    return l.filter(function (e) { return snd.indexOf(e) >= 0 || ph.indexOf(e.id) >= 0; });
+  }
   function wordy(e) { return e.kind !== 'photo' && e.kind !== 'sound'; }
   function chosen(p) {
     var ed = edit(p), l = eligible(p), one = p === 'photo' || p === 'sound', on;
-    if (one) { on = l.filter(function (e) { return e.id === ed.pick; }); return on.length ? on : l.slice(-1); }
+    if (one) { on = l.filter(function (e) { return e.id === ed.pick; }); if (on.length || !l.length || p === 'sound') return on.length ? on : l.slice(-1); var best = C.one(l.map(known)).id; return l.filter(function (e) { return e.id === best; }); }
     if (ed.on) { on = l.filter(function (e) { return ed.on.indexOf(e.id) >= 0; }); if (on.some(function (e) { return e.kind === 'photo'; })) return on.slice(0, MAX[p]); }
     // Words are private until they are tapped in: they may name someone, and they may be on a part nobody turned to.
-    var w = l.filter(function (e) { return wordy(e) && (ed.words || {})[e.id]; }).slice(0, MAX[p] - 1), r = spread(l.filter(function (e) { return !wordy(e); }), MAX[p] - w.length); return l.filter(function (e) { return w.indexOf(e) >= 0 || r.indexOf(e) >= 0; });
+    var w = l.filter(function (e) { return wordy(e) && (ed.words || {})[e.id]; }).slice(0, MAX[p] - 1), r = picked(p, l.filter(function (e) { return !wordy(e); }), MAX[p] - w.length); return l.filter(function (e) { return w.indexOf(e) >= 0 || r.indexOf(e) >= 0; });
   }
-  function soundOf(p) { if (p !== 'sound' && p !== 'film') return null; var ed = edit(p), l = inScope().filter(function (e) { return e.kind === 'sound'; }); if (p === 'film' && ed.snd === 'none') return null; return l.filter(function (e) { return e.id === ed.snd; })[0] || l.slice(-1)[0] || null; }
+  function soundOf(p) { if (p !== 'sound' && p !== 'film') return null; var ed = edit(p), l = inScope().filter(function (e) { return e.kind === 'sound'; }); if (p === 'film' && ed.snd === 'none') return null; return l.filter(function (e) { return e.id === ed.snd; })[0] || (p === 'film' ? C.sound(l, chosen(p)) : l.slice(-1)[0]) || null; }
   function formatOf(p) { var f = edit(p).f; return PIECES[p].f.indexOf(f) >= 0 ? f : PIECES[p].f[0]; }
 
   // Everything a piece needs, at the size it will be drawn. long: null = the small copies.
@@ -123,12 +142,12 @@
     var sc = scopes(), b = M.base, el = M.el;
     if (!sc.length) { el.innerHTML = '<div class="st">' + back('#/journal', 'Journal') + '<h1>Make something</h1><p>Keep one photo in the Journal and six things can be made from it.</p><p><a class="st-go" href="#/journal">Open the Journal</a></p></div>'; return Promise.resolve(); }
     if (!sc.some(function (s) { return s[0] === M.scope; })) M.scope = sc[sc[0][0] === 'all' && sc.length > 1 ? 1 : 0][0];
-    var ps = ORDER.filter(can);
+    var ps = ORDER.filter(can), done = M.scope === 'all' ? [] : ready(), to = function (p) { return b + '/' + (done.indexOf(p) >= 0 ? M.scope + '/' : '') + p; };   // a day's tile opens the finished piece
     el.innerHTML = '<div class="st">' + back('#/journal', 'Journal') + '<h1>Make something</h1>' + (sc.length > 1 ? '<div class="st-days" role="group" aria-label="From which day">' + sc.map(function (s) { return '<button type="button" data-day="' + s[0] + '" aria-pressed="' + (s[0] === M.scope) + '">' + esc(s[1]) + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="st-wall">' + ps.map(function (p) { return '<a href="' + b + '/' + p + '" class="st-tile" data-p="' + p + '"><canvas aria-hidden="true"></canvas><span>' + PIECES[p].name + '</span></a>'; }).join('') + '</div>' +
+      '<div class="st-wall">' + ps.map(function (p) { return '<a href="' + to(p) + '" class="st-tile" data-p="' + p + '"><canvas aria-hidden="true"></canvas><span>' + PIECES[p].name + '</span></a>'; }).join('') + '</div>' +
       (ps.length ? '' : '<p>That day has only words. Choose another day, or add a photo.</p>') + '</div>';
     $$('[data-day]').forEach(function (x) { x.addEventListener('click', function () { M.scope = x.dataset.day; M.memo.scope = M.scope; var at = $('.st-days').scrollLeft; home(); var n = $('.st-days'); if (n) n.scrollLeft = at; var a = $('[data-day="' + M.scope + '"]'); if (a) a.focus({ preventScroll: true }); }); });
-    var run = begin(), q = Promise.resolve();
+    var run = begin(), q = prepare();
     ps.forEach(function (p) { var f = formatOf(p), z = SIZE[f], k = $('[data-p="' + p + '"] canvas'); k.width = 360; k.height = Math.round(360 * z[1] / z[0]); });
     ps.forEach(function (p) { q = q.then(function () { return gone(run) ? null : gather(p); }).then(function (d) { if (d && !gone(run)) show($('[data-p="' + p + '"] canvas'), p, d, 0, 1.1); }); });
     return q.catch(function (e) { if (!gone(run)) throw e; });
@@ -137,20 +156,30 @@
 
   // ------------------------------------------------------------------ one piece
   function shape(f) { var z = SIZE[f], h = 26, w = h * z[0] / z[1]; if (w > 32) { w = 32; h = w * z[1] / z[0]; } return '<svg viewBox="0 0 34 30" width="34" height="30" aria-hidden="true"><rect x="' + (17 - w / 2).toFixed(1) + '" y="' + (15 - h / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '"/></svg>'; }
+  function photosIn() { return inScope().filter(function (e) { return e.kind === 'photo'; }).length; }
+  function ready() { var n = photosIn(); return READY.filter(function (p) { return can(p) && n >= (ENOUGH[p] || 0); }); }
+  function finished(want) {
+    var ps = ready(), p = [want, M.memo.last[M.scope]].filter(function (x) { return ps.indexOf(x) >= 0; })[0] || C.opens({ photos: photosIn() }, ps);
+    if (p) return room(p);
+    M.el.innerHTML = '<div class="st">' + back('#/journal', 'Journal') + '<h1>' + esc(dayName(M.scope)) + '</h1><p>' + (inScope().length ? 'That day has only words. Add a photo or a sound and a piece can be made from it.' : 'Nothing is kept from that day yet. One photo is enough for a first piece.') + '</p><p><a class="st-go" href="#/journal">Open the Journal</a></p></div>'; return Promise.resolve();
+  }
+  function lines(p) { return C.lines(inScope().filter(function (e) { return e.text || e.title; }), chosen(p)).slice(0, 6); }
   function room(p) {
     var P = PIECES[p], ed = edit(p), l = eligible(p).filter(function (e) { return p !== 'sound'; }), many = p !== 'photo' && p !== 'sound', snds = p === 'sound' || p === 'film' ? inScope().filter(function (e) { return e.kind === 'sound'; }) : [];
     var strip = p !== 'sound' && (many ? l.length > 1 : l.length > 1);
-    M.p = p; M.page = 0;
-    M.el.innerHTML = '<div class="st st-room" data-piece="' + p + '">' + back(M.base, 'Make') + '<h1>' + P.name + '</h1>' +
+    var said = lines(p), pieces = M.day ? ready() : [], shut = M.day && !M.open; M.p = p; M.page = 0; if (M.day) M.memo.last[M.scope] = p;
+    M.el.innerHTML = '<div class="st st-room" data-piece="' + p + '">' + (M.day ? (M.asked ? back(M.base, 'Make') : back('#/journal', 'Journal')) + '<h1>' + esc(dayName(M.scope)) : back(M.base, 'Make') + '<h1>' + P.name) + '</h1>' +
       '<div class="st-stage"><canvas id="st-c" role="img"></canvas></div><div class="st-turn" hidden><button type="button" id="st-prev" aria-label="Before">\u2190</button><span id="st-pg"></span><button type="button" id="st-next" aria-label="Next">\u2192</button></div>' +
       (p === 'film' ? '<button type="button" class="st-btn" id="st-play">Play</button>' : '') +
-      '<div class="st-shapes" role="group" aria-label="Format">' + P.f.map(function (f) { return '<button type="button" data-f="' + f + '" aria-pressed="' + (f === formatOf(p)) + '">' + shape(f) + '<span>' + (f === 'A3' ? 'Print' : f) + '</span></button>'; }).join('') + '</div>' +
+      (pieces.length > 1 ? '<div class="st-pieces" role="group" aria-label="Piece">' + pieces.map(function (x) { return '<button type="button" data-go="' + x + '" aria-pressed="' + (x === p) + '">' + PIECES[x].name + '</button>'; }).join('') + '</div>' : '') +
+      '<div id="st-more"' + (shut ? ' hidden' : '') + '><div class="st-shapes" role="group" aria-label="Format">' + P.f.map(function (f) { return '<button type="button" data-f="' + f + '" aria-pressed="' + (f === formatOf(p)) + '">' + shape(f) + '<span>' + (f === 'A3' ? 'Print' : f) + '</span></button>'; }).join('') + '</div>' +
       '<label class="st-line"><span class="st-sr">Words on it</span><input id="st-text" type="text" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="Your words" value="' + esc(ed.line || '') + '"></label>' +
+      (said.length ? '<div class="st-said" role="group" aria-label="What you wrote">' + said.map(function (t) { return '<button type="button" aria-pressed="' + (t === ed.line) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
       (strip ? '<div class="st-strip" role="group" aria-label="' + (p === 'sheet' ? 'Circle the ones to keep, tap words to put them in' : many ? 'What is in it' : 'Which photo') + '">' + l.map(function (e) { return '<button type="button" ' + (wordy(e) ? 'class="st-words" ' : '') + (e.kind === 'photo' ? 'aria-label="Photo, ' + new Date(e.at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + '" ' : '') + 'data-e="' + esc(e.id) + '">' + (e.kind === 'photo' ? '<canvas width="120" height="80"></canvas>' : '<span>' + esc(e.kind === 'sound' ? 'Sound' : (e.text || e.title).slice(0, 24)) + '</span>') + '</button>'; }).join('') + '</div>' : '') +
       (snds.length > 1 || (p === 'film' && snds.length) ? '<label class="st-pick">Sound <select id="st-snd">' + snds.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc((e.title || new Date(e.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + (e.media && e.media.dur ? ', ' + Math.round(e.media.dur) + ' s' : '')) + '</option>'; }).join('') + (p === 'film' ? '<option value="none">Silent</option>' : '') + '</select></label>' : '') +
       '<div class="st-tools">' + (NO_PAPER[p] ? '' : '<div class="st-papers" role="group" aria-label="Paper">' + PAPERS.filter(function (x) { return p !== 'sound' || x[0] !== 'photo' || eligible(p).length; }).map(function (x) { return '<button type="button" data-paper="' + x[0] + '" aria-label="' + x[1] + '" aria-pressed="' + ((ed.paper || 'hour') === x[0]) + '"><canvas width="44" height="44"></canvas></button>'; }).join('') + '</div>') + (p === 'sheet' || p === 'film' ? '' : '<button type="button" class="st-btn" id="st-again">Again</button>') + '</div>' +
-      '<button type="button" class="st-rule" id="st-rule" aria-pressed="' + !!ed.broke + '"><span>' + P.rule + '</span><b>' + (ed.broke ? 'Broken' : 'Break it') + '</b></button>' +
-      '<div class="st-end"><div id="st-ask" hidden></div><button type="button" class="st-go" id="st-go">Share</button><p id="st-say" role="status"></p></div></div>';
+      '<button type="button" class="st-rule" id="st-rule" aria-pressed="' + !!ed.broke + '"><span>' + P.rule + '</span><b>' + (ed.broke ? 'Broken' : 'Break it') + '</b></button></div>' +
+      '<div class="st-end"><div id="st-ask" hidden></div><div class="st-two"><button type="button" class="st-go" id="st-go">Share</button>' + (M.day ? '<button type="button" class="st-btn" id="st-change" aria-expanded="' + !shut + '" aria-controls="st-more">' + (shut ? 'Change' : 'Done') + '</button>' : '') + '</div><p id="st-say" role="status"></p></div></div>';
     if (snds.length && $('#st-snd')) $('#st-snd').value = p === 'film' && ed.snd === 'none' ? 'none' : (soundOf(p) || {}).id || '';
     $$('.st-strip canvas').forEach(function (k) { var id = k.parentNode.dataset.e, e = l.filter(function (x) { return x.id === id; })[0]; thumb(e).then(function (im) { if (im && k.isConnected) { var c = k.getContext('2d'), s = Math.max(120 / im.width, 80 / im.height); c.drawImage(im, 60 - im.width * s / 2, 40 - im.height * s / 2, im.width * s, im.height * s); } }); });
     wire(p); marks(p); return refresh();
@@ -184,15 +213,23 @@
     // While typing the piece scrolls away. It is pinned again only after the tap that ends the typing, or it would slide under the finger and take the tap.
     on('#st-text', 'focus', function (e) { e.target.closest('.st-room').classList.add('st-typing'); });
     on('#st-text', 'blur', function (e) { var t = e.target, r = t.closest('.st-room'); setTimeout(function off() { if (r.querySelector(':active')) return setTimeout(off, 60); if (document.activeElement !== t) r.classList.remove('st-typing'); }, 60); });
-    on('#st-text', 'input', function () { ed.line = $('#st-text').value; keep(p); begin(); quiet(); M.files = null; ask(null); label(); clearTimeout(M.typing); M.pend = function () { clearTimeout(M.typing); M.pend = null; changed(true); }; M.typing = setTimeout(M.pend, 220); }); on('#st-text', 'keydown', function (e) { if (e.key === 'Enter') e.target.blur(); });
+    on('#st-text', 'input', function () { ed.line = $('#st-text').value; saying(ed); keep(p); begin(); quiet(); M.files = null; ask(null); label(); clearTimeout(M.typing); M.pend = function () { clearTimeout(M.typing); M.pend = null; changed(true); }; M.typing = setTimeout(M.pend, 220); }); on('#st-text', 'keydown', function (e) { if (e.key === 'Enter') e.target.blur(); });
     on('#st-snd', 'change', function () { ed.snd = $('#st-snd').value; changed(); });
     on('#st-again', 'click', function () { ed.seed = (ed.seed || 0) + 1; changed(); });
     on('#st-rule', 'click', function () { ed.broke = !ed.broke; var b = $('#st-rule'); b.setAttribute('aria-pressed', !!ed.broke); $('b', b).textContent = ed.broke ? 'Broken' : 'Break it'; changed(); });
+    $$('.st-said button').forEach(function (b) { on(b, 'click', function () { ed.line = b.textContent === ed.line ? '' : b.textContent; $('#st-text').value = ed.line; saying(ed); changed(); }); });
+    on('#st-change', 'click', function () { M.open = !M.open; $('#st-more').hidden = !M.open; var b = $('#st-change'); b.setAttribute('aria-expanded', M.open); b.textContent = M.open ? 'Done' : 'Change'; if (!M.open) window.scrollTo(0, 0); });
+    var other = function (q) { room(q); var b = $('[data-go="' + q + '"]'); if (b) { b.focus({ preventScroll: true }); b.parentNode.scrollLeft = b.offsetLeft - 60; } };
+    $$('[data-go]').forEach(function (b) { on(b, 'click', function () { if (b.dataset.go !== M.p) other(b.dataset.go); }); });
     var turn = function (d) { M.page = Math.max(0, Math.min(M.n - 1, M.page + d)); paint(); };
+    // A swipe goes through the parts of a piece, and past its last part to the next piece of the day.
+    var swipe = function (d) { if (M.page + d >= 0 && M.page + d < M.n) { turn(d); return; } var ps = M.day ? ready() : [], q = ps[ps.indexOf(p) + d]; if (q) other(q); };
     on('#st-prev', 'click', function () { turn(-1); }); on('#st-next', 'click', function () { turn(1); });
-    var x0 = null; on('#st-c', 'touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }); on('#st-c', 'touchend', function (e) { if (x0 == null || M.n < 2) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) turn(d < 0 ? 1 : -1); });
+    var x0 = null; on('#st-c', 'touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }); on('#st-c', 'touchend', function (e) { if (x0 == null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) swipe(d < 0 ? 1 : -1); });
     on('#st-play', 'click', play); on('#st-go', 'click', go);
   }
+
+  function saying(ed) { $$('.st-said button').forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === ed.line); }); }
 
   // The preview, and the files made ready behind it: Safari opens the share sheet only straight after a tap.
   function refresh(still) {
@@ -210,7 +247,7 @@
     var t = $('.st-turn'); t.hidden = M.n < 2; $('#st-pg').textContent = (M.page + 1) + '/' + M.n; $('#st-prev').disabled = !M.page; $('#st-next').disabled = M.page >= M.n - 1;
   }
   function papers(d) { var seen = {}, ph = d.items.filter(function (i) { return i.im; })[0]; $$('[data-paper]').forEach(function (b) { var c = $('canvas', b).getContext('2d'); c.fillStyle = D.paperOf({ paper: b.dataset.paper, items: d.items, hour: d.sndItem && d.sndItem.hour }, null, ph || d.sndItem)[0]; c.fillRect(0, 0, 44, 44); var hex = c.fillStyle; b.hidden = !!seen[hex] && b.getAttribute('aria-pressed') !== 'true'; seen[hex] = 1; }); }
-  function label() { var p = M.p, f = formatOf(p), b = $('#st-go'), made = !!M.files; if (!b) return; b.disabled = !!M.busy; b.textContent = M.busy ? 'Stop' : made || (p !== 'film' && f !== 'A3') ? 'Share' : p === 'film' ? (F && F.how() === 'frames' ? 'Make the pictures' : 'Make the film') : 'Make the print'; if (M.busy) b.disabled = false; }
+  function label() { var p = M.p, f = formatOf(p), b = $('#st-go'), made = !!M.files; if (!b) return; b.disabled = !!M.busy; b.textContent = M.busy ? 'Stop' : made || (p !== 'film' && f !== 'A3') ? 'Share' : p === 'film' ? (F && F.how() === 'frames' ? 'Make the pictures' : 'Make the reel') : 'Make the print'; if (M.busy) b.disabled = false; }
   function say(t) { var x = $('#st-say'); if (x) x.textContent = t; }
   function name(ext, i) { return 'altair-' + M.p + (M.scope === 'all' ? '' : '-' + M.scope) + (i == null ? '' : '-' + pad(i + 1)) + '.' + ext; }
   function jpeg(k, q) { return new Promise(function (res, rej) { k.toBlob(function (b) { if (b) res(b); else rej(new Error('too big')); }, 'image/jpeg', q || 0.92); }); }
@@ -255,7 +292,7 @@
       if (gone(run)) { release(d); throw halted(); } d0 = d; var plan = D.plan(d), at = function (c, t) { D.paint(c, z[0], z[1], p, d, null, { t: t, plan: plan }); };
       if (F.how() === 'frames') { var k = document.createElement('canvas'), c, out = [], i = 0, t = plan.broke ? [plan.end * 0.33, plan.end * 0.66, plan.dur] : plan.shots.slice(0, 9).map(function (s) { return (s.a + s.b) / 2; }).concat(plan.dur); k.width = z[0]; k.height = z[1]; c = k.getContext('2d'); var next = function () { if (gone(run)) throw halted(); if (i >= t.length) return out; at(c, t[i]); return jpeg(k).then(function (b) { if (gone(run)) throw halted(); out.push(new File([b], name('jpg', i), { type: 'image/jpeg' })); i++; return next(); }); }; return next(); }
       M.stop = typeof AbortController === 'function' ? new AbortController() : null;
-      return F.make(at, { W: z[0], H: z[1], fps: 30, dur: plan.dur, audio: d.buf || null, s0: plan.s0, peak: d.snd ? d.snd.peak : 1, signal: M.stop && M.stop.signal, onProgress: function (v) { if (!gone(run)) say('Making the film, ' + Math.round(v * 100) + '%'); } }).then(function (b) { return [new File([b], file, { type: 'video/mp4' })]; });
+      return F.make(at, { W: z[0], H: z[1], fps: 30, dur: plan.dur, audio: d.buf || null, s0: plan.s0, peak: d.snd ? d.snd.peak : 1, signal: M.stop && M.stop.signal, onProgress: function (v) { if (!gone(run)) say('Making the reel, ' + Math.round(v * 100) + '%'); } }).then(function (b) { return [new File([b], file, { type: 'video/mp4' })]; });
     }).then(function (r) { release(d0); return r; }, function (e) { if (d0) release(d0); throw e; });
   }
   function quiet() { M.at = null; if (M.playing) { var s = M.playing; M.playing = null; s(); } if (M.stop) { M.stop.abort(); M.stop = null; } M.busy = false; var b = $('#st-play'); if (b) b.textContent = 'Play'; }
@@ -268,7 +305,7 @@
   function inIt() { var p = M.p, l = p === 'colours' && !edit(p).broke ? [] : p === 'sound' && !edit(p).broke ? [] : chosen(p), s = p === 'film' ? soundOf(p) : null; if (p === 'film' && edit(p).broke) l = []; return { ph: l.filter(function (e) { return e.kind === 'photo'; }), snd: s ? [s] : [] }; }
   function open() { var ok = store('ps-ok'), i = inIt(), left = function (e) { return !ok[M.p + '/' + e.id]; }; return { ph: i.ph.filter(left), snd: i.snd.filter(left) }; }
   function ask(o) {
-    var a = $('#st-ask'), g = $('#st-go'); if (!a) return; a.hidden = !o; g.hidden = !!o; if (!o) { a.innerHTML = ''; return; }
+    var a = $('#st-ask'), g = $('#st-go'); if (!a) return; a.hidden = !o; g.parentNode.hidden = !!o; if (!o) { a.innerHTML = ''; return; }
     var who = o.ph.length && o.snd.length ? 'Is there anyone recognisable, or heard, who has not agreed?' : o.snd.length ? 'Can anyone be heard who has not agreed?' : 'Is there anyone recognisable who has not agreed?';
     a.innerHTML = '<p tabindex="-1" id="st-who">' + who + '</p><div><button type="button" class="st-btn" id="st-yes">Yes, stop</button><button type="button" class="st-go" id="st-no">No, share it</button></div>';
     $('#st-no').addEventListener('click', function () { var ok = store('ps-ok'); o.ph.concat(o.snd).forEach(function (e) { ok[M.p + '/' + e.id] = 1; }); store('ps-ok', ok); ask(null); give(); });
@@ -294,15 +331,16 @@
   }
 
   // ------------------------------------------------------------------ in and out
-  var memo = {};
+  var memo = { last: {} };
+  function dayOf(path) { return path === 'today' ? today() : /^\d{4}-\d{2}-\d{2}$/.test(path || '') ? path : ''; }
   function mount(el, o) {
-    if (M) destroy(); o = o || {}; M = { el: el, o: o, base: o.base || '#/make', J: [], th: {}, snd: {}, ed: {}, run: ++TICK, scope: memo.scope || '', memo: memo, n: 1, page: 0 }; var me = M, p = PIECES[o.path] ? o.path : '';
-    el.innerHTML = '<div class="st"><h1>' + (p ? PIECES[p].name : 'Make something') + '</h1></div>';
-    var PJ = window.PocketJournal, ready = Promise.all([script('draw.js'), script('film.js'), sheetCss(), fonts(), PJ && PJ.flush ? PJ.flush().catch(function () {}) : null]).then(function () { return Promise.all([read('entries'), read('meta', 'me')]); }).then(function (r) {
-      if (M !== me) return; var j = r[0]; M.me = r[1] && r[1].v || null; D = window.PocketDraw; F = window.PocketFilm; M.J = j || []; if (!p) return home();
+    if (M) destroy(); o = o || {}; M = { el: el, o: o, base: o.base || '#/make', J: [], th: {}, snd: {}, look: {}, ed: {}, day: dayOf(o.path), open: false, run: ++TICK, scope: memo.scope || '', memo: memo, n: 1, page: 0 }; var me = M, p = PIECES[o.path] ? o.path : '', want = M.day ? location.hash.split('/')[3] || '' : ''; if (M.day) M.scope = M.day; want = ALIAS[want] || want; M.asked = !!want;
+    el.innerHTML = '<div class="st"><h1>' + (M.day ? esc(dayName(M.day)) : p ? PIECES[p].name : 'Make something') + '</h1></div>';
+    var PJ = window.PocketJournal, ready = Promise.all([script('draw.js'), script('film.js'), script('pick.js'), sheetCss(), fonts(), PJ && PJ.flush ? PJ.flush().catch(function () {}) : null]).then(function () { return Promise.all([read('entries'), read('meta', 'me')]); }).then(function (r) {
+      if (M !== me) return; var j = r[0]; M.me = r[1] && r[1].v || null; D = window.PocketDraw; F = window.PocketFilm; C = window.PocketPick; M.J = j || []; if (M.day) return prepare().then(function () { if (M === me) return finished(want); }); if (!p) return home();
       var sc = scopes(); if (!sc.length) return home(); if (!sc.some(function (s) { return s[0] === M.scope; })) M.scope = sc[sc[0][0] === 'all' && sc.length > 1 ? 1 : 0][0];
       if (!can(p)) { var s = sc.filter(function (x) { M.scope = x[0]; return can(p); })[0]; if (!s) { M.scope = sc[0][0]; return home(); } M.scope = s[0]; }
-      return room(p);
+      return prepare().then(function () { if (M === me) return room(p); });
     }).catch(function (e) { if (M !== me) return; if (window.console) console.error(e); el.innerHTML = '<div class="st">' + back('#/journal', 'Journal') + '<h1>Make something</h1><p>The Journal could not be read just now. Close the app, open it and try again. Nothing is lost.</p></div>'; });
     M.hide = function () { if (document.hidden && M && M.playing) { quiet(); paint(); } }; document.addEventListener('visibilitychange', M.hide);
     return { ready: ready, destroy: function () { if (M === me) destroy(); } };

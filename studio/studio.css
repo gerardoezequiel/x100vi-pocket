@@ -9,7 +9,7 @@
 
 .st-days { display: flex; gap: 20px; overflow-x: auto; margin: 0 calc(-1 * var(--gut, 20px)) 16px; padding: 0 var(--gut, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
 .st-days::-webkit-scrollbar { display: none; }
-.st-days button { flex: none; min-height: 48px; color: var(--st-mute); white-space: nowrap; }
+.st-days button { flex: none; min-width: 44px; min-height: 48px; color: var(--st-mute); white-space: nowrap; }
 .st-days button[aria-pressed="true"] { color: var(--st-ink); box-shadow: inset 0 -3px 0 var(--st-ink); }
 
 /* the wall: every piece in the shape it will have */
@@ -17,6 +17,18 @@
 .st-tile { display: block; break-inside: avoid; margin: 0 0 20px; text-decoration: none; color: var(--st-ink); font: 600 18px/1.2 var(--st-eng); -webkit-touch-callout: none; }
 .st-tile canvas { display: block; width: 100%; height: auto; margin-bottom: 8px; background: var(--s1, #1A1917); }
 .st-tile:active canvas { opacity: 0.8; }
+
+/* The finished piece of a day: its other forms are words under it. */
+.st-pieces { display: flex; gap: 20px; overflow-x: auto; margin: 8px calc(-1 * var(--gut, 20px)) 0; padding: 0 var(--gut, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
+.st-pieces::-webkit-scrollbar { display: none; }
+.st-pieces button { flex: none; min-width: 44px; min-height: 48px; color: var(--st-mute); white-space: nowrap; }
+.st-pieces button[aria-pressed="true"] { color: var(--st-ink); box-shadow: inset 0 -3px 0 var(--st-ink); }
+.st-two { display: flex; gap: 8px; }
+.st-two[hidden], #st-more[hidden] { display: none; }
+.st-two .st-btn { flex: none; min-width: 104px; min-height: 56px; }
+.st-said { display: grid; gap: 4px; margin-top: 8px; }
+.st .st-said button { min-height: 48px; padding: 8px 14px; text-align: left; color: var(--st-mute); }
+.st .st-said button[aria-pressed="true"] { color: var(--st-ink); box-shadow: inset 3px 0 0 var(--st-ink); }
 
 /* The piece stays in sight while its choices pass under it, and Share stays under the thumb. */
 .st-stage { position: sticky; z-index: 3; top: env(safe-area-inset-top, 0px); display: flex; justify-content: center; margin: 0 calc(-1 * var(--gut, 20px)); padding: 8px var(--gut, 20px); background: var(--st-bg); }
