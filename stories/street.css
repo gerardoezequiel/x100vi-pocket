@@ -1,0 +1,120 @@
+/* X100VI Pocket: street stories. Loaded with the first story that needs it, after pocket-stories.css. Transform and opacity only. */
+/* every colour and corner of the street stories, for one re-ink (DESIGN-SYSTEM.md, step D7) */
+.ps { --sx-line: #FFFDFA; --sx-ink: #0B0A09; --sx-ok: #7FC79A; --sx-sun: #DE7A2E; --sx-body: #100F0E; --sx-disc: #FFF3D6; --sx-cast: #2A0D03; --sx-blue: #1F6FB4; --sx-sand: #BB9570; --sx-tea: #D9871C; --sx-plain: #B4B2AD; --sx-r: 6px; }
+.sx-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.sx-l { position: absolute; display: block; max-width: none; will-change: opacity; }
+.sx-line { position: absolute; height: 0; transform-origin: 0 0; }
+.sx-line i { position: absolute; left: 0; top: -2px; width: 100%; height: 4px; background: var(--sx-line); transform-origin: 0 50%; will-change: transform, opacity; }
+.sx-ring { position: absolute; box-sizing: border-box; border: 4px solid var(--sx-line); border-radius: var(--sx-r); will-change: transform, opacity; }
+.sx-spot { position: absolute; width: 0; height: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.sx-who { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.sx-who svg { position: absolute; display: block; max-width: none; overflow: visible; }
+.sx-fig { fill: var(--sx-ink); }
+/* on a photo the mark is orange: a trace we drew, not a thing in the picture; on orange walls (.sx-cast) it stays black */
+.sx-spot .sx-fig { fill: var(--sx-sun); } .sx-cast .sx-fig { fill: var(--sx-ink); }
+.sx-hide { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: opacity; }
+.sx-full { position: absolute; left: -200px; top: -120px; width: 1300px; height: 900px; will-change: opacity; }
+
+/* ---------------------------------------------------------------- your turn */
+.sx-end { padding-top: 40px; }
+.ps .sx-end h2 { font-size: 34px; line-height: 1.04; font-weight: 700; margin-bottom: 20px; text-wrap: balance; }
+.sx-turn { margin-bottom: 48px; }
+.sx-finder { position: relative; margin: 0 -20px; overflow: hidden; background: var(--sx-ink); contain: strict; }
+.sx-finder > .sx-fit { position: absolute; left: 50%; top: 0; width: 390px; height: 100%; margin-left: -195px; transform-origin: 50% 0; }
+.sx-blink { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: var(--sx-ink); opacity: 0; pointer-events: none; z-index: 5; }
+.sx-blink.on { opacity: 1; }
+.sx-row { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 0 0; }
+/* the camera's own shutter button: a knurled collar and a plain disc */
+.ps .sx-shutter { position: relative; width: 92px; height: 92px; min-height: 92px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 5px var(--bg), 0 0 0 9px var(--edge); font: 700 19px/1 var(--ps-eng); text-align: center; touch-action: manipulation; transition: transform 90ms cubic-bezier(0.2, 0, 0, 1); -webkit-user-select: none; user-select: none; }
+.ps .sx-shutter:active { transform: scale(0.92); }
+.ps .sx-end .sx-say { min-height: 58px; margin: 28px 0 0; font: 600 22px/1.25 var(--ps-eng); text-align: center; text-wrap: balance; }
+.ps .sx-end .sx-say.ok { color: var(--sx-ok); }
+.sx-range { width: 100%; height: 44px; margin: 0 0 12px; accent-color: var(--ink); }
+/* short phones: the picture, the slider and the shutter above the tabs together */
+@media (max-height: 740px) { .sx-time { flex-direction: row; justify-content: center; gap: 28px; padding-top: 16px; } .sx-time .sx-range { flex: 1 1 0; min-width: 0; margin: 0; } .sx-time .sx-range + .sx-shutter { margin-right: 9px; } }
+@media (max-height: 639px) { .ps .sx-time .sx-shutter { width: 68px; height: 68px; min-height: 68px; font-size: 17px; } }
+
+/* a frame you place yourself */
+.sx-tapper { cursor: crosshair; touch-action: manipulation; }
+.sx-whole { position: absolute; left: 0; top: 0; width: 390px; height: 100%; max-width: none; display: block; transform-origin: 0 0; }
+.sx-frame { position: absolute; left: 0; top: 0; box-sizing: border-box; border: 3px solid var(--sx-line); border-radius: var(--sx-r); box-shadow: 0 0 0 600px rgba(11, 10, 9, .58); transition: transform 160ms cubic-bezier(0.2, 0, 0, 1); }
+.sx-tapper.kept .sx-frame { opacity: 0; }
+.sx-bar { position: relative; height: 28px; margin: 0 -20px; overflow: hidden; background: var(--s3); }
+.sx-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 50%; transition: transform 160ms cubic-bezier(0.2, 0, 0, 1); }
+
+/* ---------------------------------------------------------------- the same exercise, here or at home */
+.sx-out { margin: 0 0 24px; }
+.sx-seg { display: flex; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: var(--sx-r); background: var(--s1); }
+.ps .sx-seg button { flex: 1 1 0; min-height: 48px; padding: 0 12px; border: 0; border-radius: var(--sx-r); background: transparent; color: var(--ink); font: 600 18px/1 var(--ps-eng); text-align: center; touch-action: manipulation; }
+.ps .sx-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.ps .sx-out .sx-do { margin: 0; font: 600 25px/1.2 var(--ps-eng); text-wrap: pretty; }
+.ps .sx-end .ps-go { margin-bottom: 32px; text-wrap: balance; }
+.sx-next { position: relative; display: block; margin: 0 -20px 24px; color: var(--ink); text-decoration: none; }
+.sx-next img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.sx-next span { position: absolute; left: 0; bottom: 0; padding: 12px 16px 0 20px; background: var(--bg); border-radius: 0 6px 0 0; font: 700 27px/1.05 var(--ps-eng); }
+@media (prefers-reduced-motion: reduce) { .sx-frame, .sx-bar i, .ps .sx-shutter { transition: none; } }
+@media (min-width: 391px) { .sx-finder, .sx-bar { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); } }
+
+/* ---------------------------------------------------------------- story by story */
+.sx-black { background: var(--sx-ink); }
+/* low sun: a side view to scale, in the two tones of the squint */
+.sx-sun { position: absolute; left: -200px; top: -200px; width: 790px; height: 770px; background: var(--sx-sun); will-change: opacity; }
+.sx-side { position: absolute; left: 200px; top: 200px; width: 390px; height: 570px; }
+.sx-ray { position: absolute; width: 0; height: 0; will-change: transform; }
+.sx-ray::before { content: ""; position: absolute; left: -420px; top: -1.5px; width: 500px; height: 3px; background: var(--sx-body); }
+.sx-ray::after { content: ""; position: absolute; left: 54px; top: -34px; width: 68px; height: 68px; border-radius: 50%; background: var(--sx-disc); }
+.sx-lying { position: absolute; width: 0; height: 0; will-change: transform; }
+.sx-m { position: absolute; color: var(--sx-body); font: 700 34px/1.1 var(--ps-eng); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; will-change: opacity; }
+.sx-ev { position: absolute; left: 20px; bottom: 16px; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 18px 0 12px; border-radius: var(--sx-r); background: var(--bg); will-change: opacity; }
+.sx-cast { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: opacity; }
+.sx-shade { opacity: .74; } .sx-shade .sx-fig { fill: var(--sx-cast); }
+/* two colours: the wheel */
+.sx-wheel { position: absolute; left: 70px; top: 160px; width: 250px; height: 250px; will-change: transform, opacity; }
+.sx-wheel-s { position: absolute; left: 0; top: 0; width: 250px; height: 250px; display: block; }
+.sx-hand { position: absolute; left: 125px; top: 125px; width: 0; height: 0; will-change: transform; }
+.sx-hand::before { content: ""; position: absolute; left: -2px; bottom: 0; width: 4px; height: 58px; background: var(--sx-line); }
+.sx-hand b { position: absolute; left: -26px; bottom: 58px; width: 52px; height: 52px; box-sizing: border-box; border: 4px solid var(--sx-line); border-radius: 50%; }
+.sx-hb b { background: var(--sx-blue); } .sx-hs b { background: var(--sx-sand); }
+.sx-pb { background: var(--sx-blue); } .sx-ps { background: var(--sx-sand); }
+/* the dark doorway, dark shapes */
+.sx-clip { position: absolute; overflow: hidden; }
+.sx-over { position: absolute; left: 0; top: 0; width: 390px; height: 570px; transform-origin: 195px 285px; will-change: transform, opacity; }
+.sx-slide { transition: transform 620ms cubic-bezier(0.45, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .sx-slide { transition: none; } }
+/* ask first: your words on paper, theirs on black */
+.ps .sx-word { position: absolute; display: block; width: max-content; max-width: 362px; box-sizing: border-box; padding: 12px 18px 14px; border-radius: var(--sx-r); font-family: var(--ps-eng); will-change: transform, opacity; }
+.ps .sx-word b { display: block; font: 700 40px/1.05 var(--ps-eng); white-space: nowrap; } .ps .sx-word span { display: block; margin-top: 4px; font: 600 21px/1.2 var(--ps-eng); }
+.sx-mine { right: 16px; bottom: 16px; background: var(--ink); color: var(--bg); } .sx-theirs { left: 16px; top: 64px; background: var(--bg); color: var(--ink); }
+.ps .sx-finder .sx-word { padding: 8px 14px 10px; font: 700 30px/1.1 var(--ps-eng); opacity: 0; transition: opacity 160ms linear; } .ps .sx-finder .sx-word.on { opacity: 1; } .sx-finder .sx-theirs { top: 16px; }
+.sx-talk { display: grid; grid-template-columns: 1fr 112px; align-items: center; gap: 20px; padding-top: 16px; } .sx-talk .sx-shutter { justify-self: center; }
+.sx-words { display: grid; gap: 8px; }
+.ps .sx-words button { min-height: 52px; padding: 0 16px; border: 0; border-radius: var(--sx-r); background: var(--s3); color: var(--ink); font: 700 22px/1.1 var(--ps-eng); text-align: left; touch-action: manipulation; }
+.ps .sx-words button:active { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .ps .sx-finder .sx-word { transition: none; } }
+/* hands: the word, and the tea */
+.sx-verb { position: absolute; left: 18px; bottom: 26px; color: var(--sx-line); font: 700 132px/0.8 var(--ps-eng); letter-spacing: -.02em; white-space: nowrap; will-change: transform, opacity; }
+.sx-full.sx-plain { background: var(--sx-plain); } .sx-panel { position: absolute; left: 0; top: 0; width: 390px; height: 570px; overflow: hidden; background: var(--sx-plain); will-change: opacity; }
+.sx-pour { position: absolute; width: 0; height: 0; } .sx-pot { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.sx-pot svg { position: absolute; left: -20px; top: -80px; width: 660px; height: 440px; max-width: none; overflow: visible; }
+.sx-jet { position: absolute; left: -2.5px; width: 5px; background: var(--sx-tea); transform-origin: 50% 100%; will-change: transform; }
+.sx-cup { position: absolute; left: -40px; top: -70px; width: 80px; height: 90px; } .sx-tea { fill: var(--sx-tea); } .sx-glass { fill: none; stroke: var(--sx-ink); stroke-width: 4; stroke-linejoin: round; }
+.sx-tray { position: absolute; left: -84px; top: 0; width: 210px; height: 9px; background: var(--sx-ink); }
+/* two ideas: a hand over one half */
+.sx-cover { position: absolute; left: -200px; width: 1400px; background: var(--sx-ink); will-change: transform; }
+/* near, middle, far: the words are as big as the people */
+.sx-dist { position: absolute; color: var(--sx-line); font: 700 72px/1 var(--ps-eng); will-change: opacity; }
+.sx-ring.sx-dark { border-color: var(--sx-ink); }
+/* night: how much of the frame is lamp, half light, black */
+.sx-lamp { background: var(--sx-disc); } .sx-half { background: var(--sx-sun); }
+.sx-lens { position: absolute; left: 0; top: 0; width: 390px; height: 570px; overflow: hidden; will-change: opacity; }
+/* nine frames, one keeper; a day in order */
+.sx-sheet { position: absolute; left: 0; top: 0; width: 390px; height: 570px; transform-origin: 0 0; will-change: transform, opacity; }
+.sx-neg { position: absolute; overflow: hidden; }
+.sx-circle { position: absolute; box-sizing: border-box; border: 5px solid var(--sx-sun); border-radius: 50%; will-change: transform, opacity; }
+.sx-cross i { background: var(--sx-sun); }
+.ps .sx-tile { position: absolute; left: 0; top: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: var(--sx-ink); touch-action: manipulation; opacity: 1; }
+html body .ps .sx-pick .sx-tile { transition: translate 420ms cubic-bezier(0.45, 0, 0.2, 1); }
+.sx-tile::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: 0 solid var(--sx-sun); } .sx-tile.on::after { border-width: 5px; } .sx-pick.kept .sx-tile::after { border-width: 0; }
+.ps .sx-tile b { position: absolute; left: 0; top: 0; z-index: 1; min-width: 44px; padding: 6px 0 8px; background: var(--sx-sun); color: var(--sx-body); font: 700 30px/1 var(--ps-eng); text-align: center; } .ps .sx-tile b:empty, .ps .sx-pick.kept b { display: none; }
+.sx-big { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: var(--sx-ink); opacity: 0; pointer-events: none; z-index: 2; } .sx-pick.kept .sx-big { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html body .ps .sx-pick .sx-tile { transition: none; } }

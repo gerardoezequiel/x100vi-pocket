@@ -26,7 +26,11 @@
     { id: 'camera', still: 'stories/img/still-camera.webp', title: 'Your camera in 60 seconds', line: 'Five controls, five letters. The camera turns to each one.', minutes: 1, steps: 8, lesson: 'cam-tour-controls', file: 'story-camera.js' },
     { id: 'light', still: 'stories/img/still-light.webp', title: 'Light falls', line: 'Lower the sun and watch the shutter, then ISO.', minutes: 2, steps: 7, lesson: 'lf-iso-fall', file: 'story-light.js' },
     { id: 'zone', still: 'stories/img/still-zone.webp', title: 'The 3 metre zone', line: 'Someone walks from 1 m to 10 m. When are they sharp?', minutes: 2, steps: 7, lesson: 'lf-zone', file: 'story-zone.js' },
-    { id: 'photo', still: 'stories/img/still-photo.webp', title: 'Read a street photo', line: 'One photo from Marrakesh, opened in layers.', minutes: 1, steps: 6, lesson: 'st-read-medina', file: 'story-photo.js' }
+    { id: 'photo', still: 'stories/img/still-photo.webp', title: 'Read a street photo', line: 'One photo from Marrakesh, opened in layers.', minutes: 1, steps: 6, lesson: 'st-read-medina', file: 'story-photo.js' },
+    // street stories (fuji-x100vi-39): one real photograph each, they share street.js and street.css, and end in a photo you take
+    { id: 'find-stage', still: 'stories/img/still-find-stage.webp', title: 'Find the stage', line: 'Choose the place first. Then let people walk into it.', minutes: 2, steps: 6, lesson: 'ms-hcb', file: 'story-find-stage.js', street: true },
+    { id: 'low-sun', still: 'stories/img/still-low-sun.webp', title: 'Low sun, long shadow', line: 'The shadow can be the picture.', minutes: 2, steps: 6, lesson: 'ms-fanho', file: 'story-low-sun.js', street: true },
+    { id: 'two-colours', still: 'stories/img/still-two-colours.webp', title: 'Two colours', line: 'Why a crowded harbour can look calm.', minutes: 2, steps: 6, lesson: 'ms-colour', file: 'story-two-colours.js', street: true }
   ];
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
 
@@ -148,24 +152,26 @@
 
   // ------------------------------------------------------------------ mount
   var loading = {};
-  function loadStory(m) {
-    if (S.stories[m.id]) return Promise.resolve();
-    if (!loading[m.id]) loading[m.id] = new Promise(function (res, rej) {
-      var j = document.createElement('script'); j.src = BASE + m.file;
-      j.onload = function () { res(); }; j.onerror = function () { delete loading[m.id]; rej(new Error(m.file)); };
+  function loadJs(file) {
+    if (!loading[file]) loading[file] = new Promise(function (res, rej) {
+      var j = document.createElement('script'); j.src = BASE + file;
+      j.onload = function () { res(); }; j.onerror = function () { delete loading[file]; rej(new Error(file)); };
       document.head.appendChild(j);
     });
-    return loading[m.id];
+    return loading[file];
   }
-  var cssDone = null;
-  function loadCss() {
-    if (cssDone) return cssDone;
-    cssDone = new Promise(function (res) {
-      if (document.querySelector('link[href$="stories/pocket-stories.css"]')) { res(); return; }
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'pocket-stories.css'; l.onload = l.onerror = function () { res(); };
+  function loadStory(m) {
+    if (S.stories[m.id]) return Promise.resolve();
+    return m.street ? loadJs('street.js').then(function () { return loadJs(m.file); }) : loadJs(m.file);
+  }
+  var cssDone = {};
+  function loadCss(name) {
+    if (!cssDone[name]) cssDone[name] = new Promise(function (res) {
+      if (document.querySelector('link[href$="stories/' + name + '"]')) { res(); return; }
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + name; l.onload = l.onerror = function () { res(); };
       document.head.appendChild(l);
     });
-    return cssDone;
+    return cssDone[name];
   }
 
   function mount(host, o) {
@@ -177,7 +183,7 @@
     mk('p', 'ps-wait', root, 'Loading the story\u2026');
     function on(t, ev, fn, opt) { t.addEventListener(ev, fn, opt); off.push([t, ev, fn, opt]); }
 
-    Promise.all([loadCss(), loadStory(m)]).then(function () { if (!dead) build(S.stories[m.id]); }).catch(function (err) {
+    Promise.all([loadCss('pocket-stories.css'), m.street ? loadCss('street.css') : 0, loadStory(m)]).then(function () { if (!dead) build(S.stories[m.id]); }).catch(function (err) {
       if (dead) return;
       if (window.console) console.error('Story ' + m.id + ':', err && err.stack || err);
       root.innerHTML = '';
@@ -261,6 +267,13 @@
 
     function ending(def) {
       var end = mk('div', 'ps-end', root), e = def.end;
+      if (m.street) {
+        var at = LIST.indexOf(m), after = LIST[at + 1];
+        S.street.finish(end, def, { mk: mk, css: css, svg: svg, badge: badge, on: on, base: BASE, site: SITE, calm: function () { return mq.matches; }, lesson: m.lesson,
+          next: after ? { href: (o.href || '#/story/') + after.id, title: after.title, still: SITE + after.still } : null,
+          done: function () { markSeen(m.id); if (typeof o.onDone === 'function') o.onDone({ correct: true, story: m.id }); } });
+        return;
+      }
       mk('h2', '', end, e.h);
       (e.p || []).forEach(function (t) { mk('p', '', end, t); });
       ask(end, e.ask);
@@ -321,5 +334,5 @@
     };
   }
 
-  var S = window.PocketStories = { version: '1.0.0', list: LIST, mount: mount, stories: {}, seen: seen };
+  var S = window.PocketStories = { version: '1.1.0', list: LIST, mount: mount, stories: {}, seen: seen };
 })();

@@ -604,13 +604,25 @@
     { id: 'light', title: 'Light falls', line: 'Lower the sun and watch the shutter, then ISO.', minutes: 2, lessons: ['lf-iso-fall'], say: 'sunset shutter iso auto1 auto2 exposure' },
     { id: 'zone', title: 'The 3 metre zone', line: 'Someone walks from 1 m to 10 m. When are they sharp?', minutes: 2, lessons: ['lf-zone', 'lf-see-3m'], say: 'focus distance sharp f/8 zone' },
     { id: 'photo', title: 'Read a street photo', line: 'One photo from Marrakesh, opened in layers.', minutes: 1, lessons: ['st-read-medina'], say: 'layers moment colour medina' },
+    { id: 'find-stage', title: 'Find the stage', line: 'Choose the place first. Then let people walk into it.', minutes: 2, lessons: ['ms-hcb', 'st-stage'], street: true, say: 'street stage wait lines background composition' },
+    { id: 'low-sun', title: 'Low sun, long shadow', line: 'The shadow can be the picture.', minutes: 2, lessons: ['ms-fanho', 'ms-light'], street: true, say: 'street light shadow squint exposure sun' },
+    { id: 'two-colours', title: 'Two colours', line: 'Why a crowded harbour can look calm.', minutes: 2, lessons: ['ms-colour'], street: true, say: 'street colour blue orange harbour wheel' },
   ];
   const storyList = () => (D.meta.stories ? STORIES : []);
+  const STREET = STORIES.filter((x) => x.street);
+  const storiesSeen = () => { try { return JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { return {}; } };
+  const storyRow = (href, still, title, done, minutes) => `<li><a href="${href}"><img src="stories/img/still-${still}.webp" alt="" width="112" height="75" loading="lazy">
+        <span>${done ? '<span class="donemark">Done</span> ' : ''}<b>${esc(title)}</b>${minutes ? `<br><span class="mute">${minutes}\u00a0min</span>` : ''}</span></a></li>`;
   function storyRows() {
-    let seen = {}; try { seen = JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { /* none yet */ }
+    const seen = storiesSeen();
     return storyList().length ? `<h2>Stories</h2>
-      <ul class="looklist stories">${STORIES.map((x) => `<li><a href="#/story/${x.id}"><img src="stories/img/still-${x.id}.webp" alt="" width="112" height="75" loading="lazy">
-        <span>${seen[x.id] ? '<span class="donemark">Done</span> ' : ''}<b>${esc(x.title)}</b><br><span class="mute">${x.minutes}\u00a0min</span></span></a></li>`).join('')}</ul>` : '';
+      <ul class="looklist stories">${STORIES.filter((x) => !x.street).map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id], x.minutes)).join('')}${storyRow('#/learn/street', 'two-colours', 'Street stories', STREET.every((x) => seen[x.id]))}</ul>` : '';
+  }
+  function renderStreet() { // the way back is always Learn: after a story opened by its address, the screen before this one is that story
+    if (!storyList().length) { renderHub(); return; }
+    const seen = storiesSeen(), was = trail[here - 1];
+    view.innerHTML = `<a class="back" href="#/learn"${was && was.hash === '#/learn' ? ' data-go="-1"' : ''}>Learn</a><h1>Street stories</h1>
+      <ul class="looklist stories">${STREET.map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id])).join('')}</ul>`;
   }
   function buildCourse(idx, files) {
     const hidden = new Set();
@@ -1036,7 +1048,7 @@
       <p class="note">${esc(D.meta.disclaimer)}</p>
       <h2>Photo credits</h2>
       <ul class="plain credits">${ph.map((p) => `<li><b>${esc(p.title)}</b> by ${esc(p.author)}. <a href="${esc(p.licence_url)}" rel="noopener noreferrer" target="_blank">${esc(p.licence)}</a>. <a href="${esc(p.source)}" rel="noopener noreferrer" target="_blank">Source</a>. ${esc(p.changes)}.</li>`).join('')}
-        ${storyList().length ? '<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. Those pictures have the same licence.</li>' : ''}
+        ${storyList().length ? '<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. Those pictures have the same licence.</li><li>In the street stories, <b>Along the line</b> by d26b73 (CC BY 2.0) is also shown without the person, <b>Casa sul Canale Maggiore</b> by Carlo Pelagalli (CC BY-SA 3.0) also without the person and in two tones, and <b>Drehort für viele Filme und Serien, 06</b> by Holger Uwe Schmitt (CC BY-SA 4.0) also split into its colours. Pictures made from the last two have the same licence as the photo.</li>' : ''}
         <li>${esc(D.looks.sample_credit)}</li></ul>
       ${D.meta.map_credits ? `<h2>Map</h2><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
       <h2>My library</h2><p class="note">PDFs are drawn by <a href="https://mozilla.github.io/pdf.js/" rel="noopener noreferrer" target="_blank">pdf.js</a> (Mozilla, Apache-2.0).</p>
@@ -1175,7 +1187,7 @@
   let studio = null; // the make studio (studio/): reads the Journal, writes nothing in it
   function renderMake(p) { openModule('studio/studio.js', '', 'Make something', () => { studio = window.PocketStudio.mount(view, { path: p || '', base: '#/make', sun: window.PocketSun }); }); }
   function renderStory(id) {
-    const x = STORIES.find((s) => s.id === id) || STORIES[0], b = backTo('#/learn', 'Learn');
+    const x = STORIES.find((s) => s.id === id) || STORIES[0], b = x.street ? backTo('#/learn/street', 'Street stories') : backTo('#/learn', 'Learn');
     openModule('stories/pocket-stories.js', 'stories/pocket-stories.css', x.title, () => { story = window.PocketStories.mount(view, { story: x.id, back: b.href, backName: b.name.length > 22 ? 'Back' : b.name, go: b.go, onDone: () => activity() }); });
   }
 
@@ -1334,7 +1346,7 @@
     inspiration: renderInspiration,
     today: renderToday, pick: renderPick, looks: renderLooks, trip: renderTrip, more: renderMore, fix: renderFix,
     pocket: renderPocket, travel: renderTravel, about: renderAbout, map: renderMap, derive: renderDerive, camera: renderCamera,
-    learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards }[p] || renderHub)(),
+    learn: (p) => ({ find: renderFind, quiz: renderQuiz, lessons: renderLessons, cards: renderCards, street: renderStreet }[p] || renderHub)(),
     invite: renderInvite, roll: renderRoll, hello: renderHello, walk: renderWalk, recipes: renderRecipes, journey: renderJourney, tour: renderCameraHome, journal: renderJournal, make: renderMake, story: renderStory, quests: renderQuests, places: renderPlaces,
   };
   const TAB_OF = { inspiration: 'learn', library: 'learn', quests: 'more', places: 'more', make: 'journal', invite: 'today', roll: 'today', hello: 'today', walk: 'more', story: 'learn', journey: 'journal', fix: 'more', pocket: 'more', travel: 'more', about: 'more', map: 'more', derive: 'today', trip: 'today', lesson: 'learn', tour: 'camera', looks: 'camera', recipes: 'camera' };
