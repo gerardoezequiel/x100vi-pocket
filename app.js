@@ -1107,10 +1107,11 @@
       <p class="note">150, 190 and 177 are from GOV.UK, 112 from Morocco\u2019s health ministry, checked 22 December 2026.</p>`;
   }
   function renderMore() {
-    view.innerHTML = `<div class="top"><h1>Index</h1><span class="pill" id="offline">Checking offline</span></div>${finder()}${INDEX.map((g) => `<ul class="links ix">${g.filter((r) => !r[2] || r[2]()).map((r) => `<li><a href="${r[0]}">${r[1]}</a></li>`).join('')}</ul>`).join('')}
+    view.innerHTML = `<div class="top"><h1>Index</h1><span class="pill" id="offline">Checking offline</span></div>
+      <div class="seg" role="group" aria-label="Look">${[['v1', 'Old look'], ['v2', 'New look']].map(([k, l]) => `<button type="button" data-setlook="${k}" aria-pressed="${lookPref() === k}">${l}</button>`).join('')}</div>
+      ${finder()}${INDEX.map((g) => `<ul class="links ix">${g.filter((r) => !r[2] || r[2]()).map((r) => `<li><a href="${r[0]}">${r[1]}</a></li>`).join('')}</ul>`).join('')}
       <h2>Display</h2>
       <div class="seg" role="group" aria-label="Display">${[['night', 'Night'], ['day', 'Day'], ['auto', 'Auto']].map(([k, l]) => `<button type="button" data-ground="${k}" aria-pressed="${groundPref() === k}">${l}</button>`).join('')}</div>
-      <div class="seg" role="group" aria-label="Look">${[['v1', 'Old look'], ['v2', 'New look']].map(([k, l]) => `<button type="button" data-setlook="${k}" aria-pressed="${lookPref() === k}">${l}</button>`).join('')}</div>
       <p class="note">Night for souks and evenings. Day for hard sun and snow. Auto follows the iPhone.</p>
       <p class="note">The PDF manual is the master copy. This app is a pocket companion.</p>`;
     bindFinder(); checkOffline();
