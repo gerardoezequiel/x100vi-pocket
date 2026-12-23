@@ -66,7 +66,6 @@ html body .pm-print .pm-scale .maplibregl-ctrl-scale { margin: 0; height: 9px; p
 /* the light: a panel under the map, the sun on its edge */
 .pm-tools, .pm-low { transition: transform 260ms var(--pm-out); }
 .pm-lit .pm-keep { display: none; }
-@media (max-height: 600px) { .pm-lit .pm-tools { display: none; } } /* no room for both: the panel has its own way out */
 .pm-lit .pm-tools, .pm-lit .pm-low { transform: translateY(calc(var(--pm-low, 0px) * -1)); }
 .pm-lt { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 12px 20px 16px; background: var(--pm-paper); color: var(--pm-ink); border-radius: 8px 8px 0 0; box-shadow: 0 -4px 18px rgba(0, 0, 0, .2); animation: pm-up 300ms var(--pm-sheet) both; }
 @keyframes pm-up { from { transform: translateY(100%); } }
@@ -82,6 +81,15 @@ html body .pm-print .pm-lt-rows { list-style: none; margin: 4px 0 0; padding: 0;
 .pm-lt-rows .pm-lt-off { opacity: 0.65; } /* 5.6 to 1 by day */
 .pm-lt-h { font-variant-numeric: lining-nums tabular-nums; }
 html .pm-print[data-place="toubkal"] .pm-lt-line { min-height: 0; }
+/* a short screen: the tools and the big name step aside while the light is open, so the sun has a map to stand on */
+@media (max-height: 640px) {
+  .pm-lit .pm-tools, .pm-lit .pm-name, .pm-lit .pm-south { display: none; }
+  .pm-lt { padding: 6px 20px 10px; }
+  .pm-lt-word { font-size: 19px; line-height: 22px; }
+  .pm-print .pm-lt .pm-close { top: 6px; }
+  .pm-print .pm-lt-line { margin: 0; min-height: 40px; font-size: 15px; line-height: 20px; }
+  html body .pm-print .pm-lt-rows { font-size: 17px; line-height: 24px; }
+}
 /* the day as one bar: golden at both ends, where the light is low */
 .pm-lt-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: none; touch-action: none; }
 .pm-lt-range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--pm-hair) var(--a), #F5B335 var(--a), #F5B335 var(--b), var(--pm-soft) var(--b), var(--pm-soft) var(--c), #F5B335 var(--c), #F5B335 var(--d), var(--pm-hair) var(--d)); }
@@ -165,8 +173,9 @@ html body .pm-print .pm-fig .pm-btn.pm-small { background: none; color: var(--pm
 .pm-names span { display: block; font: 700 44px/36px var(--pm-face); text-transform: uppercase; transform: scaleY(1.8); }
 
 /* what you kept */
-.maplibregl-marker.pk { z-index: 3; } .maplibregl-marker.pm-me { z-index: 4; }
-html body .pm-print .pk { position: absolute; display: grid; place-items: center; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pm-ink); }
+.pm-held > button { position: relative; }
+.maplibregl-marker.pk-held { z-index: 3; } .maplibregl-marker.pm-me { z-index: 4; }
+html body .pm-print .pk { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pm-ink); }
 .pk-photo { display: block; width: 48px; height: 48px; box-sizing: border-box; border: 3px solid var(--pm-paper); background: var(--pm-raise); box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
 .pk-sea { display: block; width: 100%; height: 100%; overflow: visible; transition: transform 60ms linear; }
 .pk-sea path { fill: none; stroke: var(--pm-mark); }
@@ -210,9 +219,31 @@ html body .pm-print .pk-days button[aria-pressed="true"] { background: var(--pm-
 .pm-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 @media (max-width: 389px) { .pm-credit { font-size: 12px; } }
-@media (max-width: 359px) { .pm-name-t { font-size: 38px; } .pm-scale { display: none; } }
+@media (max-width: 359px) { html body .pm-print .pm-place span { font-size: 20px; } .pm-name-t { font-size: 38px; } .pm-scale { display: none; } }
 @media (max-height: 480px) { .pm-name { transform: scale(0.5); } .pm-name + .pm-south { transform: translateY(-36px); } html body .pm-print .pm-sheet { max-height: 88%; } }
 @media (prefers-reduced-motion: reduce) {
   .pm-lt { animation: none; }
   .pm-tools, .pm-low, .pm-name, .pm-south, .pm-top::before, html body .pm-print .pm-sheet, html body .pm-print .pm-sheet[data-open], .pm-row input[type="checkbox"], .pm-row input[type="checkbox"]::after, html body .pm-print .pm-btn { transition: none; }
 }
+
+/* asking for a place (pocket-find.js) */
+.pf-box { position: relative; margin: 0 52px 0 0; }
+html body .pm-print .pf-in { width: 100%; height: 48px; margin: 0; padding: 0 12px 0 42px; border: 0; border-radius: 4px; background: var(--pm-paper); color: var(--pm-ink); box-shadow: inset 0 0 0 2px var(--pm-ink); font: 600 20px/1.2 var(--pm-face); appearance: none; -webkit-appearance: none; }
+.pf-in::placeholder { color: var(--pm-ink); opacity: 0.7; }
+.pf-in::-webkit-search-decoration { display: none; }
+.pf-in::-webkit-search-cancel-button { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0 0 0 8px; background: linear-gradient(45deg, transparent 46%, var(--pm-ink) 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, var(--pm-ink) 46% 54%, transparent 54%); background-size: 16px 16px; background-position: center; background-repeat: no-repeat; }
+html body .pm-print .pf-in:focus { outline: none; box-shadow: inset 0 0 0 3px var(--pm-ink); }
+.pf-box .pm-icon { position: absolute; left: 12px; top: 13px; width: 22px; height: 22px; pointer-events: none; }
+.pf-near { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 6px 0 2px; }
+.pm-print .pf-near button { min-height: 48px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pm-ink); font: 600 18px/48px var(--pm-face); }
+.pm-print .pf-near button[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--pm-ink); }
+.pm-print a.pm-row { text-decoration: none; }
+.pf-far { flex: none !important; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pm-print .pm-sheet .pf-from { margin: 10px 0 0; }
+.pm-print .pm-sheet .pf-none { margin: 14px 0; }
+.pm-names[hidden] { display: none; }
+html body .pm-print .pm-sheet.pf-on { min-height: 66%; }
+html body .pf-mark { position: relative; display: block; min-width: 44px; min-height: 44px; margin: 0; padding: 0 0 16px; border: 0; background: none; box-shadow: none; color: var(--pm-paper); }
+.maplibregl-marker:has(> .pf-mark) { z-index: 5; } /* what was just asked for lies on top of what is kept there */
+.pf-mark::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--pm-ink); box-shadow: 0 0 0 3px var(--pm-paper); }
+.pf-mark span { display: block; max-width: 220px; padding: 5px 10px 6px; background: var(--pm-ink); font: 600 18px/1.15 var(--pm-face); box-shadow: 0 0 0 2px var(--pm-paper); }

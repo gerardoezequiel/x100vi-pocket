@@ -362,6 +362,7 @@
   }
   // Drawn as strokes, one weight, square ends: the same hand as the ring.
   var ICONS = {
+    find: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 21 21',
     locate: 'M12 2v5M12 17v5M2 12h5M17 12h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
     layers: 'M12 3 2.5 8.5 12 14l9.5-5.5zM2.5 14 12 19.5 21.5 14',
     close: 'M5 5l14 14M19 5 5 19',
@@ -711,6 +712,12 @@
   var LOOSE = 25;             // metres of doubt above which the position is drawn with its ring
 
   function still() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  // A button on the map sits inside its marker, never is it: MapLibre places a marker with transform, and a pressed button's own transform (design.css, Reduce Motion) would throw it into the corner before the tap lands.
+  function held(map, btn, anchor, ll) {
+    var box = h('div', { class: 'pm-held' }, [btn]), mk = new maplibregl.Marker({ element: box, anchor: anchor }).setLngLat(ll).addTo(map);
+    box.removeAttribute('role'); box.removeAttribute('aria-label'); // the button inside says what it is
+    return mk;
+  }
   function pageGround() { return document.documentElement.getAttribute('data-theme') === 'day' ? 'day' : 'night'; }
 
   // opts.full: the whole screen above the tab bar (the app's own #map-host). opts.bare: a picture of the map, no controls.
@@ -890,7 +897,9 @@
       self.addMissionPins();
       self.renderPhotos(true);
       self.applyLayers();
-      if (self.opts.focus && self.opts.focus.mission != null) self.focusMission(self.opts.focus.mission);
+      var at = self.full && /^#\/map\/at\/(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/.exec(location.hash);
+      if (at && Math.abs(at[2]) <= 85 && Math.abs(at[1]) <= 180) self.mark([+at[1], +at[2]], Math.min(18, +at[3] || 16), '');
+      else if (self.opts.focus && self.opts.focus.mission != null) self.focusMission(self.opts.focus.mission);
       else if (self.full && /^#\/map\/light/.test(location.hash)) self.toggleLight();
       else if (self.full && /^#\/map\/sounds/.test(location.hash)) { /* opened when the sounds are read */ }
       else if (self.full && /^#\/map\/south/.test(location.hash)) self.turn(true);
@@ -923,7 +932,7 @@
     });
   };
 
-  MapView.prototype.show = function (id, instant) {
+  MapView.prototype.show = function (id, instant, bearing) {
     var map = this.map;
     if (!map) return;
     var top = this.full ? 190 : 40, // the title, and a pin above the topmost mark
@@ -934,7 +943,7 @@
       b = places.reduce(function (acc, p) {
         return [Math.min(acc[0], p.bounds[0]), Math.min(acc[1], p.bounds[1]), Math.max(acc[2], p.bounds[2]), Math.max(acc[3], p.bounds[3])];
       }, [180, 90, -180, -90]);
-      pad = { top: top + 30, bottom: 70, left: 70, right: 100 };
+      pad = { top: top + 30, bottom: 70, left: 70, right: map.getContainer().clientHeight < 640 ? 136 : 100 }; // on a short screen the names stand beside the tools, not over them
     } else {
       var p = places.filter(function (x) { return x.id === id; })[0];
       if (!p) { this.show('all', instant); return; }
@@ -943,7 +952,7 @@
     }
     var box = map.getContainer().getBoundingClientRect();
     if (box.height < 320) pad = 16;
-    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad, bearing: map.getBearing(), animate: !instant && !still(), duration: 1400, essential: true });
+    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad, bearing: bearing == null ? map.getBearing() : bearing, animate: !instant && !still(), duration: 1400, essential: true });
   };
 
   // ------------------------------------------------------------ turn: south up
@@ -955,8 +964,10 @@
     this.endHint(true);
     this.turned();
     if (window.PocketSound) window.PocketSound.play('detent');
-    if (still()) { map.jumpTo({ bearing: south ? 180 : 0 }); this.layPins(); return; }
-    map.easeTo({ bearing: south ? 180 : 0, duration: 1200, essential: true, easing: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; } });
+    if (this.markers.places.length) this.addPlaceMarkers();
+    if (this.full && this.current === 'all' && map.getZoom() < FAR_ZOOM) { this.show('all', false, south ? 180 : 0); if (still()) { this.layPins(); return; } } // the country is fitted again: the title and the tools now stand over its other end
+    else if (still()) { map.jumpTo({ bearing: south ? 180 : 0 }); this.layPins(); return; }
+    else map.easeTo({ bearing: south ? 180 : 0, duration: 1200, essential: true, easing: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; } });
     map.once('moveend', function () { if (!self.dead) self.layPins(); });
   };
   MapView.prototype.turned = function () {
@@ -1099,7 +1110,7 @@
     var hide = (data.hide_basemap_labels || []).concat(spots.map(function (s) { return s.name; }), places.map(function (p) { return p.name; }));
     ['poi-labels', 'place-labels', 'poi-dots'].forEach(function (id) {
       var f = map.getFilter(id);
-      if (f) map.setFilter(id, ['all', f, ['!', ['in', NAME, ['literal', hide]]]]);
+      if (f) map.setFilter(id, ['all', f, ['!', ['in', NAME, ['literal', hide]]], ['!', ['in', ['coalesce', ['get', 'name'], ''], ['literal', hide]]]]); // the local name too: OpenStreetMap has an "Imlil" that is "Imlil, Atlas Mountains" in English
     });
     [1, 2, 3].forEach(function (n) { // clear boxes the size of the pins: labels keep out of them
       var w = 30 * n + 4, d = 34; if (!map.hasImage('pm-box-' + n)) map.addImage('pm-box-' + n, { width: w, height: d, data: new Uint8ClampedArray(w * d * 4) });
@@ -1118,11 +1129,11 @@
   };
 
   MapView.prototype.addPlaceMarkers = function () {
-    var self = this;
+    var self = this, south = this.southUp == null ? this.isSouth() : this.southUp;
     this.markers.places.forEach(function (mk) { mk.remove(); });
-    this.markers.places = places.map(function (p) { // Toubkal is close below Marrakesh: one name under its point, one above
+    this.markers.places = places.map(function (p) { // Toubkal is close below Marrakesh: one name under its point, one above, the other way round with south up
       var btn = h('button', { type: 'button', class: 'pm-place', 'aria-label': p.name, onclick: function (e) { e.stopPropagation(); self.show(p.id); } }, [h('span', { text: p.name })]);
-      return new maplibregl.Marker({ element: btn, anchor: p.id === 'toubkal' ? 'top' : p.id === 'marrakesh' ? 'bottom' : 'center' }).setLngLat(p.center).addTo(self.map);
+      return held(self.map, btn, p.id === 'toubkal' ? (south ? 'bottom' : 'top') : p.id === 'marrakesh' ? (south ? 'top' : 'bottom') : 'center', p.center);
     });
   };
 
@@ -1158,7 +1169,8 @@
   MapView.prototype.layTown = function () {
     var map = this.map, list = [], off = ['match', ['get', 'id']], under = [];
     if (this.dead || !map || !map.getSource('pm-town')) return;
-    var close = !this.full || !this.root.classList.contains('pm-far'), c = map.getCenter(), sig = close + '/' + map.getZoom().toFixed(1) + '/' + Math.round(map.getBearing()) + (this.full ? '' : '/' + c.lng.toFixed(5) + '/' + c.lat.toFixed(5));
+    var close = !this.full || !this.root.classList.contains('pm-far'), c = map.getCenter(), sig = close + '/' + map.getZoom().toFixed(1) + '/' + Math.round(map.getBearing()) + '/' + c.lng.toFixed(5) + '/' + c.lat.toFixed(5), top = this.full && this.root.querySelector('.pm-top'), T = top && top.getBoundingClientRect(), box = map.getContainer();
+    if (T) sig += '/' + [T.width, T.height, box.clientWidth, box.clientHeight].map(Math.round).join('/') + this.root.classList.contains('pm-near');
     if (sig === this.townSig) return;
     this.townSig = sig;
     var o = map.getContainer().getBoundingClientRect();
@@ -1169,7 +1181,7 @@
       off.push(i, ['literal', [Math.round(r.left - o.left + r.width / 2 - p.x), Math.round(r.top - o.top + r.height / 2 - p.y)]]);
     }
     if (close) this.markers.places.forEach(function (mk, i) {
-      var r = mk.getElement().firstChild.getBoundingClientRect();
+      var r = mk.getElement().querySelector('span').getBoundingClientRect();
       if (!r.width) return;
       var l = r.left - o.left, t = r.top - o.top;
       spots.forEach(function (s) { var d = map.project([s.lon, s.lat]); if (d.x > l - 9 && d.x < l + r.width + 9 && d.y > t - 9 && d.y < t + r.height + 9) under.push(s.id); });
@@ -1177,6 +1189,10 @@
     });
     var tools = list.length && !this.full && this.root.querySelector('.pm-tools'), q = tools && tools.getBoundingClientRect();
     if (q && q.width) clear(99, q, map.unproject([q.left - o.left + q.width / 2, q.top - o.top + q.height / 2]));
+    if (T && T.width) { // on the full map no name slides under the paper of the title; close in, that paper is only behind the way back (map.css)
+      var near = this.root.classList.contains('pm-near'), tw = near ? T.width / 2 + 15 : T.width, th = near ? T.height - 39 : T.height;
+      clear(98, { left: T.left, top: T.top, width: tw, height: th }, map.unproject([T.left - o.left + tw / 2, T.top - o.top + th / 2]));
+    }
     (this.keptBoxes || []).forEach(function (b, i) { clear(200 + i, { left: o.left + b[0], top: o.top + b[1], width: b[2] - b[0], height: b[3] - b[1] }, map.unproject([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])); });
     if (list.length) { off.push(['literal', [0, 0]]); map.setLayoutProperty('pm-townbox', 'icon-offset', off); }
     ['pm-spots-dot', 'pm-spots-label'].forEach(function (id) { map.setFilter(id, under.length ? ['!', ['in', ['get', 'id'], ['literal', under]]] : null); });
@@ -1336,13 +1352,43 @@
 
   MapView.prototype.openPlaces = function () {
     var self = this;
+    var find = h('div', { class: 'pf' }), names, tried = false, s = this.sheet, V = window.visualViewport;
     this.openSheet([
-      h('h2', { class: 'pm-vh', text: 'Places' }),
-      h('div', { class: 'pm-names' }, places.concat([{ id: 'all', name: COUNTRY }]).map(function (p) {
+      h('h2', { class: 'pm-vh', text: 'Places' }), find,
+      names = h('div', { class: 'pm-names' }, places.concat([{ id: 'all', name: COUNTRY }]).map(function (p) {
         return h('button', { type: 'button', 'aria-current': p.id === self.current ? 'true' : null, onclick: function () { self.show(p.id); } }, [h('span', { text: p.name })]);
       }))
-    ], 'Places');
+    ], 'Places', null, function () { if (V) { V.removeEventListener('resize', lift); V.removeEventListener('scroll', lift); } s.classList.remove('pf-on'); s.style.bottom = s.style.maxHeight = s.style.minHeight = ''; self.moved = null; });
+    // The keyboard covers the foot of the page on an iPhone: the sheet stands on it instead.
+    function lift() {
+      var stand = s.offsetParent; if (!stand) return; // what the sheet's bottom counts from; it ends above the foot of the page
+      var up = Math.max(0, stand.getBoundingClientRect().bottom - V.offsetTop - V.height), on = window.innerHeight - V.height * V.scale > 120; // the keyboard's own height: iOS may push the page up as well
+      s.style.bottom = on ? up + 'px' : ''; s.style.maxHeight = s.style.minHeight = on ? V.height - 12 + 'px' : '';
+    }
+    if (V) { V.addEventListener('resize', lift); V.addEventListener('scroll', lift); }
+    if (!this.full) return;
+    loadScript('pocket-find.js').then(function () {
+      if (self.dead || !find.isConnected) return;
+      var F = window.PocketFind.mount({ h: h, icon: icon, getJson: getJson, spots: spots,
+        from: function () { var c = self.map.getCenter(); return self.fix ? { ll: self.fix.ll, me: true } : { ll: [c.lng, c.lat], me: false, wide: self.root.classList.contains('pm-far') }; },
+        locate: function () { if (self.watchId == null && !tried) { tried = true; self.toggleLocate(); } },
+        asking: function (on) { names.hidden = on; s.classList.toggle('pf-on', on); },
+        spot: function (id) { var p = spots.filter(function (x) { return x.id === id; })[0]; if (!p) return; self.unmark(); self.map.jumpTo({ center: [p.lon, p.lat], zoom: Math.max(self.map.getZoom(), p.place === 'toubkal' ? 13.5 : 16) }); self.openSpot(p); },
+        go: function (ll, zoom, name) { self.closeSheet(); self.mark(ll, zoom, name); } });
+      self.moved = F.draw; // the list follows the first fix, and the loss of it
+      F.nodes.forEach(function (n) { find.appendChild(n); }); find.appendChild(F.list);
+    }).catch(function () { /* the three names still work */ });
   };
+
+  // One mark for what was asked for; a tap takes it away.
+  MapView.prototype.mark = function (ll, zoom, name) {
+    var self = this;
+    this.unmark(); this.following = false;
+    var el = h('button', { type: 'button', class: 'pf-mark', 'aria-label': (name || 'This place') + ': take the mark away', onclick: function (e) { e.stopPropagation(); self.unmark(); } }, [name ? h('span', { text: name }) : null]);
+    this.markers.found = held(this.map, el, 'bottom', ll);
+    this.map[still() ? 'jumpTo' : 'flyTo']({ center: ll, zoom: zoom, duration: 900, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
+  };
+  MapView.prototype.unmark = function () { if (this.markers.found) { this.markers.found.remove(); this.markers.found = null; } };
 
   MapView.prototype.openLayers = function () {
     var self = this, n = photos.filter(function (p) { return p.lat == null || p.lon == null; }).length;
@@ -1425,7 +1471,7 @@
             else map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 80, maxZoom: 18, duration: 700 });
           } else self.openPhotos(g.items);
         } }, kids);
-      var mk = new maplibregl.Marker({ element: btn, anchor: 'center' }).setLngLat([lead.lon, lead.lat]).addTo(map);
+      var mk = held(map, btn, 'center', [lead.lon, lead.lat]);
       self.markers.photos.push(mk);
     });
   };
@@ -1550,7 +1596,7 @@
     this.meEl.setAttribute('aria-label', about ? 'You are here. ' + about : 'You are here');
     var src = this.map.getSource('pm-accuracy');
     if (src) src.setData(acc > LOOSE ? metresBox(c.longitude, c.latitude, acc) : empty());
-    if (first) this.toast(about);
+    if (first) { this.toast(about); if (this.moved) this.moved(); }
     if (this.following) this.goToFix(!first);
   };
   MapView.prototype.goToFix = function (gently) {
@@ -1564,6 +1610,7 @@
     this.watchId = null;
     this.fix = null;
     if (this.locateBtn) this.locateBtn.setAttribute('aria-pressed', 'false');
+    if (this.moved && !this.dead) this.moved();
     if (this.markers.me) { this.markers.me.remove(); this.markers.me = null; }
     if (this.map && this.map.getSource && this.map.getSource('pm-accuracy')) this.map.getSource('pm-accuracy').setData(empty());
   };

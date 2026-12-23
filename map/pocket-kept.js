@@ -134,18 +134,19 @@
         if (e.kind === 'sound') { b.style.width = b.style.height = size + 'px'; }
         g.items.forEach(function (x) { if (x.id === lit) b.classList.add('pk-lit'); });
         b.pkIds = g.items.map(function (x) { return x.id; });
-        marks.push(new root.maplibregl.Marker({ element: b, anchor: 'center' }).setLngLat([e.place.lon, e.place.lat]).addTo(map));
+        var box = h('div', { class: 'pm-held pk-held' }, [b]), mk = new root.maplibregl.Marker({ element: box, anchor: 'center' }).setLngLat([e.place.lon, e.place.lat]).addTo(map); // held(), as in pocket-map.js
+        box.removeAttribute('role'); box.removeAttribute('aria-label'); mk.pkBtn = b; marks.push(mk);
         var w = (b.offsetWidth || size) / 2 + 3, t = (b.offsetHeight || size) / 2 + 3, own1 = n === 1 && many ? 6 : 0, num = n > 1 || no != null ? 6 : 0; // as drawn: a note is wider than a photo, and its badges stand out
         b.pkBox = [g.x - w - own1, g.y - t - num, g.x + w + num, g.y + t + own1];
       });
-      if (host.laid) host.laid(marks.map(function (m) { return m.getElement().pkBox; }));
+      if (host.laid) host.laid(marks.map(function (m) { return m.pkBtn.pkBox; }));
     }
     map.on('moveend', lay);
     set(entries);
     return {
       update: set, relay: function () { sig = ''; lay(); }, options: o,
-      light: function (id) { lit = id; marks.forEach(function (m) { var b = m.getElement(); b.classList.toggle('pk-lit', !!id && b.pkIds.indexOf(id) >= 0); }); },
-      element: function (id) { return marks.map(function (m) { return m.getElement(); }).filter(function (b) { return b.pkIds.indexOf(id) >= 0; })[0] || null; },
+      light: function (id) { lit = id; marks.forEach(function (m) { var b = m.pkBtn; b.classList.toggle('pk-lit', !!id && b.pkIds.indexOf(id) >= 0); }); },
+      element: function (id) { return marks.map(function (m) { return m.pkBtn; }).filter(function (b) { return b.pkIds.indexOf(id) >= 0; })[0] || null; },
       remove: function () { gone = true; map.off('moveend', lay); marks.forEach(function (m) { m.remove(); }); marks = []; }
     };
   }

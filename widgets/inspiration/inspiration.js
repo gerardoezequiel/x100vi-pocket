@@ -103,15 +103,15 @@
       <div class="seg insp-tabs" role="group" aria-label="Inspiration">${TABS.map(([k, l]) => `<a class="btn" href="${base}${k ? '/' + k : ''}" aria-current="${k === tab ? 'true' : 'false'}">${l}</a>`).join('')}</div>
       <div id="insp-body"><p class="mute">Opening…</p></div>`;
     Promise.all([ready(), load('css', 'widgets/masters/masters.css').catch(() => null)]).then(([D]) => {
-      if (g !== M.gen) return;
       const body = $('#insp-body', root);
+      if (g !== M.gen || !body) return; // another screen is open
       body.innerHTML = tab === 'who' ? whoTab(D) : tab === 'place' ? placeTab(D) : tab === 'watch' ? watchTab(D) : ideaTab(D);
       $$('details.insp', body).forEach((d) => {
         const kind = d.dataset.k, it = find(D, kind, d.dataset.id);
         if (!it) return;
         d.addEventListener('toggle', () => { if (d.open && !d.dataset.made) { d.dataset.made = '1'; fill($('.insp-body', d), it, kind); } });
       });
-    }).catch(() => { if (g === M.gen) $('#insp-body', root).innerHTML = '<p>Inspiration could not open. Close the app and open it again; the masters lessons in Learn work without it.</p>'; });
+    }).catch(() => { const body = $('#insp-body', root); if (g === M.gen && body) body.innerHTML = '<p>Inspiration could not open. Close the app and open it again; the masters lessons in Learn work without it.</p>'; });
     return { destroy: unmount };
   }
   function unmount() { M.gen++; }
