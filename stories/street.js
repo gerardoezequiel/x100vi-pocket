@@ -63,6 +63,15 @@
   }
 
   // ---------------------------------------------------------------- your turn
+  // you watch the picture, press the shutter and read the answer: all three have to fit above the tabs, so on a short screen the whole scene gets smaller
+  function room(k, find, row, H) {
+    var wide = 0, LINE = 70; // the answer: two lines and the space above them (.sx-say)
+    function fit() {
+      var tabs = document.querySelector('.tabs'), z = Math.max(0.5, Math.min(1, (window.innerHeight - (tabs ? tabs.offsetHeight : 0) - row.offsetHeight - LINE) / H));
+      wide = window.innerWidth; k.css(find, { height: H * z + 'px' }); k.css(find.querySelector('.sx-fit'), { height: H + 'px', transform: z < 1 ? 'scale(' + z.toFixed(4) + ')' : 'none' });
+    }
+    fit(); k.on(window, 'resize', function () { if (window.innerWidth !== wide) fit(); });
+  }
   // time: something moves for o.secs, you press; o.judge(t from 0 to 1) returns [kept, words]
   function timeTurn(host, k, o) {
     var mk = k.mk, find = mk('div', 'sx-finder', host), anims = [], defs = [], state = 'rest', miss = 0, calm = k.calm();
@@ -73,12 +82,7 @@
     var row = mk('div', 'sx-row sx-time', host), slide = null;
     if (calm) { slide = mk('input', 'sx-range', row); slide.type = 'range'; slide.min = 0; slide.max = 200; slide.value = 0; slide.setAttribute('aria-label', 'Let time pass'); }
     var b = mk('button', 'sx-shutter', row, calm ? 'Take' : 'Start'), say = mk('p', 'sx-say', host); b.type = 'button'; say.setAttribute('role', 'status');
-    // you watch the picture and press the shutter: both have to fit above the tabs, so on a short screen the whole scene gets smaller
-    function room() {
-      var H = o.height || 390, tabs = document.querySelector('.tabs'), z = Math.max(0.5, Math.min(1, (window.innerHeight - (tabs ? tabs.offsetHeight : 0) - row.offsetHeight - 12) / H));
-      wide = window.innerWidth; k.css(find, { height: H * z + 'px' }); k.css(find.querySelector('.sx-fit'), { height: H + 'px', transform: z < 1 ? 'scale(' + z.toFixed(4) + ')' : 'none' });
-    }
-    var wide = 0; room(); k.on(window, 'resize', function () { if (window.innerWidth !== wide) room(); });
+    room(k, find, row, o.height || 390);
     function each(f) { anims.forEach(f); }
     function now() { return Math.min(1, (anims[0].currentTime || 0) / (o.secs * 1000)); }
     function label(t) { b.textContent = t; }
@@ -163,7 +167,7 @@
       kept = true; b.textContent = 'Again'; tell(o.keep, true); if (!o.got) { o.got = true; k.done(); }
     });
     host.sxTurn = { say: word, press: function () { b.click(); } };
-    stall(0);
+    room(k, find, row, o.height || 340); stall(0);
   }
 
   // one part [x, y, w] of a photo (w0 wide) in a box tw x th; the image keeps its own shape

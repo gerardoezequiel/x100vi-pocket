@@ -448,8 +448,8 @@
   function strip() {
     var d = root.document, el = d.getElementById('tl-strip'), lost = false; try { lost = !!root.localStorage.getItem('lost:now'); } catch (e) { /* blocked */ }
     var to = lost ? '#/derive' : '#/line', show = live.on && root.location.hash.indexOf(to) !== 0 && !/^#\/line/.test(root.location.hash);
-    if (!show) { if (el) el.remove(); return; }
-    if (!el) { el = d.createElement('a'); el.id = 'tl-strip'; el.innerHTML = '<span></span><b></b>'; d.body.insertBefore(el, d.getElementById('view')); }
+    if (!show) { if (el) el.parentNode.remove(); return; }
+    if (!el) { el = d.createElement('a'); el.id = 'tl-strip'; el.innerHTML = '<span></span><b></b>'; var nav = d.createElement('nav'); nav.setAttribute('aria-label', 'Your walk'); nav.appendChild(el); d.body.insertBefore(nav, d.getElementById('view')); }
     el.setAttribute('href', to);
     var a = live.why === 'paused' || live.why === 'denied' ? 'Your walk is paused' : lost ? 'Getting lost' : 'Drawing your walk', b = (live.metres / 1000).toFixed(2) + ' km';
     if (el.firstChild.textContent !== a) el.firstChild.textContent = a;
