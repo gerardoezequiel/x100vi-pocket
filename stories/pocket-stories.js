@@ -36,7 +36,10 @@
     { id: 'ask-first', still: 'stories/img/still-ask-first.webp', title: 'Ask first', line: 'Three phrases, and a no that counts.', minutes: 2, steps: 6, lesson: 'st-pe-phrases', file: 'story-ask-first.js', street: true },
     { id: 'hands', still: 'stories/img/still-hands.webp', title: 'Watch the hands', line: 'Every gesture has a top. Press there.', minutes: 2, steps: 6, lesson: 'ms-gesture', file: 'story-hands.js', street: true },
     { id: 'two-ideas', still: 'stories/img/still-two-ideas.webp', title: 'Two ideas', line: 'Hide one half, and the photo stops working.', minutes: 2, steps: 6, lesson: 'ms-juxtaposition', file: 'story-two-ideas.js', street: true },
-    { id: 'near-far', still: 'stories/img/still-near-far.webp', title: 'Near, middle, far', line: 'Three distances, and air between them.', minutes: 2, steps: 6, lesson: 'ms-layers', file: 'story-near-far.js', street: true }
+    { id: 'near-far', still: 'stories/img/still-near-far.webp', title: 'Near, middle, far', line: 'Three distances, and air between them.', minutes: 2, steps: 6, lesson: 'ms-layers', file: 'story-near-far.js', street: true },
+    { id: 'night', still: 'stories/img/still-night.webp', title: 'Find the lamp first', line: 'Night is mostly black. Look for the part that is not.', minutes: 2, steps: 6, lesson: 'st-read-night', file: 'story-night.js', street: true },
+    { id: 'nine-frames', still: 'stories/img/still-nine-frames.webp', title: 'Nine frames, one keeper', line: 'One scene, nine tries, one circle.', minutes: 2, steps: 6, lesson: 'st-evening-edit', file: 'story-nine-frames.js', street: true },
+    { id: 'day-order', still: 'stories/img/still-day-order.webp', title: 'A day in order', line: 'No clock. Only the light.', minutes: 2, steps: 6, lesson: 'st-sequence', file: 'story-day-order.js', street: true }
   ];
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
 
