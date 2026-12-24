@@ -134,3 +134,7 @@ html[data-look="v2"] .st .st-rule { padding: 0; background: none; box-shadow: in
 html[data-look="v2"] .st .st-rule b { font: 475 17px/1.2 var(--st-eng); color: var(--st-ink); }
 html[data-look="v2"] .st #st-ask p { font: 500 26px/1.18 var(--st-text); }
 @media (max-width: 340px) { html[data-look="v2"] .st h1 { font-size: 28px; } html[data-look="v2"] .st .st-line textarea, html[data-look="v2"] .st .st-line::after, html[data-look="v2"] .st #st-ask p { font-size: 22px; } }
+
+/* while a sentence names a photograph, the others stand back */
+.st .st-strip.st-one button:not(.st-named) { opacity: 0.4; }
+.st .st-strip.st-one .st-named { opacity: 1; }

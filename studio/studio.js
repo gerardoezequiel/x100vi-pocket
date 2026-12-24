@@ -143,24 +143,31 @@
   // What leaves the phone holds every photograph that was chosen, or the person is told which one is missing.
   function moment(e) { return new Date(e.at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }); }
   function small(low) { return !low.length ? '' : low.length > 2 ? 'Only small copies of ' + low.length + ' photos could be read.' : low.length > 1 ? 'Only small copies of the photos from ' + low.join(' and ') + ' could be read.' : 'Only a small copy of the photo from ' + low[0] + ' could be read.'; }
+  // The lost ones first. With both kinds the photographs are counted, not named, so that the note stays short.
+  function note(none, low) {
+    var l = low.length; if (!none.length) return small(low);
+    return (none.length > 1 ? none.length + ' photos could not be read, so they are left out.' : (l ? '1 photo' : 'The photo from ' + none[0]) + ' could not be read, so it is left out.') + (!l ? '' : l > 1 ? ' Only small copies of ' + l + ' photos could be read.' : ' Only a small copy of 1 photo could be read.');
+  }
   function unread(e, p) { var x = new Error('photo not read'); x.id = e.id; x.say = 'The photo from ' + moment(e) + ' could not be read.' + (single(p) ? ' Choose another.' : p === 'sheet' ? '' : ' Take it out.'); return x; }
-  // A frame of the contact sheet is small and cannot be taken out: there the small copy will do.
+  // A frame of the contact sheet is small and cannot be taken out: there the small copy will do, and a photograph that is lost is left out.
   function gather(p, long) {
     var ed = edit(p), list = chosen(p), s = soundOf(p), num = {}, me = M, here = function () { if (M !== me) throw halted(); }, scope = M.scope; inScope().forEach(function (e, i) { num[e.id] = i + 1; });
     if (p === 'sound' && !ed.broke) list = [];
-    var items = [], low = [], q = Promise.resolve();
+    var items = [], low = [], none = [], lost, q = Promise.resolve();
     list.forEach(function (e) {
       var it = { id: e.id, no: num[e.id], at: e.at, hour: hourOf(e), kind: e.kind === 'photo' || e.kind === 'sound' ? e.kind : 'words', lat: e.place && typeof e.place.lat === 'number' ? e.place.lat : undefined }; items.push(it);
-      if (e.kind === 'photo') q = q.then(function () { here(); return long ? picture(e.id, long).then(function (im) { if (im || p !== 'sheet') return im; low.push(moment(e)); return picture(e.id); }) : thumb(e); }).then(function (im) { if (long && !im) throw unread(e, p); it.im = im; });
+      if (e.kind === 'photo') q = q.then(function () { here(); return long ? picture(e.id, long).then(function (im) { if (im || p !== 'sheet') return im; return picture(e.id).then(function (sm) { if (sm) low.push(moment(e)); return sm; }); }) : thumb(e); }).then(function (im) { if (!im && p === 'sheet') { none.push(moment(e)); lost = e; } else if (long && !im) throw unread(e, p); it.im = im; });
       else if (e.kind === 'sound') q = q.then(function () { here(); return heard(e); }).then(function (h) { it.snd = h.snd; }); else it.text = e.text || e.title;
     });
-    return q.then(function () { here(); return s ? heard(s) : null; }).then(function (h) {
+    return q.then(function () {
+      if (none.length) { items = items.filter(function (i) { return i.kind !== 'photo' || i.im; }); if (long && !items.some(function (i) { return i.im; })) throw none.length > 1 ? Object.assign(new Error('no photo read'), { say: 'None of the photos could be read.' }) : unread(lost, p); }
+      here(); return s ? heard(s) : null; }).then(function (h) {
       here();
       var d = { items: items, line: (ed.line || '').trim(), seed: ed.seed || 0, broke: !!ed.broke, paper: ed.paper || 'hour', circles: ed.circles || {}, when: scope === 'all' ? '' : dated(scope) };
       if (p === 'sheet') { var top = document.documentElement; d.day = top.getAttribute('data-look') === 'v2' && top.getAttribute('data-theme') === 'day'; }   // the new look has a pale contact sheet by day
       if (p === 'poster' && list[0]) { d.sky = skyOf(list[0]); d.town = ed.town === 0 ? '' : townOf(list[0]); d.when = ed.date === 0 ? '' : dated(list[0].day); }
       if (p === 'poster') return plateOf(list[0] && ed.map !== 0 ? townOf(list[0]) : '').then(function (t) { here(); d.plate = t; return d; });
-      d.small = small(low); if (h) { d.snd = h.snd; d.buf = h.buf; d.sndItem = { hour: hourOf(s) }; } return d;
+      d.small = note(none, low); if (h) { d.snd = h.snd; d.buf = h.buf; d.sndItem = { hour: hourOf(s) }; } return d;
     }).catch(function (e) { if (long) release({ items: items }); throw e; });
   }
   function free(b) { if (b && b.close) b.close(); else if (b) b.width = 0; }   // a phone holds the memory of a canvas until its size is nought
@@ -310,7 +317,7 @@
   // The photograph the sentence names stands in sight in the strip. The page itself moves only after a tap.
   function point(id, asked) {
     if (asked && $('#st-more').hidden && $('#st-change')) $('#st-change').click();
-    var b = $$('.st-strip button').filter(function (x) { return x.dataset.e === id; })[0]; if (!b) return; b.parentNode.scrollLeft = b.offsetLeft - 60; if (!asked) return;
+    var b = $$('.st-strip button').filter(function (x) { return x.dataset.e === id; })[0]; if (!b) return; b.parentNode.scrollLeft = b.offsetLeft - 60; b.parentNode.classList.add('st-one'); b.classList.add('st-named'); if (!asked) return;
     var over = b.getBoundingClientRect().bottom + 8 - $('.st-end').getBoundingClientRect().top; if (over > 0) window.scrollBy(0, Math.ceil(over));
   }
   function paint() {
@@ -321,7 +328,7 @@
   function papers(d) { var seen = {}, ph = d.items.filter(function (i) { return i.im; })[0]; $$('[data-paper]').forEach(function (b) { var c = $('canvas', b).getContext('2d'); c.fillStyle = D.paperOf({ paper: b.dataset.paper, items: d.items, hour: d.sndItem && d.sndItem.hour }, null, ph || d.sndItem)[0]; c.fillRect(0, 0, 44, 44); var hex = c.fillStyle; b.hidden = !!seen[hex] && b.getAttribute('aria-pressed') !== 'true'; seen[hex] = 1; }); }
   function label() { var p = M.p, f = formatOf(p), b = $('#st-go'), made = !!M.files; if (!b) return; b.disabled = !!M.busy; b.textContent = M.busy ? 'Stop' : M.bad && !made ? 'Try again' : made || (p !== 'film' && f !== 'A3') ? 'Share' : p === 'film' ? (F && F.how() === 'frames' ? 'Make the pictures' : 'Make the reel') : 'Make the print'; if (M.busy) b.disabled = false; }
   function grow(t) { $('.st-line').setAttribute('data-t', t); }   // the field is as tall as its words
-  function say(t) { var x = $('#st-say'); if (x) x.textContent = t; }
+  function say(t) { var x = $('#st-say'), s = $('.st-strip.st-one'); if (s) { s.classList.remove('st-one'); $('.st-named', s).classList.remove('st-named'); } if (x) x.textContent = t; }
   function name(ext, i) { return 'altair-' + M.p + (M.scope === 'all' ? '' : '-' + M.scope) + (i == null ? '' : '-' + pad(i + 1)) + '.' + ext; }
   function jpeg(k, q) { return new Promise(function (res, rej) { k.toBlob(function (b) { if (b) res(b); else rej(new Error('too big')); }, 'image/jpeg', q || 0.92); }); }
   function long(p, f) { return single(p) ? 2048 : p === 'sheet' ? (f === 'A3' ? 900 : 560) : p === 'colours' ? (edit(p).broke ? 1600 : 400) : p === 'film' ? 1920 : f === 'A3' ? 2048 : 1300; }

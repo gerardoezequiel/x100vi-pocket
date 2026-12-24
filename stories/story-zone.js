@@ -70,9 +70,10 @@
 
   function build(view, k) {
     var mk = k.mk, css = k.css, add = k.add, E = k.EASE;
+    var soften = document.documentElement.getAttribute('data-look') === 'v2' ? '-ink.webp' : '-soft.webp'; // the blurred pictures, in the look's own tones
     var fit = mk('div', 'ps-fit', view), scene = mk('div', 'ps-z-scene', fit);
     crop(k, BOX, street(), 'ps-z-street', scene);
-    var soft = mk('img', 'ps-z-street ps-z-soft', scene); soft.alt = ''; soft.src = k.base + 'img/zone-street-soft.webp';
+    var soft = mk('img', 'ps-z-street ps-z-soft', scene); soft.alt = ''; soft.src = k.base + 'img/zone-street' + soften;
     // night: the veil, then the lamps
     var night = mk('i', 'ps-z-night', scene), lamps = crop(k, [-115, -120, 620, 330], lights(), 'ps-z-lamps', scene);
     var NIGHT = [[3.45, { opacity: 0 }, E], [3.95, { opacity: 1 }], [5.6, { opacity: 1 }, E], [5.92, { opacity: 0 }]];
@@ -102,7 +103,7 @@
       css(w, { transformOrigin: (VX + p[1] * F / d) + 'px ' + foot + 'px' });
       if (d !== 1) crop(k, b, pole(p), 'ps-z-soft', w);
       if (d !== 3) {
-        var im = mk('img', 'ps-z-soft', w); im.alt = ''; im.src = k.base + 'img/zone-pole-' + d + '-soft.webp';
+        var im = mk('img', 'ps-z-soft', w); im.alt = ''; im.src = k.base + 'img/zone-pole-' + d + soften;
         css(im, { position: 'absolute', left: b[0] + 'px', top: b[1] + 'px', width: b[2] + 'px', height: b[3] + 'px', maxWidth: 'none' });
         if (g) { add(w.firstChild, [[g[0], { opacity: 1 }], [g[0] + 0.14, { opacity: 0 }], [g[1], { opacity: 0 }], [g[1] + 0.1, { opacity: 1 }]]); add(im, [[g[0] - 0.06, { opacity: 0 }], [g[0] + 0.06, { opacity: 1 }], [g[1] + 0.04, { opacity: 1 }], [g[1] + 0.14, { opacity: 0 }]]); }
       }

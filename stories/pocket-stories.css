@@ -244,3 +244,6 @@
 .ps-f-plate { position: absolute; left: 16px; right: 16px; top: 372px; height: 128px; display: flex; }
 .ps-f-cell { flex: 1 1 auto; min-width: 58px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 14px; will-change: transform, opacity; }
 .ps-f-cell .ps-b { width: 52px; height: 52px; font-size: 32px; } .ps-f-v { font: 700 22px/1.1 var(--ps-eng); color: var(--ink); white-space: nowrap; }
+
+/* the narrowest phones: a step's title takes one line where it can, and the picture keeps that room */
+@media (max-width: 340px) { html[data-look="v2"] .ps h2.ps-h:not(#x) { font-size: 22px; } }

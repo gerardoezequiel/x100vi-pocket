@@ -83,8 +83,9 @@
     return { box: box, strip: strip, at: function (i) { return { transform: 'translate3d(' + (-i * step).toFixed(2) + 'px,0,0)' }; } };
   }
   // scale a 390 px wide drawing to the space above the caption, standing on its lower edge
+  // What the words took from the picture (view.gave) comes off its top, under the header: made smaller, it would no longer reach the sides of the screen.
   function fitter(view, fit, h) {
-    return function () { var s = Math.min(view.clientWidth / 390, view.clientHeight / h); fit.style.transform = 'translateX(-50%) scale(' + Math.max(0.5, Math.min(1.7, s)).toFixed(4) + ')'; fit.style.height = h + 'px'; };
+    return function () { var s = Math.min(view.clientWidth / 390, (view.clientHeight + (view.gave || 0)) / h); fit.style.transform = 'translateX(-50%) scale(' + Math.max(0.5, Math.min(1.7, s)).toFixed(4) + ')'; fit.style.height = h + 'px'; };
   }
 
   // ------------------------------------------------------------------ the score: one definition, three ways to play it
@@ -251,6 +252,19 @@
         cells.push([b, at, def.plate ? (def.plate[i + 1] ? def.plate[i + 1].at : 99) : i + 1]);
       });
 
+      // the words' box holds the longest step of this story, so the picture keeps one size and no line reaches the marks
+      function holdWords() {
+        caps.style.height = '';
+        var longest = 0, first = rail.firstChild, mark = first.querySelector('.ps-seg');
+        [].forEach.call(caps.children, function (c) { longest = Math.max(longest, c.offsetTop + c.offsetHeight); });
+        var clear = mark ? Math.floor((first.offsetHeight - mark.offsetHeight) / 2) : 0;   // the marks sit in the middle of a taller button
+        var was = caps.offsetHeight;
+        if (longest + 6 - clear > was) caps.style.height = longest + 12 - clear + 'px';   // a story that already fits does not move
+        view.gave = caps.offsetHeight - was;   // see fitter(): the picture keeps its scale
+      }
+      function refit() { holdWords(); if (made.resize) made.resize(); if (player.mode === 'script') player.seek(player.progress()); }
+      holdWords();
+
       // sentinels: one per step, only for state (current step, reduced motion, finished); nothing is animated from here
             function setStep(k) {
         player.step = k; stage.dataset.step = k; count.textContent = (k + 1) + ' of ' + n;
@@ -269,7 +283,8 @@
       setStep(0);
       player.play();
       on(window, 'scroll', player.onScroll.bind(player), { passive: true });
-      on(window, 'resize', function () { if (made.resize) made.resize(); if (player.mode === 'script') player.seek(player.progress()); });
+      on(window, 'resize', refit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!dead) refit(); });   // the real letters can take another line
       if (made.resize) made.resize();
       if (mq.addEventListener) on(mq, 'change', function () { player.play(); });
     }

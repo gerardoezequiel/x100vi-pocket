@@ -38,6 +38,14 @@
     light: { sky: '#F6F9FA', sun: '#FBF7EE', win: '#C8A784', shade: '#8E8170', arch: '#4C433A', tile: '#6F6355', grd: '#F3EADA', grs: '#7D7062', robe: '#6B86A8' }
   };
 
+  /* the new look: the same three exposures in tones of ink */
+  var INK = {
+    dark: { sky: '#8FA3DB', sun: '#B9C6EC', win: '#5B74C4', shade: '#081236', arch: '#03081C', tile: '#050B25', grd: '#A3B3E3', grs: '#070F2E', robe: '#0A1538' },
+    mid: { sky: '#F2F5F7', sun: '#DCE4F6', win: '#8497D6', shade: '#2B418F', arch: '#0B1B55', tile: '#152766', grd: '#C6D1EF', grs: '#20347F', robe: '#7F93D4' },
+    light: { sky: '#FBFCFE', sun: '#F4F7FC', win: '#BCC8EC', shade: '#8496CE', arch: '#42579F', tile: '#6B7EBD', grd: '#E9EEFA', grs: '#7486C2', robe: '#E4EAF9' }
+  };
+  function v2() { return document.documentElement.getAttribute('data-look') === 'v2'; }
+
   function laneScene(p) {
     return s('g', null, [
       s('rect', { x: 0, y: 0, width: VW, height: VH, fill: p.sun }),
@@ -55,13 +63,13 @@
     /* someone who walks by is a round mark, its foot at 0,0 */
     return s('g', null, [
       s('ellipse', { cx: 0, cy: 0, rx: 13, ry: 3, fill: p.grs }),
-      s('circle', { cx: 0, cy: -34, r: 15, fill: p.robe, stroke: '#2B211A', 'stroke-width': 3 })
+      s('circle', { cx: 0, cy: -34, r: 15, fill: p.robe, stroke: v2() ? '#0A1740' : '#2B211A', 'stroke-width': 3 })
     ]);
   }
 
   /* the white wall in Essaouira: its brightness follows the exposure, its texture goes when it burns out */
   function wallTone(ev) { return 0.66 + 0.4 * ev; }
-  function grey(L, warm) { var n = Math.round(clamp(L, 0, 1) * 255); return 'rgb(' + n + ',' + Math.round(n * 0.985) + ',' + Math.round(n * (warm ? 0.94 : 0.97)) + ')'; }
+  function grey(L, warm) { var n = Math.round(clamp(L, 0, 1) * 255); if (v2()) return 'rgb(' + Math.round(n - (255 - n) * 0.12) + ',' + Math.round(n - (255 - n) * 0.08) + ',' + n + ')'; return 'rgb(' + n + ',' + Math.round(n * 0.985) + ',' + Math.round(n * (warm ? 0.94 : 0.97)) + ')'; }
 
   function phone(svg, sh) {
     svg.appendChild(s('rect', { class: 'w-iphone-body', x: 1, y: 1, width: 398, height: 251, rx: 30 }));
@@ -120,22 +128,22 @@
       function sceneFor(key) {
         var g = s('g', { class: 'w-iphone-layer' });
         if (mode === 'exposure') return g;
-        g.appendChild(laneScene(LANE[key]));
-        if (mode === 'lock') { var w = s('g', { class: 'w-iphone-walker home' }, mark(LANE[key])); g.appendChild(s('g', { transform: 'translate(0 192)' }, w)); walkers.push(w); }
+        g.appendChild(laneScene((v2() ? INK : LANE)[key]));
+        if (mode === 'lock') { var w = s('g', { class: 'w-iphone-walker home' }, mark((v2() ? INK : LANE)[key])); g.appendChild(s('g', { transform: 'translate(0 192)' }, w)); walkers.push(w); }
         return g;
       }
       var wall = null;
       if (mode === 'exposure') {
         wall = { g: s('g') };
         wall.face = s('rect', { width: VW, height: VH });
-        wall.tex = s('g', { class: 'w-iphone-layer', fill: 'none', stroke: '#8E8676', 'stroke-width': 1.2, 'stroke-linecap': 'round' }, [
+        wall.tex = s('g', { class: 'w-iphone-layer', fill: 'none', stroke: v2() ? '#3D55B0' : '#8E8676', 'stroke-width': v2() ? 2.4 : 1.2, 'stroke-linecap': 'round' }, [
           s('path', { d: 'M18 40 q14 6 22 18 M60 150 q10 -8 26 -6 M250 30 q-8 12 -4 26 M226 196 q12 -6 30 2 M120 20 q4 10 16 12' }),
-          s('path', { d: 'M0 206 H300 M0 212 H300', 'stroke-width': 1.6 })
+          s('path', { d: 'M0 206 H300 M0 212 H300', 'stroke-width': v2() ? 2.4 : 1.6 })
         ]);
         wall.door = s('g', null, [
-          s('path', { d: 'M110 225 V96 a40 40 0 0 1 80 0 V225 Z', fill: '#1F5F8B' }),
-          s('path', { d: 'M150 225 V58', stroke: '#174A6C', 'stroke-width': 2 }),
-          s('circle', { cx: 162, cy: 150, r: 3, fill: '#D9A441' })
+          s('path', { d: 'M110 225 V96 a40 40 0 0 1 80 0 V225 Z', fill: v2() ? '#0B2A8A' : '#1F5F8B' }),
+          s('path', { d: 'M150 225 V58', stroke: v2() ? '#0A1740' : '#174A6C', 'stroke-width': 2 }),
+          s('circle', { cx: 162, cy: 150, r: 3, fill: v2() ? '#F2F5F7' : '#D9A441' })
         ]);
         wall.g.appendChild(wall.face); wall.g.appendChild(wall.tex); wall.g.appendChild(wall.door);
         ph.clip.appendChild(wall.g);
@@ -156,7 +164,7 @@
         if (mode === 'exposure') {
           var L = wallTone(ev);
           wall.face.setAttribute('fill', grey(L, true));
-          wall.tex.style.opacity = String(clamp((1.02 - L) / 0.1, 0, 1));
+          wall.tex.style.opacity = v2() ? (ev > 0.8 ? '0' : '1') : String(clamp((1.02 - L) / 0.1, 0, 1)); // new look: the cracks are there for as long as the answer is right
         } else {
           var e = clamp(ev / 1.4, -1, 1);
           layers.dark.style.opacity = String(clamp(-e, 0, 1));

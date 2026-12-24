@@ -7,6 +7,7 @@
    Storage: localStorage "pocket.iphone.v1" = the chosen model id. Nothing else is stored. CSP-safe. */
 (function () {
   'use strict';
+  var V2 = document.documentElement.getAttribute('data-look') === 'v2', HERE = document.currentScript && document.currentScript.src;
   var NS = 'http://www.w3.org/2000/svg';
   var W = (window.PocketWidgets = window.PocketWidgets || {});
   var KEY = 'pocket.iphone.v1';
@@ -74,7 +75,7 @@
     var id = 'wip' + Math.random().toString(36).slice(2, 7);
     var sel = h('select', { class: 'w-iphone-pick', id: id });
     sel.appendChild(h('option', { value: '', text: 'Choose your iPhone' }));
-    M.forEach(function (m) { var o = h('option', { value: m.id, text: m.name }); if (cur && cur.id === m.id) o.selected = true; sel.appendChild(o); });
+    M.forEach(function (m) { var o = h('option', { value: m.id, text: V2 ? m.name.replace(/^iPhone /, '') : m.name }); if (cur && cur.id === m.id) o.selected = true; sel.appendChild(o); });
     on(sel, 'change', function () { var m = byId(sel.value); if (m) { save(m); onPick(m); } });
     return h('div', null, [h('label', { class: 'w-iphone-sr', for: id, text: 'Your iPhone model' }), sel]);
   }
@@ -96,9 +97,11 @@
       opt = opt || {};
       var sh = shell(root, 'model'), fired = false;
       var out = h('div'), st = h('p', { class: 'w-iphone-sr', role: 'status', 'aria-live': 'polite' });
+      var photo = V2 && HERE ? framePhoto() : null;
       function show(m) {
         out.textContent = '';
         if (!m) return;
+        if (photo) photo.draw(m, null);
         var row = h('div', { class: 'w-iphone-lenses', role: 'list', 'aria-label': 'Your lenses' });
         lenses(m).forEach(function (l) { row.appendChild(h('div', { class: 'w-iphone-lens', role: 'listitem' }, [h('b', { text: l.x }), l.mm ? h('span', { text: l.mm + ' mm' }) : null])); });
         out.appendChild(row);
@@ -112,6 +115,7 @@
         if (!fired && typeof opt.onDone === 'function') { fired = true; try { opt.onDone({ correct: true }); } catch (e) { /* host */ } }
       }
       sh.box.appendChild(picker(sh.on, load(), show));
+      if (photo) sh.box.appendChild(photo.el);
       sh.box.appendChild(out); sh.box.appendChild(st);
       show(load());
       return { destroy: sh.destroy };
@@ -153,9 +157,55 @@
     ]);
   }
 
+  /* new look: one photograph stands for the widest lens; each longer lens is its frame in the middle, at the ratio of the numbers above */
+  function framePhoto() {
+    var svg = s('svg', { class: 'w-iphone-svg', viewBox: '0 0 1200 900', 'aria-hidden': 'true', hidden: true });
+    var el = h('div', { class: 'w-iphone-photo' }, [h('img', { src: HERE.replace(/widgets\/iphone\/phone\.js.*$/, 'stories/img/st-lane.webp'), alt: 'An empty lane between orange walls, with a gate at the far end.' }), svg]);
+    function box(w, hh) { return { x: (1200 - w) / 2, y: (900 - hh) / 2, width: w, height: hh }; }
+    function put(c, b) { svg.appendChild(s('rect', { class: c, x: b.x, y: b.y, width: b.width, height: b.height })); }
+    return { el: el, draw: function (m, l) { // l: the lens in use, or none
+      var list = lenses(m), wide = list[0];
+      function part(o) { var k = o.mm && wide.mm ? wide.mm / o.mm : wide.z / o.z; return box(1200 * k, 900 * k); }
+      svg.textContent = ''; svg.removeAttribute('hidden');
+      if (l) { var b = part(l); svg.appendChild(s('path', { class: 'w-iphone-shade', 'fill-rule': 'evenodd', d: 'M0 0H1200V900H0ZM' + b.x + ' ' + b.y + 'v' + b.height + 'h' + b.width + 'v-' + b.height + 'Z' })); }
+      list.forEach(function (o) { if (!(l && o.z === l.z) && o !== wide) put('w-iphone-fr', part(o)); });
+      if (l && l.z !== wide.z) put('w-iphone-fr w-iphone-now', part(l));
+      if (l && wide.mm && wide.mm < 35) { // the camera is 3:2, the phone 4:3: the same diagonal at 35 mm
+        var x = box(1200 * wide.mm / 33.65, 900 * wide.mm / 37.86); put('w-iphone-cam', x);
+        svg.appendChild(s('text', { class: 'w-iphone-camt', x: 600, y: x.y + x.height + 62, 'text-anchor': 'middle', text: 'X100VI' }));
+      }
+    } };
+  }
+  function framed(root, opt) {
+    var sh = shell(root, 'lensview'), fired = false, seen = {}, m = load(), photo = framePhoto(), pickHost = h('div');
+    var chips = h('div', { class: 'w-iphone-chips', role: 'group', 'aria-label': 'Lenses' }), say = h('p', { class: 'w-iphone-say', role: 'status', 'aria-live': 'polite' });
+    [pickHost, photo.el, chips, say].forEach(function (e) { sh.box.appendChild(e); });
+    function build() {
+      chips.textContent = ''; say.textContent = ''; seen = {};
+      if (!m) return;
+      var list = lenses(m), known = list.filter(function (l) { return l.mm; }), btns = [];
+      var best = known.length > 1 ? known.reduce(function (a, b) { return Math.abs(b.mm - 35) < Math.abs(a.mm - 35) ? b : a; }) : null;
+      list.forEach(function (l) {
+        var b = h('button', { type: 'button', 'aria-pressed': l.z === 1 ? 'true' : 'false', 'aria-label': l.x + (l.mm ? ', ' + l.mm + ' mm' : '') }, [l.x]);
+        sh.on(b, 'click', function () {
+          btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          photo.draw(m, l); seen[l.x] = 1;
+          say.textContent = l.mm === 35 ? '35 mm: almost the same view as the X100VI.' : l === best ? 'Closest to the X100VI here.' : '';
+          if (!fired && Object.keys(seen).length === list.length && typeof opt.onDone === 'function') { fired = true; try { opt.onDone({ correct: true }); } catch (e) { /* host */ } }
+        });
+        btns.push(b); chips.appendChild(b);
+      });
+      photo.draw(m, list.filter(function (l) { return l.z === 1; })[0]);
+    }
+    pickHost.appendChild(picker(sh.on, m, function (n) { m = n; build(); }));
+    build();
+    return { destroy: sh.destroy };
+  }
+
   W.iphoneLenses = {
     mount: function (root, opt) {
       opt = opt || {};
+      if (V2 && HERE) return framed(root, opt);
       var sh = shell(root, 'lensview'), fired = false, seen = {}, m = load();
       var svg = s('svg', { class: 'w-iphone-svg', viewBox: '0 0 ' + VW + ' ' + VH, role: 'img' });
       var crop = s('g', { class: 'w-iphone-crop' }, lane());

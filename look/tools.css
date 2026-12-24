@@ -430,3 +430,79 @@ html[data-look="v2"] .w-buttonTest-card:has(.w-buttonTest-ans):not(#x) { gap: 4p
 html[data-look="v2"] .w-buttonTest-card:has(.w-buttonTest-ans) .w-buttonTest-see:not(#x) { padding: 0; box-shadow: none; font: 500 20px/1.3 var(--f-read); }
 html[data-look="v2"] .w-buttonTest-card h3:focus { outline: none; }
 @media (max-height: 600px) { html[data-look="v2"] .w-buttonTest-stage { max-height: 122px; margin-bottom: 8px; } }
+
+/* ---- part 33: Cards, the page is the card */
+html[data-look="v2"] .cardpage:not(#x):not(#y) { min-height: calc(100svh - var(--tabh) - 236px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); margin: 0; cursor: pointer; }
+html[data-look="v2"] .cardpage.rev:not(#x):not(#y) { cursor: auto; }
+html[data-look="v2"] .cardletter { margin: 0 0 12px; line-height: 0; }
+html[data-look="v2"] .cardpage .q:not(#x) { margin: 0; font-size: clamp(32px, 10.4vw, 44px); line-height: 1.1; letter-spacing: -0.012em; text-wrap: pretty; }
+html[data-look="v2"] .cardpage.rev .q:not(#x) { font-size: 20px; line-height: 1.3; letter-spacing: 0; color: var(--mute); }
+html[data-look="v2"] .cardpage .a:not(#x) { margin: 16px 0 8px; font-size: clamp(30px, 9.4vw, 40px); line-height: 1.12; letter-spacing: -0.012em; text-wrap: pretty; }
+html[data-look="v2"] .cardpage .h { margin: 0; font-size: 20px; line-height: 1.35; }
+html[data-look="v2"] .cardfoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; }
+html[data-look="v2"] .cardfoot .cardleft { margin: 0; white-space: nowrap; }
+html[data-look="v2"] .cardfoot .pickword:not(#x) { min-height: 44px; margin: 0; font-size: 20px; min-width: 60px; justify-content: flex-end; }
+html[data-look="v2"] .cardpage .a.steps:not(#x) { font-size: clamp(25px, 8vw, 34px); }
+@media (min-height: 621px) { html[data-look="v2"] .cardpage:not(#x):not(#y) { padding-top: 40px; } }
+html[data-look="v2"] .carddraw:not(#x) { max-height: none; margin: 24px 0 0; }
+@media (max-height: 620px) { html[data-look="v2"] .cardpage.rev:not(#x):not(#y) .q:not(#x) { font-size: 17px; } html[data-look="v2"] .cardpage .a:not(#x) { margin: 10px 0 6px; font-size: 27px; } html[data-look="v2"] .cardpage .h:not(#x) { font-size: 17px; }
+  html[data-look="v2"] .cardpage:not(#x):not(#y) { position: relative; } html[data-look="v2"] .cardletter:not(#x) { position: absolute; right: 0; top: -54px; margin: 0; }
+  html[data-look="v2"] .carddraw:not(#x) { max-height: 84px; margin: 8px 0 0; justify-content: flex-start; } }
+html[data-look="v2"] .cardpage :is(.q, .a):focus { outline: none; }
+/* ---- part 34: the street of the zone story in ink; the soft pictures carry the same tones */
+html[data-look="v2"] .ps .ps-z-sky:not(#x) { fill: #F2F5F7; }
+html[data-look="v2"] .ps .ps-z-far:not(#x) { fill: #C0CAE2; }
+html[data-look="v2"] .ps .ps-z-end:not(#x) { fill: #B4C0DC; }
+html[data-look="v2"] .ps .ps-z-ground:not(#x) { fill: #DCE3EF; }
+html[data-look="v2"] .ps .ps-z-lit:not(#x) { fill: #D0D9EA; }
+html[data-look="v2"] .ps .ps-z-dado:not(#x) { fill: #B4C0DC; }
+html[data-look="v2"] .ps .ps-z-shade:not(#x) { fill: #5A70B0; }
+html[data-look="v2"] .ps .ps-z-dado2:not(#x) { fill: #455DA3; }
+html[data-look="v2"] .ps .ps-z-door:not(#x) { fill: #16348F; }
+html[data-look="v2"] .ps .ps-z-awn:not(#x) { fill: #8A9BCB; }
+html[data-look="v2"] .ps .ps-z-awn2:not(#x) { fill: #33509F; }
+html[data-look="v2"] .ps .ps-z-lamp:not(#x) { fill: #0B2A8A; }
+html[data-look="v2"] .ps .ps-z-dark:not(#x) { fill: #0A1F6B; }
+html[data-look="v2"] .ps .ps-z-pave:not(#x) { stroke: #9DADD2; }
+html[data-look="v2"] .ps .ps-z-iron:not(#x) { stroke: #0B2A8A; }
+html[data-look="v2"] .ps .ps-z-night:not(#x) { background: rgba(6, 14, 46, .8); }
+html[data-look="v2"] .ps .ps-z-pool:not(#x) { fill: rgba(220, 230, 255, .24); }
+html[data-look="v2"] .ps .ps-z-lampon:not(#x) { fill: #FFFFFF; }
+html[data-look="v2"] .ps .ps-z-band:not(#x) { fill: #3D66E0; opacity: .62; }
+html[data-look="v2"] .ps .ps-z-edge:not(#x) { background: #1D43C4; }
+html[data-look="v2"] .ps .ps-z-edge.ps-z-white:not(#x) { background: #FFFFFF; }
+html[data-look="v2"] .ps .ps-z-pole:not(#x) { fill: #FFFFFF; stroke: #0A1F6B; }
+html[data-look="v2"] .ps .ps-z-lab:not(#x) { background: #0B2A8A; color: #F2F5F7; border-radius: 2px; }
+html[data-look="v2"] .ps .ps-z-frame:not(#x) { border-color: #FFFFFF; border-radius: 0; }
+
+/* ---- part 35: iPhone lenses, frames in one photograph */
+html[data-look="v2"] .w-iphone-photo { position: relative; aspect-ratio: 4 / 3; margin: 12px 0; overflow: hidden; border-radius: 2px; background: var(--s2); }
+html[data-look="v2"] .w-iphone-photo :is(img, svg):not([hidden]) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+html[data-look="v2"] .w-iphone-lenses:not(#x) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; margin: 4px 0 20px; }
+html[data-look="v2"] .w-iphone-lens:not(#x) { align-items: flex-start; gap: 2px; padding: 0; background: none; border-radius: 0; }
+html[data-look="v2"] .w-iphone-chips:not(#x) { gap: 2px; flex-wrap: nowrap; }
+html[data-look="v2"] .w-iphone-chips:not(#x) button:not(#y) { flex: 0 0 calc((100% - 10px) / 6); border-radius: 2px; }
+html[data-look="v2"] .w-iphone-shade { fill: #0A1740; opacity: .5; }
+html[data-look="v2"] .w-iphone-fr { fill: none; stroke: #FFFFFF; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+html[data-look="v2"] .w-iphone-now { stroke-width: 4; }
+html[data-look="v2"] .w-iphone-cam { fill: none; stroke: #0B2A8A; stroke-width: 3; vector-effect: non-scaling-stroke; }
+html[data-look="v2"] .w-iphone-camt { fill: #0B2A8A; stroke: #FFFFFF; stroke-width: 14; stroke-linejoin: round; paint-order: stroke; font: 650 58px/1 var(--f-eng); }
+
+/* ---- part 36: Quiz, the time is a line */
+html[data-look="v2"] .quizline { height: 6px; margin: 0 0 8px; }
+html[data-look="v2"] .quizline i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; }
+html[data-look="v2"] .quizpage.cardpage:not(#x):not(#y) { min-height: calc(100svh - var(--tabh) - 250px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+@media (max-height: 620px) { html[data-look="v2"] .quizpage.cardpage:not(#x):not(#y) { padding-top: 12px; } }
+
+/* ---- part 37: the iPhone screen in ink */
+html[data-look="v2"] .w-iphone-finder .w-iphone-body { fill: #0A1740; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-shut .ring { stroke: #F2F5F7; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-shut .disc { fill: #F2F5F7; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-vf:focus-visible .w-iphone-vfedge { stroke: none; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-svg:has(.w-iphone-vf:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-shut:focus-visible .ring { stroke: #8FA3DB; stroke-width: 6; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-flash { fill: #0A1740; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-row button:not(#x) { min-height: 56px; padding: 8px 16px; border-radius: 2px; font: 600 18px/1.2 var(--f-eng); text-align: left; justify-content: flex-start; }
+html[data-look="v2"] .w-iphone-finder .w-iphone-roll svg { border-radius: 0; box-shadow: 0 0 0 1px var(--line); }
+html[data-look="v2"] .w-iphone-finder .w-iphone-tick { border-radius: 2px; }
+html[data-look="v2"] .w-iphone-finder li.done .w-iphone-tick::after { border-color: var(--bg); }

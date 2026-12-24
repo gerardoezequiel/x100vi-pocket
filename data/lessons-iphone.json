@@ -182,7 +182,7 @@
      "level": 1,
      "minutes": 2,
      "letter": "F",
-     "idea": "Tap the person: focus and brightness go there.",
+     "idea": "Tap the doorway: focus and brightness go there.",
      "body": [
       "Tap where the photo is. The focus area moves there, and the brightness follows.",
       "In a medina lane, sun and shade sit side by side. Tap the one that matters to the photo."
@@ -214,7 +214,7 @@
     },
     {
      "id": "ip-lock",
-     "title": "Lock it, then wait for the person",
+     "title": "Lock it, then wait",
      "level": 1,
      "minutes": 3,
      "letter": "F",

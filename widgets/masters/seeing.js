@@ -95,16 +95,17 @@
     },
     head: 'M24 -52 Q23.6 -60 27 -72 L33.6 -65 Q37 -66 40 -65 L46 -72 Q48.4 -62 47.6 -57 Q50.6 -53.6 49.8 -50 Q47.6 -43.6 39 -42.6 Q29 -42 25.6 -47 Q24 -49 24 -52 Z',
     build: function (id) {
+      var C = document.documentElement.getAttribute('data-look') === 'v2' ? { coat: '#071A5C', far: '#051347', lit: '#5B7BE0', mark: '#0B2A8A', cast: '#A9B9DF', eye: '#071A5C', wall: '#1F3F9E', floor: '#17358F', door: '#0B2A8A', beam: '#DCE4F4', roof: '#0A2378', sun: '#F2F5F7' } : { coat: '#151210', far: '#100D0B', lit: '#C2571F', mark: '#8E3D15', cast: '#86704A', eye: '#1C1310', wall: '#3A332C', floor: '#2C2621', door: '#2A241F', beam: '#D9BC82', roof: '#1C1815', sun: P.sun };
       var me = this, sunny = 'M150 0 L252 0 L212 196 L236 240 L88 240 L110 196 Z', edge = path(sunny), clip = v('clipPath', { id: id }, [path(sunny)]), coat = v('clipPath', { id: id + '-coat' }, [edge]);
-      var dark = me.cat('#151210', '#100D0B'), sun = me.cat('#C2571F', '#8E3D15', '#8E3D15'), shade = me.cat('#86704A', '#86704A'), head = path(me.head, '#151210'), face = v('g', null, [path('M32 -63.4 L34.6 -57 L37 -63.6 Z', '#8E3D15'), circ(43, -55.4, 1.7, '#1C1310')]);
-      var cast = v('g', null, [shade.g, path(me.head, '#86704A')]), front = v('g', null, [head, face]);
-      return { els: [v('defs', null, [clip, coat]), rect(0, 0, 360, 240, '#3A332C'), rect(0, 196, 360, 44, '#2C2621'), path('M34 196 V112 Q34 88 58 88 Q82 88 82 112 V196 Z', '#2A241F'), rect(278, 92, 46, 60, '#2A241F'), path('M301 92 V152 M278 122 H324', 'none', { stroke: '#3A332C', 'stroke-width': 3 }),
-          path('M150 0 L252 0 L212 196 L110 196 Z', '#D9BC82'), path('M110 196 L212 196 L236 240 L88 240 Z', P.sun), path('M0 0 H360 V14 H0 Z', '#1C1815'), dark.g, v('g', { 'clip-path': 'url(#' + id + ')' }, [cast]), v('g', { 'clip-path': 'url(#' + id + '-coat)' }, [sun.g]), front],
+      var dark = me.cat(C.coat, C.far), sun = me.cat(C.lit, C.mark, C.mark), shade = me.cat(C.cast, C.cast), head = path(me.head, C.coat), face = v('g', null, [path('M32 -63.4 L34.6 -57 L37 -63.6 Z', C.mark), circ(43, -55.4, 1.7, C.eye)]);
+      var cast = v('g', null, [shade.g, path(me.head, C.cast)]), front = v('g', null, [head, face]);
+      return { els: [v('defs', null, [clip, coat]), rect(0, 0, 360, 240, C.wall), rect(0, 196, 360, 44, C.floor), path('M34 196 V112 Q34 88 58 88 Q82 88 82 112 V196 Z', C.door), rect(278, 92, 46, 60, C.door), path('M301 92 V152 M278 122 H324', 'none', { stroke: C.wall, 'stroke-width': 3 }),
+          path('M150 0 L252 0 L212 196 L110 196 Z', C.beam), path('M110 196 L212 196 L236 240 L88 240 Z', C.sun), path('M0 0 H360 V14 H0 Z', C.roof), dark.g, v('g', { 'clip-path': 'url(#' + id + ')' }, [cast]), v('g', { 'clip-path': 'url(#' + id + '-coat)' }, [sun.g]), front],
         draw: function (q) {
           var x = me.x(q[0]), a = 19 * Math.sin(x / 9), l = me.lit(q[0]), on = l === 0;
           [dark, sun, shade].forEach(function (c) { c.step(a); }); [dark.g, sun.g, front].forEach(function (e) { at(e, x, 216, 0.88); });
           set(cast, { transform: 'matrix(0.88 0 -0.51 -0.28 ' + x.toFixed(1) + ' 216)' }); // the same cat, laid on the ground away from the sun
-          set(head, { fill: on ? '#C2571F' : '#151210' }); set(face, { opacity: on ? 1 : 0 }); [sun.g, cast].forEach(function (e) { set(e, { opacity: l < 0 ? 0 : 1 }); }); // the head is what decides: dark or lit, never half, and no light or shadow before it
+          set(head, { fill: on ? C.lit : C.coat }); set(face, { opacity: on ? 1 : 0 }); [sun.g, cast].forEach(function (e) { set(e, { opacity: l < 0 ? 0 : 1 }); }); // the head is what decides: dark or lit, never half, and no light or shadow before it
           set(edge, { transform: 'translate(' + (l > 0 ? Math.min(0, x - 201.7) : 0).toFixed(1) + ' 0)' }); // as the head goes dark the neck and shoulder go with it, along the slant of the sun
         },
         marks: function (q) { return [line('M150 2 L252 2 L212 196 L236 238 L88 238 L110 196 Z', '4 4'), num(1, 226, 40), num(2, me.x(q[0]) + 24, 122), num(3, 312, 178)]; } };

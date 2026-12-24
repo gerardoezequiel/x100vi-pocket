@@ -603,12 +603,21 @@
     const cards = shuffle(deckCards(deck)).sort((a, b) => (box[a.id] || 0) - (box[b.id] || 0)).slice(0, 15);
     cardRound = { deck, queue: cards.map((c) => c.id), shown: false, knew: 0, again: 0 };
   }
+  // the cards about one control: its place on the camera drawing, as in Six presses
+  const LIT = { 'cs-buttons-1': ['top', 739, 158], 'cs-buttons-2': ['front', 302, 159], 'cs-buttons-3': ['back', 649, 148], 'cs-buttons-4': ['back', 529, 147], 'cs-buttons-5': ['front', 302, 124], 'cs-buttons-8': ['back', 769, 219] };
+  function drawLit(id) {
+    const el = $('#c-draw'), W = window.PocketWidgets, V = W && W.cameraBody && W.cameraBody.views, at = LIT[id];
+    if (!at) return;
+    if (!V) { if (D.meta.tour && !(W && W.cameraBody)) loadOnce('js', 'widgets/camera/camera-body.js').then(() => { if (window.PocketWidgets && window.PocketWidgets.cameraBody) drawLit(id); }).catch(() => { /* the words stand alone */ }); return; }
+    if (el && cardRound.queue[0] === id) el.innerHTML = `<svg viewBox="${V[at[0]].vb.join(' ')}" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${V[at[0]].art}<circle class="w-buttonTest-halo" cx="${at[1]}" cy="${at[2]}" r="38" /><circle class="w-buttonTest-lit" cx="${at[1]}" cy="${at[2]}" r="25" /></svg>`;
+  }
   function renderCards() {
     const isDue = location.hash === '#/learn/cards/due', deck = isDue ? 'due' : store.get('deck', 'all');
     if (!cardRound || cardRound.deck !== deck) newCardRound(deck);
     const box = store.get('boxes', {});
     const all = deckCards(deck);
     const learnt = all.filter((c) => (box[c.id] || 0) >= 3).length;
+    const set = `<label class="pickword"><span>${esc(isDue ? 'Due today' : (DECKS.find(([k]) => k === deck) || DECKS[0])[1])}</span><select id="c-deck" aria-label="Deck">${isDue ? '<option value="" selected>Due today</option>' : ''}${DECKS.map(([k, l]) => `<option value="${k}"${k === deck ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`; // on the count's line, in sight without scrolling
     let card;
     if (!cardRound.queue.length) {
       card = isDue
@@ -619,28 +628,37 @@
     } else {
       const c = D.drills.flashcards.find((x) => x.id === cardRound.queue[0]);
       const b = box[c.id] || 0;
-      card = `<section class="card flash${cardRound.shown ? ' rev' : ''}">
+      const bar = `<div class="drillbar">${cardRound.shown
+        ? '<button type="button" class="again" id="c-again">Again</button><button type="button" class="know" id="c-know">Know it</button>'
+        : '<button type="button" class="primary span2" id="c-show">Show answer</button>'}</div>`;
+      card = lookPref() === 'v2' ? `<section class="card flash cardpage${cardRound.shown ? ' rev' : ''}" id="c-page">
+        ${c.letter ? `<p class="cardletter">${badge(c.letter)}</p>` : ''}<p class="q" tabindex="-1">${esc(c.q)}</p>
+        ${cardRound.shown ? `<p class="a${/^1 [A-Z]{2}/.test(c.a) ? ' steps' : ''}" tabindex="-1">${/^1 [A-Z]{2}/.test(c.a) ? esc(c.a).replace(/ (?=\d [A-Z]{2})/g, '<br>').replace(/(\d) /g, '$1 ') : esc(c.a)}</p>${c.hook ? `<p class="h">${esc(c.hook)}</p>` : ''}${LIT[c.id] ? '<div class="w-buttonTest-stage carddraw" id="c-draw"></div>' : ''}` : ''}
+        <div class="cardfoot"><p class="mute cardleft">${cardRound.queue.length} left</p>${set}</div>
+      </section>${bar}` : `<section class="card flash${cardRound.shown ? ' rev' : ''}">
         <p class="q">${c.letter ? badge(c.letter) + ' ' : ''}${esc(c.q)}</p>
         ${cardRound.shown ? `<p class="a">${esc(c.a)}</p>${c.hook ? `<p class="h">${esc(c.hook)}</p>` : ''}` : ''}
         <p class="boxes" role="img" aria-label="Box ${b} of 5">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= b ? 'on' : ''}"></span>`).join('')}</p>
         <p class="mute src">${esc(c.sheet_title)}</p>
       </section>
       <p class="mute">${cardRound.queue.length} left in this round.${isDue ? '' : ` Learnt: ${learnt} of ${all.length}.`}</p>
-      <div class="drillbar">${cardRound.shown
-        ? '<button type="button" class="again" id="c-again">Again</button><button type="button" class="know" id="c-know">Know it</button>'
-        : '<button type="button" class="primary span2" id="c-show">Show answer</button>'}</div>`;
+      ${bar}`;
     }
-    learnShell('cards', `${lookPref() === 'v2' ? `${card}<label class="pickword"><span>${esc(isDue ? 'Due today' : (DECKS.find(([k]) => k === deck) || DECKS[0])[1])}</span><select id="c-deck" aria-label="Deck">${isDue ? '<option value="" selected>Due today</option>' : ''}${DECKS.map(([k, l]) => `<option value="${k}"${k === deck ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : `<div class="chips" role="group" aria-label="Deck">${DECKS.map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${k === deck}">${esc(l)}</button>`).join('')}</div>${card}`}
+    learnShell('cards', `${lookPref() === 'v2' ? `${card}${cardRound.queue.length ? '' : set}` : `<div class="chips" role="group" aria-label="Deck">${DECKS.map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${k === deck}">${esc(l)}</button>`).join('')}</div>${card}`}
       ${deck === '2' ? `<p class="note">${esc(D.drills.code_legend)}</p>` : ''}
-      ${lookPref() === 'v2' ? '<details class="qa"><summary>How it works</summary>' : ''}<p class="note">Know it moves a card up a box; Again sends it back to box 1, and it comes back soon. Low boxes come first.</p>
-      <p class="note">${esc(D.drills.plan)}</p>${lookPref() === 'v2' ? '</details>' : ''}`);
+      ${lookPref() === 'v2' ? '' : `<p class="note">Know it moves a card up a box; Again sends it back to box 1, and it comes back soon. Low boxes come first.</p>
+      <p class="note">${esc(D.drills.plan)}</p>`}`);
     const toDeck = (d) => { store.set('deck', d); newCardRound(d); if (isDue) location.hash = '#/learn/cards'; else renderCards(); };
     $$('[data-deck]').forEach((b) => b.addEventListener('click', () => toDeck(b.dataset.deck)));
     const pick = document.getElementById('c-deck'); if (pick) pick.addEventListener('change', () => { toDeck(pick.value); const again = document.getElementById('c-deck'); if (again) again.focus({ preventScroll: true }); });
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.addEventListener('click', f); };
-    on('c-show', () => { cardRound.shown = true; renderCards(); });
-    on('c-know', () => { const id = cardRound.queue.shift(), b = Math.min(5, (store.get('boxes', {})[id] || 0) + 1); setBox(id, b, WAIT[b]); cardRound.knew++; cardRound.shown = false; if (!cardRound.queue.length) activity(); renderCards(); });
-    on('c-again', () => { const id = cardRound.queue.shift(); setBox(id, 1, 1); cardRound.queue.splice(Math.min(3, cardRound.queue.length), 0, id); cardRound.again++; cardRound.shown = false; renderCards(); });
+    const turned = (s) => { const e = lookPref() === 'v2' && view.querySelector(s); if (e) e.focus({ preventScroll: true }); }; // VoiceOver goes on from the new words
+    const show = () => { cardRound.shown = true; renderCards(); turned('.cardpage .a'); };
+    on('c-show', show);
+    if (lookPref() === 'v2' && cardRound.queue.length) drawLit(cardRound.queue[0]);
+    if (!cardRound.shown) on('c-page', (e) => { if (e.target.closest('.cardfoot') || String(getSelection())) return; show(); });
+    on('c-know', () => { const id = cardRound.queue.shift(), b = Math.min(5, (store.get('boxes', {})[id] || 0) + 1); setBox(id, b, WAIT[b]); cardRound.knew++; cardRound.shown = false; if (!cardRound.queue.length) activity(); renderCards(); turned('.cardpage .q'); });
+    on('c-again', () => { const id = cardRound.queue.shift(); setBox(id, 1, 1); cardRound.queue.splice(Math.min(3, cardRound.queue.length), 0, id); cardRound.again++; cardRound.shown = false; renderCards(); turned('.cardpage .q'); });
     on('c-next', () => { newCardRound(deck); renderCards(); });
   }
   function renderFind() {
@@ -687,7 +705,7 @@
     const best = store.get('quizBest', null);
     if (!quizRound) {
       learnShell('quiz', `<section class="card"><h2>Three minutes before you land</h2><p>Questions from the manual and the A LIFE codes. Say the answer out loud, then check. Mark yourself honestly.</p>
-        ${best ? `<p class="mute">Best: ${best} right.</p>` : ''}<button type="button" class="primary full" id="q-start">Start, 3:00</button></section>`);
+        ${best ? `<p class="mute">Best: ${best} right.</p>` : ''}<button type="button" class="primary full" id="q-start">${lookPref() === 'v2' ? 'Start' : 'Start, 3:00'}</button></section>`);
       $('#q-start').addEventListener('click', () => { quizRound = { queue: shuffle(D.drills.quiz.map((q) => q.id)), shown: false, right: 0, wrong: [], end: Date.now() + QUIZ_SECS * 1000 }; renderQuiz(); });
       return;
     }
@@ -706,17 +724,25 @@
       return;
     }
     const q = D.drills.quiz.find((x) => x.id === quizRound.queue[0]);
-    learnShell('quiz', `<p class="mute"><span id="clock">${mmss(left())}</span> left. ${quizRound.right} right so far.</p>
-      <section class="card flash${quizRound.shown ? ' rev' : ''}"><p class="q">${esc(q.q)}</p>${quizRound.shown ? `<p class="a">${esc(q.a)}</p>` : ''}</section>
+    const v2 = lookPref() === 'v2';
+    const said = (s) => `${Math.floor(s / 60)} min ${s % 60} s left`; // the line has no digits: VoiceOver reads the time when asked
+    learnShell('quiz', `${v2 ? `<div class="quizline" id="clock" role="timer"><i></i></div>
+      <section class="card flash cardpage quizpage${quizRound.shown ? ' rev' : ''}" id="q-page"><p class="q" tabindex="-1">${esc(q.q)}</p>${quizRound.shown ? `<p class="a" tabindex="-1">${esc(q.a)}</p>` : ''}<div class="cardfoot"><p class="mute cardleft">${quizRound.right} right</p></div></section>` : `<p class="mute"><span id="clock">${mmss(left())}</span> left. ${quizRound.right} right so far.</p>
+      <section class="card flash${quizRound.shown ? ' rev' : ''}"><p class="q">${esc(q.q)}</p>${quizRound.shown ? `<p class="a">${esc(q.a)}</p>` : ''}</section>`}
       <div class="drillbar">${quizRound.shown
         ? '<button type="button" class="again" id="q-no">Wrong</button><button type="button" class="know" id="q-yes">Right</button>'
         : '<button type="button" class="primary span2" id="q-show">Show answer</button>'}</div>`);
     stopTimer();
-    timer = setInterval(() => { const c = $('#clock'); if (!c) { stopTimer(); return; } c.textContent = mmss(left()); if (left() === 0) renderQuiz(); }, 1000);
+    timer = setInterval(() => { const c = $('#clock'); if (!c) { stopTimer(); return; } if (v2) draw(c); else c.textContent = mmss(left()); if (left() === 0) renderQuiz(); }, 1000);
     const on = (id, fn) => { const e = document.getElementById(id); if (e) e.addEventListener('click', fn); };
-    on('q-show', () => { quizRound.shown = true; renderQuiz(); });
-    on('q-yes', () => { quizRound.queue.shift(); quizRound.right++; quizRound.shown = false; renderQuiz(); });
-    on('q-no', () => { quizRound.wrong.push(quizRound.queue.shift()); quizRound.shown = false; renderQuiz(); });
+    const draw = (c) => { c.setAttribute('aria-label', said(left())); c.firstElementChild.style.transform = `scaleX(${left() / QUIZ_SECS})`; }; // set here: the page allows no style attribute
+    if (v2) draw($('#clock'));
+    const turned = (s) => { const e = v2 && view.querySelector(s); if (e) e.focus({ preventScroll: true }); }; // VoiceOver goes on from the new words
+    const show = () => { quizRound.shown = true; renderQuiz(); turned('.quizpage .a'); };
+    on('q-show', show);
+    if (!quizRound.shown) on('q-page', () => { if (!String(getSelection())) show(); });
+    on('q-yes', () => { quizRound.queue.shift(); quizRound.right++; quizRound.shown = false; renderQuiz(); turned('.quizpage .q'); });
+    on('q-no', () => { quizRound.wrong.push(quizRound.queue.shift()); quizRound.shown = false; renderQuiz(); turned('.quizpage .q'); });
   }
   // ------------------------------------------------------------ Learn: course model, hub, player
   const LEVELS = { 1: 'Start', 2: 'Confident', 3: 'Expert' };
@@ -1026,7 +1052,7 @@
     const meta = l.lens && l.where ? [item.chapterTitle, `${l.minutes} min`].concat(l.where.includes(town) ? [] : [town], [l.where]) : [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
     const ph = l.photo && D.photos.photos[l.photo];
     const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
-    const shot = ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : '', toolFirst = lookPref() === 'v2' && d.type === 'widget', modelFirst = toolFirst && { 'cam-six': 'Six presses', 'lf-zone': 'What is sharp?', 'st-pe-phrases': 'What will you say?' }[l.id];
+    const shot = ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : '', toolFirst = lookPref() === 'v2' && d.type === 'widget', modelFirst = toolFirst && { 'ip-which': 'Which iPhone?', 'ip-lenses': 'What does each lens see?', 'cam-six': 'Six presses', 'lf-zone': 'What is sharp?', 'st-pe-phrases': 'What will you say?' }[l.id];
     const lead = `<p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
       ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}`;
     view.innerHTML = `${back('#/learn', 'Learn')}
@@ -1264,7 +1290,7 @@
       <p class="note">${esc(D.meta.disclaimer)}</p>`)}
       <details class="chap"><summary><span>Photo credits</span></summary>
       <ul class="plain credits">${ph.map((p) => `<li><b>${esc(p.title)}</b> by ${esc(p.author)}. <a href="${esc(p.licence_url)}" rel="noopener noreferrer" target="_blank">${esc(p.licence)}</a>. <a href="${esc(p.source)}" rel="noopener noreferrer" target="_blank">Source</a>. ${esc(p.changes)}.</li>`).join('')}
-        ${storyList().length ? '<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. Those pictures have the same licence.</li><li>In the street stories, <b>Along the line</b> by d26b73 (CC BY 2.0) is also shown without the person, <b>Casa sul Canale Maggiore</b> by Carlo Pelagalli (CC BY-SA 3.0) also without the person and in two tones, and <b>Drehort für viele Filme und Serien, 06</b> by Holger Uwe Schmitt (CC BY-SA 4.0) also split into its colours. Pictures made from the last two have the same licence as the photo. <b>Tizi n Toubkal(1)</b> by Toubkal4167 (CC BY-SA 4.0) is also shown brighter and cropped, <b>A04 - Marrakech, bazaar</b> by Misa.stefanovic.07 (CC BY-SA 4.0) also with its distances cut apart and with a soft background, and the photo by Draceane also without the person. All of these keep the licence of their photo.</li><li><b>Safdarjung Tomb - Silhoutte</b> by Sharmeishtha. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Safdarjung_Tomb_-_Silhoutte.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "The dark doorway": resized, also brighter and without the person. Those pictures have the same licence.</li><li><b>A Moroccan traditional market called Souk</b> by مصطفى ملو. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22A_Moroccan_traditional_market_called_%22Souk.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Ask first": resized, and cropped so that the seller cannot be recognised. Same licence.</li><li><b>Food Court Jamaa el Fna (17615333556)</b> by Benh LIEU SONG. <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Food_Court_Jamaa_el_Fna_(17615333556).jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Find the lamp first": resized, also cropped and reduced to its lit parts. Those pictures have the same licence.</li><li><b>A man walking at night - London, England - Black and white street photography (30945945326)</b> by Giuseppe Milo. <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener noreferrer" target="_blank">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:A_man_walking_at_night_-_London,_England_-_Black_and_white_street_photography_(30945945326).jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Find the lamp first": resized.</li><li><b>"Drehort für viele Filme und Serien". 10</b> by Holger Uwe Schmitt. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22Drehort_f%C3%BCr_viele_Filme_und_Serien%22._10.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Nine frames, one keeper": resized and cropped. Same licence.</li><li><b>A street in essaouira</b> by AbdelaliAITHMID. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:A_street_in_essaouira.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "A day in order": resized. Same licence.</li><li><b>Artistic blacksmithing Essaouira (ancienne Mogador) 7</b> by Mounir Neddi. <a href="https://creativecommons.org/publicdomain/zero/1.0" rel="noopener noreferrer" target="_blank">CC0</a>. <a href="https://commons.wikimedia.org/wiki/File:Artistic_blacksmithing_Essaouira_(ancienne_Mogador)_7.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "A day in order": resized.</li><li><b>"Ein Schmelztiegel der Kulturen" 09, 11, 14, 17</b> by Holger Uwe Schmitt. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._09.jpg" rel="noopener noreferrer" target="_blank">Source 09</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._11.jpg" rel="noopener noreferrer" target="_blank">Source 11</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._14.jpg" rel="noopener noreferrer" target="_blank">Source 14</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._17.jpg" rel="noopener noreferrer" target="_blank">Source 17</a>. In the story "A day in order": resized, 11 and 14 also cropped. Same licence.</li>' : ''}
+        ${'<li><b>Mesita Mulaje el Jazida a okoli, Marrakes, 2025 (13)</b> by Draceane. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. In the story "Read a street photo": resized, and redrawn as lines, as a light map, and with the person cut out. The version with the person left out is also in the two iPhone lessons about lenses, with the frames of the lenses drawn on it. Those pictures have the same licence.</li>' + (storyList().length ? '<li>In the street stories, <b>Along the line</b> by d26b73 (CC BY 2.0) is also shown without the person, <b>Casa sul Canale Maggiore</b> by Carlo Pelagalli (CC BY-SA 3.0) also without the person and in two tones, and <b>Drehort für viele Filme und Serien, 06</b> by Holger Uwe Schmitt (CC BY-SA 4.0) also split into its colours. Pictures made from the last two have the same licence as the photo. <b>Tizi n Toubkal(1)</b> by Toubkal4167 (CC BY-SA 4.0) is also shown brighter and cropped, <b>A04 - Marrakech, bazaar</b> by Misa.stefanovic.07 (CC BY-SA 4.0) also with its distances cut apart and with a soft background, and the photo by Draceane also without the person. All of these keep the licence of their photo.</li><li><b>Safdarjung Tomb - Silhoutte</b> by Sharmeishtha. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Safdarjung_Tomb_-_Silhoutte.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "The dark doorway": resized, also brighter and without the person. Those pictures have the same licence.</li><li><b>A Moroccan traditional market called Souk</b> by مصطفى ملو. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22A_Moroccan_traditional_market_called_%22Souk.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Ask first": resized, and cropped so that the seller cannot be recognised. Same licence.</li><li><b>Food Court Jamaa el Fna (17615333556)</b> by Benh LIEU SONG. <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Food_Court_Jamaa_el_Fna_(17615333556).jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Find the lamp first": resized, also cropped and reduced to its lit parts. Those pictures have the same licence.</li><li><b>A man walking at night - London, England - Black and white street photography (30945945326)</b> by Giuseppe Milo. <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener noreferrer" target="_blank">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:A_man_walking_at_night_-_London,_England_-_Black_and_white_street_photography_(30945945326).jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Find the lamp first": resized.</li><li><b>"Drehort für viele Filme und Serien". 10</b> by Holger Uwe Schmitt. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22Drehort_f%C3%BCr_viele_Filme_und_Serien%22._10.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "Nine frames, one keeper": resized and cropped. Same licence.</li><li><b>A street in essaouira</b> by AbdelaliAITHMID. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:A_street_in_essaouira.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "A day in order": resized. Same licence.</li><li><b>Artistic blacksmithing Essaouira (ancienne Mogador) 7</b> by Mounir Neddi. <a href="https://creativecommons.org/publicdomain/zero/1.0" rel="noopener noreferrer" target="_blank">CC0</a>. <a href="https://commons.wikimedia.org/wiki/File:Artistic_blacksmithing_Essaouira_(ancienne_Mogador)_7.jpg" rel="noopener noreferrer" target="_blank">Source</a>. In the story "A day in order": resized.</li><li><b>"Ein Schmelztiegel der Kulturen" 09, 11, 14, 17</b> by Holger Uwe Schmitt. <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._09.jpg" rel="noopener noreferrer" target="_blank">Source 09</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._11.jpg" rel="noopener noreferrer" target="_blank">Source 11</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._14.jpg" rel="noopener noreferrer" target="_blank">Source 14</a>, <a href="https://commons.wikimedia.org/wiki/File:%22Ein_Schmelztiegel_der_Kulturen%22._17.jpg" rel="noopener noreferrer" target="_blank">Source 17</a>. In the story "A day in order": resized, 11 and 14 also cropped. Same licence.</li>' : '')}
         <li>${esc(D.looks.sample_credit)}</li></ul></details>
       <details class="chap"><summary><span>Maps, letters and code</span></summary>
       ${D.meta.map_credits ? `<h3>Map</h3><p class="note">${esc(D.meta.map_credits)}</p>` : ''}
