@@ -108,14 +108,14 @@ html[data-look="v2"][data-theme="day"] .st { --st-red: #B81D0B; }
 html[data-look="v2"] .st h1 { font: 500 34px/1.1 var(--st-text); }
 html[data-look="v2"] .st :is(button, select) { font-weight: 475; }
 html[data-look="v2"] .st-pieces a { font-weight: 475; }
-html[data-look="v2"] .st-pieces { margin: 0 -8px; padding: 0 8px; scroll-snap-type: x proximity; scroll-padding-inline: 8px; }
+html[data-look="v2"] .st-pieces { margin: 0 -8px; padding: 0 8px; scroll-snap-type: x proximity; scroll-padding-inline: 25px; }
 html[data-look="v2"] .st-pieces > * { position: relative; min-width: 32px; justify-content: flex-start; text-align: left; scroll-snap-align: start; }   /* each word starts at its own edge; the finger still finds 44 px or more */
 html[data-look="v2"] .st-pieces > *::after { content: ""; position: absolute; inset: 0 -6px; }
 html[data-look="v2"] .st .st-pieces > :focus-visible { outline: 0; }   /* the ring goes round the finger's area: clear of the word, and inside the row, which cuts what stands outside it */
 html[data-look="v2"] .st-pieces > :focus-visible::after { outline: 3px solid var(--focus, #E9C46A); outline-offset: -3px; }
 .st-cue { display: block; position: relative; height: 0; margin: 8px 0 0; }
-.st-cue.st-on::before, .st-cue.st-was::after { content: ""; position: absolute; top: 19px; right: -14px; width: 9px; height: 9px; border: solid var(--st-mute); border-width: 2px 2px 0 0; transform: rotate(45deg); }
-.st-cue.st-was::after { right: auto; left: -14px; transform: rotate(-135deg); }
+.st-cue.st-on::before, .st-cue.st-was::after { content: ""; position: absolute; top: 19px; right: 2px; width: 9px; height: 9px; border: solid var(--st-mute); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.st-cue.st-was::after { right: auto; left: 2px; transform: rotate(-135deg); }
 html[data-look="v2"] :is(.st-pieces, .st-cue):has(~ #st-more:not([hidden])) { display: none; }   /* one thing at a time: the choices of this piece take the place of the other pieces */
 @media (min-width: 385px) and (min-height: 740px) { html[data-look="v2"] .st-pieces { flex-wrap: wrap; gap: 0 16px; } }
 html[data-look="v2"] .st :is(.st-days, .st-pieces) button[aria-pressed="true"] { font-weight: 600; }
@@ -138,3 +138,13 @@ html[data-look="v2"] .st #st-ask p { font: 500 26px/1.18 var(--st-text); }
 /* while a sentence names a photograph, the others stand back */
 .st .st-strip.st-one button:not(.st-named) { opacity: 0.4; }
 .st .st-strip.st-one .st-named { opacity: 1; }
+
+/* the row of pieces ends before its arrows, which stand at the margin */
+.st-cue.st-on + .st-pieces { clip-path: inset(0 25px 0 0); }
+.st-cue.st-was + .st-pieces { clip-path: inset(0 0 0 25px); }
+.st-cue.st-on.st-was + .st-pieces { clip-path: inset(0 25px); }
+html[data-look="v2"] .st .st-pieces button[aria-pressed="true"]:focus-visible { box-shadow: none; background: linear-gradient(var(--st-ink), var(--st-ink)) 0 calc(100% - 6px) / 100% 3px no-repeat; }   /* the line stands clear of the ring */
+html[data-look="v2"] .st .st-end { display: flex; flex-direction: column; }
+html[data-look="v2"] .st #st-say { order: -1; margin: 0 0 8px; text-align: left; }   /* the reason first, straight under the strip, then the buttons */
+html[data-look="v2"] .st .st-said button { justify-self: start; justify-content: flex-start; min-width: 44px; padding-inline: 0; }
+html[data-look="v2"] .st .st-said button[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--st-ink); }

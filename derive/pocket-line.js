@@ -27,17 +27,21 @@
     }
     return p.filter(function (_, i) { return keep[i]; });
   }
-  function round(p) { // corners cut three times (Chaikin): a hand does not turn at right angles
-    for (var k = 0; k < 3 && p.length > 2; k++) {
-      var q = [p[0]];
-      for (var i = 0; i < p.length - 1; i++) {
-        var a = p[i], b = p[i + 1], mix = function (f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; };
-        var back = function (o, v, n) { var x = v[0] - o[0], y = v[1] - o[1], z = n[0] - v[0], w = n[1] - v[1]; return x * z + y * w < -0.85 * Math.hypot(x, y) * Math.hypot(z, w); }; // the far end of a walk out and back stays where it was
-        if (i) q.push(mix(back(p[i - 1], a, b) ? 0 : 0.25)); if (i < p.length - 2) q.push(mix(back(a, b, p[i + 2]) ? 1 : 0.75));
+  function round(p) { // a hand does not turn at right angles, but it keeps to the street: each bend stays within 0.4 of the line's width of its corner
+    if (p.length < 3) return p;
+    var q = [p[0]];
+    for (var i = 1; i < p.length - 1; i++) {
+      var a = p[i - 1], b = p[i], c = p[i + 1], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+      var x = (a[0] - b[0]) / la + (c[0] - b[0]) / lc, y = (a[1] - b[1]) / la + (c[1] - b[1]) / lc, sharp = Math.hypot(x, y); // 0 straight on, 2 straight back
+      if (!la || !lc || sharp > 1.92) { q.push(b); continue; } // the far end of a walk out and back stays whole
+      var most = 1.6 * b[2] / (sharp || 1e-9), fa = Math.min(0.5, most / la), fc = Math.min(0.5, most / lc);
+      var bow = Math.hypot((a[0] - b[0]) * fa + (c[0] - b[0]) * fc, (a[1] - b[1]) * fa + (c[1] - b[1]) * fc), n = Math.max(1, Math.ceil(Math.sqrt(bow * 8))); // no straight piece is further than 1/32 px from the bend
+      for (var k = 0; k <= n; k++) {
+        var t = k / n, f = (1 - t) * (1 - t) * fa, g = t * t * fc;
+        q.push([0, 1, 2].map(function (j) { return b[j] + (a[j] - b[j]) * f + (c[j] - b[j]) * g; }));
       }
-      q.push(p[p.length - 1]); p = q;
     }
-    return p;
+    return q.concat([p[p.length - 1]]);
   }
   // Where everything goes: strokes [{w, p: [[x, y], ...]}], pools [{x, y, r}], sleeps [[x, y, x, y]], and the pen's width.
   function plan(walks, o) {

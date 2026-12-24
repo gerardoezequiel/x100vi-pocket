@@ -104,7 +104,7 @@
         try { t = d.transaction(stores, mode); } catch (e) { rej(e); return; }
         try { out = fn(t); } catch (e) { try { t.abort(); } catch (x) { /* gone */ } rej(e); return; }
         t.oncomplete = function () { res(out && out.req ? out.req.result : undefined); };
-        t.onerror = function () { rej(t.error); };
+        t.onerror = function (ev) { rej(t.error || ev.target.error); };   // when one request fails the transaction has no error of its own yet
         t.onabort = function () { rej(t.error || new Error('The phone refused to save (is it full?)')); };
       });
     }).catch(function (e) {
@@ -226,7 +226,8 @@
         Object.keys(fieldsNow).forEach(function (f) { d2[f] = 1; });
         var msg = (err && err.message) || String(err);
         status('Not saved yet', true);
-        if (!S.saveFail) toast('Not saved to the journal yet (' + msg + '). A copy is kept on this phone and it tries again.', null, null, 8000);
+        if (!S.saveFail) toast((err && err.name) === 'QuotaExceededError' ? 'Not saved yet: this phone is full. A copy is kept, and it tries again when there is room.' : 'Not saved to the journal yet. A copy is kept on this phone and it tries again.', null, null, 8000);
+        if (window.console) console.warn('Journal save:', msg);
         S.saveFail = (S.saveFail || 0) + 1;
         attempt = attempt || 0;
         if (attempt < 20 && !timers[e.id]) timers[e.id] = setTimeout(function () { run(attempt + 1).catch(function () {}); }, Math.min(30000, 2000 * (attempt + 1)));
@@ -957,7 +958,11 @@
       (del ? '<a class="pj-rowlink" href="' + href('trash') + '"><span class="pj-rt">Recently deleted</span><span class="pj-rs">' + plural(del, 'entry', 'entries') + ' you can bring back</span></a>' : '') +
       '</div></section>';
   }
+  // How many walks are kept, mine and the other person's.
+  function walkCount() { return withTrace(function (T) { return T.list().then(function (l) { return l.length; }); }, 0); }
   function bindFooter() {
+    var keep = q('.pj-foot .pj-rows');
+    if (keep && !live().length) walkCount().then(function (n) { if (n && keep.isConnected) keep.insertAdjacentHTML('afterbegin', '<a class="pj-rowlink" href="' + href('export/all') + '"><span class="pj-rt">Back up everything</span></a>'); });
     var st = q('#pj-store');
     if (st && live().length && navigator.storage && navigator.storage.estimate) {
       Promise.all([navigator.storage.estimate(), askPersist()]).then(function (r) {
@@ -1089,8 +1094,8 @@
       '<span class="pj-lbl">Settings used</span>' + plate +
       (mis ? '<button type="button" class="pj-btn pj-ghost pj-full" id="pj-usemission">Use mission ' + mis.n + ' settings</button>' : '') +
       (!mis && proj && proj.life ? '<button type="button" class="pj-btn pj-ghost pj-full" id="pj-useproj">Use the series settings (' + esc([proj.life.L, proj.life.A].filter(Boolean).join(', ')) + ')</button>' : '') +
-      '<label class="pj-lbl" for="pj-proj">Project</label><select class="pj-input" id="pj-proj">' + projOpts + '</select>' +
-      (proj && proj.kind === 'duet' && duetDef() ? '<label class="pj-lbl" for="pj-part">Instruction</label><select class="pj-input" id="pj-part"><option value="">None yet</option>' + duetDef().days.map(function (d) { return '<option value="' + d.n + '"' + (d.n === e.part ? ' selected' : '') + '>' + d.n + '. ' + esc(d.title) + '</option>'; }).join('') + '</select>' : '') +
+      '<label class="pj-lbl" for="pj-proj">Project</label><span class="pj-pick"><select class="pj-input" id="pj-proj">' + projOpts + '</select></span>' +
+      (proj && proj.kind === 'duet' && duetDef() ? '<label class="pj-lbl" for="pj-part">Instruction</label><span class="pj-pick"><select class="pj-input" id="pj-part"><option value="">None yet</option>' + duetDef().days.map(function (d) { return '<option value="' + d.n + '"' + (d.n === e.part ? ' selected' : '') + '>' + d.n + '. ' + esc(d.title) + '</option>'; }).join('') + '</select></span>' : '') +
       '<label class="pj-lbl" for="pj-time">Time</label><input class="pj-input pj-num" id="pj-time" type="datetime-local" value="' + localIso(e.at) + '">' +
       (me() ? '<label class="pj-toggle pj-onlyme"><input type="checkbox" id="pj-onlyme"' + (e.onlyMe ? ' checked' : '') + '> Only for me</label>' : '') +
       '<div class="pj-row2 pj-endrow"><a class="pj-btn" href="' + href('map/' + e.day) + '">See the day on the map</a><button type="button" class="pj-btn pj-danger" id="pj-del">Delete</button></div>';
@@ -1231,22 +1236,44 @@
     M.root.innerHTML = '<section class="pj-keep"><h1 class="pj-sr">Photo kept</h1>' +
       '<div class="pj-photo"><canvas data-thumb="' + esc(id) + '" data-which="main"></canvas></div><p class="pj-from pj-keepmore" id="pj-from"><span></span><span></span></p>' +
       '<textarea class="pj-text" id="pj-text" rows="3" placeholder="' + esc(asks) + '" aria-label="Your words">' + esc(e.text) + '</textarea>' +
-      '<div class="pj-keepline"><span class="pj-status" id="pj-status"></span><button type="button" class="pj-btn pj-ghost" id="pj-useline" hidden>Use this line</button><button type="button" class="pj-btn pj-ghost" id="pj-another" hidden>Another</button></div>' +
+      '<div class="pj-keepline"><span class="pj-status" id="pj-status" role="status"></span><button type="button" class="pj-btn pj-ghost" id="pj-useline" hidden>Use this line</button><button type="button" class="pj-btn pj-ghost" id="pj-another" hidden>Another</button></div>' +
       (v2() ? keepDone + keepMore : keepMore + keepDone) +
       '<div class="pj-row3 pj-acts pj-keepmore">' + (v2() ? '<button type="button" class="pj-btn" id="pj-addsound"></button>' : '') + '<button type="button" class="pj-btn" id="pj-tophotos" hidden>Save to Photos</button><a class="pj-btn" href="' + href('e/' + id) + '">More</a></div>' +
       '<p class="pj-quiet pj-keepmore" id="pj-lives" hidden>This photo lives in the Journal. Save it to Photos if you want it there too.</p></section>';
     statusEl = q('#pj-status');
     var box = q('.pj-photo'), text = q('#pj-text');
     if (e.media && e.media.w && e.media.h) box.style.aspectRatio = e.media.w + ' / ' + e.media.h;
+    // A short phone: a wide photograph fills the width; an upright one stays whole.
+    if (v2() && e.media && e.media.w > e.media.h && window.matchMedia('(max-height: 620px) and (orientation: portrait)').matches) box.firstChild.setAttribute('data-cover', '');
     paintAll(M.root);
     keepFrom(e); nameSoon();
     bindKeepWords(e, text, asks);
+    if (v2()) fitKeep(box, text);
     var finishSound = bindKeepSound(e);
     bindToPhotos(e);
     var leave = function () { var f = fromStop(e.project); if (f) history.go(f[2]); else go(e.project === DUET && e.part ? 'duet/' + e.part : e.project ? 'p/' + e.project : '', true); };
     on(q('#pj-done'), 'mousedown', function (ev) { ev.preventDefault(); }); // the field keeps the focus, so the button does not move away under the finger
     on(q('#pj-done'), 'click', function () { flush(); finishSound().then(leave); });
     later(function () { flush(); });
+  }
+
+  // A short phone: the photograph gives way to long words, down to 72 px, so that all the feelings stand over the tab bar.
+  // Where even that is not enough, a row of feelings stands whole or wholly under the bar.
+  function fitKeep(box, text) {
+    var feel = q('#pj-feel'), tabs = document.querySelector('.tabs'), low = window.matchMedia('(max-height: 620px) and (orientation: portrait)');
+    if (!tabs || !window.ResizeObserver) return;
+    var fit = function () {
+      var more = [].slice.call(q('.pj-keep').querySelectorAll('#pj-addplace, .pj-acts, #pj-lives'));
+      box.style.maxHeight = ''; [feel].concat(more).forEach(function (x) { x.style.marginTop = ''; });
+      if (!low.matches || feel.hidden || !feel.firstChild || !text.isConnected || q('.pj-keep').classList.contains('pj-typing')) return;
+      var room = tabs.getBoundingClientRect().top - window.scrollY, foot = function () { return feel.getBoundingClientRect().bottom; }, over = foot() - room;
+      var push = function (x, by) { x.style.marginTop = (parseFloat(getComputedStyle(x).marginTop) || 0) + by + 'px'; };
+      if (over > 0) box.style.maxHeight = Math.max(72, Math.floor(box.offsetHeight - over)) + 'px';
+      if (foot() > room) { var left = room - feel.getBoundingClientRect().top; if (left > 0) push(feel, left % feel.firstChild.offsetHeight); return; }
+      more.some(function (x) { var b = x.getBoundingClientRect(); if (!b.height || b.top >= room || b.bottom <= room) return false; push(x, room - b.top); return true; });
+    };
+    var ro = new ResizeObserver(fit); [text, feel, q('.pj-keepline'), q('#pj-from')].forEach(function (x) { ro.observe(x); });
+    window.addEventListener('resize', fit); later(function () { ro.disconnect(); window.removeEventListener('resize', fit); });
   }
 
   // The field, the question inside it and the feelings. An empty field asks; a full one is only the person's words.
@@ -1864,7 +1891,7 @@
     document.documentElement.classList.add('pj-theatre-on');
     M.root.innerHTML = head('Playing', esc(title), [href(''), 'Journal']);
     var stage = ov.querySelector('#pj-th-stage'), segEls = ov.querySelectorAll('.pj-th-segs i b');
-    var at = -1, paused = false, timer = 0, stepStart = 0, stepDur = 0, remaining = 0, map = null, real = {}, coords = [], doneIdx = -1, lineRaf = 0, closed = false;
+    var at = -1, paused = false, timer = 0, stepStart = 0, stepDur = 0, remaining = 0, map = null, pins = [], real = {}, coords = [], doneIdx = -1, lineRaf = 0, closed = false;
     var close = function () {
       if (closed) return; closed = true;
       clearTimeout(timer); cancelAnimationFrame(lineRaf); stopSound();
@@ -1878,11 +1905,12 @@
     document.addEventListener('keydown', keyH); later(function () { document.removeEventListener('keydown', keyH); });
 
     if (located) {
+      realFor(list).then(function (r) { if (hasReal(r)) km = kmText(list, r); });
       mountJournalMap(ov.querySelector('#pj-th-map'), list, { height: '100%', noLine: false, nums: nums, two: two, ready: function (m, mk, r) {
-        map = m; real = r || {}; coords = lineOf(list).concat(realCoords(real));
-        if (hasReal(real)) km = kmText(list, real);
+        map = m; pins = mk; real = r || {}; coords = lineOf(list).concat(realCoords(real));
         try { m.setPaintProperty('pj-walk-dots', 'line-opacity', 0.45); } catch (e) { /* no layer */ }
-        if (at >= 0) moveTo(at, true);
+        if (m.getLayer('place-labels')) m.setFilter('place-labels', ['all', m.getFilter('place-labels'), ['!=', ['get', 'kind'], 'locality']]);   // the title says the town
+        if (at >= list.length) lastView(); else if (at >= 0) moveTo(at, true);
       } });
     }
     function seg(i, f) { for (var k = 0; k < segEls.length; k++) segEls[k].style.transform = 'scaleX(' + (k < i ? 1 : k === i ? f : 0) + ')'; }
@@ -1915,14 +1943,64 @@
       var src = map && map.getSource('pj-done'); if (!src) return;
       cancelAnimationFrame(lineRaf); src.setData(walkData(walksOf(list, real).map(recolour)));
     }
+    function seen() { if (stage.offsetLeft > ov.clientWidth / 3) return { top: 0, bottom: map.getContainer().clientHeight }; var t = ov.querySelector('.pj-th-top'); var off = map.getContainer().getBoundingClientRect().top - ov.getBoundingClientRect().top; return { top: Math.max(0, t.offsetTop + t.offsetHeight - off), bottom: stage.offsetTop + stage.lastChild.offsetTop - off }; }
     function moveTo(i, instant) {
       if (!map) return;
       var e = list[i];
       if (e.place) {
-        var opts = { center: [e.place.lon, e.place.lat], zoom: Math.max(15.5, Math.min(17, map.getZoom())), offset: [0, -Math.round(window.innerHeight * 0.18)] };
-        if (instant || calm()) map.jumpTo(opts); else map.easeTo(Object.assign({ duration: 1600, easing: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; } }, opts));
+        var opts = { center: [e.place.lon, e.place.lat], zoom: Math.max(15.5, Math.min(17, map.getZoom())), offset: [0, Math.round((seen().top + seen().bottom - map.getContainer().clientHeight) / 2)] };
+        if (instant || calm()) map.easeTo(Object.assign({ animate: false }, opts)); /* jumpTo takes no offset */ else map.easeTo(Object.assign({ duration: 1600, easing: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; } }, opts));
       }
       growLine(i);
+    }
+    // The end: the whole walk between the strip and the panel, every stop wholly in view. The room a stop needs is measured, not guessed.
+    // Where photographs would touch, or hide the line between two stops, each stop is a point with its number instead.
+    function asPoints(yes) {
+      if (ov.classList.contains('pj-points') === yes) return;
+      ov.classList.toggle('pj-points', yes);
+      pins.forEach(function (m) {
+        m.getElement().classList.remove('pj-nonum');
+        if (yes) { m.pjOff = m.getOffset(); m.setOffset([0, 0]); } else if (m.pjOff) m.setOffset(m.pjOff);
+      });
+    }
+    function lastView() {
+      if (!map) return;
+      map.resize(); map.stop(); asPoints(false);   // a map that has just arrived may still hold another height
+      var b = new maplibregl.LngLatBounds(coords[0], coords[0]), s = seen(), AIR = 8;
+      coords.forEach(function (c) { b.extend(c); });
+      var fit = function () {
+        var r = { top: 0, right: 0, bottom: 0, left: 0 };
+        pins.forEach(function (m) {
+          var el = m.getElement(), z = el.getBoundingClientRect(), f = m.getOffset(), p = { x: (z.left + z.right) / 2 - f.x, y: (z.top + z.bottom) / 2 - f.y };   // its place, from the stop itself: right also while the map settles
+          [el].concat(Array.prototype.slice.call(el.children)).forEach(function (x) {
+            var q = x.getBoundingClientRect(); if (!q.width) return;
+            r.top = Math.max(r.top, p.y - q.top); r.bottom = Math.max(r.bottom, q.bottom - p.y);
+            r.left = Math.max(r.left, p.x - q.left); r.right = Math.max(r.right, q.right - p.x);
+          });
+        });
+        return { padding: { top: s.top + r.top + AIR, bottom: map.getContainer().clientHeight - s.bottom + r.bottom + AIR, left: r.left + AIR, right: r.right + AIR }, maxZoom: 17 };
+      };
+      var places = function (cam) { var k = Math.pow(2, cam.zoom - map.getZoom()); return pins.map(function (m) { var p = map.project(m.getLngLat()), o = m.getOffset(); return { x: p.x * k + o.x, y: p.y * k + o.y, off: o, el: m.getElement() }; }); };
+      var o = fit(), cam = map.cameraForBounds(b, o), at1 = cam ? places(cam) : [];
+      var boxes = at1.map(function (p) { var w = p.el.offsetWidth / 2, h = p.el.offsetHeight / 2; return { l: p.x - w, r: p.x + w, t: p.y - h, b: p.y + h, x: p.x - p.off.x, y: p.y - p.off.y }; }), who = list.filter(function (e) { return e.place; }).map(authorId);
+      var touch = boxes.some(function (p, i) { return boxes.some(function (q, j) { return j > i && p.l < q.r && q.l < p.r && p.t < q.b && q.t < p.b; }); });
+      var hidden = boxes.some(function (p, i) { // the line from here to this person's next stop: at least 12 px of it must be seen
+        var j = who.indexOf(who[i], i + 1), q = boxes[j], d = q ? Math.hypot(q.x - p.x, q.y - p.y) : 0, n = Math.ceil(d / 2), free = 0;
+        for (var k = 0; k < n; k++) { var x = p.x + (q.x - p.x) * k / n, y = p.y + (q.y - p.y) * k / n; if (!boxes.some(function (o) { return x > o.l && x < o.r && y > o.t && y < o.b; })) free += d / n; }
+        return d > 1 && free < 12;
+      });
+      var heap = !cam || touch || hidden;
+      if (heap) {
+        asPoints(true); o = fit(); cam = map.cameraForBounds(b, o);
+        // Numbers never lie on each other: the first and the last stop keep theirs, then the others in order.
+        var l = cam ? places(cam) : [], kept = [];
+        l.slice(0, 1).concat(l.length > 1 ? l.slice(-1) : [], l.slice(1, -1)).forEach(function (p) {
+          var free = kept.every(function (q) { return Math.abs(p.x - q.x) >= 40 || Math.abs(p.y - q.y) >= 22; });
+          if (free) kept.push(p); p.el.classList.toggle('pj-nonum', !free);
+        });
+      }
+      map.fitBounds(b, Object.assign({ duration: calm() ? 0 : 900 }, o));
+      wholeLine();
     }
     function card(e, i) {
       var meta = kindName(e) + ' ' + pad(i + 1) + ' of ' + pad(list.length) + dot() + hm(e.at) + (cityOf(e.place) ? dot() + cityOf(e.place).name : '');
@@ -1938,7 +2016,7 @@
     }
     function endCard() {
       return '<article class="pj-th-card pj-th-end"><div class="pj-th-cap"><p class="pj-th-meta pj-num">' + esc(title) + '</p><h2 class="pj-th-title">' + plural(list.length, 'moment') + (pl ? ' in ' + esc(pl) : '') + '</h2>' +
-        '<p class="pj-th-text">' + (km ? esc(two ? km : km.replace(' between entries', ' walked')) + ', from ' + hm(list[0].at) + ' to ' + hm(list[list.length - 1].at) + '. ' : '') + counts(list) + '.</p>' +
+        '<p class="pj-th-text">' + (km ? esc(km) + '. ' : '') + counts(list).replace(/(\d) /g, '$1\u00a0') + (km ? ', from ' + hm(list[0].at) + ' to ' + hm(list[list.length - 1].at) : '') + '.</p>' +
         '<div class="pj-row2"><button type="button" class="pj-btn" id="pj-th-again">Play again</button><button type="button" class="pj-btn pj-primary" id="pj-th-done">Done</button></div></div></article>';
     }
     function durFor(e) {
@@ -1947,10 +2025,10 @@
       return Math.max(3000, Math.min(30000, ((e.media && e.media.dur) || 6) * 1000 + 600));
     }
     function show(html) {
-      var old = stage.firstChild;
+      var olds = Array.prototype.slice.call(stage.children);   // all of them: quick taps on Next can leave more than one
       var wrap = document.createElement('div'); wrap.className = 'pj-th-slot'; wrap.innerHTML = html;
       stage.appendChild(wrap);
-      if (old) { if (calm()) old.remove(); else { old.classList.add('pj-out'); setTimeout(function () { old.remove(); }, 340); } }
+      olds.forEach(function (old) { if (calm()) old.remove(); else { old.classList.add('pj-out'); setTimeout(function () { old.remove(); }, 340); } });
       if (!calm()) requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add('pj-in'); }); }); else wrap.classList.add('pj-in');
       return wrap;
     }
@@ -1960,12 +2038,14 @@
       if (i >= list.length) {
         at = list.length; seg(list.length, 1);
         var w0 = show(endCard());
-        w0.querySelector('#pj-th-again').addEventListener('click', function () { doneIdx = -1; if (map && map.getSource('pj-done')) map.getSource('pj-done').setData(walkData([])); step(0); });
+        w0.querySelector('#pj-th-again').addEventListener('click', function () { doneIdx = -1; if (map && map.getSource('pj-done')) map.getSource('pj-done').setData(walkData([])); var held = document.activeElement === this; step(0); if (held) pauseBtn.focus({ preventScroll: true }); });
         w0.querySelector('#pj-th-done').addEventListener('click', exit);
-        if (map) { fitTo(map, coords, false); wholeLine(); }
+        var c0 = ov.querySelector('.pj-th-controls'), held = c0.contains(document.activeElement);
+        ov.classList.add('pj-at-end'); if (held) w0.querySelector('#pj-th-done').focus({ preventScroll: true });
+        lastView();
         return;
       }
-      at = i;
+      at = i; ov.classList.remove('pj-at-end'); asPoints(false);
       var e = list[i];
       var w = show(card(e, i));
       paintAll(w);
@@ -1990,10 +2070,10 @@
     }
     var pauseBtn = ov.querySelector('#pj-th-pause');
     pauseBtn.addEventListener('click', function () {
-      if (at >= list.length) { step(0); return; }
       paused = !paused;
       pauseBtn.textContent = paused ? 'Play' : 'Pause';
-      if (paused) { remaining = Math.max(0, remaining - (performance.now() - stepStart)); clearTimeout(timer); if (list[at].kind === 'sound') stopSound(); }
+      if (paused) { remaining = Math.max(0, remaining - (performance.now() - stepStart)); clearTimeout(timer); if (at >= 0 && list[at].kind === 'sound') stopSound(); }
+      else if (at < 0) step(0);
       else { stepStart = performance.now(); if (list[at].kind === 'sound') step(at); else { schedule(); progress(); } }
     });
     ov.querySelector('#pj-th-next').addEventListener('click', function () { paused = false; pauseBtn.textContent = 'Pause'; step(at + 1); });
@@ -2001,7 +2081,7 @@
     // A title card first, then the walk.
     var start = show('<article class="pj-th-card pj-th-end"><div class="pj-th-cap"><p class="pj-th-meta pj-num">' + esc(counts(list)) + '</p><h2 class="pj-th-title pj-th-big">' + esc(title) + '</h2>' + (pl || two ? '<p class="pj-th-text">' + esc([two ? namesOf(list) : '', pl].filter(Boolean).join(dot())) + '</p>' : '') + '</div></article>');
     timer = setTimeout(function () { if (!closed && at < 0) step(0); }, calm() ? 1200 : 2200);
-    start.addEventListener('click', function () { if (at < 0) step(0); });
+    start.addEventListener('click', function () { if (at < 0) { paused = false; pauseBtn.textContent = 'Pause'; step(0); } });
   }
   // ------------------------------------------------------------------ Together: two journals, one trip
   // Each phone keeps its own journal. "Share my day" makes one file with the entries written here; the other phone
@@ -2626,7 +2706,7 @@
   function lineText(c, s, x, y, size, weight, col, align) { face(c, weight, size); c.fillStyle = col; c.textAlign = align || 'left'; c.textBaseline = 'alphabetic'; c.fillText(s, x, y + 0.7 * size); var w = c.measureText(s).width; c.textAlign = 'left'; return w; }
   function drawPhoto(c, im, x, y, w, h) {
     if (!im) { c.fillStyle = '#2F2C28'; c.fillRect(x, y, w, h); return; }
-    var k = Math.max(w / im.width, h / im.height), sw = w / k, sh = h / k;
+    var k = Math.max(w / im.width, h / im.height), sw = Math.min(im.width, w / k), sh = Math.min(im.height, h / k);   // never a hair more than the photograph: from a bitmap Safari would draw nothing
     c.imageSmoothingQuality = 'high'; c.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h);
   }
   function drawTile(c, id, x, y, s) {
@@ -3103,7 +3183,7 @@
   function buildExport(scope) {
     var list = scopeList(scope), title = scopeTitle(scope);
     var files = [], md = [], feats = [], enc = new TextEncoder(), fileOf = {}, two = multi(list);
-    md.push('# ' + title, '', 'Exported from Altair on ' + dayLong(dayKey(Date.now())) + ' at ' + hm(Date.now()) + '. ' + counts(list) + '.', '');
+    md.push('# ' + title, '', 'Exported from Altair on ' + dayLong(dayKey(Date.now())) + ' at ' + hm(Date.now()) + '. ' + (list.length ? counts(list) + '.' : 'Walks only.'), '');
     var lastDay = '';
     var gone = scope === 'all' ? S.entries.filter(function (e) { return e.deletedAt; }) : [];
     return list.concat(gone).reduce(function (p, e, i) {
@@ -3178,26 +3258,29 @@
     return notes + (list.some(function (e) { return e.onlyMe; }) ? ' Entries marked Only for me are inside.' : '') +
       ' Left out: the first and last 200 m of each walk, and walks marked Only for me' + (scope === 'new' ? '.' : '. Feelings are left out too.');
   }
-  function renderExport(scope) {
+  function renderExport(scope, walks) {
     scope = scope || 'new';
     var list = scopeList(scope);
+    // No entry, but walks: they are a backup of their own.
+    if (scope === 'all' && !list.length && !walks) walkCount().then(function (n) { if (n && q('#pj-xnone') && M.path === 'export/all') renderExport(scope, n); });
     var title = scopeTitle(scope);
     var shareFiles = !!(navigator.canShare && window.File);
-    M.root.innerHTML = head('Export', esc(title) + (v2() && !list.length ? '' : dot() + counts(list)), [href(''), 'Journal']) +
-      (list.length ? (v2() ? '<p class="pj-xwhat">Copies to keep outside the app: photos at 2,048 pixels, sounds, words and walks, in a file this app can restore from.' + insideOf(scope, list) + '</p>' : '<section class="pj-plate"><p>Makes copies you keep outside the app: every photo (2,048 pixels) and sound, your words as notes, the walk as a GeoJSON line, and a journal file this app can restore from.' + insideOf(scope, list) + '</p>' +
+    M.root.innerHTML = head('Export', v2() && !list.length && !walks ? '' : esc(title) + dot() + (walks ? plural(walks, 'walk') : counts(list)), [href(''), 'Journal']) +
+      (list.length || walks ? (v2() ? '<p class="pj-xwhat">Copies to keep outside the app: photos at 2,048 pixels, sounds, words and walks, in a file this app can restore from.' + insideOf(scope, list) + '</p>' : '<section class="pj-plate"><p>Makes copies you keep outside the app: every photo (2,048 pixels) and sound, your words as notes, the walk as a GeoJSON line, and a journal file this app can restore from.' + insideOf(scope, list) + '</p>' +
         '<ol class="pj-how"><li>Tap Prepare. Nothing leaves the phone yet.</li><li>Tap Share, then Save to Files (or AirDrop it to a laptop).</li><li>Do it each evening. The journal itself stays here as well.</li></ol></section>') +
         (v2() ? '' : origsRow()) + '<p class="pj-quiet" id="pj-xstate">' + (v2() ? 'Nothing leaves the phone until you share it.' : 'Not prepared yet.') + '</p>' +
-        '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary" id="pj-prep">Prepare ' + plural(list.length, 'entry', 'entries') + '</button></div>' + (v2() ? origsRow() : '') +
+        '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary" id="pj-prep">Prepare ' + (walks ? plural(walks, 'walk') : plural(list.length, 'entry', 'entries')) + '</button></div>' + (v2() ? origsRow() : '') +
         '<div id="pj-xready" hidden><div class="pj-rows">' +
         '<button type="button" class="pj-rowlink" id="pj-zip"><span class="pj-rt">One ZIP file (best)</span><span class="pj-rs" id="pj-zipsize">Everything in one file for Files or a laptop</span></button>' +
-        (shareFiles ? '<button type="button" class="pj-rowlink" id="pj-files"><span class="pj-rt">Photos, sounds and notes as separate files</span><span class="pj-rs">For Photos, Notes or AirDrop</span></button>' : '') +
+        (shareFiles && !walks ? '<button type="button" class="pj-rowlink" id="pj-files"><span class="pj-rt">Photos, sounds and notes as separate files</span><span class="pj-rs">For Photos, Notes or AirDrop</span></button>' : '') +
         '</div></div>'
+        : v2() && !live().length ? '<p class="pj-quiet" id="pj-xnone">Nothing to export yet.</p>'
         : '<p class="pj-quiet" id="pj-xnone">Nothing to export here' + (scope === 'new' ? ': everything is exported already.' : '.') + '</p><a class="pj-btn pj-full" href="' + href('export/all') + '">Back up everything anyway</a>');
     // Walks travel only with Back up everything: say so here while there are some that no backup holds.
     if (scope === 'new') withTrace(function (T) { return T.pack({ since: S.meta.walksBacked || 0, whole: true }).then(function (l) { return l.filter(function (w) { return !w.deletedAt; }).length; }); }, 0).then(function (n) {
       if (!n || M.path.indexOf('export') !== 0 || q('#pj-xwalks')) return;
       var line = plural(n, 'walk') + ' not backed up yet', p = q('#pj-xnone');
-      if (p) { p.textContent = line + '.'; p.id = 'pj-xwalks'; var a = p.nextElementSibling; if (a) a.textContent = 'Back up everything'; }
+      if (p) { p.textContent = line + '.'; p.id = 'pj-xwalks'; var a = p.nextElementSibling; if (a) a.textContent = 'Back up everything'; else p.insertAdjacentHTML('afterend', '<a class="pj-btn pj-full" href="' + href('export/all') + '">Back up everything</a>'); }
       else M.root.insertAdjacentHTML('beforeend', '<a class="pj-rowlink" id="pj-xwalks" href="' + href('export/all') + '"><span class="pj-rt">Back up everything</span><span class="pj-rs">' + line + '</span></a>');
     });
     var ready = null;

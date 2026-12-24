@@ -1172,6 +1172,7 @@
       var btn = h('button', { type: 'button', class: 'pm-place', 'aria-label': p.name, onclick: function (e) { e.stopPropagation(); self.show(p.id); } }, [h('span', { text: p.name })]);
       var top = !self.full && one('day') && p.id === 'toubkal' && spots.filter(function (x) { return x.id === 'toubkal-summit'; })[0]; // a small map: the name stands at the end of the trail it names, not across it
       if (top) return held(self.map, btn, south ? 'top-right' : 'bottom-left', [top.lon, top.lat]).setOffset([south ? 20 : -20, 0]);
+      if (!self.full && one('day') && p.id === 'essaouira') return held(self.map, btn, south ? 'left' : 'right', [-9.7717, 31.5162]);   // a town by the sea: its name lies on the water beside the ramparts, the streets stay free
       return held(self.map, btn, p.id === 'toubkal' ? (south ? 'bottom' : 'top') : p.id === 'marrakesh' ? (south ? 'top' : 'bottom') : 'center', p.center);
     });
   };

@@ -637,7 +637,7 @@ html[data-look="v2"][data-look] .pj .pj-week .pj-wday.pj-today .pj-wnum b { colo
   /* All and the three places on one line */
   html[data-look="v2"][data-look] .pj .pj-chips { gap: 0; }
   html[data-look="v2"][data-look] .pj .pj-chip { padding: 0 6px; }
-  html[data-look="v2"][data-look] .pj .pj-chip + .pj-chip:is([aria-pressed="true"], [aria-current="true"]) { box-shadow: inset 6px 0 0 var(--pj-bg), inset -6px 0 0 var(--pj-bg), inset 0 -5px 0 var(--pj-ink); }
+  html[data-look="v2"][data-look] .pj .pj-chip:is([aria-pressed="true"], [aria-current="true"]) { box-shadow: inset 6px 0 0 var(--pj-bg), inset -6px 0 0 var(--pj-bg), inset 0 -5px 0 var(--pj-ink); }
 }
 @media (max-height: 620px) {
   /* the last photograph gives way to the question under it; the recorder's meter to its last line */
@@ -706,3 +706,81 @@ html[data-look="v2"][data-look] .pj .pj-strip7 { margin: 8px 0; }
   html[data-look="v2"][data-look] .pj .pj-s7.pj-today:last-child { clip-path: inset(0 14px 0 0); }
 }
 html[data-look="v2"][data-look] .pj .pj-xwhat { margin: 0 0 16px; }
+
+/* Play: the map lies under the strip, its credit in the first row, where no panel can cover it */
+html .pj-theatre #pj-th-map.maphost { grid-area: 2 / 1 / 4 / 2; margin: 0; }
+.pj-theatre .pm-margin { order: -1; }
+/* Play on a low, wide screen: the map on the left, the photograph, words and buttons on the right */
+@media (max-height: 450px) and (orientation: landscape) {
+  .pj-theatre { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .pj-theatre:has(.pj-th-map:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pj-theatre .pj-th-top { grid-column: 1 / -1; padding: 8px 16px; }
+  .pj-theatre .pm-margin { order: 0; }
+  .pj-theatre:has(.pj-th-map:not([hidden])) .pj-th-stage { grid-area: 2 / 2; }
+  .pj-theatre:has(.pj-th-map:not([hidden])) .pj-th-controls { grid-area: 3 / 2; }
+  .pj-theatre .pj-th-controls { padding: 8px 16px; }
+  .pj-theatre .pj-btn { padding-left: 8px; padding-right: 8px; }
+  .pj-theatre .pj-th-slot { top: 0; }
+  .pj-theatre .pj-th-card { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+  .pj-theatre .pj-th-photo { flex: 1 1 0; min-height: 0; aspect-ratio: auto; background: none; }
+  .pj-theatre .pj-th-photo canvas { object-fit: contain; }
+  .pj-theatre .pj-th-cap { flex: 0 1 auto; min-height: 0; overflow: auto; padding: 8px 16px; }
+  .pj-theatre .pj-th-end .pj-row2 { margin-top: 12px; }
+  html[data-look="v2"][data-look] .pj-theatre .pj-th-end h2.pj-th-title { font-size: 22px; }
+  .pj-theatre .pj-th-text { line-height: 1.35; }
+}
+@media (max-height: 450px) and (orientation: landscape) and (max-width: 700px) { .pj-theatre .pm-scale { display: none; } }   /* the map's credit stands whole */
+
+/* A stop on a map stands where its place is. Every button slides when its transform changes; on a map that made the stops trail behind it. */
+html .maplibregl-map .maplibregl-marker[class*="pj-"] { transition: none; }
+/* Slice 9 */
+@media (max-width: 374px) { html[data-look="v2"][data-look] .pj .pj-looks8 .pj-chip[aria-pressed="true"] { box-shadow: none; text-decoration: underline 5px; text-underline-offset: 11px; text-decoration-skip-ink: none; } }
+@media (max-width: 340px) { html[data-look="v2"][data-look] .pj .pj-chip:is([aria-pressed="true"], [aria-current="true"]) { box-shadow: none; text-decoration: underline 5px; text-underline-offset: 11px; text-decoration-skip-ink: none; } }
+html[data-look="v2"][data-look] .pj .pj-lifecell { justify-items: start; padding: 10px 4px 10px 0; }
+html[data-look="v2"][data-look] .pj .pj-lifein { padding: 4px 0; text-align: left; }
+.pj-pick { display: block; position: relative; }
+html[data-look="v2"][data-look] .pj select.pj-input { appearance: none; -webkit-appearance: none; padding-right: 28px; }
+html[data-look="v2"][data-look] .pj .pj-pick::after { content: ""; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; border: solid var(--pj-ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-9px) rotate(45deg); pointer-events: none; }
+html[data-look="v2"][data-look] .pj-theatre .pj-th-top { background: #0A1740; box-shadow: 0 -80px 0 80px #0A1740; clip-path: inset(-80px 0 0); }
+html[data-look="v2"][data-look] .pj-theatre .pj-th-slot { left: 0; right: 0; bottom: 0; }
+html[data-look="v2"][data-look] .pj .pj-s7:not(.pj-today) { background: none; }   /* the mark says that a day holds something; only today is a box */
+/* the seven days: Monday's words start where the text starts. When Monday is today its box does */
+html[data-look="v2"][data-look] .pj .pj-strip7:not(:has(.pj-today:first-child)) { margin-left: calc((100% - 154px) / -13); }
+@media (max-width: 347px) {
+  html[data-look="v2"][data-look] .pj .pj-strip7:not(:has(.pj-today:first-child)) { margin-left: -14px; }
+  html[data-look="v2"][data-look] .pj .pj-s7:first-child:not(.pj-today) { justify-items: start; }
+}
+/* The second mark is round wherever it stands: a rule for square pictures had taken its corners. */
+html[data-look="v2"][data-look] .pj .pj-au.pj-au-2 { border-radius: 50%; }
+/* Play, the end: Play again and Done, nothing else. Points where photographs would lie on each other; the second person's is hollow. */
+.pj-at-end .pj-th-controls { display: none; }
+.pj-points .pj-pin { width: 16px; height: 16px; min-width: 0; min-height: 0; border: 2px solid var(--pj-bg); border-radius: 50%; background: var(--pj-ink); }
+.pj-points .pj-pin:has(.pj-au-2) { border: 4px solid var(--pj-ink); background: var(--pj-bg); }
+.pj-points .pj-pin :is(canvas, .pj-mark, .pj-au), .pj-points .pj-nonum .pj-pin-n { display: none; }
+.pj-points .pj-pin .pj-pin-n { left: calc(100% + 3px); top: 50%; transform: translateY(-50%); }
+html[data-look="v2"][data-look] .pj-theatre:not(.pj-at-end) .pj-th-controls, html[data-look="v2"][data-look] .pj-at-end .pj-th-slot { box-shadow: 0 80px 0 #0A1740; }   /* no strip of map below them, under the phone's own bar */
+/* Slice 15. Two pairs of eyes: names as in every other list, the day's number as a value */
+html[data-look="v2"][data-look] .pj .pj-paircap { font: 500 20px/1.25 var(--pj-read); letter-spacing: -.006em; }
+/* While typing, Saved is heard and not shown; a fault in saving is shown over Done */
+html[data-look="v2"][data-look] .pj .pj-keep.pj-typing .pj-keepline { display: flex; }
+html[data-look="v2"][data-look] .pj .pj-keep.pj-typing .pj-keepline .pj-btn { display: none; }
+html[data-look="v2"][data-look] .pj .pj-keep.pj-typing .pj-keepline:not(:has(.pj-bad)) { position: relative; height: 0; min-height: 0; }
+html[data-look="v2"][data-look] .pj .pj-keep.pj-typing .pj-keepline .pj-status:not(.pj-bad) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* A notice on Keep stands over the photograph: it never covers Done */
+html[data-look="v2"][data-look] body:has(.pj-keep) .pj-toast { top: calc(env(safe-area-inset-top, 0px) + 8px); bottom: auto; }
+/* Keep on a short phone: Another stands beside Done, so that all the feelings are over the tab bar. Use this line opens under Done: nothing moves under a finger that taps Another again.
+   A fault in saving takes its own line back. */
+@media (max-height: 620px) and (orientation: portrait) {
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-photo { max-height: 24vh; max-height: 24svh; }
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-from { padding: 4px 0; }
+  html[data-look="v2"][data-look] .pj .pj-keep .pj-text { line-height: 26px; }
+  html[data-look="v2"][data-look] .pj .pj-keep.pj-typing .pj-photo { height: 72px; }
+  html[data-look="v2"][data-look] .pj .pj-keep.pj-typing .pj-text { max-height: 130px; }
+  html[data-look="v2"][data-look] .pj .pj-keep.pj-typing:has(.pj-status.pj-bad) .pj-text { max-height: 78px; }   /* the line of the fault takes its room from the words, so Done stays over the keyboard */
+  html[data-look="v2"][data-look] .pj .pj-keep:not(:has(.pj-status.pj-bad)) .pj-keepline { position: relative; z-index: 1; height: 0; min-height: 0; }
+  html[data-look="v2"][data-look] .pj .pj-keep:not(:has(.pj-status.pj-bad)) .pj-keepline .pj-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[data-look="v2"][data-look] .pj .pj-keep:not(:has(.pj-status.pj-bad)) .pj-keepline .pj-btn { position: absolute; top: 10px; right: 0; height: 56px; }
+  html[data-look="v2"][data-look] .pj .pj-keep:not(:has(.pj-status.pj-bad)) .pj-keepline #pj-useline { top: 70px; height: 48px; }
+  html[data-look="v2"][data-look] .pj .pj-keep:not(:has(.pj-status.pj-bad)) .pj-bar1 { padding: 6px calc(var(--gut, 20px) + 88px) 4px var(--gut, 20px); }
+  html[data-look="v2"][data-look] .pj .pj-keep:not(:has(.pj-status.pj-bad)) .pj-keepline:has(#pj-useline:not([hidden])) + .pj-bar1 { margin-bottom: 48px; }
+}

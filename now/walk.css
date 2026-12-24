@@ -43,3 +43,5 @@ html body .w-walk-map .pm-root .pm-place { display: flex; } /* stronger than the
   html[data-look="v2"] .w-walk .w-walk-way b { height: auto; margin: 0; transform: none; text-transform: none; font-size: 26px; line-height: 1.18; }
   html[data-look="v2"] .w-walk .w-walk-way span:not(#x) { display: none; }
 }
+/* the narrowest phones: the name on the sea has 100 px */
+@media (max-width: 359px) { html[data-look="v2"] body .w-walk-map .pm-root .pm-place span:not(#x) { font-size: 22px; line-height: 26px; } }

@@ -87,7 +87,7 @@
 
   // ------------------------------------------------------------------ choices, one set for each day and piece
   function edit(p) { var k = M.scope + '/' + p; return M.ed[k] || (M.ed[k] = Object.assign({}, store('ps-edit')[k])); }
-  function keep(p) { var a = store('ps-edit'), k = M.scope + '/' + p; a[k] = M.ed[k]; var ks = Object.keys(a); if (ks.length > 120) delete a[ks[0]]; store('ps-edit', a); }
+  function keep(p, given) { settle(p, given); var a = store('ps-edit'), k = M.scope + '/' + p; a[k] = M.ed[k]; var ks = Object.keys(a); if (ks.length > 120) delete a[ks[0]]; store('ps-edit', a); }
   function eligible(p) { return inScope().filter(function (e) { return e.kind === 'photo' || (e.kind === 'sound' && (p === 'sheet' || p === 'walk')) || (e.kind !== 'sound' && (p === 'sheet' || p === 'walk')); }); }
   // Spread over the day when there is more than a piece can hold, never only its first hour.
   function spread(l, n) { if (l.length <= n) return l; return Array.from({ length: n }, function (_, i) { return l[Math.round(i * (l.length - 1) / Math.max(1, n - 1))]; }); }
@@ -116,7 +116,20 @@
     var w = l.filter(function (e) { return wordy(e) && (ed.words || {})[e.id]; }).slice(0, MAX[p] - 1), r = picked(p, l.filter(function (e) { return !wordy(e); }), MAX[p] - w.length); return l.filter(function (e) { return w.indexOf(e) >= 0 || r.indexOf(e) >= 0; });
   }
   function soundOf(p) { if (p !== 'sound' && p !== 'film') return null; var ed = edit(p), l = inScope().filter(function (e) { return e.kind === 'sound'; }); if (p === 'film' && ed.snd === 'none') return null; return l.filter(function (e) { return e.id === ed.snd; })[0] || (p === 'film' ? C.sound(l, chosen(p)) : l.slice(-1)[0]) || null; }
-  function formatOf(p) { var f = edit(p).f; return PIECES[p].f.indexOf(f) >= 0 ? f : p === 'sheet' ? fullest() : PIECES[p].f[0]; }
+  function formatOf(p) { var f = edit(p).f; return PIECES[p].f.indexOf(f) >= 0 ? f : p === 'sheet' ? fullest() : fresh() && (edit(p).auto || unmade(p)) && lying(p) || PIECES[p].f[0]; }
+  // A photograph that lies down leaves two thirds of an upright paper empty. In a new piece the paper follows the photograph, until somebody chooses a size.
+  function lying(p) {
+    if (p !== 'photo' && p !== 'walk') return '';
+    var l = chosen(p).filter(function (e) { return e.kind === 'photo' && e.media && e.media.w && e.media.h; }), n = l.filter(function (e) { return e.media.w / e.media.h > 1.1; }).length;
+    return n * 2 <= l.length ? '' : p === 'photo' ? '3:2' : '1:1';
+  }
+  // Nothing changed in it and nothing of it shared: a piece somebody made keeps the size it was made in.
+  function unmade(p) { var ok = store('ps-ok'); return !store('ps-edit')[M.scope + '/' + p] && !inScope().some(function (e) { return ok[p + '/' + e.id]; }); }
+  // The first change, or the first sharing, fixes the size on the screen. Only a Post goes on following the photograph that is tapped, until it is shared.
+  function settle(p, given) {
+    var ed = edit(p); if (!fresh() || ed.f || (p !== 'photo' && p !== 'walk')) return;
+    if (p === 'photo' && !given) { if (unmade(p)) ed.auto = 1; } else ed.f = M.paper && M.paper[0] === p ? M.paper[1] : formatOf(p);
+  }
   // A contact sheet starts in the shape its frames fill best.
   function fullest() { var n = chosen('sheet').length; return ['4:5', '1:1', '3:2'].reduce(function (a, f) { return D.covers(n, SIZE[f][0], SIZE[f][1]) > D.covers(n, SIZE[a][0], SIZE[a][1]) + 0.05 ? f : a; }); }
   // The wall in columns that end near each other: every way to share out the tiles is tried, the first tile stays first.
@@ -148,7 +161,7 @@
     var l = low.length; if (!none.length) return small(low);
     return (none.length > 1 ? none.length + ' photos could not be read, so they are left out.' : (l ? '1 photo' : 'The photo from ' + none[0]) + ' could not be read, so it is left out.') + (!l ? '' : l > 1 ? ' Only small copies of ' + l + ' photos could be read.' : ' Only a small copy of 1 photo could be read.');
   }
-  function unread(e, p) { var x = new Error('photo not read'); x.id = e.id; x.say = 'The photo from ' + moment(e) + ' could not be read.' + (single(p) ? ' Choose another.' : p === 'sheet' ? '' : ' Take it out.'); return x; }
+  function unread(e, p) { var x = new Error('photo not read'); x.id = e.id; x.say = 'The photo from ' + moment(e) + ' could not be read.' + (single(p) ? ' Choose another.' : p === 'sheet' || !chosen(p).some(function (x) { return x.kind === 'photo' && x.id !== e.id; }) ? '' : ' Take it out.'); return x; }
   // A frame of the contact sheet is small and cannot be taken out: there the small copy will do, and a photograph that is lost is left out.
   function gather(p, long) {
     var ed = edit(p), list = chosen(p), s = soundOf(p), num = {}, me = M, here = function () { if (M !== me) throw halted(); }, scope = M.scope; inScope().forEach(function (e, i) { num[e.id] = i + 1; });
@@ -177,7 +190,13 @@
   // ------------------------------------------------------------------ the first screen: six things, drawn from today
   function back(h, n) { return '<a class="back st-back" href="' + esc(h) + '">' + esc(n) + '</a>'; }
   // On a low screen the shapes would start cut under Share: then the piece goes to the top, where it stays, and the row is whole.
-  function clear() { var s = $('.st-stage'), y = window.scrollY; return $(fresh() ? '.st-line' : '.st-shapes').getBoundingClientRect().bottom <= $('.st-end').getBoundingClientRect().top ? y : Math.max(y, Math.round(s.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(s).top) || 0))); }
+  function clear() { var s = $('.st-stage'), y = window.scrollY, to = $(fresh() ? '.st-line' : '.st-shapes').getBoundingClientRect().bottom <= $('.st-end').getBoundingClientRect().top ? y : Math.max(y, top()), first = fresh() && $('.st-said button');
+    function top() { return Math.round(s.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(s).top) || 0)); }
+    if (!first) return to;
+    var r = first.getBoundingClientRect(), end = $('.st-end').getBoundingClientRect().top + to - y;   // new look: the first sentence to choose stands whole above Share, or below it, never cut
+    if (r.top >= end || r.bottom <= end) return to;
+    var up = to + Math.ceil(r.bottom - end), most = $('.st-shapes').getBoundingClientRect().top + y - (parseFloat(getComputedStyle(s).top) || 0) - s.offsetHeight;   // the piece is pinned: the sizes may come up to its foot, not under it
+    return up <= most ? up : Math.max(0, to - Math.ceil(end - r.top)); }
   // The zine has its own screen. Its tile is the sheet: eight pages, the folds, the cut in the middle, the cover at the lower right.
   function sheet() { return '<a href="#/zine/' + (M.scope === 'all' ? '' : M.scope + '/') + 'wall" class="st-tile st-sheet"><svg viewBox="0 0 297 210" aria-hidden="true"><path class="st-cover" d="M222.75 105H297V210H222.75Z"/><path d="M74.25 0V210M148.5 0V210M222.75 0V210M0 105H297"/><path class="st-cut" d="M74.25 105H222.75"/></svg><span>Zine</span></a>'; }
   function home() {
@@ -240,11 +259,11 @@
     cue = $('.st-cue'); if (!cue) { cue = document.createElement('i'); cue.className = 'st-cue'; row.parentNode.insertBefore(cue, row); }
     var more = function () { cue.classList.toggle('st-on', row.scrollLeft + row.clientWidth < row.scrollWidth - 8); cue.classList.toggle('st-was', row.scrollLeft > 8); };
     row.onscroll = more; row.style.columnGap = ''; if (row.scrollWidth <= row.clientWidth) { more(); return; }
-    var all = [].slice.call(row.children), at = Math.max(0, all.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; }) - 1), wide = row.clientWidth, side = parseFloat(getComputedStyle(row).paddingRight);
+    var all = [].slice.call(row.children), at = Math.max(0, all.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; }) - 1), cs = getComputedStyle(row), wide = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), arrow = 17;   // an arrow and its air, inside the margin
     // As many words as fit with 11 px between them; the gap then puts the next word 2 px outside.
     var take = function (l, room) { var sum = 0, n = 0, w; while (n < l.length) { w = l[n].getBoundingClientRect().width; if (sum + w + (n + 1) * 11 > room + 2) break; sum += w; n++; } return n && { n: n, gap: (room + 2 - sum) / n }; };
-    var t = take(all.slice(at), wide - side), end = t && at + t.n >= all.length; if (end) t = take(all.slice().reverse(), wide - side);   // the last words are set from the other end
-    if (t) { row.style.columnGap = t.gap + 'px'; row.scrollLeft = end ? row.scrollWidth : Math.round(all[at].offsetLeft - all[0].offsetLeft); } more();
+    var t = take(all.slice(at), wide - (at ? 2 : 1) * arrow), end = t && at + t.n >= all.length; if (end) t = take(all.slice().reverse(), wide - arrow);   // the last words are set from the other end
+    if (t) { row.style.columnGap = t.gap + 'px'; row.scrollLeft = end ? row.scrollWidth : at ? Math.round(all[at].offsetLeft - all[0].offsetLeft - arrow) : 0; } more();
   }
   function marks(p) {
     var ed = edit(p), on = {}; chosen(p).forEach(function (e) { on[e.id] = 1; });
@@ -254,6 +273,7 @@
   function wire(p) {
     var ed = edit(p), on = function (s, ev, f) { var x = typeof s === 'string' ? $(s) : s; if (x) x.addEventListener(ev, f); };
     var me = M, changed = function (still) { if (M !== me || M.p !== p) return; keep(p); refresh(still === true); };
+    on('.st-pieces', 'focusin', function (e) { var b = e.target, row = $('.st-pieces'); if (!fresh() || !b.matches(':focus-visible')) return; requestAnimationFrame(function () { var r = b.getBoundingClientRect(), w = row.getBoundingClientRect(), past = r.right + 32 - w.right, short = w.left + 32 - r.left; if (row.scrollWidth > row.clientWidth) row.scrollLeft += past > 0 ? past : short > 0 ? -short : 0; }); });   // from a keyboard: the word and its ring stand whole between the arrows
     $$('[data-f]').forEach(function (b) { on(b, 'click', function () { ed.f = b.dataset.f; M.page = 0; $$('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); changed(); }); });
     $$('[data-paper]').forEach(function (b) { on(b, 'click', function () { ed.paper = b.dataset.paper; $$('[data-paper]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); changed(); }); });
     $$('.st-strip button').forEach(function (b) {
@@ -279,7 +299,7 @@
     on('#st-snd', 'change', function () { ed.snd = $('#st-snd').value; changed(); });
     on('#st-again', 'click', function () { ed.seed = (ed.seed || 0) + 1; changed(); });
     on('#st-rule', 'click', function () { ed.broke = !ed.broke; var b = $('#st-rule'); b.setAttribute('aria-pressed', !!ed.broke); $('b', b).textContent = ed.broke ? 'Broken' : 'Break it'; changed(); });
-    $$('.st-said button').forEach(function (b) { on(b, 'click', function () { ed.line = b.textContent === ed.line ? '' : b.textContent; $('#st-text').value = ed.line; grow(ed.line); saying(ed); changed(); }); });
+    $$('.st-said button').forEach(function (b) { on(b, 'click', function () { ed.line = b.textContent === ed.line ? '' : b.textContent; $('#st-text').value = ed.line; grow(ed.line); saying(ed); if (fresh()) window.scrollTo(0, clear()); changed(); }); });
     if (p === 'poster') facts(changed);
     on('#st-change', 'click', function () { M.open = !M.open; $('#st-more').hidden = !M.open; var b = $('#st-change'); b.setAttribute('aria-expanded', M.open); b.textContent = M.open ? 'Done' : 'Change'; fit(); window.scrollTo(0, M.open ? clear() : 0); });
     var other = function (q) { room(q); var b = $('[data-go="' + q + '"]'); if (b) { b.focus({ preventScroll: true }); } };
@@ -304,7 +324,7 @@
   function refresh(still) {
     var p = M.p, run = begin(); quiet(); M.files = null; M.bad = false; if (!still) M.want = false; clearTimeout(M.later); ask(null); if (!M.want) say(''); label();
     return gather(p).then(function (d) {
-      if (gone(run)) return; M.d = d; var f = formatOf(p), z = SIZE[f], k = $('#st-c'), dpr = Math.min(2.5, window.devicePixelRatio || 1), box = k.parentNode.clientWidth || 340, low = window.innerHeight < 620;
+      if (gone(run)) return; M.d = d; var f = formatOf(p); M.paper = [p, f]; if (fresh()) $$('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === f); }); var z = SIZE[f], k = $('#st-c'), dpr = Math.min(2.5, window.devicePixelRatio || 1), box = k.parentNode.clientWidth || 340, low = window.innerHeight < 620;
       M.n = p === 'film' ? 1 : D.pages(k.getContext('2d'), z[0], z[1], p, d); M.page = Math.min(M.page, M.n - 1);
       var h = Math.min(window.innerHeight * (low ? 0.38 : 0.46), 520) - ((low || (fresh() && window.innerHeight < 700)) && (M.n > 1 || p === 'film') ? 48 : 0), w =   // on a low screen the row of arrows, or Play, takes its height from the picture
         Math.min(box, h * z[0] / z[1]);
@@ -316,7 +336,7 @@
   function failed(e) { var asked = M.want; M.bad = true; M.want = false; label(); say(e.say || 'That did not work. Try again.'); if (e.id) point(e.id, asked); }
   // The photograph the sentence names stands in sight in the strip. The page itself moves only after a tap.
   function point(id, asked) {
-    if (asked && $('#st-more').hidden && $('#st-change')) $('#st-change').click();
+    if ((asked || fresh()) && $('#st-more').hidden && $('#st-change')) { $('#st-change').click(); asked = true; }   // new look: what the sentence asks for is always one tap away
     var b = $$('.st-strip button').filter(function (x) { return x.dataset.e === id; })[0]; if (!b) return; b.parentNode.scrollLeft = b.offsetLeft - 60; b.parentNode.classList.add('st-one'); b.classList.add('st-named'); if (!asked) return;
     var over = b.getBoundingClientRect().bottom + 8 - $('.st-end').getBoundingClientRect().top; if (over > 0) window.scrollBy(0, Math.ceil(over));
   }
@@ -327,7 +347,8 @@
   }
   function papers(d) { var seen = {}, ph = d.items.filter(function (i) { return i.im; })[0]; $$('[data-paper]').forEach(function (b) { var c = $('canvas', b).getContext('2d'); c.fillStyle = D.paperOf({ paper: b.dataset.paper, items: d.items, hour: d.sndItem && d.sndItem.hour }, null, ph || d.sndItem)[0]; c.fillRect(0, 0, 44, 44); var hex = c.fillStyle; b.hidden = !!seen[hex] && b.getAttribute('aria-pressed') !== 'true'; seen[hex] = 1; }); }
   function label() { var p = M.p, f = formatOf(p), b = $('#st-go'), made = !!M.files; if (!b) return; b.disabled = !!M.busy; b.textContent = M.busy ? 'Stop' : M.bad && !made ? 'Try again' : made || (p !== 'film' && f !== 'A3') ? 'Share' : p === 'film' ? (F && F.how() === 'frames' ? 'Make the pictures' : 'Make the reel') : 'Make the print'; if (M.busy) b.disabled = false; }
-  function grow(t) { $('.st-line').setAttribute('data-t', t); }   // the field is as tall as its words
+  // The field is as tall as its words. Once the page is painted Safari can leave the hidden copy, which gives the row its height, at the old one: so the field is measured itself.
+  function grow(t) { var x = $('#st-text'); $('.st-line').setAttribute('data-t', t); x.style.minHeight = ''; x.style.height = '0px'; var h = x.scrollHeight; x.style.height = ''; x.style.minHeight = h + 'px'; }
   function say(t) { var x = $('#st-say'), s = $('.st-strip.st-one'); if (s) { s.classList.remove('st-one'); $('.st-named', s).classList.remove('st-named'); } if (x) x.textContent = t; }
   function name(ext, i) { return 'altair-' + M.p + (M.scope === 'all' ? '' : '-' + M.scope) + (i == null ? '' : '-' + pad(i + 1)) + '.' + ext; }
   function jpeg(k, q) { return new Promise(function (res, rej) { k.toBlob(function (b) { if (b) res(b); else rej(new Error('too big')); }, 'image/jpeg', q || 0.92); }); }
@@ -390,7 +411,7 @@
     var a = $('#st-ask'), g = $('#st-go'); if (!a) return; a.hidden = !o; g.parentNode.hidden = !!o; if (!o) { a.innerHTML = ''; return; }
     var who = o.ph.length && o.snd.length ? 'Is there anyone recognisable, or heard, who has not agreed?' : o.snd.length ? 'Can anyone be heard who has not agreed?' : 'Is there anyone recognisable who has not agreed?';
     a.innerHTML = '<p tabindex="-1" id="st-who">' + who + '</p><div><button type="button" class="st-btn" id="st-yes">Yes, stop</button><button type="button" class="st-go" id="st-no">No, share it</button></div>';
-    $('#st-no').addEventListener('click', function () { var ok = store('ps-ok'); o.ph.concat(o.snd).forEach(function (e) { ok[M.p + '/' + e.id] = 1; }); store('ps-ok', ok); ask(null); give(); });
+    $('#st-no').addEventListener('click', function () { if (fresh() && (M.p === 'photo' || M.p === 'walk')) keep(M.p, true); var ok = store('ps-ok'); o.ph.concat(o.snd).forEach(function (e) { ok[M.p + '/' + e.id] = 1; }); store('ps-ok', ok); ask(null); give(); });
     $('#st-yes').addEventListener('click', function () { ask(null); say(single(M.p) ? 'Then ask them first, or choose another photo.' : 'Then ask them first, or take that one out.'); $('#st-go').focus(); });
     say(''); $('#st-who').focus({ preventScroll: true });
     // The question is about what is in the piece, so it may not cover it.
