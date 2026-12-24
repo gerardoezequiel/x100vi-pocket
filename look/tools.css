@@ -243,3 +243,10 @@ html[data-look="v2"] details.card > summary:not(#x)::after { content: ""; flex: 
 html[data-look="v2"] :is(details.card, details.more) > summary:not(#x)::after { width: 9px; height: 9px; margin-right: 2px; transform: rotate(45deg); }
 html[data-look="v2"] :is(details.card, details.more)[open] > summary:not(#x)::after { transform: rotate(-135deg); }
 @media (max-height: 600px) { html[data-look="v2"] .actionbar:has(#l-done):not(#x) { position: static; } }
+
+/* ---- part 15: a page of rows, a word and its line; both stand on the same first line */
+html[data-look="v2"] h1 + table:not(#x) { margin-top: 16px; }
+html[data-look="v2"] h1 + table:not(#x) td { padding: 14px 0; vertical-align: baseline; border: 0; box-shadow: inset 0 -1px 0 var(--line); font: 400 18px/1.4 var(--f-read); color: var(--ink); }
+html[data-look="v2"] h1 + table:not(#x) td.k { width: 92px; padding-right: 12px; font: 600 17px/1.4 var(--f-eng); }
+html[data-look="v2"] h1 + table:not(#x) tr:last-child td { box-shadow: none; }
+html[data-look="v2"] h1 + table + details.chap:not(#x) { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }

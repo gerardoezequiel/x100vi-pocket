@@ -80,20 +80,37 @@
 
   /* ================= scenes, 360 x 240. build(id) returns {els, draw(vals), marks()} ================= */
   S.light = {
-    name: 'Light and shadow', alt: 'A dark lane with one bright patch of sun. A person in a hood walks through it.',
-    task: 'One patch of sun, one person coming. Slide to wait, then take the photo.',
-    controls: [{ label: 'Wait', a: 'Earlier', b: 'Later', start: 0.06, n: 60, play: 5000 }], best: [0.48],
+    name: 'Light and shadow', alt: 'A dark lane with one bright patch of sun. A cat walks through it.',
+    task: 'One patch of sun, one cat coming. Slide to wait, then take the photo.',
+    controls: [{ label: 'Wait', a: 'Earlier', b: 'Later', start: 0.06, n: 60, play: 5000 }], best: [0.45],
     x: function (t) { return -20 + 400 * t; },
-    build: function (id) {
-      var me = this, clip = v('clipPath', { id: id }, [path('M150 0 L252 0 L212 196 L236 240 L88 240 L110 196 Z')]);
-      var dark = fig('hood', '#151210'), lit = fig('hood', P.red), sh = path('M-8 0 L10 0 L64 22 L40 22 Z', '#7A6A4C');
-      return { els: [v('defs', null, [clip]), rect(0, 0, 360, 240, '#3A332C'), rect(0, 196, 360, 44, '#2C2621'), path('M34 196 V112 Q34 88 58 88 Q82 88 82 112 V196 Z', '#2A241F'), rect(278, 92, 46, 60, '#2A241F'), path('M301 92 V152 M278 122 H324', 'none', { stroke: '#3A332C', 'stroke-width': 3 }),
-          path('M150 0 L252 0 L212 196 L110 196 Z', '#D9BC82'), path('M110 196 L212 196 L236 240 L88 240 Z', P.sun), path('M0 0 H360 V14 H0 Z', '#1C1815'), dark, v('g', { 'clip-path': 'url(#' + id + ')' }, [sh, lit])],
-        draw: function (q) { var x = me.x(q[0]); at(dark, x, 216, 0.98); at(lit, x, 216, 0.98); at(sh, x, 216, 1); },
-        marks: function (q) { return [line('M150 2 L252 2 L212 196 L236 238 L88 238 L110 196 Z', '4 4'), num(1, 226, 40), num(2, me.x(q[0]) + 28, 122), num(3, 312, 178)]; } };
+    lit: function (t) { var x = this.x(t); return x < 95 ? -1 : x > 183 ? 1 : 0; }, // the head against the two edges of the sun at its height: not in yet, gone, lit
+    // a cat that walks to the right: feet at 0,0, the tail up
+    cat: function (coat, far, mark) {
+      var leg = 'M-5 -26 L5 -26 Q4.4 -12 3 -4 Q8 -3.6 8 0 L-3 0 Q-3.6 -12 -5 -26 Z', legs = [[-24, far], [18, far], [-29, coat], [23, coat]].map(function (a) { return [a[0], path(leg, a[1])]; });
+      var tail = path('M-31 -35 C-43 -40 -42 -54 -38 -62 C-36 -67 -38 -71 -42 -71', 'none', { stroke: coat, 'stroke-width': 5.4, 'stroke-linecap': 'round' });
+      var body = path('M-35 -30 Q-35 -43 -22 -42 Q-4 -38 12 -43 Q20 -47 28 -53 L40 -43 Q35 -34 31 -27 Q26 -18 12 -20 Q-6 -17 -17 -20 Q-34 -17 -35 -30 Z', coat);
+      return { g: v('g', null, [legs[0][1], legs[1][1], tail, body, mark ? path('M-22 -41.6 L-20 -31 L-17 -41 Z M-11 -39.8 L-9.4 -30 L-6 -39.4 Z M0 -39.8 L1.6 -30 L5 -41 Z', mark) : null, legs[2][1], legs[3][1]]),
+        step: function (a) { [a, -a, -a, a].forEach(function (d, i) { set(legs[i][1], { transform: 'translate(' + legs[i][0] + ' 0) rotate(' + d.toFixed(1) + ' 0 -26)' }); }); } };
     },
-    judge: function (q) { var x = this.x(q[0]); return x < 140 ? [0, 'Too early. The face is still in the shade.'] : x > 206 ? [0, 'Too late. The light is behind them now.'] : [1, 'Kept. The light chose your subject.']; },
-    why: ['The eye goes to the brightest shape first.', 'The person is inside that shape, so they are seen first.', 'The shade hides everything you do not need.']
+    head: 'M24 -52 Q23.6 -60 27 -72 L33.6 -65 Q37 -66 40 -65 L46 -72 Q48.4 -62 47.6 -57 Q50.6 -53.6 49.8 -50 Q47.6 -43.6 39 -42.6 Q29 -42 25.6 -47 Q24 -49 24 -52 Z',
+    build: function (id) {
+      var me = this, sunny = 'M150 0 L252 0 L212 196 L236 240 L88 240 L110 196 Z', edge = path(sunny), clip = v('clipPath', { id: id }, [path(sunny)]), coat = v('clipPath', { id: id + '-coat' }, [edge]);
+      var dark = me.cat('#151210', '#100D0B'), sun = me.cat('#C2571F', '#8E3D15', '#8E3D15'), shade = me.cat('#86704A', '#86704A'), head = path(me.head, '#151210'), face = v('g', null, [path('M32 -63.4 L34.6 -57 L37 -63.6 Z', '#8E3D15'), circ(43, -55.4, 1.7, '#1C1310')]);
+      var cast = v('g', null, [shade.g, path(me.head, '#86704A')]), front = v('g', null, [head, face]);
+      return { els: [v('defs', null, [clip, coat]), rect(0, 0, 360, 240, '#3A332C'), rect(0, 196, 360, 44, '#2C2621'), path('M34 196 V112 Q34 88 58 88 Q82 88 82 112 V196 Z', '#2A241F'), rect(278, 92, 46, 60, '#2A241F'), path('M301 92 V152 M278 122 H324', 'none', { stroke: '#3A332C', 'stroke-width': 3 }),
+          path('M150 0 L252 0 L212 196 L110 196 Z', '#D9BC82'), path('M110 196 L212 196 L236 240 L88 240 Z', P.sun), path('M0 0 H360 V14 H0 Z', '#1C1815'), dark.g, v('g', { 'clip-path': 'url(#' + id + ')' }, [cast]), v('g', { 'clip-path': 'url(#' + id + '-coat)' }, [sun.g]), front],
+        draw: function (q) {
+          var x = me.x(q[0]), a = 19 * Math.sin(x / 9), l = me.lit(q[0]), on = l === 0;
+          [dark, sun, shade].forEach(function (c) { c.step(a); }); [dark.g, sun.g, front].forEach(function (e) { at(e, x, 216, 0.88); });
+          set(cast, { transform: 'matrix(0.88 0 -0.51 -0.28 ' + x.toFixed(1) + ' 216)' }); // the same cat, laid on the ground away from the sun
+          set(head, { fill: on ? '#C2571F' : '#151210' }); set(face, { opacity: on ? 1 : 0 }); [sun.g, cast].forEach(function (e) { set(e, { opacity: l < 0 ? 0 : 1 }); }); // the head is what decides: dark or lit, never half, and no light or shadow before it
+          set(edge, { transform: 'translate(' + (l > 0 ? Math.min(0, x - 201.7) : 0).toFixed(1) + ' 0)' }); // as the head goes dark the neck and shoulder go with it, along the slant of the sun
+        },
+        marks: function (q) { return [line('M150 2 L252 2 L212 196 L236 238 L88 238 L110 196 Z', '4 4'), num(1, 226, 40), num(2, me.x(q[0]) + 24, 122), num(3, 312, 178)]; } };
+    },
+    judge: function (q) { var l = this.lit(q[0]); return l < 0 ? [0, 'Too early. The cat\u2019s face is still in the shade.'] : l > 0 ? [0, 'Too late. The cat\u2019s face is back in the shade.'] : [1, 'Kept. The light chose your subject.']; },
+    why: ['The eye goes to the brightest shape first.', 'The cat is inside that shape, so you see it first.', 'The shade hides everything you do not need.']
   };
 
   S.ground = {
@@ -118,48 +135,71 @@
   };
 
   S.frame = {
-    name: 'Frame within a frame', alt: 'A dark arch with a sunny courtyard behind it and a person crossing the courtyard.',
-    task: 'You stand too close to see the arch. Step back until it has clean edges, then wait for the person.',
-    controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Wait', a: 'Earlier', b: 'Later', start: 0.08, n: 60, play: 5000 }], best: [0.55, 0.5],
-    s: function (t) { return 2.7 * Math.pow(0.235, t); }, x: function (t, s) { return 180 + (-150 + 300 * t) * (0.6 + 0.4 * s); },
+    name: 'Frame within a frame', alt: 'A dark arch with a sunny harbour behind it. A blue boat crosses the water.',
+    task: 'You stand too close to see the arch. Step back until you see its edges, then wait for the boat.',
+    controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Wait', a: 'Earlier', b: 'Later', start: 0.08, n: 60, play: 5000 }], best: [0.6, 0.5],
+    // How large the arch is. It jumps across each limit, so the picture never looks right while the answer says no; the way up to the jump is squeezed, so the slider never stands still.
+    s: function (t) { var s = 2.7 * Math.pow(0.235, t); return s < 0.78 ? s * 0.88 : s < 1.214 || s > 1.6 ? s : 1.37 + (s - 1.214) * 0.23 / 0.386; },
+    // Where the boat is and how much air it has at each end; a boat about to touch the edge is still cut by it.
+    boat: function (t, s) {
+      var b = s < 0.76 ? 1.161 * s : 0.6 + 0.4 * s, x = (-150 + 300 * t) * b, room = 74 * s - 33 * b, off = Math.abs(x) - room, air = 8 + 2.5 * s;
+      if (off > -air && off < 30) x = (x < 0 ? -1 : 1) * (room + 7 + (off + air) * 23 / (30 + air));
+      return { x: 180 + x, b: b, side: Math.abs(x) <= room ? 0 : x < 0 ? -1 : 1 };
+    },
     build: function () {
-      var me = this, wall = path('M-900 -900 H900 V900 H-900 Z M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90 Z', '#1B1714', { 'fill-rule': 'evenodd' }), rim = path('M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90', 'none', { stroke: '#4A3E33', 'stroke-width': 5 });
-      var a = v('g', null, [wall, rim]), who = fig('walk', P.dark), yard = v('g', null, [rect(-400, -260, 800, 330, '#E6CF9C'), rect(-400, 62, 800, 200, '#F2E2BA'), rect(-128, -40, 44, 102, '#C9AC74'), rect(92, -40, 44, 102, '#C9AC74'), rect(-26, -14, 52, 30, '#C9AC74')]);
-      return { els: [yard, who, a], draw: function (q) { var s = me.s(q[0]); at(a, 180, 142, s); at(yard, 180, 142, 0.6 + 0.4 * s); at(who, me.x(q[1], s), 142 + 74 * (0.6 + 0.4 * s), 0.86 * (0.6 + 0.4 * s)); },
-        marks: function (q) { var s = me.s(q[0]), w = 74 * s, t = 142 - 112 * s, k = 142 - 34 * s, x = me.x(q[1], s); return [line('M' + (180 - w) + ' 238 V' + k + ' Q' + (180 - w) + ' ' + (142 - 104 * s) + ' 180 ' + t + ' Q' + (180 + w) + ' ' + (142 - 104 * s) + ' ' + (180 + w) + ' ' + k + ' V238', '4 4'), num(1, 180 + w, k), num(2, x + 24, 142), num(3, 34, 150)]; } };
+      var me = this, wall = path('M-900 -900 H900 V900 H-900 Z M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90 Z', '#1C1815', { 'fill-rule': 'evenodd' }), rim = path('M-74 90 V-34 Q-74 -104 0 -112 Q74 -104 74 -34 V90', 'none', { stroke: '#3A332C', 'stroke-width': 5 });
+      // the gate stands on the ground: a floor, the light of the opening on it, and the sill between that light and the quay
+      var floor = v('g', null, [rect(-900, 90, 1800, 900, '#2C2621'), path('M-74 90 H74 L184 290 H-184 Z', '#86704A'), rect(-76.5, 87.5, 153, 5, '#3A332C')]);
+      var teeth = 'M-400 12 V-10'; for (var i = -400; i < 400; i += 16) teeth += ' H' + (i + 9) + ' V-4 H' + (i + 16) + ' V-10'; teeth += ' V12 Z';
+      var a = v('g', null, [wall, rim, floor]), far = v('g', null, [rect(-400, -300, 800, 312, P.sun), path(teeth, '#D9BC82'), rect(-400, 12, 800, 60, P.sun), path('M-120 24 H-84 M-52 19 H-30 M30 22 H70 M96 30 H130 M-96 50 H-60 M44 52 H86', 'none', { stroke: '#D9BC82', 'stroke-width': 2, 'stroke-linecap': 'round' }), rect(-400, 62, 800, 260, '#D9BC82'), rect(-400, 62, 800, 3.5, '#86704A')]);
+      // the boat: water line at 0, bow to the right, nobody on it, the only blue thing in the picture
+      var boat = v('g', null, [path('M-24 3 H20', 'none', { stroke: '#D9BC82', 'stroke-width': 3, 'stroke-linecap': 'round' }), path('M8 -10 V-43 M8 -41 L31 -17 M8 -41 L-30 -12', 'none', { stroke: '#163E70', 'stroke-width': 1.6, 'stroke-linecap': 'round' }), rect(-20, -25, 17, 17, '#2A6DB0'), rect(-22, -27.5, 21, 3.5, '#163E70'), rect(-10.5, -21, 5, 6, '#0F2C50'),
+        path('M-32 -13 Q-16 -8 2 -9 Q19 -11 33 -20 Q30 -6 22 1 H-26 Q-32 -4 -32 -13 Z', '#1F5B9E'), path('M-31.4 -8.6 Q-14 -4 3 -5 Q18 -6.6 30.6 -13.4', 'none', { stroke: P.sun, 'stroke-width': 1.8 })]);
+      return { els: [far, boat, a], draw: function (q) { var s = me.s(q[0]), o = me.boat(q[1], s); at(a, 180, 142, s); at(far, 180, 142, o.b); at(boat, o.x, 142 + 40 * o.b + 0.8 * Math.sin(q[1] * 40), o.b); },
+        marks: function (q) { var s = me.s(q[0]), o = me.boat(q[1], s), w = 74 * s, t = 142 - 112 * s, k = 142 - 34 * s, f = Math.min(238, 142 + 90 * s); return [line('M' + (180 - w) + ' ' + f + ' V' + k + ' Q' + (180 - w) + ' ' + (142 - 104 * s) + ' 180 ' + t + ' Q' + (180 + w) + ' ' + (142 - 104 * s) + ' ' + (180 + w) + ' ' + k + ' V' + f, '4 4'), num(1, 180 + w, k), num(2, o.x - 6 * o.b, 142 - 20 * o.b), num(3, 34, 150)]; } };
     },
     judge: function (q) {
-      var s = this.s(q[0]), x = this.x(q[1], s), half = 74 * s;
-      if (142 - 112 * s < 4) return [0, 'You cannot see the arch yet, so nothing frames the person. Step back.'];
-      if (s < 0.76) return [0, 'Now it is a keyhole: the person is too small. Come a little closer.'];
-      if (Math.abs(x - 180) > half - 24) return [0, 'The person touches the edge of the arch. Wait until they are inside.'];
-      return [1, 'Kept. Clean edges, one person inside.'];
+      var s = this.s(q[0]), side = this.boat(q[1], s).side;
+      if (142 - 112 * s < 0) return [0, 'You cannot see the whole arch yet, so nothing frames the boat. Step back.'];
+      if (s < 0.76) return [0, 'Now it is a keyhole: the boat is too small. Come a little closer.'];
+      return side < 0 ? [0, 'Too early. The boat is still behind the wall.'] : side > 0 ? [0, 'Too late. The boat is behind the wall again.'] : [1, 'Kept. Clean edges, one boat inside.'];
     },
-    why: ['The arch has clean edges on all sides you can see.', 'The person is inside, not touching the edge.', 'The dark wall hides the street around you, so there is only one place to look.']
+    why: ['You can see the edges of the arch, so it works as a frame.', 'The boat is inside, not touching the edge.', 'The dark wall hides the harbour around it, so there is only one place to look.']
   };
 
   S.lines = {
-    name: 'Leading lines', alt: 'A street with walls and paving lines that run to one far point. A person stands to one side.',
-    task: 'All the lines run to one point, and nobody is there. Step sideways until they end on the person.',
+    name: 'Leading lines', alt: 'A lane with walls and paving lines that run to one far point. A palm stands to one side.',
+    task: 'All the lines run to one point, and nothing is there. Step sideways until they end on the palm.',
     controls: [{ label: 'Step sideways', a: 'Left', b: 'Right', start: 0.08, n: 60 }], best: [0.6875],
-    c: function (t) { return -1.6 + 3.2 * t; },
-    build: function () {
-      var me = this, g = v('g'), who = fig('brolly', P.dark);
-      function pt(X, Y, s, c) { return (180 + (X - c) * s).toFixed(1) + ' ' + (96 - Y * s).toFixed(1); }
-      function quad(X, y1, y2, s1, s2, c, f) { return path('M' + pt(X, y1, s1, c) + ' L' + pt(X, y1, s2, c) + ' L' + pt(X, y2, s2, c) + ' L' + pt(X, y2, s1, c) + ' Z', f); }
-      return { els: [rect(0, 0, 360, 240, P.sky), g, who], draw: function (q) {
-          var c = me.c(q[0]); g.textContent = '';
-          g.appendChild(path('M180 96 L' + pt(-3, -1.5, 400, c) + ' L' + pt(3, -1.5, 400, c) + ' Z', '#D9C9A6'));
-          [-1.8, -0.6, 0.6, 1.8].forEach(function (X) { g.appendChild(path('M180 96 L' + pt(X, -1.5, 400, c), 'none', { stroke: '#A89470', 'stroke-width': 2 })); });
-          g.appendChild(path('M180 96 L' + pt(-3, 2.6, 400, c) + ' L' + pt(-3, -1.5, 400, c) + ' Z', '#8C5A3C'));
-          g.appendChild(path('M180 96 L' + pt(3, 2.6, 400, c) + ' L' + pt(3, -1.5, 400, c) + ' Z', '#6E4430'));
-          [[34, 42], [50, 64], [80, 108]].forEach(function (z) { g.appendChild(quad(-3, -1.5, 0.7, z[0], z[1], c, '#5E3A28')); g.appendChild(quad(3, -1.5, 0.7, z[0], z[1], c, '#472B1F')); });
-          [-3, 3].forEach(function (X) { g.appendChild(path('M180 96 L' + pt(X, 1.25, 400, c), 'none', { stroke: '#E9D9B4', 'stroke-width': 2.5 })); });
-          at(who, 180 + (0.6 - c) * 58, 96 + 1.5 * 58, 1);
-        }, marks: function (q) { return [line('M8 236 L172 104 M352 236 L188 104 M4 22 L166 90 M356 34 L196 90', '4 4'), num(1, 60, 194), num(2, 212, 118), num(3, 300, 60)]; } };
+    // How far the trunk stands from the far point, in the picture. Near the point the steps get small; at each limit the trunk jumps clear of it, so no step looks right and says no.
+    off: function (t) { var d = (2.2 - 3.2 * t) * 40, a = Math.abs(d); return (d < 0 ? -1 : 1) * (a < 8.6 ? a * 0.35 : a < 34 ? 12 + (a - 8.6) * 22 / 25.4 : a); },
+    palm: function () {
+      var g = [path('M2 -1 L37 7.6 L36 10.6 L-1 2 Z M35 9 Q37 3.6 47 3 Q43 5.4 41 7.6 Q50 5.4 60 9.4 Q50 8.8 43 10 Q51 11.4 55 16.4 Q46 13.4 39 11.6 Q36 14.6 27 15 Q32 12.4 35 9 Z', '#86704A'), path('M-3.6 0 Q-2.6 -60 -2 -118 H2 Q2.6 -60 3.6 0 Z', '#151210')];
+      [[-29, 9, -15, -15], [29, 9, 15, -15], [-26, -5, -13, -19], [26, -5, 13, -19], [-15, -15, -9, -15], [15, -15, 9, -15], [-20, 20, -15, -5], [20, 20, 15, -5]].forEach(function (f) { // a leaf: out to its tip and back a little lower
+        g.push(path('M0 -118 Q' + f[2] + ' ' + (f[3] - 118) + ' ' + f[0] + ' ' + (f[1] - 118) + ' Q' + f[2] * 0.72 + ' ' + (f[3] * 0.45 - 117) + ' 0 -114 Z', '#151210'));
+      });
+      g.push(path('M-2.6 -115 Q-7.5 -131 1.5 -141 Q7.5 -128 2.6 -115 Z', '#151210')); // the young leaf, upright
+      return v('g', null, g);
     },
-    judge: function (q) { var x = 180 + (0.6 - this.c(q[0])) * 58; return Math.abs(x - 180) < 12 ? [1, 'Kept. Every line now ends on a person.'] : [0, x > 180 ? 'The lines end in an empty street. Keep going right.' : 'You stepped past. The lines miss the person on the other side.']; },
-    why: ['Paving and walls pull the eye along.', 'The person stands where the lines meet, so the eye arrives and stays.', 'You moved, not the person: one step changes where lines end.']
+    build: function () {
+      var me = this, g = v('g'), palm = me.palm();
+      return { els: [rect(0, 0, 360, 240, '#EFDDB2'), g, palm], draw: function (q) {
+          var x = me.off(q[0]), c = 0.6 - x / 40;
+          function to(X, Y) { return (180 + (X - c) * 400).toFixed(1) + ' ' + (96 - Y * 400).toFixed(1); }
+          function face(X, a, b, f) { g.appendChild(path('M180 96 L' + to(X, a) + ' L' + to(X, b) + ' Z', f)); }
+          g.textContent = '';
+          g.appendChild(path('M180 96 L' + to(-3, -1.5) + ' L' + to(3, -1.5) + ' Z', '#D9BC82'));
+          [-1.8, -0.6, 0.6, 1.8].forEach(function (X) { g.appendChild(path('M180 96 L' + to(X, -1.5), 'none', { stroke: '#86704A', 'stroke-width': 2 })); });
+          face(-3, 2.6, -1.5, '#86704A'); face(3, 2.6, -1.5, '#B9975C'); face(-3, 2.6, 2.34, '#D9BC82'); face(3, 2.6, 2.34, '#F7EDCF');
+          at(palm, 180 + x, 156, 1);
+        }, marks: function (q) {
+          var x = me.off(q[0]), c = 0.6 - x / 40, last = function (X, Y) { return Math.min((X > c ? 174 : -174) / (X - c), Y > 0 ? 90 / Y : -138 / Y); }, p = function (X, Y, s) { return [180 + (X - c) * s, 96 - Y * s]; }; // along the lines as they stand in this photo
+          var run = [[-1.8, -1.5], [1.8, -1.5], [-3, 2.34], [3, 2.25]].map(function (l) { return 'M' + p(l[0], l[1], last(l[0], l[1])) + ' L' + p(l[0], l[1], 13); }).join(' '), one = p(-1.8, -1.5, last(-1.8, -1.5) * 0.78), three = p(3, 0.7, last(3, 0.7) * 0.84);
+          return [line(run, '4 4'), num(1, one[0], one[1]), num(2, 180 + x - 18, 148), num(3, three[0], three[1])];
+        } };
+    },
+    judge: function (q) { var x = this.off(q[0]); return Math.abs(x) < 6 ? [1, 'Kept. Every line now ends on the palm.'] : [0, x > 0 ? 'The lines end in an empty lane. Keep going right.' : 'You stepped past. Go back a little to the left.']; },
+    why: ['Paving and walls pull the eye along.', 'The palm stands where the lines meet, so the eye arrives and stays.', 'You moved, not the palm: one step changes where the lines end.']
   };
 
   S.silhouette = {
@@ -210,17 +250,40 @@
   };
 
   S.space = {
-    name: 'Negative space', alt: 'A person walks in front of a very large empty wall.',
-    task: 'Make the wall the subject. Step back, then aim so the person has room to walk into.',
-    controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Aim', a: 'Left', b: 'Right', start: 0.45, n: 40 }], best: [0.86, 0.86],
-    hh: function (t) { return 200 * Math.pow(0.2, t); }, x: function (t) { return 330 - 290 * t; },
-    build: function () {
-      var me = this, who = fig('walk', P.dark), gr = rect(0, 0, 360, 240, '#B59F78'), sh = path('M0 0 L30 0 L74 9 L52 9 Z', '#8E7A58'), edge = path('M0 0 H360 V34 L0 84 Z', '#CDB890');
-      return { els: [rect(0, 0, 360, 240, '#E2D2AE'), edge, gr, sh, who], draw: function (q) { var hh = me.hh(q[0]), y = lerp(246, 212, q[0]), x = me.x(q[1]); set(gr, { y: (y - hh * 0.05).toFixed(1) }); at(who, x, y, hh / 100); at(sh, x, y, hh / 100); },
-        marks: function (q) { var hh = me.hh(q[0]), x = me.x(q[1]), y = lerp(246, 212, q[0]); return [line('M' + (x + 32).toFixed(0) + ' 166 H330 M318 158 L330 166 L318 174'), num(1, 210, 74), num(2, x, y - hh - 18), num(3, 270, 192)]; } };
+    name: 'Negative space', alt: 'A gull walks along a very large empty beach.',
+    task: 'Make the empty beach the subject. Step back, then aim so the gull has room to walk into.',
+    controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Aim', a: 'Left', b: 'Right', start: 0.45, n: 40 }], best: [0.9, 0.75],
+    // The gull's height and place in the picture. Both jump across each limit, so no step looks right and says no.
+    hh: function (t) { var n = t * 40; return n < 28.5 ? 200 * Math.pow(0.34, n / 28) : 52 - 12 * (n - 29) / 11; },
+    x: function (t) { var n = t * 40; return n < 13.5 ? 330 - 98 * n / 13 : n < 21.5 ? 194 - 30 * (n - 14) / 7 : n < 34.5 ? 104 - 50 * (n - 22) / 12 : 14 - 2 * (n - 35); },
+    foot: function (t) { return 246 - 36 * t; },
+    gull: function () {
+      return v('g', null, [
+        path('M-18 -2 L26 -2 L58 6 Q84 6 104 14 Q78 19 46 13 Z', '#86704A'),
+        path('M-8 -36 L-12 -18 L-17 -1 L-7 -1 M10 -36 L16 -19 L14 -1 L25 -1', 'none', { stroke: '#C2571F', 'stroke-width': 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+        path('M44 -92 L62 -87 Q65 -82 60 -79 L42 -79 Z', '#C2571F'),
+        path('M-70 -45 Q-44 -60 -14 -68 Q10 -72 18 -86 Q24 -100 35 -99 Q48 -97 47 -84 Q45 -74 40 -66 Q38 -44 22 -35 Q4 -27 -20 -33 L-68 -37 Z', '#FFFDF6'),
+        path('M14 -66 Q26 -56 14 -47 Q-10 -38 -46 -45 L-60 -50 Q-20 -72 14 -66 Z', '#7C8286'),
+        path('M-34 -57 L-80 -47 Q-58 -40 -32 -43 Q-40 -50 -34 -57 Z', '#151210'), circ(37, -88, 2.4, '#151210')]);
     },
-    judge: function (q) { var hh = this.hh(q[0]), x = this.x(q[1]); if (hh > 72) return [0, 'The person still fills the frame. That is a portrait of a coat. Step back.']; if (x < 30) return [0, 'Too close to the edge: the frame cuts the step.']; if (x > 132) return [0, x > 230 ? 'They are walking out of the picture. Leave the empty part in front of them.' : 'Nearly. Middle is static: give more room in front than behind.']; return [1, 'Kept. The empty wall does the talking.']; },
-    why: ['The empty part is the biggest shape. It gives calm, distance or loneliness.', 'The person is small but alone, so you find them at once.', 'There is more room in front than behind, so they have somewhere to go.']
+    build: function () {
+      var me = this, sea = rect(0, 0, 360, 4, '#1F5B9E'), sand = rect(0, 0, 360, 260, '#B9975C'), gull = me.gull();
+      return { els: [rect(0, 0, 360, 240, '#EFDDB2'), sea, sand, gull], draw: function (q) {
+          var hh = me.hh(q[0]), y = me.foot(q[0]), far = y - hh * 1.2; // the eye stays low, so the sea line rises out of the picture when you are close
+          set(sea, { y: (far - 3.5).toFixed(1) }); set(sand, { y: far.toFixed(1) }); at(gull, me.x(q[1]), y, hh / 100);
+        }, marks: function (q) {
+          var hh = me.hh(q[0]), y = me.foot(q[0]), x = me.x(q[1]);
+          return [line('M' + (x + hh * 0.6 + 12).toFixed(0) + ' ' + (y - hh * 0.5).toFixed(0) + ' H334 m-10 -8 l10 8 l-10 8', '4 4'), num(1, 220, 66), num(2, x + hh * 0.1, y - hh - 16), num(3, 250, y - hh * 0.5)];
+        } };
+    },
+    judge: function (q) {
+      var x = this.x(q[1]);
+      if (this.hh(q[0]) > 60) return [0, 'The gull is still too big: this is a portrait of a bird. Step back.'];
+      if (x < 30) return [0, 'Too close to the edge: the picture cuts its tail. Aim left.'];
+      if (x > 130) return [0, x > 210 ? 'It is walking out of the picture. Leave the empty part in front of it. Aim right.' : 'Nearly. Give it more room in front. Aim right.'];
+      return [1, 'Kept. The empty beach does the talking.'];
+    },
+    why: ['The empty part is the biggest shape. It gives calm, distance or loneliness.', 'The gull is small but alone, so you find it at once.', 'There is more room in front than behind, so it has somewhere to go.']
   };
 
   S.reflection = {

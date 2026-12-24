@@ -398,14 +398,14 @@
   // ------------------------------------------------------------ Looks
   function renderLooks() {
     view.innerHTML = `${D.meta.camera ? back('#/camera', 'Camera') : ''}<h1>The seven looks</h1>
-      <p>${esc(thing('L').control)}: press it, pick a look, press MENU/OK.</p>
-      <p class="opinion">${esc(D.looks.opinion.replace('Opinion given to the user: ', 'Opinion: '))}</p>
-      ${(lookPref() === 'v2' ? [['Main looks', D.looks.looks.filter((l) => l.role === 'Main look')], ['When the light suits', D.looks.looks.filter((l) => l.role !== 'Main look')]] : [['', D.looks.looks]]).map(([head, some]) => `${head ? `<h2>${head}</h2>` : ''}<ul class="looklist${head ? ' looks2' : ''}">${some.map((l) => `<li><a href="#/looks/${l.slot.toLowerCase()}">
+      ${lookPref() === 'v2' ? '<p>Press Fn1, pick a look, press MENU/OK.</p>' : `<p>${esc(thing('L').control)}: press it, pick a look, press MENU/OK.</p>
+      <p class="opinion">${esc(D.looks.opinion.replace('Opinion given to the user: ', 'Opinion: '))}</p>`}
+      ${(lookPref() === 'v2' ? [['For most photos', D.looks.looks.filter((l) => l.role === 'Main look')], ['When the light suits', D.looks.looks.filter((l) => l.role !== 'Main look')]] : [['', D.looks.looks]]).map(([head, some]) => `${head ? `<h2>${head}</h2>` : ''}<ul class="looklist${head ? ' looks2' : ''}">${some.map((l) => `<li><a href="#/looks/${l.slot.toLowerCase()}">
         <img src="${esc(l.img)}" alt="" width="76" height="96" loading="lazy">
         <span><b>${esc(l.slot)} ${esc(lookName(l.name))}</b><br><span class="tag${l.role === 'Main look' ? ' main' : ''}">${esc(l.role)}</span><br><span class="mute">${esc(l.best_for)}</span></span>
       </a></li>`).join('')}</ul>`).join('')}
       ${D.learn && D.learn.recipes ? '<a class="btn full mt" id="to-recipes" href="#/recipes">Recipes for the seven slots</a>' : ''}
-      <p class="note">${esc(D.looks.sample_credit)}</p>`;
+      ${lookPref() === 'v2' ? '' : `<p class="note">${esc(D.looks.sample_credit)}</p>`}`;
   }
   function renderLook(slot) {
     const all = D.looks.looks;
@@ -581,9 +581,12 @@
     on('c-next', () => { newCardRound(deck); renderCards(); });
   }
   function renderFind() {
-    const best = store.get('findBest', null);
+    const best = store.get('findBest', null), wrong = `<p class="note">If a button does the wrong thing: ${esc(D.drills.find_it_fail)}</p>`;
     if (!findRound) {
-      learnShell('find', `<section class="card"><p>Camera in hand. The app names a control; touch it, then tap Found it and check. Eleven controls, against the clock.</p>
+      if (lookPref() === 'v2') learnShell('find', `<p>Camera in hand. Touch what the app names.</p>
+        ${best ? `<p class="mute">Best: ${best.score} of ${best.of} in ${best.secs} s.</p>` : ''}
+        <button type="button" class="primary full" id="f-start">Start</button>${D.meta.camera ? '<a class="btn full mt" href="#/camera/drill">Use the drawn camera</a>' : ''}`);
+      else learnShell('find', `<section class="card"><p>Camera in hand. The app names a control; touch it, then tap Found it and check. Eleven controls, against the clock.</p>
         ${best ? `<p class="mute">Best: ${best.score} of ${best.of} in ${best.secs} s.</p>` : ''}
         <button type="button" class="primary full" id="f-start">Start</button>${D.meta.camera ? '<a class="btn full mt" href="#/camera/drill">No camera to hand? Drill on the virtual one</a>' : ''}</section>
         <p class="note">${esc(D.drills.find_it.length ? 'If a button does the wrong thing: ' + D.drills.find_it_fail : '')}</p>`);
@@ -598,7 +601,7 @@
       if (!b || findRound.right > b.score || (findRound.right === b.score && s < b.secs)) store.set('findBest', { score: findRound.right, of: findRound.of, secs: s });
       activity();
       learnShell('find', `<section class="card flash"><h2>${findRound.right} of ${findRound.of} in ${s} s</h2><p class="mute">Not sure about one? Try the button test in Fix it.</p>
-        <button type="button" class="primary full" id="f-again">Play again</button></section>`);
+        <button type="button" class="primary full" id="f-again">Play again</button></section>${lookPref() === 'v2' && findRound.right < findRound.of ? wrong : ''}`);
       $('#f-again').addEventListener('click', () => { findRound = null; renderFind(); });
       return;
     }
@@ -608,13 +611,13 @@
       ${findRound.shown ? `<p class="a">${esc(f.where)}</p><p>${esc(f.check)}</p>` : ''}</section>
       <div class="drillbar">${findRound.shown
         ? '<button type="button" class="again" id="f-no">Not sure</button><button type="button" class="know" id="f-yes">Got it</button>'
-        : '<button type="button" class="primary span2" id="f-show">Found it</button>'}</div>`);
+        : '<button type="button" class="primary span2" id="f-show">Found it</button>'}</div>${lookPref() === 'v2' && findRound.unsure && !findRound.shown ? wrong : ''}`);
     stopTimer();
     timer = setInterval(() => { const c = $('#clock'); if (c) c.textContent = secs() + ' s'; else stopTimer(); }, 1000);
     const on = (id, fn) => { const e = document.getElementById(id); if (e) e.addEventListener('click', fn); };
     on('f-show', () => { findRound.shown = true; renderFind(); });
-    on('f-yes', () => { findRound.queue.shift(); findRound.right++; findRound.shown = false; renderFind(); });
-    on('f-no', () => { findRound.queue.shift(); findRound.shown = false; renderFind(); });
+    on('f-yes', () => { findRound.queue.shift(); findRound.right++; findRound.shown = false; findRound.unsure = false; renderFind(); });
+    on('f-no', () => { findRound.queue.shift(); findRound.shown = false; findRound.unsure = true; renderFind(); });
   }
   const QUIZ_SECS = 180;
   function renderQuiz() {
@@ -678,13 +681,13 @@
   const storyList = () => (D.meta.stories ? STORIES : []);
   const STREET = STORIES.filter((x) => x.street);
   const storiesSeen = () => { try { return JSON.parse(localStorage.getItem('pocket-stories-seen')) || {}; } catch (e) { return {}; } };
-  const storyCover = (id) => (lookPref() === 'v2' && ['light', 'zone'].includes(id) ? `look/plates/still-${id}.svg` : `stories/img/still-${id}.webp`);
+  const storyCover = (id) => (lookPref() === 'v2' && ['camera', 'light', 'photo', 'street', 'zone'].includes(id) ? `look/plates/still-${id}.svg` : `stories/img/still-${id === 'street' ? 'two-colours' : id}.webp`);
   const storyRow = (href, still, title, done, minutes) => `<li><a href="${href}"><img src="${storyCover(still)}" alt="" width="112" height="75" loading="lazy">
         <span>${done ? '<span class="donemark">Done</span> ' : ''}<b>${esc(title)}</b>${minutes ? `<br><span class="mute">${minutes}\u00a0min</span>` : ''}</span></a></li>`;
   function storyRows() {
     const seen = storiesSeen();
     return storyList().length ? `<h2>Stories</h2>
-      <ul class="looklist stories">${STORIES.filter((x) => !x.street).map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id], x.minutes)).join('')}${storyRow('#/learn/street', 'two-colours', 'Street stories', STREET.every((x) => seen[x.id]))}</ul>` : '';
+      <ul class="looklist stories">${STORIES.filter((x) => !x.street).map((x) => storyRow(`#/story/${x.id}`, x.id, x.title, seen[x.id], x.minutes)).join('')}${storyRow('#/learn/street', 'street', 'Street stories', STREET.every((x) => seen[x.id]))}</ul>` : '';
   }
   function renderStreet() { // the way back is the screen of Learn that opened it, else Learn: after a story opened by its address, the screen before this one is that story, and backTo would make a loop
     if (!storyList().length) { renderPath(); return; }
@@ -1166,6 +1169,15 @@
   function renderTravel() {
     const tr = D.settings.travel;
     const fw = tr.camera[2] || '';
+    if (lookPref() === 'v2') {
+      const lines = (a) => `<ul class="plain">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      view.innerHTML = `${back('#/more', 'Index')}<h1>Flight and battery</h1>
+      <table><tbody>${[['Plane', 'AIRPLANE MODE ON before boarding.'], ['Battery', '450 photos with the optical finder, 320 with the screen, 310 with the electronic finder. Fewer in the cold.'],
+        ['Charge', 'Camera off, about 5 hours, certified adapter of 7.5 W or more.'], ['Save it', 'Bluetooth off when you do not need location. No hand warmer against a battery.'],
+        ['Firmware', 'Do not update before or during the trip. It cannot be undone.']].map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>
+      ${fold('More detail', lines([...tr.care, tr.camera[1]].filter(Boolean)))}`;
+      return;
+    }
     view.innerHTML = `${back('#/more', 'Index')}<h1>Flight and battery</h1>
       <ul class="plain">${tr.care.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>Firmware</h2><ul class="plain">${fw ? `<li><b>${esc(cap(fw))}</b></li>` : ''}<li>${esc(tr.camera[1] || '')}</li></ul>`;

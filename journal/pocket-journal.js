@@ -1677,12 +1677,55 @@
     if (two) b.insertAdjacentHTML('beforeend', auTag(authorId(e)));
     return b;
   }
-  function fitTo(map, coords, instant) {
+  // A stop on the line, small, in a touch area of 44 px. Entries of one spot share it; the second person's is hollow, as in the filter.
+  function spotEl(es, nums, two) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pj-spot' + (two && es.every(function (e) { return person(authorId(e)).k === 2; }) ? ' pj-spot-2' : ''); b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', es.map(function (e) { return kindName(e) + ' ' + pad(nums[e.id]) + ', ' + hm(e.at) + (two ? ', by ' + person(authorId(e)).name : '') + (e.title ? ', ' + e.title : ''); }).join('; '));
+    return b;
+  }
+  function addSpots(map, list, o, spot, markers) {
+    // Two quick taps on stops near each other are two stops, not a double tap: that zoomed the map in and lost the second tap. Two fingers still zoom.
+    map.doubleClickZoom.disable();
+    var drag = map.touchZoomRotate._tapDragZoom; if (drag) drag.disable(); // the same for a second tap that slides; the library has no public switch for this one alone
+    var by = {}, els = [], taps = [], located = list.filter(function (e) { return e.place; });
+    // Names of places stay on top of the line.
+    var name = (map.getStyle().layers || []).filter(function (l) { return l.type === 'symbol'; })[0];
+    if (name) ['pj-walk-dots', 'pj-done-line'].forEach(function (id) { if (map.getLayer(id)) map.moveLayer(id, name.id); });
+    located.forEach(function (e) { (by[spot(e)] = by[spot(e)] || []).push(e); });
+    var choose = function (p) {
+      var far = els.map(function (x) { var b = x.getBoundingClientRect(); return Math.pow(b.left + b.width / 2 - p.clientX, 2) + Math.pow(b.top + b.height / 2 - p.clientY, 2); });
+      taps[far.indexOf(Math.min.apply(null, far))](false);
+    };
+    Object.keys(by).forEach(function (k) {
+      var es = by[k], at = [es[0].place.lon, es[0].place.lat], el = spotEl(es, o.nums, o.two);
+      // Stops nearer to each other than a finger is wide are shown together, so that none is out of reach.
+      var tap = function (quiet) {
+        var p = map.project(at), near = located.filter(function (e) { var x = map.project([e.place.lon, e.place.lat]); return es.indexOf(e) >= 0 || Math.max(Math.abs(x.x - p.x), Math.abs(x.y - p.y)) < 22; });
+        els.forEach(function (x) { x.setAttribute('aria-pressed', x === el); }); o.onPin(near, quiet);
+      };
+      // Touch areas overlap where stops stand close: the stop nearest to the finger takes the tap. A key press stays on its own stop.
+      el.addEventListener('click', function (ev) {
+        ev.stopPropagation(); if (!ev.detail) tap(false); else choose(ev);
+      });
+      // A finger slides a little before it lifts. The map takes any slide as its own and the click can be lost, so a short one is answered here.
+      var from = null, drop = function () { from = null; }; // the numbers, not the touch itself: Safari changes that one while the finger moves
+      el.addEventListener('touchstart', function (ev) { var t = ev.touches[0]; from = ev.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; });
+      el.addEventListener('touchmove', function (ev) { if (ev.touches.length > 1) drop(); }, { passive: true }); // two fingers, one of them on a stop
+      el.addEventListener('touchcancel', drop);
+      el.addEventListener('touchend', function (ev) {
+        var t = ev.changedTouches[0], d = from && !ev.touches.length ? Math.hypot(t.clientX - from.x, t.clientY - from.y) : 0; drop();
+        if (d > 0 && d < 10) { ev.preventDefault(); choose(t); }
+      });
+      taps.push(tap); els.push(el); markers.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(at).addTo(map));
+      if (els.length === 1) o.first = function () { tap(true); };
+    });
+  }
+  function fitTo(map, coords, instant, pad) {
     if (!coords.length) return;
     if (coords.length === 1) { map.jumpTo({ center: coords[0], zoom: 16 }); return; }
     var b = new maplibregl.LngLatBounds(coords[0], coords[0]);
     coords.forEach(function (c) { b.extend(c); });
-    map.fitBounds(b, { padding: { top: 70, bottom: 70, left: 50, right: 50 }, maxZoom: 17, duration: instant || calm() ? 0 : 900 });
+    map.fitBounds(b, { padding: pad || { top: 70, bottom: 70, left: 50, right: 50 }, maxZoom: 17, duration: instant || calm() ? 0 : 900 });
   }
   function mountJournalMap(host, list, o) {
     o = o || {};
@@ -1704,7 +1747,8 @@
         var spot = function (e) { return e.place.lat.toFixed(4) + ',' + e.place.lon.toFixed(4); };
         var size = {}, seen = {};
         list.forEach(function (e) { if (e.place) size[spot(e)] = (size[spot(e)] || 0) + 1; });
-        list.forEach(function (e, i) {
+        if (o.spots) addSpots(map, list, o, spot, markers);
+        else list.forEach(function (e, i) {
           if (!e.place) return;
           var key = spot(e), k = seen[key] = (seen[key] || 0) + 1, n = size[key];
           var dx = (k - 1 - (n - 1) / 2) * 48, row = Math.floor((k - 1) / 6);
@@ -1713,7 +1757,8 @@
           el.addEventListener('click', function (ev) { ev.stopPropagation(); if (o.onPin) o.onPin(e, i); });
           markers.push(new maplibregl.Marker({ element: el, anchor: 'center', offset: [dx, row * 52] }).setLngLat([e.place.lon, e.place.lat]).addTo(map));
         });
-        if (!o.keepView) fitTo(map, lineOf(list).concat(realCoords(real)), true);
+        if (!o.keepView) fitTo(map, lineOf(list).concat(realCoords(real)), true, o.spots ? { top: 28, bottom: 28, left: 28, right: 72 } : null);
+        if (o.first) o.first();
         if (o.ready) o.ready(map, markers, real);
       });
       return { map: map, markers: markers };
@@ -1728,25 +1773,32 @@
     var dayKeys = Object.keys(L.reduce(function (a, e) { a[e.day] = 1; return a; }, {})).sort();
     if (!scope) scope = dayKeys.length ? dayKeys[dayKeys.length - 1] : dayKey(Date.now());
     var full = scopeList(scope), list = pick(full), nums = numbersOf(full), two = multi(full), located = list.filter(function (e) { return e.place; }), km = kmText(list);
-    var metaOf = function (k) { return (v2() ? '' : esc(scopeTitle(scope)) + dot()) + plural(located.length, 'entry', 'entries') + ' on the map' + (k ? dot() + esc(k) : ''); };
+    var metaOf = function (k) { return v2() ? esc(k || '') : esc(scopeTitle(scope)) + dot() + plural(located.length, 'entry', 'entries') + ' on the map' + (k ? dot() + esc(k) : ''); };
+    // New look: a walk has two places or more, or a line that was walked. Without one there is no walk to play; the day page still plays the day.
+    var playBar = '<div class="pj-bar pj-bar1"><a class="pj-btn pj-primary" href="' + href('play/' + scope) + '">Play the walk</a></div>', walked = !v2() || Object.keys(located.reduce(function (a, e) { a[e.place.lat.toFixed(4) + ',' + e.place.lon.toFixed(4)] = 1; return a; }, {})).length > 1;
     var chips = dayKeys.map(function (k) { return '<a class="pj-chip" href="' + href('map/' + k) + '" aria-current="' + (k === scope) + '">' + esc(dayShort(k)) + '</a>'; }).join('');
     M.root.innerHTML = head(v2() ? scopeTitle(scope) : 'Walk map', metaOf(km), /^p-/.test(scope) ? [href('p/' + scope.slice(2)), 'Project'] : /^w-/.test(scope) ? [href('week/' + scope.slice(2)), 'The week'] : [href('day/' + scope), 'Day']) +
       (chips ? '<div class="pj-chips pj-scroll" role="group" aria-label="Day">' + chips + '</div>' : '') + whoChips(full) +
       '<div id="pj-map"></div><div class="pj-pinsheet" id="pj-pinsheet" hidden></div>' +
       (list.length > located.length ? '<p class="pj-quiet">' + plural(list.length - located.length, 'entry', 'entries') + ' without a place. Open one and tap On the map.</p>' : '') +
-      '<label class="pj-toggle"><input type="checkbox" id="pj-showmis"> Show mission pins</label>' +
-      '<div class="pj-bar pj-bar1"><a class="pj-btn pj-primary" href="' + href('play/' + scope) + '">Play the walk</a></div>';
+      '<label class="pj-toggle"><input type="checkbox" id="pj-showmis"> Show mission pins</label>' + (walked ? playBar : '');
     var sheetEl = q('#pj-pinsheet');
     // The figure comes from the walk when there is one.
     var metaEl = q('.pj-meta');
-    realFor(list).then(function (real) { if (metaEl && metaEl.isConnected && hasReal(real)) metaEl.innerHTML = metaOf(kmText(list, real)); });
+    realFor(list).then(function (real) { if (!hasReal(real) || !(metaEl || sheetEl).isConnected) return;
+      if (!metaEl && v2()) { q('.pj-head').insertAdjacentHTML('afterend', '<p class="pj-meta"></p>'); metaEl = q('.pj-meta'); }
+      if (metaEl) metaEl.innerHTML = metaOf(kmText(list, real));
+      if (!walked) { walked = true; M.root.insertAdjacentHTML('beforeend', playBar); } });
     mountJournalMap(q('#pj-map'), list, {
-      nums: nums, two: two,
-      onPin: function (e, i) {
+      nums: nums, two: two, spots: v2(), height: v2() ? (window.innerHeight < 620 ? '34vh' : '46vh') : undefined,
+      onPin: function (es, quiet) {
         sheetEl.hidden = false;
-        sheetEl.innerHTML = '<a class="pj-pinrow" href="' + href('e/' + e.id) + '">' + (e.kind === 'photo' ? '<canvas data-thumb="' + esc(e.id) + '" data-cover></canvas>' : e.kind === 'sound' ? waveSvg(e.media && e.media.peaks) : '') +
-          '<span><span class="pj-rt">' + kindName(e) + ' ' + pad(nums[e.id]) + dot() + hm(e.at) + (two ? dot() + esc(person(authorId(e)).name) : '') + '</span><span class="pj-rs">' + esc(e.title || (e.text || '').slice(0, 90) || 'Open') + '</span></span></a>';
-        paintAll(sheetEl); pulse(sheetEl);
+        sheetEl.innerHTML = [].concat(es).map(function (e) { return '<a class="pj-pinrow" href="' + href('e/' + e.id) + '">' + (e.kind === 'photo' ? '<canvas data-thumb="' + esc(e.id) + '" data-cover></canvas>' : e.kind === 'sound' ? waveSvg(e.media && e.media.peaks) : '') +
+          '<span><span class="pj-rt">' + kindName(e) + ' ' + pad(nums[e.id]) + dot() + hm(e.at) + (two ? dot() + esc(person(authorId(e)).name) : '') + '</span><span class="pj-rs">' + esc(e.title || (e.text || '').slice(0, 90) || 'Open') + '</span></span></a>'; }).join('');
+        paintAll(sheetEl); if (v2() && quiet === true) return; pulse(sheetEl);
+        // The photograph must not open behind Play: the page moves up by what is hidden, and the map stays in view.
+        var bar = v2() && q('.pj-bar1'), under = bar ? sheetEl.getBoundingClientRect().top + Math.min(sheetEl.offsetHeight, 96) + 8 - bar.getBoundingClientRect().top : 0;
+        if (under > 0) window.scrollBy({ top: under, behavior: calm() ? 'auto' : 'smooth' });
       }
     });
     var mis = q('#pj-showmis');
@@ -2819,10 +2871,12 @@
     var frames = FRAMES.filter(function (x) { return scope === 'duet' ? x.id === 'seven' : x.id !== 'seven' && (x.id !== 'pair' || two || /^d-/.test(scope)) && (x.id !== 'walk' || lineOf(list).length > 1); });
     if (!frames.some(function (x) { return x.id === o.f; })) o.f = frames[0].id;
     var chip = function (attr, v, on, label) { return '<button type="button" class="pj-chip" data-' + attr + '="' + v + '" aria-pressed="' + !!on + '">' + esc(label) + '</button>'; };
+    var sizes = '<div class="pj-chips pj-sizes" role="group" aria-label="Size">' + chip('size', 'square', o.size !== 'story', 'Square') + chip('size', 'story', o.size === 'story', 'Story') + '</div>';
     M.root.innerHTML = head(arrange(), '', back) +
+      (v2() ? sizes + '<div class="pj-arr">' : '') +
       '<div class="pj-fprev"><canvas id="pj-fcv" width="1080" height="1080" role="img" aria-label="Preview of the frame"></canvas></div>' +
-      '<div class="pj-chips" role="group" aria-label="Size">' + chip('size', 'square', o.size !== 'story', 'Square') + chip('size', 'story', o.size === 'story', 'Story') + '</div>' +
-      (frames.length > 1 ? '<div class="pj-minis" role="group" aria-label="Design">' + frames.map(function (x) { return '<button type="button" class="pj-mini" data-frame="' + x.id + '" aria-label="' + esc(x.name + ': ' + x.about) + '"><canvas width="144" height="144" data-mini="' + x.id + '"></canvas><span>' + esc(x.name) + '</span></button>'; }).join('') + '</div>' : '') +
+      (v2() ? '' : sizes) +
+      (frames.length > 1 ? '<div class="pj-minis" role="group" aria-label="Design">' + frames.map(function (x) { return '<button type="button" class="pj-mini" data-frame="' + x.id + '" aria-label="' + esc(x.name + ': ' + x.about) + '"><canvas width="144" height="144" data-mini="' + x.id + '"></canvas><span>' + esc(x.name) + '</span></button>'; }).join('') + '</div>' : '') + (v2() ? '</div>' : '') +
       (scope !== 'duet' && photos.length ? '<div class="pj-picks" id="pj-fph" role="group" aria-label="Photos">' + photos.map(function (e) { return pickBtn(e, 'fph', false, 'Photo from ' + hm(e.at)); }).join('') + '</div>' : '') +
       (said.length > 1 && scope !== 'duet' ? '<div class="pj-chips" role="group" aria-label="Take the words from">' + said.slice(-6).map(function (e) { return '<button type="button" class="pj-chip pj-small pj-said" data-said="' + esc(e.id) + '">' + (two ? auTag(authorId(e)) : '') + '<span>' + esc((e.title || e.text).slice(0, 22)) + '</span></button>'; }).join('') + '</div>' : '') +
       '<textarea class="pj-text" id="pj-fw" aria-label="' + (scope === 'duet' ? 'Title of the piece' : 'Words') + '" rows="3" maxlength="600" placeholder="' + (scope === 'duet' ? esc(h2.title) : 'One line. Shorter reads larger.') + '">' + esc(o.words) + '</textarea><div class="pj-chips" role="group" aria-label="Show">' + (scope !== 'duet' && lineOf(list).length > 1 ? chip('tog', 'walk', walkOn(o), 'The walk') : '') + (h2.place ? chip('tog', 'place', o.place, 'The town') : '') + (two ? chip('tog', 'marks', o.marks, 'Our marks') : '') + '</div>' +
@@ -2832,6 +2886,7 @@
     var sync = function () {
       var fr = FRAMES.filter(function (x) { return x.id === o.f; })[0];
       qa('[data-size]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-size') === o.size)); });
+      if (q('.pj-arr')) { q('.pj-arr').classList.toggle('pj-tall', o.size === 'story'); q('.pj-arr').style.setProperty('--n', frames.length); }
       qa('[data-frame]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-frame') === o.f)); });
       qa('[data-tog]').forEach(function (b) { var k = b.getAttribute('data-tog'); b.setAttribute('aria-pressed', String(k === 'walk' ? walkOn(o) : !!o[k])); });
       qa('[data-fph]').forEach(function (b) { var i = o.photos.indexOf(b.getAttribute('data-fph')); b.setAttribute('aria-pressed', String(i >= 0)); b.setAttribute('data-n', i >= 0 && i < fr.max ? i + 1 : ''); b.setAttribute('aria-pressed', String(i >= 0 && i < fr.max)); });

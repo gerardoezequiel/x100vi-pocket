@@ -617,8 +617,6 @@ html[data-look="v2"][data-look] .pj-theatre h2.pj-th-big { font-size: 34px; line
 }
 /* a short phone: the photograph gives way, so that the words, Done and the feelings share the first view */
 @media (max-height: 620px) {
-  /* Frame on a short phone: the sizes and the designs show above Share */
-  html[data-look="v2"][data-look] .pj .pj-fprev canvas, html[data-look="v2"][data-look] .pj .pj-fprev canvas.pj-story { width: auto; height: 26vh; }
   html[data-look="v2"][data-look] .pj .pj-keep .pj-photo { max-height: 28vh; max-height: 28svh; }
   html[data-look="v2"][data-look] .pj .pj-keep .pj-from { padding: 8px 0; }
   html[data-look="v2"][data-look] .pj .pj-meter { height: 12vh; height: 12svh; }
@@ -648,3 +646,39 @@ html[data-look="v2"][data-look] .pj .pj-week .pj-wday.pj-today .pj-wnum b { colo
 }
 /* a design whose name takes two lines stays level with the others */
 html[data-look="v2"][data-look] .pj .pj-minis { align-items: start; }
+/* Arrange. --ph: the height the preview may have, so that one whole row of photos stands above Share; less the phone's own edges. The shapes come from the choice, not from the finished drawing, so nothing moves twice. */
+html[data-look="v2"][data-look] .pj .pj-head:has(+ .pj-sizes) { margin-bottom: 0; }
+html[data-look="v2"][data-look] .pj .pj-arr { --edge: calc(env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px)); --ph: max(140px, calc(100vh - 364px - 45vw - var(--edge))); --mini: calc((100vw - 2 * var(--gut, 20px) - 48px) / 5); margin-top: 12px; }
+html[data-look="v2"][data-look] .pj .pj-arr.pj-tall { --ph: min(max(222px, calc(100vh - 333px - 25vw - var(--edge))), calc((100vw - 2 * var(--gut, 20px) - 120px) / .5625)); --row: min(calc((100vw - 2 * var(--gut, 20px) - 48px) / 5 + 12px), calc(var(--ph) / var(--n))); --mini: calc(var(--row) - 12px); display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: start; margin-bottom: 20px; }
+@supports (height: 1svh) {
+  html[data-look="v2"][data-look] .pj .pj-arr { --ph: max(140px, calc(100svh - 364px - 45vw - var(--edge))); }
+  html[data-look="v2"][data-look] .pj .pj-arr.pj-tall { --ph: min(max(222px, calc(100svh - 333px - 25vw - var(--edge))), calc((100vw - 2 * var(--gut, 20px) - 120px) / .5625)); }
+}
+html[data-look="v2"][data-look] .pj .pj-arr .pj-fprev { place-items: start; margin: 0; }
+html[data-look="v2"][data-look] .pj .pj-arr .pj-fprev canvas { width: min(var(--ph), calc(100vw - 2 * var(--gut, 20px))); height: auto; aspect-ratio: 1; object-fit: contain; }
+html[data-look="v2"][data-look] .pj .pj-arr.pj-tall .pj-fprev canvas { width: calc(var(--ph) * .5625); height: var(--ph); aspect-ratio: auto; }
+html[data-look="v2"][data-look] .pj .pj-arr.pj-tall .pj-minis { grid-template-columns: 1fr; gap: 0; margin: -6px 0 0; }
+html[data-look="v2"][data-look] .pj .pj-arr.pj-tall .pj-mini { grid-template-columns: auto 1fr; align-items: center; justify-items: start; gap: 12px; height: var(--row); min-height: 44px; text-align: left; }
+html[data-look="v2"][data-look] .pj .pj-arr.pj-tall .pj-mini canvas { width: calc(var(--mini) * .5625); height: var(--mini); object-fit: contain; }
+/* the chosen design's ring takes 5px; 7 stay free before the next one */
+html[data-look="v2"][data-look] .pj .pj-arr:not(.pj-tall) .pj-minis { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+html[data-look="v2"][data-look] .pj .pj-arr:not(.pj-tall) .pj-mini { grid-template-columns: minmax(0, 1fr); }
+html[data-look="v2"][data-look] .pj .pj-arr:not(.pj-tall) .pj-mini span { justify-self: center; white-space: nowrap; }
+html[data-look="v2"][data-look] .pj .pj-arr .pj-mini canvas { border-radius: 0; }
+@media (max-width: 340px) { html[data-look="v2"][data-look] .pj .pj-chips { margin-left: -6px; } }
+@media (max-height: 620px) {
+  html[data-look="v2"][data-look] .pj .pj-arr:not(.pj-tall) { --ph: 24vh; }
+}
+
+/* The walk map of a day, new look: stops on the line, not photographs over it. */
+html[data-look="v2"][data-look] .pj .pj-spot { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
+html[data-look="v2"][data-look] .pj .pj-spot::before { content: ""; box-sizing: border-box; width: 12px; height: 12px; border: 0 solid var(--pj-red); border-radius: 50%; background: var(--pj-red); box-shadow: 0 0 0 2px var(--pj-bg); }
+html[data-look="v2"][data-look] .pj .pj-spot-2::before { border-width: 3px; background: var(--pj-bg); }
+html[data-look="v2"][data-look] .pj .pj-spot[aria-pressed="true"] { z-index: 2; }
+html[data-look="v2"][data-look] .pj .pj-spot[aria-pressed="true"]::before { width: 16px; height: 16px; box-shadow: 0 0 0 3px var(--pj-bg), 0 0 0 6px var(--pj-red); }
+html[data-look="v2"][data-look] .pj .pj-spot:focus-visible { outline: 3px solid var(--pj-ink); outline-offset: -6px; }
+html[data-look="v2"][data-look] .pj #pj-pinsheet { padding: 0; border: 0; background: none; }
+/* The names of the days start where the title starts, and still slide from edge to edge. */
+html[data-look="v2"][data-look] .pj .pj-chips.pj-scroll { margin: 0 calc(-1 * var(--gut, 20px)); padding: 0 calc(var(--gut, 20px) - 8px); }
+/* The holder is as high as its map: the shared 60vh and the day padding left an empty band and an inset. */
+html[data-look="v2"][data-look] .pj #pj-map.maphost:has(+ #pj-pinsheet) { min-height: 0; padding: 0; }

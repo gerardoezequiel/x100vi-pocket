@@ -252,7 +252,7 @@
         "Morocco": {
          "where": "A lane in the Marrakesh medina, 11:00 or 15:00",
          "text": "Find one patch of sun with shade on both sides. Stand in the shade, 3 m from the patch. Wait for ten people. If the lit part blinks, turn the dial to -1/3.",
-         "pass": "three frames with the face or the hood inside the light"
+         "pass": "three frames with one person inside the light"
         },
         "London": {
          "where": "Leadenhall Street or Cornhill in the City, late morning",
