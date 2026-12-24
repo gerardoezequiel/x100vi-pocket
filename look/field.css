@@ -74,10 +74,10 @@ html[data-look="v2"] .w-places-town::after { content: ""; display: inline-block;
 /* ---- one paper a screen, never a slab: the page takes the paper of the hour, as on Today (now.css), and the parts lie on it. Night is dark at noon too; Day is paper after dark */
 html[data-look="v2"] :is(.w-now, .w-walk, .tl-field):is([data-light], #x) { --f: var(--bg); --k: var(--ink); }
 html[data-look="v2"][data-theme="night"] .tl-tile[data-light] { --f: var(--s1); --k: var(--ink); }
-html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="dawn"]) { --bg: #F8E8EA; --s2: #EBCFD6; --line: #A98FAF; }
-html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="golden"]) { --bg: #F8EDC2; --s2: #E9D691; --line: #9A93A0; }
-html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="blue"]) { --bg: #DBE4F5; --s2: #B9C8E6; --mute: #33468A; }
-html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="dawn"], main :is(.w-hello, .w-walk, .tl-field)[data-light="golden"], main :is(.w-hello, .w-walk, .tl-field)[data-light="blue"]) .tabs:not(#x) { --tabbar: var(--bg); }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="dawn"]) { --bg: #F8E8EA; --hour: #F8E8EA; --s2: #EBCFD6; --line: #A98FAF; }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="golden"]) { --bg: #F8EDC2; --hour: #F8EDC2; --s2: #E9D691; --line: #9A93A0; }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="blue"]) { --bg: #DBE4F5; --hour: #DBE4F5; --s2: #B9C8E6; --mute: #33468A; }
+html[data-look="v2"][data-theme="day"]:has(main :is(.w-hello, .w-walk, .tl-field)[data-light="dawn"], main :is(.w-hello, .w-walk, .tl-field)[data-light="golden"], main :is(.w-hello, .w-walk, .tl-field)[data-light="blue"]) .tabs:not(#x) { --tabbar: var(--hour); }
 html[data-look="v2"][data-theme="night"] main :is(.w-now, .w-walk)[data-light] img[src$=".svg"]:not(#x) { filter: url("#ink-night"); }
 html[data-look="v2"][data-theme="day"] main :is(.w-now, .w-walk)[data-light="night"] img[src$=".svg"]:not(#x) { filter: url("#ink-day"); }
 
