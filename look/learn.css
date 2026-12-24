@@ -57,12 +57,8 @@ html[data-look="v2"] .w-quests-mark[data-done="true"] > * { stroke: var(--red); 
 html[data-look="v2"] main:has(#l-do) > figure > img:not(#x) { max-height: 40svh; object-fit: cover; }
 html[data-look="v2"] main:has(#l-do) > figure > img[src$=".svg"]:not(#x) { object-fit: contain; }
 
-/* ---- all lessons: a chapter is a row with its name; its bar appears once something in it is done */
+/* ---- a chapter is a row with its name */
 html[data-look="v2"] .chap > summary > span { flex: 1; min-width: 0; }
-html[data-look="v2"] .l-scale { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 7px; margin: 8px 0 0; border: 1px solid var(--ink); }
-html[data-look="v2"] .l-scale i + i { border-left: 1px solid var(--ink); }
-html[data-look="v2"] .l-scale i[data-done] { background: var(--ink); }
-html[data-look="v2"] .l-scale i[data-done] + i[data-done] { border-left-color: var(--bg); }
 html[data-look="v2"] .insp-t small:empty { display: none; }
 
 /* ---- a lesson's chapter and minutes close the text, clear of the row above */

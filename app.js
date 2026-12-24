@@ -819,7 +819,7 @@
       ${done || points() ? `<p class="mute" id="hub-progress" data-done="${done}">${hubWhere(nx)}${hubWhere(nx) ? ' ' : ''}<a href="#/roll">Your roll</a></p>` : ''}
       ${pathLeft().length ? '' : nextCard}
       ${storyRows()}
-      ${levelGroups(nx)}`);
+      ${lookPref() === 'v2' ? '' : levelGroups(nx)}`); // new look: the course stands once, in All lessons
   }
   // Your journey: one dated line for each thing done, from pocket-progress.js
   function deed(id) {
@@ -860,16 +860,10 @@
       ${D.meta.journal ? '<ul class="links mt"><li><a href="#/journal"><span>Journal</span></a></li></ul>' : ''}`;
     journeyDays(() => { $('#jy').innerHTML = `<section class="card"><h2>Nothing yet</h2><p>Finish a lesson or a mission and it is written here, with its date.</p>${nextLesson() ? `<a class="btn primary full" href="#/lesson/${esc(nextLesson().id)}">Start with a lesson</a>` : ''}</section>`; });
   }
-  function chapterRow(c) { // the new look: a chapter opens to its lessons; its bar appears once one is done
-    const on = c.lessons.map((l) => isDone(l.id));
-    const bar = on.some(Boolean) ? `<span class="l-scale" role="img" aria-label="${on.filter(Boolean).length} of ${on.length} done">${on.slice().sort((a, b) => b - a).map((x) => `<i${x ? ' data-done' : ''}></i>`).join('')}</span>` : '';
-    const nx = nextLesson(); // open where they are
-    return `<details class="chap"${nx && c.lessons.some((l) => l.id === nx.id) ? ' open' : ''}><summary><span>${esc(c.title)}${bar}</span></summary><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul></details>`;
-  }
   function renderLessons() {
     const n = COURSE.order.filter((l) => isDone(l.id)).length;
     learnShell('lessons', `${n ? `<p class="mute">${n} of ${COURSE.order.length} done</p>` : ''}
-      ${lookPref() === 'v2' ? COURSE.chapters.map(chapterRow).join('') : COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
+      ${lookPref() === 'v2' ? levelGroups(nextLesson()) : COURSE.chapters.map((c) => `<h2>${esc(c.title)}</h2><ul class="links">${c.lessons.map((l) => `<li><a href="#/lesson/${esc(l.id)}"><span>${isDone(l.id) ? '<span class="donemark">Done</span> ' : ''}${esc(l.title)}</span></a></li>`).join('')}</ul>`).join('')}`);
   }
   // One thing to do outside that uses the lesson's idea (now/try.json). Nothing, when it does not suit the chosen place or season.
   function outside(id) {

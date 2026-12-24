@@ -71,7 +71,10 @@
   }
   /* overlay marks: white line with a dark edge, numbered like the list under the picture */
   function line(d, dash) { return v('g', null, [path(d, 'none', { stroke: '#000', 'stroke-opacity': 0.55, 'stroke-width': 4.5, 'stroke-linecap': 'round' }), path(d, 'none', { stroke: '#F3EFE6', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-dasharray': dash || null })]); }
-  function num(n, x, y) { return v('g', null, [circ(x, y, 11, '#FFFDFA', { stroke: '#000', 'stroke-opacity': 0.5 }), v('text', { x: x, y: y + 5, 'text-anchor': 'middle', class: 'w-ms-n', text: String(n) })]); }
+  function num(n, x, y) {
+    if (document.documentElement.getAttribute('data-look') === 'v2') return v('g', { class: 'w-ms-sq' }, [rect(x - 12, y - 12, 24, 24, null, { rx: 2 }), v('text', { x: x, y: y + 6, 'text-anchor': 'middle', class: 'w-ms-n', text: String(n) })]); // the ink squares of the map's photo spots
+    return v('g', null, [circ(x, y, 11, '#FFFDFA', { stroke: '#000', 'stroke-opacity': 0.5 }), v('text', { x: x, y: y + 5, 'text-anchor': 'middle', class: 'w-ms-n', text: String(n) })]);
+  }
   function ring(x, y, r) { return line('M' + (x - r) + ' ' + y + ' A' + r + ' ' + r + ' 0 1 0 ' + (x + r) + ' ' + y + ' A' + r + ' ' + r + ' 0 1 0 ' + (x - r) + ' ' + y + ' Z'); }
   M.kit = { h: h, v: v, rect: rect, path: path, circ: circ, set: set, at: at, fig: fig, jointed: jointed, line: line, num: num, ring: ring, lerp: lerp, clamp: clamp, mix: mix, P: P, F: F, store: store };
 
@@ -248,7 +251,7 @@
           var u = me.up(q[0]), e = u * u * (3 - 2 * u), px = 203, py = lerp(150, 40, e), hx = px - 22, hy = py + 3, sx = 112, sy = 134, ex = lerp(146, 158, e), ey = lerp(172, 104, e);
           set(arm, { d: 'M' + sx + ' ' + sy + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L' + hx + ' ' + hy.toFixed(1) }); set(hand, { cx: hx, cy: hy.toFixed(1) });
           set(pot, { transform: 'translate(' + px + ' ' + py.toFixed(1) + ') rotate(' + (e * 6).toFixed(1) + ')' }); var top = py + 14, on = q[0] > 0.22 && q[0] < 0.92; set(stream, { y: top.toFixed(1), height: Math.max(0, 192 - top).toFixed(1), opacity: on ? 1 : 0 });
-        }, marks: function (q) { return [line('M262 60 V196 M254 70 L262 58 L270 70'), num(1, 176, 24), num(2, 290, 122), num(3, 97, 84)]; } };
+        }, marks: function (q) { return [line('M262 60 V196 M254 70 L262 58 L270 70'), num(1, 176, 24), num(2, 290, 122), num(3, 54, 84)]; } };
     },
     judge: function (q) { var t = q[0], u = this.up(t); return u > 0.93 ? [1, 'Kept. The arm is at the top: the whole story in one line.'] : t < 0.5 ? [0, u === 0 ? 'Nothing is happening yet. A hand at rest says little.' : 'A little early. The arm is still going up.'] : [0, 'Late. The hand is on its way down.']; },
     why: ['The hand is at its peak, the still point between up and down.', 'The long stream shows how high: it draws the action.', 'You can read what is happening without the face.']
@@ -344,7 +347,7 @@
   /* ================= shared blocks: the real picture, and the exercise outside ================= */
   function looks(list) {
     if (!list || !list.length) return null;
-    return h('section', { class: 'w-ms-look' }, [h('h3', { class: 'w-ms-h', text: list.length > 1 ? 'See the real pictures' : 'See the real picture' }),
+    return h('details', { class: 'qa w-ms-fold' }, [h('summary', { text: list.length > 1 ? 'The real pictures' : 'The real picture' }), // the same fold, in the same place, as in masters.js
       h('ul', { class: 'w-ms-links' }, list.map(function (l) {
         return h('li', null, [h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, [h('b', { text: l.by }), h('span', { text: l.title + (l.year ? ', ' + l.year : '') }), h('small', { text: l.where + '. Opens on the web, needs a connection.' })]), l.note ? h('p', { class: 'w-ms-note', text: l.note }) : null]);
       }))]);
@@ -354,15 +357,18 @@
     if (!f) return null;
     var places = Object.keys(f), cur = store('place'); if (places.indexOf(cur) < 0) cur = places[0];
     var seg = h('div', { class: 'w-ms-seg', role: 'group', 'aria-label': 'Where are you?' }), body = h('div', { class: 'w-ms-field' }), btns = {};
+    var v2 = document.documentElement.getAttribute('data-look') === 'v2';
     function show(p) {
       cur = p; store('place', p); places.forEach(function (x) { btns[x].setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
       var d = f[p], key = 'field.' + id + '.' + p, got = store(key) === '1';
       var t = h('button', { type: 'button', class: 'w-ms-got', 'aria-pressed': got ? 'true' : 'false' }, [h('span', { class: 'w-ms-box', 'aria-hidden': 'true' }), h('span', { text: 'Got it: ' + d.pass })]);
       t.addEventListener('click', function () { got = !got; store(key, got ? '1' : '0'); t.setAttribute('aria-pressed', got ? 'true' : 'false'); });
-      body.textContent = ''; fill(body, null, [h('p', { class: 'w-ms-where', text: d.where }), h('p', { text: d.text })].concat(p === 'Morocco' ? [h('p', { class: 'w-ms-manners', text: MANNERS })] : [], t));
+      body.textContent = ''; fill(body, null, [h('p', { class: 'w-ms-where', text: d.where }), h('p', { text: d.text })].concat(p === 'Morocco' && !v2 ? [h('p', { class: 'w-ms-manners', text: MANNERS })] : [], t));
     }
     places.forEach(function (p) { var b = btns[p] = h('button', { type: 'button', text: p }); b.addEventListener('click', function () { show(p); }); seg.appendChild(b); });
     show(cur);
+    // New look: the scene is open and Now outside is a fold; how to treat people is never folded away, whichever town is chosen.
+    if (v2) return fill(document.createDocumentFragment(), null, [f.Morocco && h('p', { class: 'w-ms-manners', text: MANNERS }), h('details', { class: 'qa w-ms-fold w-ms-out' }, [h('summary', { text: 'Now outside' }), seg, body])]);
     return h('section', { class: 'w-ms-out' }, [h('h3', { class: 'w-ms-h', text: 'Now outside' }), seg, body]);
   }
   M.looks = looks; M.field = field;
@@ -403,7 +409,7 @@
       if (r[0]) { st.marks(true); why.hidden = false; if (!kept) { kept = true; press.textContent = 'Take another'; if (typeof o.onDone === 'function') { try { o.onDone({ correct: true }); } catch (e) { /* host */ } } } }
     });
     fill(why, null, [h('h3', { class: 'w-ms-h', text: 'Why it works' }), h('ol', { class: 'w-ms-whyl' }, sc.why.map(function (t) { return h('li', { text: t }); }))]);
-    var root = h('div', { class: 'w-ms' }, [h('p', { class: 'w-ms-task', text: o.task || sc.task }), frame, tally].concat(inputs.map(function (a) { return a.row; }), [press, say, sheet, why, looks(o.look), field(o.field, o.id || o.scene)]));
+    var root = h('div', { class: 'w-ms' }, [h('p', { class: 'w-ms-task', text: o.task || sc.task }), frame, tally].concat(inputs.map(function (a) { return a.row; }), [press, say, sheet, why, field(o.field, o.id || o.scene), looks(o.look)]));
     el.appendChild(root); st.draw(q); inputs.forEach(function (a) { a.txt(); });
     return { destroy: function () { dead = true; stop(); clearTimeout(timer); if (root.parentNode) root.parentNode.removeChild(root); } };
   } };

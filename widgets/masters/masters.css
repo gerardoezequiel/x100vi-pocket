@@ -97,7 +97,16 @@
 .w-ms-try li::marker { color: var(--m-mute); }
 .w-ms-care { margin: 20px 0 0; padding: 14px 16px 4px; background: var(--m-s2); border-radius: 8px; }
 .w-ms-care .w-ms-h { margin-top: 0; }
+html[data-look="v2"] .w-ms .w-ms-say:empty { min-height: 0; margin: 0; } /* no gap before there is something to say */
+html[data-look="v2"] .w-ms .w-ms-fold .w-ms-who { margin: 0 0 16px; }
 .w-ms-signs { display: grid; gap: 8px; margin: 0 0 14px; }
 .w-ms .w-ms-signs button { text-align: left; padding: 10px 14px; }
 .w-ms .w-ms-signs button.ok { background: var(--m-okbg); color: var(--ok-ink, #DDF2E3); box-shadow: inset 0 0 0 2px var(--m-ok); }
 .w-ms .w-ms-signs button.no { background: var(--m-badbg); color: var(--m-bad); }
+/* new look: a number is an ink square, on the drawing and in the list under it */
+html[data-look="v2"] .w-ms-sq rect { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; }
+html[data-look="v2"] .w-ms-sq .w-ms-n { fill: var(--bg); }
+html[data-look="v2"] .w-ms-whyl li::before { border-radius: 2px; background: var(--ink); color: var(--bg); }
+/* the contact sheet, by Day: the old look is black there too, so its words keep the light inks of Night; the new look has no black panel, the frames stand on the paper */
+.w-ms-sheet { --m-mute: #B5AEA2; --m-ok: #7FC79A; }
+html[data-look="v2"] .w-ms-sheet { --m-mute: var(--mute); --m-ok: var(--ink); padding: 0; background: none; border-radius: 0; }

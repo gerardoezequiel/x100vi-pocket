@@ -116,7 +116,7 @@
         function head(x, y, r, c, extra) { bus.appendChild(path('M' + (x - r * 1.9) + ' 138 Q' + (x - r * 1.7) + ' ' + (y + r * 1.3) + ' ' + x + ' ' + (y + r * 1.1) + ' Q' + (x + r * 1.7) + ' ' + (y + r * 1.3) + ' ' + (x + r * 1.9) + ' 138 Z', c)); bus.appendChild(circ(x, y, r, c)); if (extra) bus.appendChild(path(extra, c)); }
         head(40, 98, 11, '#1E1B18', 'M24 92 Q40 76 58 94 L62 96 L22 96 Z'); head(112, 104, 12, '#4B2F24'); bus.appendChild(path('M96 112 Q92 84 112 84 Q132 84 128 112 L122 112 Q124 94 112 94 Q100 94 102 112 Z', '#4B2F24')); head(174, 100, 11, '#24303A'); head(196, 106, 9, '#5A3A2C'); head(248, 108, 12, '#33261F'); bus.appendChild(path('M228 138 L236 118 L262 120 L268 138 Z', '#E9E1D0')); head(320, 96, 11, '#1E1B18'); bus.appendChild(path('M330 110 L342 78 L346 80 L338 116 Z', '#1E1B18'));
         return { els: [rect(0, 0, 360, 240, '#15120F'), rect(0, 206, 360, 34, '#2A2521'), circ(40, 24, 5, '#C99A4A'), circ(250, 20, 5, '#C99A4A'), bus], draw: function (q) { set(bus, { transform: 'translate(' + me.off(q[0]).toFixed(1) + ' 0)' }); },
-          marks: function (q) { var o = me.off(q[0]); return [line('M' + (12 + o) + ' 146 H' + (348 + o)), num(1, 180 + o, 28), num(2, 43 + o, 74), num(3, 319 + o, 74)]; } };
+          marks: function (q) { var o = me.off(q[0]); return [line('M' + (12 + o) + ' 146 H' + (348 + o)), num(1, 180 + o, 28), num(2, 40 + o, 126), num(3, 319 + o, 126)]; } };
       },
       judge: function (q) { var o = this.off(q[0]); return Math.abs(o) <= 12 ? [1, 'Kept. One press, no second chance, and it is a little rough. Good.'] : o > 0 ? [0, o > 90 ? 'Too early. The street is still empty on the left.' : 'A blink early: the last window is cut.'] : [0, o < -90 ? 'Gone. There is always another bus.' : 'A blink late: the first window is cut.']; },
       why: ['The windows cut the frame into equal parts: the picture has a beat.', 'Every window is a small portrait, and none of them knows the others.', 'Read from left to right. The order is the story, as in his book.']
@@ -249,21 +249,44 @@
       why: ['One lit person in white: the exposure is for them alone.', 'The crowd is still there, as black shapes. The dial did the editing.', 'The shaft of sun comes back every clear day at the same hour. So can you.']
     });
 
-    /* Bruno Barbey: distance and respect */
+    /* Bruno Barbey: distance and respect. Nobody is drawn: a shut door takes the place of the person, and the shadow of a palm is what moves */
     own('barbey', {
-      name: 'Distance is respect', alt: 'A long pink rampart with the shadow of a palm tree. A person in a white djellaba walks away along it.',
-      task: 'A pink wall, the shadow of a palm, one white robe walking away. Step back, then wait until robe and shadow meet.',
-      controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Wait', a: 'Earlier', b: 'Later', start: 0.02, n: 60, play: 5200 }], best: [0.85, 0.62],
-      s: function (t) { return 2.1 - 1.2 * t; }, wx: function (t) { return 40 + 250 * t; },
-      build: function () {
-        var me = this, g = v('g'), who = v('g', null, [fig('hood', '#F6F1E6'), path('M-9 -70 Q-13 -36 -14 -6', 'none', { stroke: '#D5C9B4', 'stroke-width': 2.4 }), path('M7 -68 Q12 -36 14 -8', 'none', { stroke: '#D5C9B4', 'stroke-width': 2.4 })]), d = 'M-400 60', i; for (i = -13; i < 26; i++) d += ' H' + (i * 30) + ' V46 H' + (i * 30 + 16) + ' V60'; d += ' H800 V206 H-400 Z';
-        var palm = v('g', { fill: 'none', stroke: '#8E3F36', 'stroke-linecap': 'round' }, [path('M226 206 Q214 150 204 104', 'none', { 'stroke-width': 9 }), path('M204 104 Q176 78 150 96 M204 104 Q182 66 160 66 M204 104 Q204 70 214 62 M204 104 Q232 72 254 80 M204 104 Q236 92 256 112 M204 104 Q180 100 162 124', 'none', { 'stroke-width': 7 })]);
-        [rect(-400, -300, 1200, 520, '#3E78B4'), path(d, '#D2776A'), rect(-400, 206, 1200, 300, '#E3BC8C'), path('M-400 206 H800', 'none', { stroke: '#A6564B', 'stroke-width': 3 }), palm, who].forEach(function (e) { g.appendChild(e); });
-        return { els: [g], draw: function (q) { var s = me.s(q[0]), x = me.wx(q[1]); at(who, x, 222, 0.8); set(g, { transform: 'translate(180 150) scale(' + s.toFixed(3) + ') translate(' + lerp(-(x), -190, q[0]).toFixed(1) + ' -168)' }); },
-          marks: function (q) { var s = me.s(q[0]), x = me.wx(q[1]), X = function (a) { return 180 + s * (a + lerp(-x, -190, q[0])); }, Y = function (y) { return 150 + s * (y - 168); }; return [num(1, X(x) - 28, Y(168)), num(2, X(206), Y(84)), num(3, 318, Y(178)), line('M' + X(236) + ' ' + Y(204) + ' L' + X(206) + ' ' + Y(108), '4 4')]; } };
+      name: 'Distance is respect', alt: 'A long pink wall with one shut blue door and its brass handle. The shadow of a palm tree moves along the wall towards it.',
+      task: 'A pink wall, a blue door with a brass handle, the shadow of a palm. Step back, then wait until the shadow leans over the door, but not over the handle.',
+      controls: [{ label: 'Step back', a: 'Close', b: 'Far', start: 0, n: 40 }, { label: 'Wait', a: 'Earlier', b: 'Later', start: 0.02, n: 60, play: 5200 }], best: [1, 0.73], late: 200,
+      s: function (t) { return 3 - 2 * t; }, wx: function (t) { return 54 + 190 * (0.6 * t + 0.4 * t * t * t); }, wy: function (t) { return 128 - 8 * t; }, // the shadow goes to the right and climbs a little, faster as the sun gets lower
+      crown: function () { // eleven fronds, no two alike, the crown leans a little to the right: bend, tip, length of the leaflets
+        function frond(bx, by, tx, ty, hang) {
+          var n = 17, out = [], rib = [], i, u, x, y, dx, dy, d, l, w, e, p = function (a, b) { return a.toFixed(1) + ' ' + b.toFixed(1); };
+          for (i = 0; i <= n; i++) {
+            u = i / n; x = 2 * u * (1 - u) * bx + u * u * tx; y = 2 * u * (1 - u) * by + u * u * ty;
+            dx = 2 * (1 - 2 * u) * bx + 2 * u * tx; dy = 2 * (1 - 2 * u) * by + 2 * u * ty; d = Math.sqrt(dx * dx + dy * dy) || 1; dx /= d; dy /= d;
+            w = 1.6 * (1 - u) + 0.1; e = 1.7 * (1 - u) + 0.35; rib.push(p(x - dy * w, y + dx * w)); rib.unshift(p(x + dy * w, y - dx * w));
+            if (i < 2 || i === n) continue;
+            l = hang * Math.pow(1 - u, 0.55) * Math.min(1, 0.45 + u * 1.6) + 1; // longest near the middle, a fine point at the end
+            [-1, 1].forEach(function (k) { var vx = -k * dy * 0.75 + dx * 0.7, vy = k * dx * 0.75 + dy * 0.7 + 0.35, m = l * (k * dx > 0 ? 1 : 0.75) / Math.sqrt(vx * vx + vy * vy); out.push('M' + p(x - k * dx * e, y - k * dy * e) + ' L' + p(x + vx * m, y + vy * m) + ' L' + p(x + k * dx * e, y + k * dy * e) + ' Z'); });
+          }
+          return 'M' + rib.join(' L') + ' Z ' + out.join(' ');
+        }
+        return [[46, -48, 98, 6, 31], [30, -66, 76, -42, 26], [54, -18, 82, 40, 31], [34, 0, 48, 62, 32], [6, -48, 28, -76, 19], [-22, -58, -56, -54, 23], [17, 12, 22, 66, 28],
+          [-46, -48, -94, -2, 31], [-52, -14, -74, 42, 31], [-28, 4, -40, 68, 28], [-8, 14, -12, 60, 24]].map(function (a) { return frond.apply(null, a); }).join(' ');
       },
-      judge: function (q) { var s = this.s(q[0]), x = this.wx(q[1]); if (s > 1.3) return [0, 'You are walking right behind this person. That is not a photo, that is following. Step back.']; if (x < 176) return [0, 'White robe, plain wall: calm, but nothing meets. Wait for the shadow.']; if (x > 214) return [0, 'Past the shadow. The two are strangers again.']; return [1, 'Kept. Robe, wall, shadow. Nobody was disturbed.']; },
-      why: ['Seen from behind, from a distance. The person stays private, and the robe is the brightest shape.', 'The palm is outside the frame; only its shadow is here. That is where the heat is.', 'Pink wall, blue sky, white robe. The wall is the real subject: in Morocco it always was.']
+      build: function () {
+        var me = this, g = v('g'), tint = '#3A1420', leaves = path(me.crown(), tint), trunk = path('', tint), brass = circ(251, 173, 3.8, '#D9A83E'), shade = v('g', { opacity: 0.45 }, [trunk, leaves]); // one darkness: the group is clear, not each leaf
+        var arch = function (w, top) { return 'M' + (240 - w) + ' 200 V' + (top + w) + ' A' + w + ' ' + w + ' 0 0 1 ' + (240 + w) + ' ' + (top + w) + ' V200 Z'; };
+        [rect(-400, -300, 1200, 520, '#C9DCE6'), rect(-400, 38, 1200, 162, '#D2776A'), rect(-400, 200, 1200, 300, '#E3BC8C'), path('M-400 200 H800', 'none', { stroke: '#A6564B', 'stroke-width': 2 }),
+          path(arch(26, 126), '#E39A8C'), path(arch(21, 131), '#1F4F9A'), path('M226.5 200 V136 M240 200 V131 M253.5 200 V136', 'none', { stroke: '#173C78', 'stroke-width': 1.2 }), rect(212, 197.5, 56, 4, '#E39A8C'), shade, brass].forEach(function (e) { g.appendChild(e); });
+        return { els: [g], draw: function (q) {
+          var s = me.s(q[0]), x = me.wx(q[1]), y = me.wy(q[1]), n = function (a) { return a.toFixed(1) + ' '; };
+          set(brass, { r: lerp(2.9, 5, q[0]).toFixed(2), fill: x > me.late ? '#7A5640' : '#D9A83E' }); // in the light, or in the shade from the moment the shadow has reached it
+          set(leaves, { transform: 'translate(' + n(x) + n(y) + ')' });
+          set(trunk, { d: 'M' + n(x - 3.5) + n(y) + 'Q' + n(x - 7) + n((y + 200) / 2) + n(x - 4.5) + '200 L-70 330 L-40 330 L' + n(x + 4.5) + '200 Q' + n(x + 1) + n((y + 200) / 2) + n(x + 3.5) + n(y) + 'Z' }); // up the wall, and before it along the road to a tree we never see
+          set(g, { transform: 'translate(' + n(lerp(180, 240, q[0])) + n(lerp(122, 165, q[0])) + ') scale(' + s.toFixed(3) + ') translate(-240 -165)' });
+        },
+          marks: function (q) { var s = me.s(q[0]), x = me.wx(q[1]), X = function (a) { return lerp(180, 240, q[0]) + s * (a - 240); }, Y = function (a) { return lerp(122, 165, q[0]) + s * (a - 165); }; return [num(1, X(240) + 26 * s + 15, Y(178)), num(2, X(x) + 20, 223), num(3, 334, 62)]; } };
+      },
+      judge: function (q) { var x = this.wx(q[1]); if (this.s(q[0]) > 1.6) return [0, 'You are on somebody\u2019s doorstep. Step back, across the road.']; if (x < 137) return [0, 'Pink wall, blue door: calm, but nothing meets. Wait for the shadow.']; if (x > this.late) return [0, 'The shadow has reached the handle, and the blue is going. Press earlier.']; return [1, 'Kept. Door, wall, shadow. Nobody was disturbed.']; },
+      why: ['The door is shut, and you are across the road. What is behind it stays private.', 'The palm is outside the frame; only its shadow is here. That is where the heat is.', 'Pink wall, blue door, one shadow. The wall is the real subject.']
     });
 
     /* Matt Stuart: two things line up */
@@ -333,6 +356,8 @@
     return { destroy: function () { dead = true; if (root.parentNode) root.parentNode.removeChild(root); } };
   } };
 
+  function facts(o) { return o.who && window.PocketMasters.kit.h('dl', { class: 'w-ms-who' }, o.who.map(function (r) { var h = window.PocketMasters.kit.h; return h('div', null, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]); })); }
+  function v2() { return document.documentElement.getAttribute('data-look') === 'v2'; }
   function extras(o) {
     var M = window.PocketMasters, h = M.kit.h;
     var works = o.works && h('section', { class: 'w-ms-look' }, [h('ul', { class: 'w-ms-links' }, o.works.map(function (w) {
@@ -343,14 +368,15 @@
     var quote = o.quote && h('figure', { class: 'w-ms-quote' }, [h('blockquote', { text: o.quote.text }), h('figcaption', { text: o.quote.source })]);
     // The exercise and Now outside stay open; the way to try it, the real pictures and the quote wait behind one tap each, so no lesson page runs past 3,000 px (critic round 4, fix 8).
     var fold = (works || quote) && h('details', { class: 'qa w-ms-fold' }, [h('summary', { text: works ? 'The real pictures' : 'In their words' }), works, quote]);
-    return [tryit, M.field(o.field, o.id), care, fold];
+    var name = (document.querySelector('main h1') || {}).textContent, who = v2() && o.who && h('details', { class: 'qa w-ms-fold' }, [h('summary', { text: name && name.indexOf(':') > 0 ? name.split(':')[0] : 'The photographer' }), facts(o)]); // the title is "Name: what to learn"
+    return v2() ? [M.field(o.field, o.id), tryit, fold, who, care] : [tryit, M.field(o.field, o.id), care, fold];
   }
 
   W.mastersMaster = { mount: function (el, o) {
     var inner = null, dead = false, root = document.createElement('div'); root.className = 'w-ms-host'; el.appendChild(root);
     need().then(function () {
       if (dead) return; o = o || {}; var K = window.PocketMasters.kit, h = K.h, M = window.PocketMasters;
-      if (o.who) root.appendChild(h('div', { class: 'w-ms' }, [h('dl', { class: 'w-ms-who' }, o.who.map(function (r) { return h('div', null, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]); }))]));
+      if (o.who && !v2()) root.appendChild(h('div', { class: 'w-ms' }, [facts(o)])); // new look: a fold with their name, in extras()
       var mid = h('div'); root.appendChild(mid); inner = W.mastersSeeing.mount(mid, { scene: o.scene, id: o.id, onDone: o.onDone });
       root.appendChild(h('div', { class: 'w-ms' }, extras(o)));
     }).catch(function () { if (!dead) { root.textContent = 'This part did not load. Go back and open the lesson again.'; } });
