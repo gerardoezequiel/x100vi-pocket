@@ -65,7 +65,7 @@
   // FACTS 9 starting points. Values: a = aperture, l = look index, i = ISO index, f = focus, e = exposure in thirds.
   // ok* lists what also counts as right; "for black and white use C4 in any row".
   var STARTS = [
-    { id: 'day', name: 'Daytime street', a: '8', l: 0, i: 0, f: 'M', e: 0 },
+    { id: 'day', name: document.documentElement.getAttribute('data-look') === 'v2' ? 'Normal day' : 'Daytime street', a: '8', l: 0, i: 0, f: 'M', e: 0 },
     { id: 'sun', name: 'Strong sun', a: '8', l: 1, i: 0, f: 'M', e: 0 },
     { id: 'snow', name: 'Snow', a: '8', l: 1, i: 0, f: 'M', e: 2, okL: [1, 3], note: 'C2, or C4 for harder contrast; dial at +2/3 on snow.' },
     { id: 'coast', name: 'Coast', a: '8', l: 4, i: 0, f: 'M', e: 2, okL: [4, 1], okE: [2, 3], note: 'C5 (C2 for stronger colour), dial +2/3 to +1.' },

@@ -108,6 +108,16 @@ html[data-look="v2"][data-theme="day"] .st { --st-red: #B81D0B; }
 html[data-look="v2"] .st h1 { font: 500 34px/1.1 var(--st-text); }
 html[data-look="v2"] .st :is(button, select) { font-weight: 475; }
 html[data-look="v2"] .st-pieces a { font-weight: 475; }
+html[data-look="v2"] .st-pieces { margin: 0 -8px; padding: 0 8px; scroll-snap-type: x proximity; scroll-padding-inline: 8px; }
+html[data-look="v2"] .st-pieces > * { position: relative; min-width: 32px; justify-content: flex-start; text-align: left; scroll-snap-align: start; }   /* each word starts at its own edge; the finger still finds 44 px or more */
+html[data-look="v2"] .st-pieces > *::after { content: ""; position: absolute; inset: 0 -6px; }
+html[data-look="v2"] .st .st-pieces > :focus-visible { outline: 0; }   /* the ring goes round the finger's area: clear of the word, and inside the row, which cuts what stands outside it */
+html[data-look="v2"] .st-pieces > :focus-visible::after { outline: 3px solid var(--focus, #E9C46A); outline-offset: -3px; }
+.st-cue { display: block; position: relative; height: 0; margin: 8px 0 0; }
+.st-cue.st-on::before, .st-cue.st-was::after { content: ""; position: absolute; top: 19px; right: -14px; width: 9px; height: 9px; border: solid var(--st-mute); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.st-cue.st-was::after { right: auto; left: -14px; transform: rotate(-135deg); }
+html[data-look="v2"] :is(.st-pieces, .st-cue):has(~ #st-more:not([hidden])) { display: none; }   /* one thing at a time: the choices of this piece take the place of the other pieces */
+@media (min-width: 385px) and (min-height: 740px) { html[data-look="v2"] .st-pieces { flex-wrap: wrap; gap: 0 16px; } }
 html[data-look="v2"] .st :is(.st-days, .st-pieces) button[aria-pressed="true"] { font-weight: 600; }
 html[data-look="v2"] .st :is(.st-stage canvas, .st-tile canvas, .st-sheet svg) { box-shadow: 0 0 0 1px var(--hair); }   /* its paper can be the colour of the page */
 html[data-look="v2"] .st-tile { font-weight: 475; font-size: 17px; }

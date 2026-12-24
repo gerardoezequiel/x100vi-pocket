@@ -165,7 +165,7 @@
   // ------------------------------------------------------------------ the first screen: six things, drawn from today
   function back(h, n) { return '<a class="back st-back" href="' + esc(h) + '">' + esc(n) + '</a>'; }
   // On a low screen the shapes would start cut under Share: then the piece goes to the top, where it stays, and the row is whole.
-  function clear() { var s = $('.st-stage'), y = window.scrollY; return $('.st-shapes').getBoundingClientRect().bottom <= $('.st-end').getBoundingClientRect().top ? y : Math.max(y, Math.round(s.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(s).top) || 0))); }
+  function clear() { var s = $('.st-stage'), y = window.scrollY; return $(fresh() ? '.st-line' : '.st-shapes').getBoundingClientRect().bottom <= $('.st-end').getBoundingClientRect().top ? y : Math.max(y, Math.round(s.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(s).top) || 0))); }
   // The zine has its own screen. Its tile is the sheet: eight pages, the folds, the cut in the middle, the cover at the lower right.
   function sheet() { return '<a href="#/zine/' + (M.scope === 'all' ? '' : M.scope + '/') + 'wall" class="st-tile st-sheet"><svg viewBox="0 0 297 210" aria-hidden="true"><path class="st-cover" d="M222.75 105H297V210H222.75Z"/><path d="M74.25 0V210M148.5 0V210M222.75 0V210M0 105H297"/><path class="st-cut" d="M74.25 105H222.75"/></svg><span>Zine</span></a>'; }
   function home() {
@@ -186,6 +186,8 @@
 
   // ------------------------------------------------------------------ one piece
   function shape(f) { var z = SIZE[f], h = 26, w = h * z[0] / z[1]; if (w > 32) { w = 32; h = w * z[1] / z[0]; } return '<svg viewBox="0 0 34 30" width="34" height="30" aria-hidden="true"><rect x="' + (17 - w / 2).toFixed(1) + '" y="' + (15 - h / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '"/></svg>'; }
+  // New look: one order in every piece. The first of a piece's own list stays the shape it opens in.
+  function shapes(f) { return fresh() ? ['4:5', '1:1', '9:16', '3:2', 'A3'].filter(function (x) { return f.indexOf(x) >= 0; }) : f; }
   function photosIn() { return inScope().filter(function (e) { return e.kind === 'photo'; }).length; }
   function ready() { var n = photosIn(); return READY.filter(function (p) { return can(p) && n >= (ENOUGH[p] || 0); }); }
   function finished(want) {
@@ -204,7 +206,7 @@
       '<div class="st-stage"><canvas id="st-c" role="img"></canvas></div><div class="st-turn" hidden><button type="button" id="st-prev" aria-label="Before">\u2190</button><span id="st-pg"></span><button type="button" id="st-next" aria-label="Next">\u2192</button></div>' +
       (p === 'film' ? '<button type="button" class="st-btn" id="st-play">Play</button>' : '') +
       (pieces.length > 1 || links ? '<div class="st-pieces" role="group" aria-label="Piece">' + pieces.map(function (x) { return '<button type="button" data-go="' + x + '" aria-pressed="' + (x === p) + '">' + PIECES[x].name + '</button>'; }).join('') + links + '</div>' : '') +
-      '<div id="st-more"' + (shut ? ' hidden' : '') + '><div class="st-shapes" role="group" aria-label="Format">' + P.f.map(function (f) { return '<button type="button" data-f="' + f + '" aria-pressed="' + (f === formatOf(p)) + '">' + shape(f) + '<span>' + (f === 'A3' ? 'Print' : f) + '</span></button>'; }).join('') + '</div>' +
+      '<div id="st-more"' + (shut ? ' hidden' : '') + '><div class="st-shapes" role="group" aria-label="Format">' + shapes(P.f).map(function (f) { return '<button type="button" data-f="' + f + '" aria-pressed="' + (f === formatOf(p)) + '">' + shape(f) + '<span>' + (f === 'A3' ? 'Print' : f) + '</span></button>'; }).join('') + '</div>' +
       '<label class="st-line" data-t="' + esc(ed.line || '') + '"><span class="st-sr">Words on it</span><textarea id="st-text" rows="1" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="Your words">' + esc(ed.line || '') + '</textarea></label>' +
       (said.length ? '<div class="st-said" role="group" aria-label="What you wrote">' + said.map(function (t) { return '<button type="button" aria-pressed="' + (t === ed.line) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
       (p === 'poster' ? '<div class="st-facts" role="group" aria-label="Also on it"></div>' : '') +
@@ -216,7 +218,21 @@
     if (snds.length && $('#st-snd')) $('#st-snd').value = p === 'film' && ed.snd === 'none' ? 'none' : (soundOf(p) || {}).id || '';
     $$('.st-strip canvas').forEach(function (k) { var id = k.parentNode.dataset.e, e = l.filter(function (x) { return x.id === id; })[0]; thumb(e).then(function (im) { if (im && k.isConnected) { var c = k.getContext('2d'), s = Math.max(120 / im.width, 80 / im.height); c.drawImage(im, 60 - im.width * s / 2, 40 - im.height * s / 2, im.width * s, im.height * s); } }); });
     var on = $('.st-pieces [aria-pressed="true"]'); if (on) on.parentNode.scrollLeft = (on.previousElementSibling || on).offsetLeft - on.parentNode.firstElementChild.offsetLeft;   // the one before it stands whole at the margin
+    fit(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(fit);
     wire(p); marks(p); return refresh();
+  }
+  // New look. When the row of pieces is wider than the screen its gaps give or take a little, so that its edge falls between two words, and a chevron at either end says that more stand there. A tall phone shows all of them, on two lines (studio.css).
+  function fresh() { return document.documentElement.getAttribute('data-look') === 'v2'; }
+  function fit() {
+    var row = $('.st-pieces'), cue; if (!row || !fresh()) return;
+    cue = $('.st-cue'); if (!cue) { cue = document.createElement('i'); cue.className = 'st-cue'; row.parentNode.insertBefore(cue, row); }
+    var more = function () { cue.classList.toggle('st-on', row.scrollLeft + row.clientWidth < row.scrollWidth - 8); cue.classList.toggle('st-was', row.scrollLeft > 8); };
+    row.onscroll = more; row.style.columnGap = ''; if (row.scrollWidth <= row.clientWidth) { more(); return; }
+    var all = [].slice.call(row.children), at = Math.max(0, all.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; }) - 1), wide = row.clientWidth, side = parseFloat(getComputedStyle(row).paddingRight);
+    // As many words as fit with 11 px between them; the gap then puts the next word 2 px outside.
+    var take = function (l, room) { var sum = 0, n = 0, w; while (n < l.length) { w = l[n].getBoundingClientRect().width; if (sum + w + (n + 1) * 11 > room + 2) break; sum += w; n++; } return n && { n: n, gap: (room + 2 - sum) / n }; };
+    var t = take(all.slice(at), wide - side), end = t && at + t.n >= all.length; if (end) t = take(all.slice().reverse(), wide - side);   // the last words are set from the other end
+    if (t) { row.style.columnGap = t.gap + 'px'; row.scrollLeft = end ? row.scrollWidth : Math.round(all[at].offsetLeft - all[0].offsetLeft); } more();
   }
   function marks(p) {
     var ed = edit(p), on = {}; chosen(p).forEach(function (e) { on[e.id] = 1; });
@@ -253,7 +269,7 @@
     on('#st-rule', 'click', function () { ed.broke = !ed.broke; var b = $('#st-rule'); b.setAttribute('aria-pressed', !!ed.broke); $('b', b).textContent = ed.broke ? 'Broken' : 'Break it'; changed(); });
     $$('.st-said button').forEach(function (b) { on(b, 'click', function () { ed.line = b.textContent === ed.line ? '' : b.textContent; $('#st-text').value = ed.line; grow(ed.line); saying(ed); changed(); }); });
     if (p === 'poster') facts(changed);
-    on('#st-change', 'click', function () { M.open = !M.open; $('#st-more').hidden = !M.open; var b = $('#st-change'); b.setAttribute('aria-expanded', M.open); b.textContent = M.open ? 'Done' : 'Change'; window.scrollTo(0, M.open ? clear() : 0); });
+    on('#st-change', 'click', function () { M.open = !M.open; $('#st-more').hidden = !M.open; var b = $('#st-change'); b.setAttribute('aria-expanded', M.open); b.textContent = M.open ? 'Done' : 'Change'; fit(); window.scrollTo(0, M.open ? clear() : 0); });
     var other = function (q) { room(q); var b = $('[data-go="' + q + '"]'); if (b) { b.focus({ preventScroll: true }); } };
     $$('[data-go]').forEach(function (b) { on(b, 'click', function () { if (b.dataset.go !== M.p) other(b.dataset.go); }); });
     var turn = function (d) { M.page = Math.max(0, Math.min(M.n - 1, M.page + d)); paint(); };
@@ -278,7 +294,7 @@
     return gather(p).then(function (d) {
       if (gone(run)) return; M.d = d; var f = formatOf(p), z = SIZE[f], k = $('#st-c'), dpr = Math.min(2.5, window.devicePixelRatio || 1), box = k.parentNode.clientWidth || 340, low = window.innerHeight < 620;
       M.n = p === 'film' ? 1 : D.pages(k.getContext('2d'), z[0], z[1], p, d); M.page = Math.min(M.page, M.n - 1);
-      var h = Math.min(window.innerHeight * (low ? 0.38 : 0.46), 520) - (low && (M.n > 1 || p === 'film') ? 48 : 0), w =   // on a low screen the row of arrows, or Play, takes its height from the picture
+      var h = Math.min(window.innerHeight * (low ? 0.38 : 0.46), 520) - ((low || (fresh() && window.innerHeight < 700)) && (M.n > 1 || p === 'film') ? 48 : 0), w =   // on a low screen the row of arrows, or Play, takes its height from the picture
         Math.min(box, h * z[0] / z[1]);
       k.width = Math.round(w * dpr); k.height = Math.round(k.width * z[1] / z[0]); k.style.width = Math.round(w) + 'px'; k.style.height = 'auto';
       paint(); papers(d);

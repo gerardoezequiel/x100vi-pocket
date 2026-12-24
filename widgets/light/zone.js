@@ -144,9 +144,59 @@
     }
     function m(d) { return d === INF ? 'infinity' : (Math.round(d * 10) / 10 + '').replace(/\.0$/, '') + ' m'; }
 
+    /* new look: the street from the side. Doors stand at 1 to 20 m; the solid part is sharp. Only distances of the table can be chosen. */
+    function streetZone(root, opt) {
+      var sh = shell(root, 'zone'), WD = 390, GY = 176, DOOR = [[1, 40, 132, 46], [2, 101, 114, 42], [3, 156, 100, 38], [5, 222, 82, 32], [10, 296, 62, 24], [20, 352, 46, 18]];
+      var ai = opt.aperture != null ? Math.max(0, AP.indexOf(opt.aperture)) : 4, di = Math.max(0, D.indexOf(opt.distance == null ? 3 : opt.distance));
+      function px(d) {
+        if (d > 20) return WD;
+        if (d <= 1) return DOOR[0][1] * d;
+        for (var i = 1; i < DOOR.length; i++) if (d <= DOOR[i][0]) return DOOR[i - 1][1] + (DOOR[i][1] - DOOR[i - 1][1]) * (d - DOOR[i - 1][0]) / (DOOR[i][0] - DOOR[i - 1][0]);
+      }
+      function door(o) { var x = o[1] - o[3] / 2, r = o[3] / 2; return 'M' + x + ' ' + GY + ' V' + (GY - o[2] + r) + ' a' + r + ' ' + r + ' 0 0 1 ' + o[3] + ' 0 V' + GY + ' Z'; }
+      function leaf(o) { var x = o[1], k = o[3] / 9, y = GY - o[2] * 0.42; return 'M' + x + ' ' + (GY - o[2]) + ' V' + GY + ' M' + (x - k) + ' ' + y + ' v' + k + ' M' + (x + k) + ' ' + y + ' v' + k; } /* the join and the two handles: you see them only on a sharp door */
+      var T1 = tasks(sh, [{ id: 'habit', text: 'Set f/8 and 3 m: the 3 m habit' }, { id: 'dark', text: 'Switch to f/2 at 3 m: watch the sharp part shrink' }, { id: 'crowd', text: 'Set f/8 at 1.5 m for a tight crowd' }], opt.onDone);
+      var cid = 'wlz' + Math.random().toString(36).slice(2, 8), cut = sv('rect', { x: 0, y: 0, width: 1, height: GY }), band = sv('rect', { class: 'w-zone-sharp', x: 0, y: 0, width: 1, height: GY });
+      var focus = sv('g', { class: 'w-zone-focus' }, [sv('line', { x1: 0, y1: 0, x2: 0, y2: GY }), sv('rect', { x: -11, y: GY - 11, width: 22, height: 22 })]);
+      var svg = sv('svg', { viewBox: '0 0 ' + WD + ' 218', class: 'w-light-svg w-zone', role: 'img', 'aria-label': 'A street seen from the side, with doors from 1 to 20 metres away. The solid part is sharp.' }, [
+        sv('defs', null, sv('clipPath', { id: cid }, cut)),
+        sv('g', { class: 'w-zone-soft' }, DOOR.map(function (o) { return sv('g', null, [-4.5, -3, -1.5, 0, 1.5, 3, 4.5].map(function (e) { return sv('path', { d: door([o[0], o[1], o[2] + e, o[3] + 2 * e]) }); })); })), band, /* soft edge: seven pale layers */
+        sv('g', { class: 'w-zone-in', 'clip-path': 'url(#' + cid + ')' }, DOOR.map(function (o) { return sv('g', null, [sv('path', { d: door(o) }), sv('path', { class: 'w-zone-leaf', d: leaf(o), 'stroke-width': Math.max(1, o[3] / 18) })]); })),
+        sv('line', { class: 'w-zone-ground', x1: 0, y1: GY, x2: WD, y2: GY }), focus].concat(DOOR.map(function (o) { return sv('text', { class: 'w-light-t', x: o[1], y: 210, 'text-anchor': 'middle', text: o[0] === 20 ? '20 m' : o[0] }); })));
+      var out = h('p', { class: 'w-zone-out' }), note = h('p', { class: 'w-light-note' });
+      var dc = chips(sh, D.map(function (d) { return { label: m(d) }; }), di, function (i) { di = i; draw(); }, 'Focus distance', 'four');
+      var ac = chips(sh, AP.map(function (a) { return { label: a }; }), ai, function (i) { ai = i; draw(); }, 'Aperture', 'six');
+      function drag(e) {
+        var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * WD, best = 0;
+        D.forEach(function (d, i) { if (Math.abs(px(d) - x) < Math.abs(px(D[best]) - x)) best = i; });
+        if (best !== di) { di = best; draw(); }
+      }
+      var from = null, on = false; /* a thumb must go sideways first: a scroll, or the phone's own swipe back from the edge, changes nothing */
+      sh.on(svg, 'pointerdown', function (e) { from = e.isPrimary && (e.pointerType === 'mouse' || e.clientX > 24) ? e.clientX : null; on = false; });
+      sh.on(svg, 'pointermove', function (e) { if (from === null || !e.isPrimary) return; on = on || Math.abs(e.clientX - from) > 8; if (on) drag(e); });
+      sh.on(svg, 'pointerup', function (e) { if (from !== null && !on) drag(e); from = null; });
+      sh.on(svg, 'pointercancel', function () { from = null; });
+      sh.on(svg, 'pointerleave', function () { from = null; });
+      function draw() {
+        var z = T[ai][di], a = px(z[0]), b = px(z[1]), habit = ai === 4 && di === 2;
+        [cut, band].forEach(function (r) { r.setAttribute('x', a); r.setAttribute('width', b - a); });
+        focus.setAttribute('transform', 'translate(' + px(D[di]) + ' 0)'); dc.set(di); ac.set(ai);
+        out.textContent = habit ? 'About 1.6 m to 18 m or more' : m(z[0]) + (z[1] === INF ? ' to as far as you see' : ' to ' + m(z[1]));
+        note.textContent = 'At ' + m(D[di]) + ' the photo is about ' + Math.round(1.02 * D[di] * 10) / 10 + ' m wide and ' + Math.round(0.68 * D[di] * 10) / 10 + ' m high.';
+        sh.say(AP[ai] + ', focus at ' + m(D[di]) + '. Sharp: ' + out.textContent + '.');
+        if (habit) T1.done('habit');
+        if (ai === 0 && di === 2) T1.done('dark');
+        if (ai === 4 && di === 0) T1.done('crowd');
+      }
+      sh.box.appendChild(h('div', { class: 'w-light-card' }, [svg, out, dc.el, ac.el, T1.el, note]));
+      draw();
+      return { destroy: sh.destroy };
+    }
+
     W.lightZone = {
       mount: function (root, opt) {
         opt = opt || {};
+        if (document.documentElement.getAttribute('data-look') === 'v2' && (opt.distance == null || D.indexOf(opt.distance) >= 0)) return streetZone(root, opt);
         var sh = shell(root, 'zone');
         var ai = opt.aperture != null ? Math.max(0, AP.indexOf(opt.aperture)) : 4;
         var di = opt.distance === 3.5 ? 'hyp' : (D.indexOf(opt.distance) >= 0 ? D.indexOf(opt.distance) : 2);

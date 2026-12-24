@@ -99,7 +99,7 @@
   function one(c, s, x, y, size, f, col, align) { face(c, f, size); c.fillStyle = col; c.textAlign = align || 'left'; c.textBaseline = 'alphabetic'; c.fillText(s, x, y + 0.7 * size); var w = c.measureText(s).width; c.textAlign = 'left'; return w; }
 
   // ---- pictures
-  function cover(c, im, x, y, w, h, fx, fy) { var z = sizeOf(im), k = Math.max(w / z.w, h / z.h), sw = w / k, sh = h / k; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, (z.w - sw) * (fx == null ? 0.5 : fx), (z.h - sh) * (fy == null ? 0.5 : fy), sw, sh, x, y, w, h); }
+  function cover(c, im, x, y, w, h, fx, fy) { var z = sizeOf(im), k = Math.max(w / z.w, h / z.h), sw = Math.min(z.w, w / k), sh = Math.min(z.h, h / k); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, (z.w - sw) * (fx == null ? 0.5 : fx), (z.h - sh) * (fy == null ? 0.5 : fy), sw, sh, x, y, w, h); }
   function inside(a, w, h) { return a > w / h ? { w: w, h: w / a } : { w: h * a, h: h }; }
   function photos(D) { return D.items.filter(function (i) { return i.kind === 'photo' && i.im; }); }
   function ratio(i) { if (i.a) return i.a; var z = sizeOf(i.im); return z.w / z.h; }

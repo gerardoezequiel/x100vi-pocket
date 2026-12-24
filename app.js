@@ -10,6 +10,8 @@
   };
   const view = $('#view');
   const LETTERS = ['A', 'L', 'I', 'F', 'E'];
+  const oneName = (t) => t.replace(/use the daytime street settings/g, 'use the settings for a normal day').replace(/Daytime street/g, 'Normal day'); // the light's name in Pick the settings
+  const readJSON = (r) => (lookPref() === 'v2' ? r.text().then((t) => JSON.parse(oneName(t))) : r.json());
   const CITIES = ['Essaouira', 'Marrakesh', 'Toubkal'];
   const DECKS = [['all', 'All'], ['2', 'Codes'], ['3', 'Buttons'], ['4', 'ISO modes'], ['5', 'Zone focus'], ['6', 'Exposure'], ['7', 'Pictures'], ['8', 'Light'], ['9', 'People'], ['10', 'Fixes']];
   const POINTS = { bingo: 2, line: 10, drill: 5 };
@@ -22,7 +24,7 @@
   // ------------------------------------------------------------ helpers
   const slotOf = (t) => { const m = String(t || '').match(/C\d/); return m ? m[0] : ''; };
   const lookBySlot = (slot) => D.looks.looks.find((l) => l.slot === slot);
-  const startRow = (name) => D.starts.rows.find((r) => r.situation === name);
+  const startRow = (name) => D.starts.rows.find((r) => r.situation === name || r.situation === oneName(name));
   const thing = (letter) => D.settings.alife.rows.find((x) => x.letter === letter) || { thing: letter, control: '', values: '' };
   function splitParen(t) {
     const m = String(t).match(/^([^(]*?)\s*\(([^)]*)\)(.*)$/);
@@ -332,20 +334,22 @@
   function renderPick() {
     const p = store.get('pick', {});
     const q = (key, title, opts) => `<h2>${title}</h2><div class="choices" role="group" aria-label="${esc(title)}">${opts.map(([v, l]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${p[key] === v}">${esc(l)}</button>`).join('')}</div>`;
-    let html = `${back('#/camera', 'Camera')}<h1>Pick the settings</h1>`;
-    html += q('light', 'What is the light?', LIGHT);
-    if (p.light) html += q('move', 'How do people move?', MOVE);
-    if (p.light && p.move) html += q('people', 'Who is in the photo?', PEOPLE);
+    let html = `${back('#/camera', 'Camera')}<h1${lookPref() === 'v2' ? ' class="sr"' : ''}>Pick the settings</h1>`;
+    const v2 = lookPref() === 'v2';
+    html += v2 ? lightBands(p) : q('light', 'What is the light?', LIGHT);
+    if (p.light && !v2) html += q('move', 'How do people move?', MOVE);
+    if (p.light && p.move && !v2) html += q('people', 'Who is in the photo?', PEOPLE);
     if (p.light && p.move && p.people) html += pickResult(p);
-    html += '<ul class="links mt"><li><a href="#/pocket"><span>All nine starting points</span></a></li></ul>';
+    html += '<ul class="links mt"><li><a href="#/pocket"><span>All ' + (lookPref() === 'v2' ? '' : 'nine ') + 'starting points</span></a></li></ul>';
     view.innerHTML = html;
     $$('[data-k]').forEach((b) => b.addEventListener('click', () => {
       const n = Object.assign({}, p); n[b.dataset.k] = b.dataset.v;
+      if (v2 && p[b.dataset.k]) delete n[b.dataset.k]; // a tap on what you chose asks it again
       if (b.dataset.k === 'light') { delete n.move; delete n.people; }
       if (b.dataset.k === 'move') delete n.people;
       store.set('pick', n); renderPick();
       const r = $('#result') || $$('.choices').pop();
-      if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (v2 && !$('#result')) { window.scrollTo(0, 0); const f = $('.lit h2, main h2'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } } else if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }));
     const again = $('#pick-again');
     if (again) again.addEventListener('click', () => { store.set('pick', {}); renderPick(); window.scrollTo(0, 0); });
@@ -362,8 +366,8 @@
     const also = r.also ? startRow(r.also) : null;
     const li = (L, val, body) => `<li>${badge(L)}<div><span class="mute">${esc(thing(L).thing)}</span><br><span class="val">${esc(val)}</span><br>${body}</div></li>`;
     return `<section class="card" id="result" tabindex="-1">
-      <h2>${esc(r.main)}</h2>
-      ${strip(life, r.main)}
+      <h2>${esc(rowName(r.main))}</h2>
+      ${strip(life, rowName(r.main))}
       <ul class="alist">
         ${li('A', life.A, `<span class="note">${nt.A ? esc(/^f\//.test(nt.A) ? nt.A : cap(nt.A)) + '. ' : ''}${esc(thing('A').control)}.</span>`)}
         ${li('L', life.L + (look ? ' ' + lookName(look.name) : ''), `<span class="note">${look ? esc(look.best_for) + '. ' : ''}${nt.L ? 'Or: ' + esc(nt.L) + '. ' : ''}Fn1.</span>`)}
@@ -377,7 +381,35 @@
       <button type="button" class="full" id="pick-again">Start again</button>
     </section>`;
   }
+  // the six lights from bright to dark; a starting point stands in the tone of its light
+  const TONES = ['snow', 'sun', 'coast', 'day', 'souk', 'night'];
+  const ROW_TONE = { 'Snow': 'snow', 'Strong sun': 'sun', 'Coast': 'coast', 'Daytime street': 'day', 'Fast, daylight': 'day', 'Souk, people still': 'souk', 'Night, people still': 'night', 'Dark, people moving': 'night' };
+  const rowName = (x) => (lookPref() === 'v2' ? oneName(x) : x); // one name for one light, here and in Pick the settings
+  function lightBands(p) { // six bands; then the page keeps the tone of the light you chose, and the answers are tall rows in it
+    const one = (k, opts, v, cls) => `<button type="button" class="${cls}" data-k="${k}" data-v="${v}" aria-pressed="${p[k] === v}">${esc(opts.find((x) => x[0] === v)[1])}</button>`;
+    if (!p.light) return `<h2>What is the light?</h2><div class="bands" role="group" aria-label="What is the light?">${TONES.map((v) => one('light', LIGHT, v, `tone t-${v}`)).join('')}</div>`;
+    const ask = (k, title, opts) => `<h2>${title}</h2><div class="lit-rows" role="group" aria-label="${esc(title)}">${opts.map(([v]) => one(k, opts, v, 'lit-row')).join('')}</div>`;
+    const next = !p.move ? ask('move', 'How do people move?', MOVE) : !p.people ? ask('people', 'Who is in the photo?', PEOPLE) : '';
+    return `<div class="lit bands tone t-${p.light}${next ? '' : ' done'}">${one('light', LIGHT, p.light, 'lit-got')}${p.move ? one('move', MOVE, p.move, 'lit-got') : ''}${next ? '' : one('people', PEOPLE, p.people, 'lit-got')}${next}</div>`;
+  }
+  function startsBands() {
+    const rows = [], notes = [];
+    D.starts.rows.forEach((r, i) => {
+      const life = {}, two = r.A.match(/^(f\/[\d.]+) by day, (f\/[\d.]+) in the dark$/);
+      LETTERS.forEach((L) => {
+        const s = splitParen(r[L]); life[L] = s.main.replace(', with ', ', ');
+        if (s.note) notes.push([r.situation, s.note.replace(/^(C\d): (.+)$/, `${L} $2 with $1`)]);
+      });
+      if (two) rows.push({ i, tone: 'day', name: `${r.situation}, by day`, life: Object.assign({}, life, { A: two[1] }) }, { tone: 'night', name: `${r.situation}, in the dark`, life: Object.assign({}, life, { A: two[2] }) });
+      else rows.push({ i, tone: ROW_TONE[r.situation] || 'day', name: rowName(r.situation), life });
+    });
+    const ordered = TONES.flatMap((v) => rows.filter((r) => r.tone === v));
+    return `<div class="starts bands"><div class="starts-abc" aria-hidden="true">${LETTERS.map((L) => `<span>${L}</span>`).join('')}</div>
+      <ul class="startlist">${ordered.map((r) => `<li class="tone t-${r.tone}"${r.i === undefined ? '' : ` data-at="row-${r.i}"`}><p class="lbl">${esc(r.name)}</p>${strip(r.life, r.name)}</li>`).join('')}</ul></div>
+      <ul class="startnotes">${notes.map(([who, x]) => `<li><b>${esc(who)}:</b> ${esc(x)}</li>`).join('')}</ul>`;
+  }
   function startsTable() {
+    if (lookPref() === 'v2') return startsBands();
     const fn = [];
     const rows = D.starts.rows.map((r, i) => {
       const life = {};
@@ -391,12 +423,43 @@
       return `<li data-at="row-${i}"><p class="lbl">${esc(r.situation)}</p>${strip(life, r.situation)}</li>`;
     }).join('');
     const list = `<ul class="startlist">${rows}</ul>`;
-    const letters = `<div class="starts-abc" aria-hidden="true">${LETTERS.map((L) => `<span>${L}</span>`).join('')}</div>`;
-    return `${lookPref() === 'v2' ? `<div class="starts">${letters}${list}</div>` : list}<p class="lbl">Notes</p><ol class="note fn">${fn.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
+    return `${list}<p class="lbl">Notes</p><ol class="note fn">${fn.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
   }
 
   // ------------------------------------------------------------ Looks
+  function renderLooksOne() { // one photograph, seven looks: they lie on each other, one is shown
+    const all = D.looks.looks, at = Math.max(0, all.findIndex((l) => l.slot === store.get('looksAt', 'C1')));
+    view.innerHTML = `${D.meta.camera ? back('#/camera', 'Camera') : ''}<h1 class="sr">The seven looks</h1>
+      <div class="lk"><div class="lk-ph" id="lk-ph">${all.map((l) => `<img src="${esc(l.img)}" alt="A grey stone church under a cloudy sky, developed with look ${esc(l.slot)}." width="667" height="1000" draggable="false">`).join('')}</div>
+      <div class="lk-row" role="group" aria-label="Look">${all.map((l, i) => `<button type="button" data-lk="${i}" aria-label="${esc(l.slot)} ${esc(lookName(l.name))}">${esc(l.slot)}</button>`).join('')}</div></div>
+      <div aria-live="polite"><h2 id="lk-name"></h2><p id="lk-for"></p></div>
+      <p class="note">One RAW file, developed in the camera with each look.</p>
+      <a class="btn full" id="lk-open"></a>
+      ${D.learn && D.learn.recipes ? '<a class="btn full" id="to-recipes" href="#/recipes">Recipes for the seven slots</a>' : ''}
+      <p class="note">To change the look on the camera: Fn1, pick, MENU/OK.</p>`;
+    const imgs = $$('#lk-ph img'), btns = $$('[data-lk]'), box = $('#lk-ph');
+    let now = -1;
+    const set = (i) => {
+      if (i === now) return;
+      now = i; const l = all[i];
+      imgs.forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-hidden', String(k !== i)); });
+      btns.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+      $('#lk-name').textContent = lookName(l.name); $('#lk-for').textContent = `${l.best_for}.`;
+      const a = $('#lk-open'); a.href = `#/looks/${l.slot.toLowerCase()}`; a.textContent = `What is stored in ${l.slot}`;
+      store.set('looksAt', l.slot);
+    };
+    const slide = (e) => { const r = box.getBoundingClientRect(); set(Math.max(0, Math.min(6, Math.floor((e.clientX - r.left) / r.width * 7)))); };
+    // a thumb must go sideways first: a scroll, or the phone's own swipe back from the edge, changes nothing
+    let from = null, on = false;
+    box.addEventListener('pointerdown', (e) => { from = e.isPrimary && (e.pointerType === 'mouse' || e.clientX > 24) ? e.clientX : null; on = false; });
+    box.addEventListener('pointermove', (e) => { if (from === null || !e.isPrimary) return; on = on || Math.abs(e.clientX - from) > 8; if (on) slide(e); });
+    box.addEventListener('pointerup', (e) => { if (from !== null && !on) slide(e); from = null; });
+    ['pointercancel', 'pointerleave'].forEach((n) => box.addEventListener(n, () => { from = null; }));
+    btns.forEach((b) => b.addEventListener('click', () => set(Number(b.dataset.lk))));
+    set(at);
+  }
   function renderLooks() {
+    if (lookPref() === 'v2') { renderLooksOne(); return; }
     view.innerHTML = `${D.meta.camera ? back('#/camera', 'Camera') : ''}<h1>The seven looks</h1>
       ${lookPref() === 'v2' ? '<p>Press Fn1, pick a look, press MENU/OK.</p>' : `<p>${esc(thing('L').control)}: press it, pick a look, press MENU/OK.</p>
       <p class="opinion">${esc(D.looks.opinion.replace('Opinion given to the user: ', 'Opinion: '))}</p>`}
@@ -567,7 +630,7 @@
         ? '<button type="button" class="again" id="c-again">Again</button><button type="button" class="know" id="c-know">Know it</button>'
         : '<button type="button" class="primary span2" id="c-show">Show answer</button>'}</div>`;
     }
-    learnShell('cards', `${lookPref() === 'v2' ? `<label class="pickword"><span>${esc(isDue ? 'Due today' : (DECKS.find(([k]) => k === deck) || DECKS[0])[1])}</span><select id="c-deck" aria-label="Deck">${isDue ? '<option value="" selected>Due today</option>' : ''}${DECKS.map(([k, l]) => `<option value="${k}"${k === deck ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : `<div class="chips" role="group" aria-label="Deck">${DECKS.map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${k === deck}">${esc(l)}</button>`).join('')}</div>`}${card}
+    learnShell('cards', `${lookPref() === 'v2' ? `${card}<label class="pickword"><span>${esc(isDue ? 'Due today' : (DECKS.find(([k]) => k === deck) || DECKS[0])[1])}</span><select id="c-deck" aria-label="Deck">${isDue ? '<option value="" selected>Due today</option>' : ''}${DECKS.map(([k, l]) => `<option value="${k}"${k === deck ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : `<div class="chips" role="group" aria-label="Deck">${DECKS.map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${k === deck}">${esc(l)}</button>`).join('')}</div>${card}`}
       ${deck === '2' ? `<p class="note">${esc(D.drills.code_legend)}</p>` : ''}
       ${lookPref() === 'v2' ? '<details class="qa"><summary>How it works</summary>' : ''}<p class="note">Know it moves a card up a box; Again sends it back to box 1, and it comes back soon. Low boxes come first.</p>
       <p class="note">${esc(D.drills.plan)}</p>${lookPref() === 'v2' ? '</details>' : ''}`);
@@ -963,19 +1026,23 @@
     const meta = l.lens && l.where ? [item.chapterTitle, `${l.minutes} min`].concat(l.where.includes(town) ? [] : [town], [l.where]) : [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
     const ph = l.photo && D.photos.photos[l.photo];
     const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
+    const shot = ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : '', toolFirst = lookPref() === 'v2' && d.type === 'widget', modelFirst = toolFirst && { 'lf-zone': 'What is sharp?', 'st-pe-phrases': 'What will you say?' }[l.id];
+    const lead = `<p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
+      ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}`;
     view.innerHTML = `${back('#/learn', 'Learn')}
-      <h1>${esc(l.title)}</h1>
+      <h1${modelFirst ? ' class="sr"' : ''}>${esc(l.title)}</h1>
       ${lookPref() === 'v2' ? '' : `<p class="meta">${esc(meta.join('. '))}</p>`}
-      <p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
-      ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}
+      ${modelFirst ? '' : lead}
       ${libRow(l.id)}
       ${figureOf(l) ? `<figure id="l-fig"><img class="ph" src="${esc(figureOf(l).src)}" alt="${esc(figureOf(l).alt)}" loading="lazy" decoding="async"></figure>` : ''}
-      ${ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
+      ${toolFirst ? '' : shot}
       ${l.life && !(l.lens && window.PocketHello && window.PocketHello.hand && window.PocketHello.hand() === 'phone') ? `<p class="lbl">Set your camera</p>${strip(l.life, 'Settings for this lesson')}` : ''}
-      <section class="card action" id="l-do"><h2>${esc(l.lens ? 'Do this' : d.head || heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
+      <section class="card action" id="l-do"><h2>${esc(l.lens ? 'Do this' : modelFirst || d.head || heads[d.type] || 'Do this')}</h2><div id="l-do-body"></div></section>
+      ${modelFirst ? lead : ''}
       ${l.care ? `<p class="stretch care"><span class="lbl">Take care:</span> ${esc(l.care)}</p>` : ''}
       <p class="pass"><span class="lbl">You should see:</span> ${esc(seenIn(l))}</p>
       <p class="stretch"><span class="lbl">If it goes wrong:</span> ${esc(l.mistake)}</p>
+      ${toolFirst ? shot : ''}
       ${l.lens && l.art ? `<p class="lens-art"><span class="lbl">On the wall:</span> ${esc(l.art)}</p>` : ''}
       ${l.lens && l.rule ? `<p class="lens-rule"><span class="lbl">Break a rule:</span> ${esc(l.rule.was)} ${esc(l.rule.now)}</p>` : ''}
       ${outside(l.id)}
@@ -1134,9 +1201,9 @@
   }
   function lookPref() { return document.documentElement.getAttribute('data-look') === 'v2' ? 'v2' : 'v1'; }
   const PLATES = { 'st-stage': { src: 'look/plates/stage.svg', alt: 'A doorway in a plain wall. In front of it a place on the ground is marked, and empty.' }, 'st-background': { src: 'look/plates/background.svg', alt: 'From above. In the first place the camera, the head and a pole at the wall stand in one line. One step to the side, the line behind the head meets plain wall.' }, 'st-contrast': { src: 'look/plates/contrast.svg', alt: 'A big dark door, and one small orange on its step.' } };
-  const SEEN = [['A green square for each press', 'A solid square for each press'], ['shows the blue bar', 'shows the bar'], ['The blue bar, what is sharp,', 'The bar, what is sharp,'],
-    ['The person at 1.5 m is sharp and the one at 3 m turns soft.', 'The ring at 1.5 m is sharp and the one at 3 m turns soft.'],
-    ['Only the person at 3 m is sharp.', 'Only the ring at 3 m is sharp.'],
+  const SEEN = [['A green square for each press', 'A solid square for each press'], ['shows the blue bar', 'shows in solid ink'], ['The blue bar, what is sharp,', 'The solid part, what is sharp,'],
+    ['The person at 1.5 m is sharp and the one at 3 m turns soft.', 'A door at 2 m is sharp and the one at 3 m turns soft.'],
+    ['Only the person at 3 m is sharp.', 'Only the door at 3 m is sharp.'],
     ['the person in the arch can be seen', 'the jar in the arch can be seen']];
   function seenIn(l) { return lookPref() === 'v2' ? SEEN.reduce((t, [a, b]) => t.replace(a, b), l.success) : l.success; }
   function figureOf(l) { // the new look draws no people: a plate without a figure, or the lesson's photograph alone
@@ -1156,7 +1223,7 @@
     const s = D.settings, ft = s.focus.table, strip_txt = (x) => x.replace(/\s*\([^)]*\.txt\)/g, '');
     const part = (name, inner) => (lookPref() === 'v2' ? fold(name, inner) : `<h2>${name}</h2>${inner}`);
     view.innerHTML = `${back('#/more', 'Index')}<h1>Pocket card</h1>
-      <h2>Starting points</h2>${startsTable()}
+      ${lookPref() === 'v2' ? '' : '<h2>Starting points</h2>'}${startsTable()}
       ${D.starts.pocket_notes.map((n) => `<p>${esc(n)}</p>`).join('')}
       ${part('The five controls', `<ul class="alist">${s.alife.rows.map((r) => `<li>${badge(r.letter)}<div><b>${esc(r.thing)}</b><br>${esc(r.control)}<br><span class="note">${esc(r.values)}</span></div></li>`).join('')}</ul>
       <p class="note">${esc(s.alife.leave_alone)} ${esc(s.alife.before_leaving)}</p>`)}
@@ -1487,7 +1554,7 @@
     for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now && !below(kindOf(trail[i].hash))) return { href: trail[i].hash, name: trail[i].name || SHORT[kindOf(trail[i].hash).replace(/\/.*/, '')] || (trail[i].hash === href ? name : 'Back'), go: i - here };
     return { href, name, go: 0 };
   }
-  function back(href, name) { const b = backTo(href, name); return `<a class="back" href="${esc(b.href)}"${b.go ? ` data-go="${b.go}"` : ''}>${esc(b.name)}</a>`; }
+  function back(href, name) { const b = backTo(href, name); return `<a class="back" href="${esc(b.href)}"${b.go ? ` data-go="${b.go}"` : ''}>${esc(lookPref() === 'v2' && b.name.length > 30 ? b.name.split(': ')[0] : b.name)}</a>`; }
   view.addEventListener('click', (e) => { const a = e.target.closest('a.back[data-go], a.ps-back[data-go]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); history.go(Number(a.dataset.go)); } });
   function scrollBack(y) { // a map or a tour may still be loading: try until the screen is long enough, or the reader moves
     const end = Date.now() + 1500, at = here; let moved = false;
@@ -1613,8 +1680,8 @@
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
-  const getJSON = (f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
-  const getPath = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
+  const getJSON = (f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return readJSON(r); });
+  const getPath = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return readJSON(r); });
   // learn-index.json lists the lesson files and the recipes file; only listed files are fetched
   function loadLearn() {
     return getJSON('learn-index').catch(() => ({ files: [], recipes: null })).then((idx) => {
