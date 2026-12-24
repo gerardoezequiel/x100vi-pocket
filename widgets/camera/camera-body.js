@@ -421,6 +421,6 @@
   }
 
   window.PocketWidgets = window.PocketWidgets || {};
-  window.PocketWidgets.cameraBody = { mount: mount, total: function () { return ALL.length; }, key: KEY,
+  window.PocketWidgets.cameraBody = { views: VIEWS, mount: mount, total: function () { return ALL.length; }, key: KEY,
     list: function () { return ALL.map(function (k) { var c = C[k]; return { id: k, name: c.name, line: c.one, text: [c.set, c.does, c.alt].join(' ') }; }); } };
 })();

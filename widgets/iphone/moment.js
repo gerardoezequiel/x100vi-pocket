@@ -73,7 +73,7 @@
         if (cur === GOOD) {
           say.textContent = 'Framed by the arch.';
           if (!fired && typeof opt.onDone === 'function') { fired = true; try { opt.onDone({ correct: true }); } catch (e) { /* host */ } }
-        } else say.textContent = cur < GOOD ? 'Too early: the person has not reached the arch.' : 'Too late: the person is leaving the arch.';
+        } else say.textContent = cur < GOOD ? 'Too early: not at the arch yet.' : 'Too late: already leaving the arch.';
       });
       box.appendChild(big);
       box.appendChild(strip);

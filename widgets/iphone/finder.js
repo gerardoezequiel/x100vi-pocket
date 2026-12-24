@@ -185,7 +185,7 @@
       /* ---- tasks per mode ---- */
       var T;
       if (mode === 'focus') T = tasks(sh, [{ id: 'door', text: 'Tap the dark doorway' }, { id: 'wall', text: 'Now tap the sunlit wall' }], opt.onDone);
-      else if (mode === 'lock') T = tasks(sh, [{ id: 'lock', text: 'Touch and hold the doorway until ' + LOCK + ' shows' }, { id: 'shot', text: 'Start the walk, then press the shutter when the person is in the doorway' }], opt.onDone);
+      else if (mode === 'lock') T = tasks(sh, [{ id: 'lock', text: 'Touch and hold the doorway until ' + LOCK + ' shows' }, { id: 'shot', text: 'Start the walk, then press the shutter when the disc is in the doorway' }], opt.onDone);
       else T = tasks(sh, [{ id: 'grey', text: 'Tap the wall' }, { id: 'white', text: 'Slide up until the wall is white and its cracks still show' }], opt.onDone);
 
       function tapAt(x, y, hold) {
@@ -277,7 +277,7 @@
           later(function () { setWalk(X1, true); }, 30);
           steps.push(later(endWalk, 4500));
         }
-        sh.say('The person is walking towards the doorway.');
+        sh.say('The disc is moving towards the doorway.');
       }
       function endWalk() { walking = false; startBtn.disabled = false; startBtn.textContent = 'Again'; }
       if (mode === 'lock') {
@@ -301,7 +301,7 @@
           if (inDoor) th.setAttribute('class', 'good');
           if (inDoor && locked && T.isDone('lock')) { sh.say('In the doorway, sharp and bright.'); T.done('shot'); }
           else if (!walking) sh.say(locked ? 'Start the walk first.' : 'Lock on the doorway first.');
-          else sh.say(x > 262 ? 'Too early: wait for the doorway.' : x < 210 ? 'Too late: the person has passed.' : 'Lock on the doorway first.');
+          else sh.say(x > 262 ? 'Too early: wait for the doorway.' : x < 210 ? 'Too late: it has passed.' : 'Lock on the doorway first.');
         } else sh.say('Photo taken.');
         roll.insertBefore(th, roll.firstChild);
         while (roll.children.length > 4) roll.removeChild(roll.lastChild);

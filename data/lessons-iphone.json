@@ -233,7 +233,7 @@
        "lockLabel": "AE/AF Lock"
       }
      },
-     "success": "The person is in the doorway, sharp and bright, and AE/AF Lock is still on.",
+     "success": "In the doorway, sharp and bright, and AE/AF Lock is still on.",
      "mistake": "A tap anywhere on the screen unlocks it. Touch and hold the doorway again.",
      "check": [
       {

@@ -85,6 +85,10 @@
 body:has(#tl-strip) .w-idx { margin-top: 44px; } /* the bar's Index link hangs from the top of the page */
 @media (max-width: 359px) { .tl-field .tl-card { font-size: 32px; } .tl-line { font-size: 25px; } .tl-word { height: 124px; } .tl-field h1 { font-size: 38px; } .tl-one h1 { font-size: 28px; } .tl-one p { font-size: 17px; } .tl-field button { font-size: 18px; } .tl-cap { font-size: 16px; } }
 
+/* Get lost, the end, new look: only the line, or one sentence in its place. Where the phone lost you the line stays open */
+.tl-over .tl-sheet { margin-top: -20px; }
+.tl-over path[data-s] { display: none; }
+.tl-over .tl-card:not(#x):not(#y) { margin: auto 0; font-size: clamp(34px, 11.3vw, 52px); }
 /* Get lost: the safety lines are read before the minutes and Go. On a short phone the title and the space give way, never the words */
 .tl-start:has(.tl-care) .tl-line { margin-bottom: 16px; }
 .tl-care { margin: auto 0 0; padding-top: 12px; border-top: 2px solid var(--k); }

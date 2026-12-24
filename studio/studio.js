@@ -140,13 +140,18 @@
   }
 
   // Everything a piece needs, at the size it will be drawn. long: null = the small copies.
+  // What leaves the phone holds every photograph that was chosen, or the person is told which one is missing.
+  function moment(e) { return new Date(e.at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }); }
+  function small(low) { return !low.length ? '' : low.length > 2 ? 'Only small copies of ' + low.length + ' photos could be read.' : low.length > 1 ? 'Only small copies of the photos from ' + low.join(' and ') + ' could be read.' : 'Only a small copy of the photo from ' + low[0] + ' could be read.'; }
+  function unread(e, p) { var x = new Error('photo not read'); x.id = e.id; x.say = 'The photo from ' + moment(e) + ' could not be read.' + (single(p) ? ' Choose another.' : p === 'sheet' ? '' : ' Take it out.'); return x; }
+  // A frame of the contact sheet is small and cannot be taken out: there the small copy will do.
   function gather(p, long) {
     var ed = edit(p), list = chosen(p), s = soundOf(p), num = {}, me = M, here = function () { if (M !== me) throw halted(); }, scope = M.scope; inScope().forEach(function (e, i) { num[e.id] = i + 1; });
     if (p === 'sound' && !ed.broke) list = [];
-    var items = [], q = Promise.resolve();
+    var items = [], low = [], q = Promise.resolve();
     list.forEach(function (e) {
       var it = { id: e.id, no: num[e.id], at: e.at, hour: hourOf(e), kind: e.kind === 'photo' || e.kind === 'sound' ? e.kind : 'words', lat: e.place && typeof e.place.lat === 'number' ? e.place.lat : undefined }; items.push(it);
-      if (e.kind === 'photo') q = q.then(function () { here(); return long ? picture(e.id, long) : thumb(e); }).then(function (im) { it.im = im; });
+      if (e.kind === 'photo') q = q.then(function () { here(); return long ? picture(e.id, long).then(function (im) { if (im || p !== 'sheet') return im; low.push(moment(e)); return picture(e.id); }) : thumb(e); }).then(function (im) { if (long && !im) throw unread(e, p); it.im = im; });
       else if (e.kind === 'sound') q = q.then(function () { here(); return heard(e); }).then(function (h) { it.snd = h.snd; }); else it.text = e.text || e.title;
     });
     return q.then(function () { here(); return s ? heard(s) : null; }).then(function (h) {
@@ -155,7 +160,7 @@
       if (p === 'sheet') { var top = document.documentElement; d.day = top.getAttribute('data-look') === 'v2' && top.getAttribute('data-theme') === 'day'; }   // the new look has a pale contact sheet by day
       if (p === 'poster' && list[0]) { d.sky = skyOf(list[0]); d.town = ed.town === 0 ? '' : townOf(list[0]); d.when = ed.date === 0 ? '' : dated(list[0].day); }
       if (p === 'poster') return plateOf(list[0] && ed.map !== 0 ? townOf(list[0]) : '').then(function (t) { here(); d.plate = t; return d; });
-      if (h) { d.snd = h.snd; d.buf = h.buf; d.sndItem = { hour: hourOf(s) }; } return d;
+      d.small = small(low); if (h) { d.snd = h.snd; d.buf = h.buf; d.sndItem = { hour: hourOf(s) }; } return d;
     }).catch(function (e) { if (long) release({ items: items }); throw e; });
   }
   function free(b) { if (b && b.close) b.close(); else if (b) b.width = 0; }   // a phone holds the memory of a canvas until its size is nought
@@ -290,7 +295,7 @@
 
   // The preview, and the files made ready behind it: Safari opens the share sheet only straight after a tap.
   function refresh(still) {
-    var p = M.p, run = begin(); quiet(); M.files = null; if (!still) M.want = false; clearTimeout(M.later); ask(null); if (!M.want) say(''); label();
+    var p = M.p, run = begin(); quiet(); M.files = null; M.bad = false; if (!still) M.want = false; clearTimeout(M.later); ask(null); if (!M.want) say(''); label();
     return gather(p).then(function (d) {
       if (gone(run)) return; M.d = d; var f = formatOf(p), z = SIZE[f], k = $('#st-c'), dpr = Math.min(2.5, window.devicePixelRatio || 1), box = k.parentNode.clientWidth || 340, low = window.innerHeight < 620;
       M.n = p === 'film' ? 1 : D.pages(k.getContext('2d'), z[0], z[1], p, d); M.page = Math.min(M.page, M.n - 1);
@@ -298,8 +303,15 @@
         Math.min(box, h * z[0] / z[1]);
       k.width = Math.round(w * dpr); k.height = Math.round(k.width * z[1] / z[0]); k.style.width = Math.round(w) + 'px'; k.style.height = 'auto';
       paint(); papers(d);
-      if (p !== 'film' && f !== 'A3') M.later = setTimeout(function () { stills(run).catch(function (e) { if (!gone(run) && e.name !== 'AbortError') say('That did not work. Try again.'); }); }, 450);
-    }).catch(function (e) { if (gone(run)) return; if (window.console) console.error(e); say('That did not work. Try again.'); });
+      if (p !== 'film' && f !== 'A3') M.later = setTimeout(function () { stills(run).catch(function (e) { if (!gone(run) && e.name !== 'AbortError') failed(e); }); }, 450);
+    }).catch(function (e) { if (gone(run)) return; if (window.console) console.error(e); failed(e); });
+  }
+  function failed(e) { var asked = M.want; M.bad = true; M.want = false; label(); say(e.say || 'That did not work. Try again.'); if (e.id) point(e.id, asked); }
+  // The photograph the sentence names stands in sight in the strip. The page itself moves only after a tap.
+  function point(id, asked) {
+    if (asked && $('#st-more').hidden && $('#st-change')) $('#st-change').click();
+    var b = $$('.st-strip button').filter(function (x) { return x.dataset.e === id; })[0]; if (!b) return; b.parentNode.scrollLeft = b.offsetLeft - 60; if (!asked) return;
+    var over = b.getBoundingClientRect().bottom + 8 - $('.st-end').getBoundingClientRect().top; if (over > 0) window.scrollBy(0, Math.ceil(over));
   }
   function paint() {
     var k = $('#st-c'), p = M.p; if (!k || !M.d) return; show(k, p, M.d, M.page, p === 'film' ? (M.at == null ? 1.1 : M.at) : 0);
@@ -307,33 +319,35 @@
     var t = $('.st-turn'); t.hidden = M.n < 2; $('#st-pg').textContent = (M.page + 1) + '/' + M.n; $('#st-prev').disabled = !M.page; $('#st-next').disabled = M.page >= M.n - 1;
   }
   function papers(d) { var seen = {}, ph = d.items.filter(function (i) { return i.im; })[0]; $$('[data-paper]').forEach(function (b) { var c = $('canvas', b).getContext('2d'); c.fillStyle = D.paperOf({ paper: b.dataset.paper, items: d.items, hour: d.sndItem && d.sndItem.hour }, null, ph || d.sndItem)[0]; c.fillRect(0, 0, 44, 44); var hex = c.fillStyle; b.hidden = !!seen[hex] && b.getAttribute('aria-pressed') !== 'true'; seen[hex] = 1; }); }
-  function label() { var p = M.p, f = formatOf(p), b = $('#st-go'), made = !!M.files; if (!b) return; b.disabled = !!M.busy; b.textContent = M.busy ? 'Stop' : made || (p !== 'film' && f !== 'A3') ? 'Share' : p === 'film' ? (F && F.how() === 'frames' ? 'Make the pictures' : 'Make the reel') : 'Make the print'; if (M.busy) b.disabled = false; }
+  function label() { var p = M.p, f = formatOf(p), b = $('#st-go'), made = !!M.files; if (!b) return; b.disabled = !!M.busy; b.textContent = M.busy ? 'Stop' : M.bad && !made ? 'Try again' : made || (p !== 'film' && f !== 'A3') ? 'Share' : p === 'film' ? (F && F.how() === 'frames' ? 'Make the pictures' : 'Make the reel') : 'Make the print'; if (M.busy) b.disabled = false; }
   function grow(t) { $('.st-line').setAttribute('data-t', t); }   // the field is as tall as its words
   function say(t) { var x = $('#st-say'); if (x) x.textContent = t; }
   function name(ext, i) { return 'altair-' + M.p + (M.scope === 'all' ? '' : '-' + M.scope) + (i == null ? '' : '-' + pad(i + 1)) + '.' + ext; }
   function jpeg(k, q) { return new Promise(function (res, rej) { k.toBlob(function (b) { if (b) res(b); else rej(new Error('too big')); }, 'image/jpeg', q || 0.92); }); }
   function long(p, f) { return single(p) ? 2048 : p === 'sheet' ? (f === 'A3' ? 900 : 560) : p === 'colours' ? (edit(p).broke ? 1600 : 400) : p === 'film' ? 1920 : f === 'A3' ? 2048 : 1300; }
 
+  // A sheet left empty never leaves the phone. A photograph that is itself one colour may.
+  function drawn(d) { var ph = d.items.filter(function (i) { return i.im; }); if (!ph.length || ph.some(function (i) { return !D.flat(i.im); })) throw new Error('nothing was drawn'); }
   function stills(run) {
-    var p = M.p, f = formatOf(p), z = SIZE[f], out = [], d0, k = document.createElement('canvas');
+    var bare = true, p = M.p, f = formatOf(p), z = SIZE[f], out = [], d0, k = document.createElement('canvas');
     return gather(p, long(p, f)).then(function (d) {
       if (gone(run)) { release(d); throw halted(); } d0 = d; var n, i = 0; k.width = z[0]; k.height = z[1]; var c = k.getContext('2d'); n = D.pages(c, z[0], z[1], p, d);
-      var next = function () { if (gone(run)) throw halted(); if (i >= n) return; c.setTransform(1, 0, 0, 1, 0, 0); D.paint(c, z[0], z[1], p, d, null, { page: i }); return jpeg(k).then(function (b) { if (gone(run)) throw halted(); out.push(new File([b], name('jpg', n > 1 ? i : null), { type: 'image/jpeg' })); i++; return next(); }); };
+      var next = function () { if (gone(run)) throw halted(); if (i >= n) { if (bare) drawn(d); return; } c.setTransform(1, 0, 0, 1, 0, 0); D.paint(c, z[0], z[1], p, d, null, { page: i }); bare = bare && D.flat(k); return jpeg(k).then(function (b) { if (gone(run)) throw halted(); out.push(new File([b], name('jpg', n > 1 ? i : null), { type: 'image/jpeg' })); i++; return next(); }); };
       return next();
-    }).then(function () { k.width = 0; release(d0); if (gone(run)) throw halted(); M.files = out; label(); if (M.want) { M.want = false; say(''); go(); } return out; }, function (e) { k.width = 0; if (d0) release(d0); throw e; });
+    }).then(function () { k.width = 0; release(d0); if (gone(run)) throw halted(); M.files = out; label(); if (d0.small) { M.want = false; say(d0.small); } else if (M.want) { M.want = false; say(''); go(); } return out; }, function (e) { k.width = 0; if (d0) release(d0); throw e; });
   }
   // Paper at 300 dots to the inch, drawn in bands so that the phone never holds a whole poster. The walk is A4 pages to join side by side.
   function print(run) {
-    var p = M.p, z = SIZE.A3, big = p === 'walk' ? 2480 : 3508, tall = p === 'walk' ? 3508 : 4961, pt = p === 'walk' ? [595.276, 841.89] : [841.89, 1190.551], d0, pages = [], k = document.createElement('canvas'), file = name('pdf');
+    var bare = true, p = M.p, z = SIZE.A3, big = p === 'walk' ? 2480 : 3508, tall = p === 'walk' ? 3508 : 4961, pt = p === 'walk' ? [595.276, 841.89] : [841.89, 1190.551], d0, pages = [], k = document.createElement('canvas'), file = name('pdf');
     return gather(p, long(p, 'A3')).then(function (d) {
       if (gone(run)) { release(d); throw halted(); } d0 = d; var s = big / z[0], band = 1200, c, n, pg = 0, y = 0, now = []; k.width = big; k.height = band + 6; c = k.getContext('2d'); n = D.pages(c, z[0], z[1], p, d);
       var next = function () {
-        if (gone(run)) throw halted(); if (pg >= n) return; var h = Math.min(band + 6, tall - y); if (k.height !== h) k.height = h;
-        c.setTransform(s, 0, 0, tall / z[1], 0, -y); D.paint(c, z[0], z[1], p, d, null, opt(p, 'A3', { page: pg }));
+        if (gone(run)) throw halted(); if (pg >= n) { if (bare) drawn(d); return; } var h = Math.min(band + 6, tall - y); if (k.height !== h) k.height = h;
+        c.setTransform(s, 0, 0, tall / z[1], 0, -y); D.paint(c, z[0], z[1], p, d, null, opt(p, 'A3', { page: pg })); bare = bare && D.flat(k);
         return jpeg(k, 0.9).then(function (b) { return b.arrayBuffer(); }).then(function (b) { if (gone(run)) throw halted(); now.push({ y: y, h: h, buf: b }); y += band; if (y >= tall) { pages.push(now); now = []; y = 0; pg++; } say('Drawing ' + Math.round((pg + y / tall) / n * 100) + '%'); return next(); });
       };
       return next();
-    }).then(function () { k.width = 0; release(d0); return [new File([pdf(pages, big, tall, pt)], file, { type: 'application/pdf' })]; }, function (e) { k.width = 0; if (d0) release(d0); throw e; });
+    }).then(function () { k.width = 0; release(d0); M.small = d0.small; return [new File([pdf(pages, big, tall, pt)], file, { type: 'application/pdf' })]; }, function (e) { k.width = 0; if (d0) release(d0); throw e; });
   }
   function pdf(pages, w, h, pt) {
     var enc = new TextEncoder(), parts = [], size = 0, at = [0], kids = [], id = 3, put = function (x) { var u = typeof x === 'string' ? enc.encode(x) : new Uint8Array(x); parts.push(u); size += u.length; }, body = [];
@@ -380,9 +394,9 @@
     if (M.playing) quiet();
     if (M.pend) M.pend();
     if (M.files) { var o = open(); if (o.ph.length || o.snd.length) ask(o); else give(); return; }
-    var p = M.p, f = formatOf(p); if (p !== 'film' && f !== 'A3') { M.want = true; say('One moment.'); return; }
+    var p = M.p, f = formatOf(p); if (p !== 'film' && f !== 'A3') { M.want = true; say('One moment.'); if (M.bad) { M.bad = false; label(); refresh(true); } return; }
     var run = M.run; M.busy = true; label(); say(p === 'film' ? 'Keep this screen open.' : 'Drawing');
-    (p === 'film' ? film(run) : print(run)).then(function (r) { if (gone(run)) return; M.busy = false; M.files = r; label(); say(size(r)); }, function (e) { if (gone(run)) return; M.busy = false; label(); if (window.console) console.warn(e); say(e && e.message && /screen open/.test(e.message) ? e.message + '.' : 'That did not work. Try with fewer photos.'); });
+    (p === 'film' ? film(run) : print(run)).then(function (r) { if (gone(run)) return; M.busy = false; M.files = r; M.bad = false; label(); say((M.small ? M.small + ' ' : '') + size(r)); M.small = ''; }, function (e) { if (gone(run)) return; M.busy = false; M.bad = true; label(); if (window.console) console.warn(e); say(e && e.say ? e.say : e && e.message && /screen open/.test(e.message) ? e.message + '.' : 'That did not work. Try with fewer photos.'); if (e && e.id) point(e.id, true); });
   }
   function size(r) { var b = r.reduce(function (a, f) { return a + f.size; }, 0); return (r.length > 1 ? r.length + ' pictures, ' : '') + (b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1000) + ' KB'); }
   function give() {

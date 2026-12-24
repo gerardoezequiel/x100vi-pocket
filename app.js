@@ -360,23 +360,23 @@
     if (!row) return '<p>Starting point not found.</p>';
     const life = {}, nt = {};
     LETTERS.forEach((L) => { const s = splitParen(row[L]); life[L] = s.main; nt[L] = s.note; });
-    if (r.main === 'One person') { life.A = r.dark ? 'f/2' : 'f/4'; nt.A = row.A; }
+    if (r.main === 'One person') { life.A = r.dark ? 'f/2' : 'f/4'; nt.A = lookPref() === 'v2' ? '' : row.A; }
     const look = lookBySlot(slotOf(life.L));
     const iso = D.settings.iso.find((x) => x.mode === life.I);
     const also = r.also ? startRow(r.also) : null;
-    const li = (L, val, body) => `<li>${badge(L)}<div><span class="mute">${esc(thing(L).thing)}</span><br><span class="val">${esc(val)}</span><br>${body}</div></li>`;
+    const li = (L, val, body) => lookPref() === 'v2' ? `<li><details class="more got"><summary>${badge(L)}<span class="mute">${esc(thing(L).thing)}</span><b class="val">${esc(val.replace(', with ', ', '))}</b></summary>${body}</details></li>` : `<li>${badge(L)}<div><span class="mute">${esc(thing(L).thing)}</span><br><span class="val">${esc(val)}</span><br>${body}</div></li>`;
     return `<section class="card" id="result" tabindex="-1">
       <h2>${esc(rowName(r.main))}</h2>
-      ${strip(life, rowName(r.main))}
+      ${lookPref() === 'v2' ? '' : strip(life, rowName(r.main))}
       <ul class="alist">
         ${li('A', life.A, `<span class="note">${nt.A ? esc(/^f\//.test(nt.A) ? nt.A : cap(nt.A)) + '. ' : ''}${esc(thing('A').control)}.</span>`)}
-        ${li('L', life.L + (look ? ' ' + lookName(look.name) : ''), `<span class="note">${look ? esc(look.best_for) + '. ' : ''}${nt.L ? 'Or: ' + esc(nt.L) + '. ' : ''}Fn1.</span>`)}
+        ${li('L', life.L + (look && lookPref() !== 'v2' ? ' ' + lookName(look.name) : ''), `<span class="note">${look ? esc(look.best_for) + '. ' : ''}${nt.L ? 'Or: ' + esc(nt.L) + '. ' : ''}Fn1.</span>`)}
         ${li('I', life.I, `<span class="note">${iso ? `Slowest shutter it aims for: ${esc(iso.slowest)}. Use: ${esc(iso.use)}. ` : ''}${esc(thing('I').control)}.</span>`)}
         ${li('F', life.F, `<span class="note">${esc(focusText(life.F.trim().charAt(0)))} ${esc(thing('F').control)}.</span>`)}
         ${li('E', life.E, `<span class="note">${nt.E ? esc(nt.E) + '. ' : ''}${esc(thing('E').control)}.</span>`)}
       </ul>
       ${look ? `<a class="btn full" href="#/looks/${look.slot.toLowerCase()}">Open look ${esc(look.slot)} ${esc(lookName(look.name))}</a>` : ''}
-      ${also ? `<p class="lbl mt">Also read the ${esc(also.situation)} row: look ${esc(splitParen(also.L).main)}, exposure dial ${esc(splitParen(also.E).main)}.</p>${strip(Object.fromEntries(LETTERS.map((L) => [L, splitParen(also[L]).main])), also.situation)}` : ''}
+      ${also ? `<p class="lbl mt">Also read the ${esc(also.situation)} row: look ${esc(splitParen(also.L).main)}, exposure dial ${esc(splitParen(also.E).main)}.</p>${lookPref() === 'v2' ? '' : strip(Object.fromEntries(LETTERS.map((L) => [L, splitParen(also[L]).main])), also.situation)}` : ''}
       <p class="note">${esc(D.starts.bw.split('. ')[0])}. ${esc(D.settings.alife.leave_alone)}</p>
       <button type="button" class="full" id="pick-again">Start again</button>
     </section>`;
@@ -1026,7 +1026,7 @@
     const meta = l.lens && l.where ? [item.chapterTitle, `${l.minutes} min`].concat(l.where.includes(town) ? [] : [town], [l.where]) : [item.chapterTitle, levelName(l.level)].concat(l.minutes ? [`${l.minutes} min`] : []).concat((l.places || []).length ? [l.places.join(', ')] : []);
     const ph = l.photo && D.photos.photos[l.photo];
     const heads = { widget: 'Try it', camera: 'Find it on the camera', quiz: 'Question', reveal: 'Think first', steps: 'Do this on your camera' };
-    const shot = ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : '', toolFirst = lookPref() === 'v2' && d.type === 'widget', modelFirst = toolFirst && { 'lf-zone': 'What is sharp?', 'st-pe-phrases': 'What will you say?' }[l.id];
+    const shot = ph ? `<figure>${photo(l.photo)}${ph.author ? `<figcaption>Photo: ${esc(ph.author)}${ph.licence ? `, ${esc(ph.licence)}` : ''}</figcaption>` : ''}</figure>` : '', toolFirst = lookPref() === 'v2' && d.type === 'widget', modelFirst = toolFirst && { 'cam-six': 'Six presses', 'lf-zone': 'What is sharp?', 'st-pe-phrases': 'What will you say?' }[l.id];
     const lead = `<p class="idea">${l.letter ? badge(l.letter) : ''}<span>${esc(l.idea)}</span></p>
       ${storyList().filter((x) => x.lessons.indexOf(l.id) >= 0).map((x) => `<a class="btn full" id="l-story" href="#/story/${x.id}">See it move: ${esc(x.title)}</a>`).join('')}`;
     view.innerHTML = `${back('#/learn', 'Learn')}
@@ -1201,7 +1201,7 @@
   }
   function lookPref() { return document.documentElement.getAttribute('data-look') === 'v2' ? 'v2' : 'v1'; }
   const PLATES = { 'st-stage': { src: 'look/plates/stage.svg', alt: 'A doorway in a plain wall. In front of it a place on the ground is marked, and empty.' }, 'st-background': { src: 'look/plates/background.svg', alt: 'From above. In the first place the camera, the head and a pole at the wall stand in one line. One step to the side, the line behind the head meets plain wall.' }, 'st-contrast': { src: 'look/plates/contrast.svg', alt: 'A big dark door, and one small orange on its step.' } };
-  const SEEN = [['A green square for each press', 'A solid square for each press'], ['shows the blue bar', 'shows in solid ink'], ['The blue bar, what is sharp,', 'The solid part, what is sharp,'],
+  const SEEN = [['After Convert, a third appears and the first two stay as they were. Converting with DR400 brings the clouds back.', 'Choose a look: a third appears and the first two stay as they were.'], ['A green square for each press', 'A solid dot for each press'], ['A red one shows the row to fix', 'A struck one shows the row to fix'], ['shows the blue bar', 'shows in solid ink'], ['The blue bar, what is sharp,', 'The solid part, what is sharp,'],
     ['The person at 1.5 m is sharp and the one at 3 m turns soft.', 'A door at 2 m is sharp and the one at 3 m turns soft.'],
     ['Only the person at 3 m is sharp.', 'Only the door at 3 m is sharp.'],
     ['the person in the arch can be seen', 'the jar in the arch can be seen']];

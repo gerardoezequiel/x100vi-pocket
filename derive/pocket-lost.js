@@ -175,8 +175,20 @@
       if (pic) ways.unshift(['#/journal/day/' + pic.day, 'The photos']);
       if (piece) ways.splice(1, 0, ['#/make/' + piece.day, 'Make']);
       if (w) ways.push(['#/line/' + w.id, 'The line']);
+      if (doc.documentElement.getAttribute('data-look') === 'v2') { over(w, pic, piece, why, light); return; }
       view.innerHTML = field(light, '<div class="tl-sheet">' + (w ? L().svg([w], { W: 390, H: 340, pad: [24, 30, 24, 30] }) : '') + '</div><h1 class="tl-card">' + esc(why || 'Sit down somewhere') + '</h1><p class="tl-line tl-last">' + (!why && pic ? 'Look at the photos once and keep one.' : '') + '</p><div class="tl-act tl-lead">' + ways.map(function (a, i) { return '<a class="btn' + (i ? '' : ' tl-go') + '" href="' + esc(a[0]) + '">' + a[1] + '</a>'; }).join('') + '</div>', 'tl-live tl-lost');
     });
+  }
+
+  // The new look: only the line, as large as the page, Keep, and one word to go on.
+  function over(w, pic, piece, why, light) {
+    var big = w && !why && w.metres >= 60; // under 60 metres the phone's own error is as long as the walk
+    var go = pic ? '#/journal/day/' + pic.day : '#/journal/new/words', word = piece ? ['#/make/' + piece.day, 'Make'] : w ? ['#/line/' + w.id, 'The line'] : null;
+    view.innerHTML = field(light, (big ? '<h1 class="tl-vh">Your walk as one line</h1><div class="tl-sheet"></div>' : '<h1 class="tl-card">' + esc(why || 'Sit down somewhere') + '</h1>') +
+      '<div class="tl-act tl-lead"><a class="btn tl-go" href="' + esc(go) + '">Keep</a>' + (word ? '<a class="btn" href="' + esc(word[0]) + '">' + word[1] + '</a>' : '') + '</div>', 'tl-live tl-lost tl-over');
+    if (!big) return;
+    var box = q('.tl-sheet').getBoundingClientRect();
+    q('.tl-sheet').innerHTML = L().svg([w], { W: Math.round(box.width), H: Math.round(box.height), pad: [28, 28, 28, 28] });
   }
 
   function mount(el, opts) {

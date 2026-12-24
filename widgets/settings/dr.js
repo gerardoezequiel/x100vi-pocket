@@ -149,7 +149,9 @@
   function lumaOf(c) { return (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255; }
   function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   /* tone: scene brightness -> 0..1. p: head (stops of highlight room), hi, sh (-2..+4), low */
+  var KNEE = 0.8; /* the bright wall, in stops: up to here every DR setting shows the same tone */
   function tone(ev, p) {
+    if (p.roll) return ev <= KNEE ? 0.5 * Math.pow(Math.max(0, (ev + 4) / (KNEE + 4)), 1.7) : 0.5 + 0.5 * Math.pow(Math.min(1, (ev - KNEE) / (p.head - KNEE)), p.roll);
     var low = p.low != null ? p.low : -4, head = p.head != null ? p.head : 2.5;
     var y = Math.pow(clamp((ev + (p.ev || 0) - low) / (head - low), 0, 1), 1.7);
     return curveY(y, p.hi || 0, p.sh || 0);
@@ -161,7 +163,7 @@
   }
   function buildScene(cls) {
     var v2 = document.documentElement.getAttribute('data-look') === 'v2';
-    var g = sv('svg', { viewBox: '0 0 300 200', class: 'w-set-scene ' + (cls || ''), role: 'img', 'aria-label': 'A drawn street scene: bright sky with clouds, an arch with ' + (v2 ? 'a clay jar' : 'a person') + ' in the shade, a red door, a yellow awning.' });
+    var g = sv('svg', { viewBox: '0 0 300 200', class: 'w-set-scene ' + (cls || ''), role: 'img', 'aria-label': 'A drawn street scene: bright sky with clouds, an arch with ' + (v2 ? 'a clay jar' : 'a person') + ' in the shade, a ' + (v2 ? '' : 'red ') + 'door, ' + (v2 ? 'an' : 'a yellow') + ' awning.' });
     var R = {};
     function add(id, el) { R[id] = R[id] || []; R[id].push(el); g.appendChild(el); return el; }
     add('sky', sv('rect', { x: 0, y: 0, width: 300, height: 120 }));
@@ -192,6 +194,7 @@
             var rel = c[i] / 255 / (l || 1);
             out.push(clamp(y * (1 + satK * (rel - 1)) * t[i], 0, 1) * 255);
           }
+          if (v2) out = [lerp(11, 242, y), lerp(42, 245, y), lerp(138, 247, y)]; /* new look: from ink to paper, colour only in photographs */
           var col = 'rgb(' + Math.round(out[0]) + ',' + Math.round(out[1]) + ',' + Math.round(out[2]) + ')';
           (R[r[0]] || []).forEach(function (el) { el.setAttribute('fill', col); });
         });
@@ -199,12 +202,14 @@
     };
   }
   /* a random-dot tile for grain, built once per page */
-  function grainPattern(svg, size, id, dot, count, seed) {
+  function grainPattern(svg, id, dot, count, seed) {
     var d = svg.querySelector('defs') || svg.insertBefore(sv('defs'), svg.firstChild);
-    var pat = sv('pattern', { id: id, width: size, height: size, patternUnits: 'userSpaceOnUse' });
+    var pat = sv('pattern', { id: id, width: 300, height: 200, patternUnits: 'userSpaceOnUse' });
     var s = seed || 7;
     function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-    for (var i = 0; i < count; i++) pat.appendChild(sv('rect', { x: (rnd() * size).toFixed(1), y: (rnd() * size).toFixed(1), width: dot, height: dot, fill: rnd() < 0.5 ? '#000' : '#fff' }));
+    var v2 = document.documentElement.getAttribute('data-look') === 'v2', ds = ['', ''];
+    for (var i = 0; i < count; i++) ds[rnd() < 0.5 ? 0 : 1] += 'M' + (rnd() * 300).toFixed(1) + ' ' + (rnd() * 200).toFixed(1) + 'h' + dot + 'v' + dot + 'h-' + dot + 'z';
+    (v2 ? ['#0B2A8A', '#F2F5F7'] : ['#000', '#fff']).forEach(function (ink, k) { pat.appendChild(sv('path', { d: ds[k], fill: ink })); });
     d.appendChild(pat);
     return pat;
   }
@@ -212,7 +217,7 @@
   /* ===== setDr: DR100, DR200, DR400 and the ISO floor (FACTS 5, 12; manual: DYNAMIC RANGE) ===== */
   (function () {
     var ISOS = [125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800];
-    var DRS = [{ l: 'DR100', f: 0, head: 1.6, looks: 'none of your seven looks' }, { l: 'DR200', f: 3, head: 2.8, looks: 'C2, C4 and C6' }, { l: 'DR400', f: 6, head: 4, looks: 'C1, C3, C5 and C7' }];
+    var DRS = [{ l: 'DR100', f: 0, head: 1.6, roll: 0.4, looks: 'none of your seven looks' }, { l: 'DR200', f: 3, head: 4, roll: 0.4, looks: 'C2, C4 and C6' }, { l: 'DR400', f: 6, head: 4, roll: 1, looks: 'C1, C3, C5 and C7' }];
     var FIX = { 160: 640, 320: 1250, 640: 2500, 1250: 5000, 2500: 10000, 5000: 20000, 10000: 40000 };
     function sunDenom(iso) { return FIX[iso] || iso * 4; }
 
@@ -228,7 +233,7 @@
         ], opt.onDone);
         var sc = buildScene('w-set-sc');
         var gid = nid('wsg');
-        grainPattern(sc.svg, 40, gid, 1.6, 110, 11);
+        grainPattern(sc.svg, gid, 1.6, 1650, 11);
         sc.grainRect.setAttribute('fill', 'url(#' + gid + ')'); sc.svg.appendChild(sc.grainRect);
         var dc = chips(sh, DRS.map(function (d) { return { label: d.l }; }), di, function (i) {
           di = i; seen[i] = 1;
@@ -248,10 +253,10 @@
           var d = DRS[di], iso = ISOS[ii];
           dc.set(di);
           rg.input.value = ii; rg.out.textContent = String(iso); rg.input.setAttribute('aria-valuetext', 'ISO ' + iso);
-          sc.grade({ head: d.head });
-          var ds = tone(3.2, { head: d.head }) - tone(2.4, { head: d.head });
+          sc.grade(d);
+          var ds = tone(3.2, d) - tone(2.4, d);
           var sky = ds < 0.02 ? 'Lost' : ds < 0.08 ? 'Some' : 'Kept';
-          sc.grainRect.style.opacity = (ii / 20 * 0.7).toFixed(2); motion(sc.grainRect, 'opacity 0.2s');
+          sc.grainRect.style.opacity = (ii / 20 * ii / 20 * 0.7).toFixed(2); motion(sc.grainRect, 'opacity 0.2s');
           rd.textContent = '';
           [[sky, 'Cloud detail'], [String(ISOS[d.f]), 'Lowest ISO'], ['1/' + sunDenom(iso), 'Full sun, f/8']].forEach(function (c) { rd.appendChild(h('div', null, [h('b', { text: c[0] }), h('span', { text: c[1] })])); });
           var msg = flash || (sky === 'Lost' ? d.l + ': the bright sky is white and the clouds are gone. Contrast is high.' : sky === 'Some' ? d.l + ': some cloud comes back. The highlights have room.' : d.l + ': the clouds show clearly. The picture is flatter, with room in the highlights.');

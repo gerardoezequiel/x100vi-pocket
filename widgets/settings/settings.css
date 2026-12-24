@@ -67,7 +67,7 @@
 .w-set-sbar { fill: var(--w-gold); }
 .w-set-ibar { fill: var(--w-blue); }
 .w-set-ghostfig { fill: var(--w-ink); }
-.w-set-grainlayer { fill: none; pointer-events: none; }
+.w-set-grainlayer { pointer-events: none; }
 .w-set-curve { fill: none; stroke: var(--w-ink); stroke-width: 3; }
 .w-set-curve.ghost { stroke: var(--w-mute); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .w-set-m { fill: var(--w-gold); }

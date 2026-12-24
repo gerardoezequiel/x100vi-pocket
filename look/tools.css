@@ -376,3 +376,57 @@ html[data-look="v2"] .w-iphone:has(.w-iphone-strip) [stroke="#2B211A"] { stroke:
 html[data-look="v2"] .w-iphone:has(.w-iphone-strip) .w-iphone-svg { box-shadow: inset 0 0 0 1px var(--line); }
 html[data-look="v2"] .w-iphone:has(.w-iphone-strip) .w-iphone-strip :is(button, svg):not(#x) { border-radius: 0; }
 html[data-look="v2"] .w-iphone:has(.w-iphone-strip) .w-iphone-keep:not(#x) { min-height: 56px; padding: 0 16px; border-radius: 2px; background: var(--s2); color: var(--ink); font: 600 20px/1.2 var(--f-eng); text-align: left; justify-content: flex-start; }
+
+/* ---- part 24: the picked settings, each value once */
+html[data-look="v2"] #result .alist li:not(#x) { display: block; padding: 0; border-bottom: 1px solid var(--line); }
+html[data-look="v2"] details.got:not(#x) { margin: 0; padding: 0; border: 0; box-shadow: none; }
+html[data-look="v2"] .got > summary:not(#x) { display: flex; align-items: center; gap: 12px; min-height: 60px; list-style: none; }
+html[data-look="v2"] .got > summary::-webkit-details-marker { display: none; }
+html[data-look="v2"] .got > summary .val { margin-left: auto; text-align: right; }
+@media (max-width: 359px) { html[data-look="v2"] .starts.bands :is(.starts-abc, .strip):not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) { grid-template-columns: 28.5fr 27fr 61fr 53fr 82.5fr; } } /* 12 px or more between the values */
+html[data-look="v2"] .care + .pass { margin-top: 16px; }
+html[data-look="v2"] #result { scroll-margin-top: calc(24px + env(safe-area-inset-top, 0px)); }
+html[data-look="v2"] #pick-again:not(#x) { justify-content: flex-start; padding-inline: 0; text-align: left; }
+html[data-look="v2"] .got > .note { display: block; padding: 0 0 16px 56px; }
+
+/* ---- part 29: the RAW lesson on one real RAW file */
+html[data-look="v2"] .w-raw-files:not(#x) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+html[data-look="v2"] .w-raw-files li:not(#x) { margin: 0; padding: 0; border: 0; font: 475 17px/1.25 var(--f-eng); color: var(--ink); }
+html[data-look="v2"] .w-raw-files :is(b, .w-raw-sub) { display: block; }
+html[data-look="v2"] .w-raw-sub { color: var(--mute); }
+@media (max-width: 359px) { html[data-look="v2"] .w-raw-files:not(#x) { gap: 8px; } html[data-look="v2"] .w-raw-files :is(b, .w-raw-sub) { white-space: nowrap; letter-spacing: -0.02em; } } /* "New JPEG" on one line */
+html[data-look="v2"] .w-raw-pic { box-sizing: border-box; aspect-ratio: 4 / 5; margin-bottom: 8px; border-radius: 2px; overflow: hidden; background: var(--line); }
+html[data-look="v2"] .w-raw-pic.none { border: 1.5px dashed var(--mute); background: none; }
+html[data-look="v2"] .w-raw-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 45%; }
+html[data-look="v2"] .w-raw-no { display: grid; place-items: center; height: 100%; font: 600 20px/1 var(--f-eng); color: var(--ink); }
+/* the row of the looks page: full width, 52 px, the chosen one solid; muted until there is a RAW */
+html[data-look="v2"] .w-set-chips.w-raw-looks:not(#x) { grid-template-columns: repeat(7, 1fr); gap: 0; margin: 12px calc(var(--gut) * -1) 0; }
+html[data-look="v2"] .w-set-chips.w-raw-looks button:not(#x) { min-width: 0; min-height: 52px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font: 600 17px/1 var(--f-eng); box-shadow: none; justify-content: center; opacity: 1; }
+html[data-look="v2"] .w-set-chips.w-raw-looks button:disabled:not(#x) { color: var(--mute); }
+html[data-look="v2"] .w-set-chips.w-raw-looks button[aria-pressed="true"]:not(#x) { background: var(--ink); color: var(--bg); }
+
+/* ---- part 28: a white sky still has an edge on white paper */
+html[data-look="v2"] .w-set-scene { outline: 1px solid var(--line); outline-offset: -1px; }
+
+/* ---- part 31: six stops, each 44 px wide or more at 320 */
+html[data-look="v2"] .w-light-chips.six:not(#x) { gap: 0 2px; }
+
+/* ---- part 32: Six presses, the camera in ink and one lit dot */
+html[data-look="v2"] .w-buttonTest-stage { aspect-ratio: 788 / 440; max-height: 34svh; max-width: 100%; margin: 0 0 12px; display: flex; align-items: center; justify-content: center; }
+html[data-look="v2"] .w-buttonTest-stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+html[data-look="v2"] .w-buttonTest-stage :is(.w-cameraBody-out, .w-cameraBody-skin) { fill: var(--s2); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+html[data-look="v2"] .w-buttonTest-stage :is(.w-cameraBody-tint, .w-cameraBody-pale) { fill: var(--bg); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+html[data-look="v2"] .w-buttonTest-stage .w-cameraBody-dark { fill: var(--line); stroke: var(--ink); stroke-width: 2; }
+html[data-look="v2"] .w-buttonTest-stage :is(.w-cameraBody-det, .w-cameraBody-knurl) { fill: none; stroke: var(--line); stroke-width: 1.5; }
+html[data-look="v2"] .w-buttonTest-stage .w-cameraBody-engraving { display: none; }
+html[data-look="v2"] .w-buttonTest-halo { fill: var(--bg); stroke: var(--ink); stroke-width: 4; }
+html[data-look="v2"] .w-buttonTest-lit { fill: var(--ink); }
+html[data-look="v2"] .w-buttonTest-dots { display: flex; gap: 10px; margin: 0 0 10px; padding: 0; list-style: none; }
+html[data-look="v2"] .w-buttonTest-dots li { box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line); }
+html[data-look="v2"] .w-buttonTest-dots li.w-buttonTest-now { border: 3px solid var(--ink); }
+html[data-look="v2"] .w-buttonTest-dots li.w-buttonTest-ok { border-color: var(--ink); background: var(--ink); }
+html[data-look="v2"] .w-buttonTest-dots li.w-buttonTest-no { border-color: var(--ink); background: linear-gradient(135deg, transparent 44%, var(--ink) 44%, var(--ink) 56%, transparent 56%); }
+html[data-look="v2"] .w-buttonTest-card:has(.w-buttonTest-ans):not(#x) { gap: 4px; }
+html[data-look="v2"] .w-buttonTest-card:has(.w-buttonTest-ans) .w-buttonTest-see:not(#x) { padding: 0; box-shadow: none; font: 500 20px/1.3 var(--f-read); }
+html[data-look="v2"] .w-buttonTest-card h3:focus { outline: none; }
+@media (max-height: 600px) { html[data-look="v2"] .w-buttonTest-stage { max-height: 122px; margin-bottom: 8px; } }

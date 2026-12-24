@@ -100,6 +100,8 @@
 
   // ---- pictures
   function cover(c, im, x, y, w, h, fx, fy) { var z = sizeOf(im), k = Math.max(w / z.w, h / z.h), sw = Math.min(z.w, w / k), sh = Math.min(z.h, h / k); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, (z.w - sw) * (fx == null ? 0.5 : fx), (z.h - sh) * (fy == null ? 0.5 : fy), sw, sh, x, y, w, h); }
+  // One colour from edge to edge: nothing has been drawn on it.
+  function flat(im) { var N = 64, k = canvas(N, N), c = k.getContext('2d', { willReadFrequently: true }), d, i; c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, N, N); d = c.getImageData(0, 0, N, N).data; for (i = 4; i < d.length; i++) if (Math.abs(d[i] - d[i % 4]) > 2) return false; return true; }
   function inside(a, w, h) { return a > w / h ? { w: w, h: w / a } : { w: h * a, h: h }; }
   function photos(D) { return D.items.filter(function (i) { return i.kind === 'photo' && i.im; }); }
   function ratio(i) { if (i.a) return i.a; var z = sizeOf(i.im); return z.w / z.h; }
@@ -425,5 +427,5 @@
   // How many pictures a piece makes at this size.
   function pages(c, W, H, piece, D, look) { if (piece === 'walk') return layWalk(c, D, look || LOOKS[current], W, H).n; if (piece === 'sheet') return sheetPages(D.items.length, W, H); return 1; }
 
-  root.PocketDraw = { LOOKS: LOOKS, use: function (id) { if (!LOOKS[id]) throw new Error('no look ' + id); current = id; }, look: function () { return LOOKS[current]; }, paint: paint, pages: pages, covers: covers, layWalk: layWalk, plan: plan, plan2d: plan2d, listen: listen, fromPeaks: fromPeaks, island: island, palette: palette, keeps: keeps, inkOn: inkOn, contrast: contrast, mix: mix, paperOf: function (D, L, i) { return paperOf(D, L || LOOKS[current], i); } };
+  root.PocketDraw = { LOOKS: LOOKS, use: function (id) { if (!LOOKS[id]) throw new Error('no look ' + id); current = id; }, look: function () { return LOOKS[current]; }, paint: paint, pages: pages, covers: covers, flat: flat, layWalk: layWalk, plan: plan, plan2d: plan2d, listen: listen, fromPeaks: fromPeaks, island: island, palette: palette, keeps: keeps, inkOn: inkOn, contrast: contrast, mix: mix, paperOf: function (D, L, i) { return paperOf(D, L || LOOKS[current], i); } };
 })(typeof window !== 'undefined' ? window : globalThis);

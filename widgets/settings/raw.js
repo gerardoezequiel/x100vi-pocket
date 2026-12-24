@@ -214,9 +214,49 @@
     var SIMS = [{ l: 'Same look', g: {} }, { l: 'ACROS', g: { mono: 1 } }, { l: 'Classic Chrome', g: { satMul: 0.7, tint: [0.97, 1, 1.04] } }, { l: 'Nostalgic Neg.', g: { satMul: 1.25, tint: [1.1, 1, 0.88] } }];
     var DRS = [{ l: 'DR100', h: 1.6 }, { l: 'DR200', h: 2.8 }, { l: 'DR400', h: 4 }];
     function thumb(x, y) { var s = buildScene('w-set-th'); s.svg.setAttribute('x', x); s.svg.setAttribute('y', y); s.svg.setAttribute('width', 108); s.svg.setAttribute('height', 72); s.svg.removeAttribute('role'); s.svg.removeAttribute('aria-label'); s.svg.setAttribute('aria-hidden', 'true'); return s; }
+    /* new look: one RAW file, developed in the camera with each of the seven looks (data/looks.json). Nothing here is simulated. */
+    var LOOKS = [['C1', 'Easy Reala Ace', 'REALA ACE, DR400'], ['C2', 'Kodachrome 64', 'CLASSIC CHROME, DR200'], ['C3', 'Appalachian Negative', 'NOSTALGIC Neg., DR400'], ['C4', 'Tri-X 400', 'ACROS+R FILTER, DR200'], ['C5', 'Pacific Blues', 'CLASSIC Neg., DR400'], ['C6', 'Fluorescent Night', 'NOSTALGIC Neg., DR200'], ['C7', 'T-Max P3200', 'ACROS, DR400']];
+    function photoFiles(root, opt) {
+      var sh = shell(root, 'raw'), shot = false, at = -1, seen = {};
+      var T = tasks(sh, [
+        { id: 'shoot', text: 'Take a photo: FINE+RAW saves two files' },
+        { id: 'conv', text: 'Choose C4: a third file appears; the first two do not change' },
+        { id: 'again', text: 'Choose another look: the same RAW gives another JPEG' }
+      ], opt.onDone);
+      function file(name) {
+        var pic = h('div', { class: 'w-raw-pic' }), sub = h('span', { class: 'w-raw-sub' });
+        return { el: h('li', null, [pic, h('b', { text: name }), sub]), pic: pic, sub: sub };
+      }
+      function photo(i) { return h('img', { src: BASE + '../../img/look-c' + (i + 1) + '.jpg', width: 667, height: 1000, alt: 'A grey stone church, developed with look ' + LOOKS[i][0] + ' ' + LOOKS[i][1] + '.' }); }
+      function put(f, kid, sub) { f.pic.textContent = ''; if (kid) f.pic.appendChild(kid); f.pic.classList.toggle('none', !kid); f.sub.textContent = sub; }
+      var jpg = file('JPEG'), raw = file('RAW'), made = file('New JPEG');
+      var bt = h('button', { type: 'button', class: 'w-set-btn', text: 'Take a photo (FINE+RAW)' });
+      var lc = chips(sh, LOOKS.map(function (l) { return { label: l[0], title: l[0] + ' ' + l[1] }; }), -1, function (i) {
+        at = i; seen[i] = 1; put(made, photo(i), LOOKS[i][0]); draw();
+        if (i === 3) T.done('conv');
+        if (Object.keys(seen).length > 1) T.done('again');
+      }, 'Look for the new JPEG', 'w-raw-looks');
+      var out = h('p', { class: 'w-set-out' });
+      function draw() {
+        lc.set(at); LOOKS.forEach(function (l, i) { lc.disable(i, !shot); });
+        bt.textContent = shot ? 'Take another photo' : 'Take a photo (FINE+RAW)';
+        out.textContent = !shot ? 'FINE+RAW records two files for each shot.' : at < 0 ? 'Two files. Now choose a look for the RAW.' : LOOKS[at][1] + ': ' + LOOKS[at][2] + '. The JPEG and the RAW stay as they were.';
+        sh.say(out.textContent);
+      }
+      function empty() { put(jpg, null, 'finished'); put(raw, null, 'untouched'); put(made, null, 'from RAW'); }
+      sh.on(bt, 'click', function () {
+        shot = true; at = -1; empty(); put(jpg, photo(0), 'C1 baked in'); put(raw, h('span', { class: 'w-raw-no', 'aria-hidden': 'true', text: 'RAW' }), 'untouched'); T.done('shoot'); draw();
+      });
+      var note = h('p', { class: 'w-set-note', text: 'In the camera: PLAY, show the RAW, press Q, change the settings, press Q, MENU/OK to save. Dynamic range and exposure (push/pull) can be changed there too. Some settings may be unavailable, depending on how the photo was taken. The photograph is one RAW file, developed in the camera with each look.' });
+      sh.box.appendChild(h('div', null, [h('ul', { class: 'w-raw-files', 'aria-label': 'Files on the card' }, [jpg.el, raw.el, made.el]), bt, lc.el, out, T.el, note]));
+      empty(); draw();
+      return { destroy: sh.destroy };
+    }
+
     W.setRaw = {
       mount: function (root, opt) {
         opt = opt || {};
+        if (document.documentElement.getAttribute('data-look') === 'v2') return photoFiles(root, opt);
         var sh = shell(root, 'raw');
         var shot = false, conv = false, si = 1, di = 1, ev = 0;
         var T = tasks(sh, [

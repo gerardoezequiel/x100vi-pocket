@@ -15,7 +15,7 @@
   var CALL = { hospital: [FIRE, TOWN, LAND, MOBILE], police: [TOWN, LAND, MOBILE, FIRE] };
   // The other word for it, as plain() writes it.
   var SAME = { plage: 'beach', playa: 'beach', train: 'railway', gare: 'station', aeroport: 'airport', musee: 'museum', muse: 'museum', palais: 'palace', jardin: 'garden', island: 'ile', isla: 'ile', aremd: 'arumd', armed: 'arumd', marakesh: 'marakech', marakech: 'marakesh', jebel: 'jbel', suk: 'market', market: 'suk' };
-  var CITY = ['Essaouira', 'Marrakesh', 'Toubkal', ''], ZOOM = [16.6, 15.6, 16.6, 13], FAR = 30000;
+  var CITY = ['Essaouira', 'Marrakesh', 'Toubkal', ''], ZOOM = [16.6, 15.6, 16.6, 13], FAR = 30000, SLOW = 6000, SOON = 2000;
 
   // Moroccan names are written many ways: Souq and Souk, Jemaa and Djemaa, el and al.
   function plain(s) {
@@ -40,16 +40,24 @@
 
   // host: h, icon, getJson, spots, from() -> { ll, me }, locate(), go(ll, zoom, name), spot(id)
   function mount(host) {
-    var h = host.h, all = null, near = null, asked = '';
+    var h = host.h, all = null, near = null, asked = '', wait = null, shut = false, once = false, later = 0; // shut: the list failed, or has not answered in SLOW; once: one more try by itself is left
     var input = h('input', { type: 'search', class: 'pf-in', placeholder: 'Find a place', 'aria-label': 'Find a place', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'search', maxlength: '60' });
     var list = h('div', { class: 'pm-rows pf-list' }), say = h('p', { class: 'pm-vh', role: 'status' });
-    var quick = h('div', { class: 'pf-near', role: 'group', 'aria-label': 'Nearest' }, NEAR.map(function (n) { return h('button', { type: 'button', 'aria-pressed': 'false', onclick: function () { input.value = ''; asked = asked === n[0] ? '' : n[0]; draw(); if (asked) host.locate(); } }, [n[1]]); }));
-    var ready = host.getJson('find.json', false).then(function (d) {
+    var quick = h('div', { class: 'pf-near', role: 'group', 'aria-label': 'Nearest' }, NEAR.map(function (n) { return h('button', { type: 'button', 'aria-pressed': 'false', onclick: function () { input.value = ''; asked = asked === n[0] ? '' : n[0]; again(); draw(); if (asked) host.locate(); } }, [n[1]]); }));
+    function read(d) {
+      if (all) return;
       var mine = host.spots.map(function (s) { return { name: s.name, ll: [s.lon, s.lat], kind: 0, id: s.id, key: plain(s.name), city: s.city || '' }; }), have = {};
       mine.forEach(function (s) { have[s.key] = 1; });
       all = mine.concat(d.names.filter(function (n) { return !(n[3] === 0 && have[plain(n[0])]); }).map(function (n) { return { name: n[0], ll: [n[2] / 1e5, n[1] / 1e5], kind: n[3], key: plain(n[0]), city: CITY[n[4]] }; }));
       near = d.near;
-    });
+    }
+    function meant() { return input.isConnected !== false && !!(input.value.trim() || asked); }
+    function open() {
+      var end = function () { clearTimeout(t); if (wait === mine) wait = null; }, tell = function () { if (meant()) draw(); }, miss = function () { shut = true; tell(); if (once && meant()) { once = false; later = setTimeout(function () { if (!all && !wait && meant()) open(); }, SOON); } };
+      var t = setTimeout(function () { end(); if (!all) miss(); }, SLOW), mine = {}; wait = mine;
+      host.getJson('find.json', false).then(read).then(function () { end(); shut = false; tell(); }, function () { var now = wait === mine; end(); if (now && !all) miss(); });
+    }
+    function again() { clearTimeout(later); once = true; if (!all && !wait && meant()) open(); }
     function row(name, note, ll, zoom, id) {
       return h('button', { type: 'button', class: 'pm-row', onclick: function () { input.blur(); if (id) host.spot(id); else host.go(ll, zoom, name); } }, [h('span', { text: name }), note ? h('span', { class: 'pf-far', text: note }) : null]);
     }
@@ -59,7 +67,7 @@
       host.asking(!!(q || kind));
       if (!q && !kind) { list.textContent = ''; say.textContent = ''; return; }
       if (TITLE[kind]) calls = CALL[kind].map(function (c) { return h('a', { class: 'pm-row', href: 'tel:' + c[1] }, [h('span', { text: c[0] }), h('span', { class: 'pf-far', text: c[1] })]); }).concat(h('p', { class: 'pf-from', text: '150, 190 and 177 are from GOV.UK, 112 from Morocco\u2019s health ministry, checked 22 December 2026. If one does not answer, call 112.' }));
-      if (!all) { list.textContent = ''; calls.forEach(function (c) { list.appendChild(c); }); ready.then(draw, function () { list.textContent = ''; calls.forEach(function (c) { list.appendChild(c); }); say.textContent = ''; list.appendChild(h('p', { class: 'pf-none', text: 'The list of places did not open. The map still works.' })); }); return; }
+      if (!all) { list.textContent = ''; calls.forEach(function (c) { list.appendChild(c); }); say.textContent = ''; if (shut) list.appendChild(h('p', { class: 'pf-none', text: 'The list of places did not open. The map still works.' })); return; }
       if (kind) {
         var label = TITLE[kind] || NEAR.filter(function (n) { return n[0] === kind; })[0][1];
         rows = (near[kind] || []).map(function (n) { return { n: n, ll: [n[1] / 1e5, n[0] / 1e5] }; }).map(function (n) { n.m = metres(at.ll, n.ll); return n; }).filter(function (n) { return TITLE[kind] || n.m < FAR; }).sort(function (a, b) { return a.m - b.m; }).slice(0, 6)
@@ -76,8 +84,9 @@
       if (rows.length) rows.forEach(function (r) { list.appendChild(r); }); else list.appendChild(h('p', { class: 'pf-none', text: none }));
       say.textContent = (calls.length ? 'Four numbers to call. ' : '') + (rows.length ? rows.length + ' found' + (at.me ? ', distance from you' : '') : none);
     }
-    input.addEventListener('input', function () { asked = ''; draw(); });
+    input.addEventListener('input', function () { asked = ''; again(); draw(); });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = list.querySelector('button'); if (b) b.click(); else input.blur(); } });
+    open();
     return { draw: draw, nodes: [h('div', { class: 'pf-box' }, [input, host.icon('find')]), quick, say], list: list };
   }
   root.PocketFind = { mount: mount, search: search, plain: plain, metres: metres };

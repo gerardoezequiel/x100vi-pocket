@@ -161,7 +161,7 @@
   }
   function buildScene(cls) {
     var v2 = document.documentElement.getAttribute('data-look') === 'v2';
-    var g = sv('svg', { viewBox: '0 0 300 200', class: 'w-set-scene ' + (cls || ''), role: 'img', 'aria-label': 'A drawn street scene: bright sky with clouds, an arch with ' + (v2 ? 'a clay jar' : 'a person') + ' in the shade, a red door, a yellow awning.' });
+    var g = sv('svg', { viewBox: '0 0 300 200', class: 'w-set-scene ' + (cls || ''), role: 'img', 'aria-label': 'A drawn street scene: bright sky with clouds, an arch with ' + (v2 ? 'a clay jar' : 'a person') + ' in the shade, a ' + (v2 ? '' : 'red ') + 'door, ' + (v2 ? 'an' : 'a yellow') + ' awning.' });
     var R = {};
     function add(id, el) { R[id] = R[id] || []; R[id].push(el); g.appendChild(el); return el; }
     add('sky', sv('rect', { x: 0, y: 0, width: 300, height: 120 }));
@@ -192,6 +192,7 @@
             var rel = c[i] / 255 / (l || 1);
             out.push(clamp(y * (1 + satK * (rel - 1)) * t[i], 0, 1) * 255);
           }
+          if (v2) out = [lerp(11, 242, y), lerp(42, 245, y), lerp(138, 247, y)]; /* new look: from ink to paper, colour only in photographs */
           var col = 'rgb(' + Math.round(out[0]) + ',' + Math.round(out[1]) + ',' + Math.round(out[2]) + ')';
           (R[r[0]] || []).forEach(function (el) { el.setAttribute('fill', col); });
         });
@@ -199,12 +200,14 @@
     };
   }
   /* a random-dot tile for grain, built once per page */
-  function grainPattern(svg, size, id, dot, count, seed) {
+  function grainPattern(svg, id, dot, count, seed) {
     var d = svg.querySelector('defs') || svg.insertBefore(sv('defs'), svg.firstChild);
-    var pat = sv('pattern', { id: id, width: size, height: size, patternUnits: 'userSpaceOnUse' });
+    var pat = sv('pattern', { id: id, width: 300, height: 200, patternUnits: 'userSpaceOnUse' });
     var s = seed || 7;
     function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-    for (var i = 0; i < count; i++) pat.appendChild(sv('rect', { x: (rnd() * size).toFixed(1), y: (rnd() * size).toFixed(1), width: dot, height: dot, fill: rnd() < 0.5 ? '#000' : '#fff' }));
+    var v2 = document.documentElement.getAttribute('data-look') === 'v2', ds = ['', ''];
+    for (var i = 0; i < count; i++) ds[rnd() < 0.5 ? 0 : 1] += 'M' + (rnd() * 300).toFixed(1) + ' ' + (rnd() * 200).toFixed(1) + 'h' + dot + 'v' + dot + 'h-' + dot + 'z';
+    (v2 ? ['#0B2A8A', '#F2F5F7'] : ['#000', '#fff']).forEach(function (ink, k) { pat.appendChild(sv('path', { d: ds[k], fill: ink })); });
     d.appendChild(pat);
     return pat;
   }
@@ -226,7 +229,7 @@
         ], opt.onDone);
         var sc = buildScene('w-set-sc');
         var gS = nid('wsgs'), gL = nid('wsgl');
-        grainPattern(sc.svg, 40, gS, 1.5, 170, 5); grainPattern(sc.svg, 40, gL, 3.2, 60, 9);
+        grainPattern(sc.svg, gS, 1.5, 2550, 5); grainPattern(sc.svg, gL, 2.4, 1600, 9);
         sc.svg.appendChild(sc.grainRect);
         sc.grade({ head: 2.8 });
         var sw = sv('svg', { viewBox: '0 0 350 112', class: 'w-set-svg', role: 'img', 'aria-label': 'Four colour ramps, red, yellow, green and blue, each from dark to light. With Color Chrome off, the dark steps of the saturated colours merge into one flat tone.' });

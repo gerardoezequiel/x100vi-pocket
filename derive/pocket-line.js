@@ -32,7 +32,8 @@
       var q = [p[0]];
       for (var i = 0; i < p.length - 1; i++) {
         var a = p[i], b = p[i + 1], mix = function (f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; };
-        if (i) q.push(mix(0.25)); if (i < p.length - 2) q.push(mix(0.75));
+        var back = function (o, v, n) { var x = v[0] - o[0], y = v[1] - o[1], z = n[0] - v[0], w = n[1] - v[1]; return x * z + y * w < -0.85 * Math.hypot(x, y) * Math.hypot(z, w); }; // the far end of a walk out and back stays where it was
+        if (i) q.push(mix(back(p[i - 1], a, b) ? 0 : 0.25)); if (i < p.length - 2) q.push(mix(back(a, b, p[i + 2]) ? 1 : 0.75));
       }
       q.push(p[p.length - 1]); p = q;
     }
