@@ -36,19 +36,26 @@
 
     /* Fan Ho: a tall lane, a wedge of light, and a hard crop */
     own('fanho', {
-      name: 'Wait, then crop hard', alt: 'A tall lane between dark walls. A beam of light falls across it. One small person walks through.',
-      task: 'Wait until the small person is in the beam. Then crop away everything the light does not touch.',
-      controls: [{ label: 'Wait', a: 'Earlier', b: 'Later', start: 0.05, n: 60, play: 5000 }, { label: 'Crop', a: 'Whole frame', b: 'Thin strip', start: 0, n: 40 }], best: [0.5, 0.8],
-      x: function (t) { return 60 + 240 * t; }, w: function (t) { return 180 - 156 * t; },
-      build: function (id) {
-        var me = this, beam = 'M150 0 L186 0 L232 240 L120 240 Z', clip = v('clipPath', { id: id }, [path(beam)]), dark = fig('walk', '#0D0B0A'), lit = fig('walk', '#0D0B0A'), sh = path('M-6 0 L8 0 L34 40 L14 40 Z', '#8D7D5E');
-        var l = rect(-200, 0, 200, 240, '#000', { opacity: 0.86 }), r = rect(360, 0, 200, 240, '#000', { opacity: 0.86 }), e1 = rect(0, 0, 2, 240, '#FFFDFA'), e2 = rect(0, 0, 2, 240, '#FFFDFA');
-        return { els: [v('defs', null, [clip]), rect(0, 0, 360, 240, '#241F1B'), path('M0 0 H126 L104 188 L0 226 Z', '#191512'), path('M360 0 H214 L252 188 L360 226 Z', '#1E1915'), rect(24, 40, 44, 74, '#2C2621'), rect(292, 30, 40, 84, '#2C2621'), rect(20, 140, 50, 60, '#2C2621'), path(beam, '#E9D9AE'), path('M156 0 L180 0 L200 190 L148 190 Z', '#F5E9C6', { opacity: 0.6 }), dark, v('g', { 'clip-path': 'url(#' + id + ')' }, [sh, lit]), l, r, e1, e2],
-          draw: function (q) { var x = me.x(q[0]), w = me.w(q[1]), c = 178; at(dark, x, 204, 0.5); at(lit, x, 204, 0.5); at(sh, x, 204, 0.62); set(l, { x: c - w - 200 }); set(r, { x: c + w }); set(e1, { x: c - w - 1, opacity: w < 175 ? 1 : 0 }); set(e2, { x: c + w - 1, opacity: w < 175 ? 1 : 0 }); },
-          marks: function (q) { var x = me.x(q[0]); return [ring(x, 180, 34), num(1, 170, 40), num(2, x, 128), num(3, clamp(178 - me.w(q[1]) - 18, 14, 160), 90)]; } };
+      name: 'Wait, then crop hard', alt: 'A tall lane between dark walls. A beam of light falls into it. A small dog walks through.',
+      task: 'Wait until the whole dog is in the beam. Then crop hard, but keep the whole beam.',
+      controls: [{ label: 'Wait', a: 'Earlier', b: 'Later', start: 0.05, n: 60, play: 5000 }, { label: 'Crop', a: 'Whole frame', b: 'Thin strip', start: 0, n: 40 }], best: [0.5, 0.7],
+      // Where the dog is, and half the width of the strip. Both jump across each limit, so no step looks right and says no.
+      x: function (t) { var n = t * 60; return n < 24.5 ? 60 + 86 * n / 24 : n < 35.5 ? 180 + (n - 30) * 2.6 : 214 + 86 * (n - 36) / 24; },
+      w: function (t) { var n = t * 40; return n < 19.5 ? 180 - 80 * n / 19 : n < 32.5 ? 86 - 38 * (n - 20) / 12 : 36 - 2 * (n - 33); },
+      dog: function (c, run) {
+        function leg(d) { return path(d, 'none', { stroke: c, 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); }
+        return v('g', null, [leg('M-23 -23 C-29 -27 -31 -34 -27 -40')].concat((run ? ['M10 -16 L20 -13 L29 -7', 'M8 -15 L15 -9 L23 -3', 'M-19 -17 L-28 -11 L-37 -6', 'M-20 -18 L-32 -15 L-42 -12'] : ['M10 -16 L12 -8 L17 -1.5', 'M7 -15 L4 -8 L1 -1.5', 'M-19 -17 L-15 -9 L-12 -1.5', 'M-20 -18 L-24 -9 L-26 -1.5']).map(leg),
+          path('M-24 -25 Q-8 -24 4 -27 Q9 -30 12 -37 L12.5 -44 L18 -38 Q22 -37.5 23.6 -34 L30 -32 Q31.4 -28.6 28 -27.6 L21 -27 Q18 -22 15 -18 L13 -12.5 Q2 -12 -10 -16 L-17 -12 Q-27 -14 -26 -21 Z', c)));
       },
-      judge: function (q) { var x = this.x(q[0]), w = this.w(q[1]); if (x < 158) return [0, 'Too early. The person is still in the dark.']; if (x > 202) return [0, 'The beam is empty again. Wait for the next one.']; if (w > 92) return [0, 'Good moment. But the dark walls and windows add nothing. Crop them away.']; if (w < 32) return [0, 'Too thin: the light has no shape left.']; return [1, 'Kept. A tall strip, one beam, one person.']; },
-      why: ['The beam is the subject. It was there before anyone came.', 'The person is tiny, so the light looks huge.', 'The crop throws away two thirds of the frame. Your 40 megapixels allow it.']
+      build: function (id) {
+        var me = this, beam = 'M162 0 L198 0 L224 240 L136 240 Z', clip = v('clipPath', { id: id }, [path(beam)]), dark = me.dog('#7A6A58'), lit = me.dog('#0D0B0A'), sh = path('M-20 -2 H14 L19 6 H-24 Z', '#A8925F');
+        var l = rect(-200, 0, 200, 240, '#000', { opacity: 0.86 }), r = rect(360, 0, 200, 240, '#000', { opacity: 0.86 }), e1 = rect(0, 0, 2, 240, '#FFFDFA'), e2 = rect(0, 0, 2, 240, '#FFFDFA'), WIN = '#4A3E32';
+        return { els: [v('defs', null, [clip]), rect(0, 0, 360, 240, '#2B241E'), path('M0 228 L106 190 H254 L360 228 V240 H0 Z', '#3A3028'), path('M0 0 H124 L106 190 L0 228 Z', '#191512'), path('M360 0 H236 L254 190 L360 228 Z', '#1E1915'), rect(46, 34, 45, 66, WIN), rect(54, 134, 37, 46, WIN), rect(269, 48, 46, 80, WIN), path('M162 0 H198 L218.6 190 H141.4 Z', '#B9A67C'), path('M141.4 190 H218.6 L224 240 H136 Z', '#F5E9C6'), dark, v('g', { 'clip-path': 'url(#' + id + ')' }, [sh, lit]), l, r, e1, e2],
+          draw: function (q) { var x = me.x(q[0]), w = me.w(q[1]); [dark, lit, sh].forEach(function (e) { at(e, x, 214, 0.68); }); set(l, { x: 180 - w - 200 }); set(r, { x: 180 + w }); set(e1, { x: 180 - w - 1, opacity: w < 175 ? 1 : 0 }); set(e2, { x: 180 + w - 1, opacity: w < 175 ? 1 : 0 }); },
+          marks: function (q) { var x = me.x(q[0]); return [line('M161 4 L137 236 M199 4 L223 236', '4 4'), num(1, 180, 44), num(2, x, 164), num(3, (180 - me.w(q[1])) / 2, 116)]; } };
+      },
+      judge: function (q) { var x = this.x(q[0]), w = this.w(q[1]); if (x < 160) return [0, 'Too early. The dog is not all in the light yet.']; if (x > 200) return [0, 'Too late. The dog is not all in the light any more. Go earlier.']; if (w > 92) return [0, 'Good moment. But the windows add nothing. Crop them away.']; if (w < 42) return [0, 'Too thin: the crop cuts into the beam. Leave it whole.']; return [1, 'Kept. A tall strip, one beam, one small dog.']; },
+      why: ['The beam is the subject. It was there before anyone came.', 'The dog is tiny, so the light looks huge.', 'The crop throws away more than half of the frame. Your 40 megapixels allow it.']
     });
 
     /* Vivian Maier: camera at the waist */

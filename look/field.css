@@ -24,7 +24,11 @@ html[data-look="v2"] .tl-lost .tl-act:not(.tl-lead) > *, html[data-look="v2"] .t
 html[data-look="v2"] .tl-lost .tl-act:not(.tl-kept, .tl-lead) { display: flex; }
 html[data-look="v2"] .tl-lost .tl-act:not(.tl-kept, .tl-lead) > * { flex: 0 0 auto; }
 html[data-look="v2"] .tl-lost .tl-act:not(.tl-kept, .tl-lead) > .tl-go { flex: 1 1 auto; }
-html[data-look="v2"] .tl-lost .tl-lead > .tl-go:not(:nth-last-child(4)) { grid-column: 1 / -1; } /* four ways stay two by two, above the tab bar */
+/* altair-44: the main button has its own row; the other ways stand in one row on the left line */
+html[data-look="v2"] .tl-lost .tl-act { margin-top: 16px; }
+html[data-look="v2"] .tl-lost :is(.tl-lead, .tl-kept) { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+html[data-look="v2"] .tl-lost :is(.tl-lead, .tl-kept) > .tl-go { flex: 1 0 100%; }
+html[data-look="v2"] .tl-lost :is(.tl-lead, .tl-kept) > :not(.tl-go):not(#x) { flex: 0 0 auto; justify-content: flex-start; min-width: 48px; padding-inline: 0; text-align: left; white-space: nowrap; }
 html[data-look="v2"] :is(.tl-stop, .tl-end, .tl-keep, .tl-lost .btn:not(.tl-go)):not(#x) { box-shadow: none; font-size: 17px; font-weight: 475; color: var(--k); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 /* the safety lines, above the time and Go */
 html[data-look="v2"] .tl-start:has(.tl-care) .tl-line:not(#x) { margin-bottom: 16px; }
