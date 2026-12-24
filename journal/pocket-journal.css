@@ -630,7 +630,7 @@ html[data-look="v2"][data-look] .pj-theatre h2.pj-th-big { font-size: 34px; line
 /* app.css centres what stands in a button; a row in a list starts at the left, both looks */
 .pj .pj-rowlink { justify-content: stretch; }
 /* seven days in one line, each a full touch target on a phone 320 wide; the line marks today, the row need not */
-html[data-look="v2"][data-look] .pj .pj-strip7 { gap: 0; margin: 8px -14px; }
+html[data-look="v2"][data-look] .pj .pj-strip7 { gap: 0; }
 html[data-look="v2"][data-look] .pj .pj-week .pj-wday.pj-today .pj-wnum { padding: 0; margin: 0; background: none; color: var(--pj-mute); }
 html[data-look="v2"][data-look] .pj .pj-week .pj-wday.pj-today .pj-wnum b { color: var(--pj-ink); }
 @media (max-width: 340px) {
@@ -682,3 +682,27 @@ html[data-look="v2"][data-look] .pj #pj-pinsheet { padding: 0; border: 0; backgr
 html[data-look="v2"][data-look] .pj .pj-chips.pj-scroll { margin: 0 calc(-1 * var(--gut, 20px)); padding: 0 calc(var(--gut, 20px) - 8px); }
 /* The holder is as high as its map: the shared 60vh and the day padding left an empty band and an inset. */
 html[data-look="v2"][data-look] .pj #pj-map.maphost:has(+ #pj-pinsheet) { min-height: 0; padding: 0; }
+/* Play moves the map by itself; its buttons stood half behind the photograph. The credit stays. */
+.pj-theatre .pj-th-map .pm-tools { display: none; }
+html .pj-theatre #pj-th-map.maphost { padding: 0; border-radius: 0; }
+@media (max-width: 400px) {
+  html[data-look="v2"][data-look] .pj .pj-arr:not(.pj-tall) .pj-minis { --w: calc((100vw - 2 * var(--gut, 20px) - 104px) / 4); grid-template-columns: repeat(4, var(--w)) auto; gap: 8px; justify-content: start; margin-left: -2px; }
+  html[data-look="v2"][data-look] .pj .pj-arr:not(.pj-tall) .pj-mini canvas { width: calc(var(--w) - 4px); justify-self: center; }
+}
+/* the looks: None and C1 to C7 on one line, on a narrow phone two lines of four */
+html[data-look="v2"][data-look] .pj .pj-looks8 { display: grid; grid-template-columns: auto repeat(7, 1fr); gap: 0; margin: 0 -8px; }
+html[data-look="v2"][data-look] .pj .pj-looks8 .pj-chip { min-width: 0; }
+html[data-look="v2"][data-look] .pj .pj-fine#pj-lookname { min-height: 1.3em; }
+@media (max-width: 389px) { html[data-look="v2"][data-look] .pj .pj-looks8 { margin-right: calc(var(--gut, 20px) * -1); } }
+@media (max-width: 374px) { html[data-look="v2"][data-look] .pj .pj-looks8 { grid-template-columns: repeat(4, auto); justify-content: space-between; margin-right: -8px; } html[data-look="v2"][data-look] .pj .pj-looks8 .pj-chip { min-width: 44px; justify-content: flex-start; text-align: left; } }
+@media (max-width: 340px) { html[data-look="v2"][data-look] .pj .pj-looks8 { margin: 0 -6px; } }
+/* the seven days end where the text ends; on a phone 320 wide they need the margin for the finger, the box of today does not */
+html[data-look="v2"][data-look] .pj .pj-strip7 { margin: 8px 0; }
+@media (max-width: 347px) {
+  html[data-look="v2"][data-look] .pj .pj-strip7 { margin: 8px -14px; }
+  html[data-look="v2"][data-look] .pj .pj-s7:first-child { padding-left: 14px; }
+  html[data-look="v2"][data-look] .pj .pj-s7:last-child { padding-right: 14px; }
+  html[data-look="v2"][data-look] .pj .pj-s7.pj-today:first-child { clip-path: inset(0 0 0 14px); }
+  html[data-look="v2"][data-look] .pj .pj-s7.pj-today:last-child { clip-path: inset(0 14px 0 0); }
+}
+html[data-look="v2"][data-look] .pj .pj-xwhat { margin: 0 0 16px; }

@@ -1381,7 +1381,7 @@
   }
   function renderLine(id) {
     const up = lineUp(), plain = (h, n) => `<a class="back" href="${h}">${n}</a>`;
-    const o = { path: id || '', base: '#/line', back: id ? plain('#/line', 'The line') : /#\/line\//.test(up) ? plain('#/derive', 'Get lost') : up };
+    const o = { path: id || '', at: SUN[store.get('city', 'Marrakesh')] || null, base: '#/line', back: id ? plain('#/line', 'The line') : /#\/line\//.test(up) ? plain('#/derive', 'Get lost') : up };
     openModule('derive/pocket-line.js', '', 'The line', () => { line = window.PocketLine.mount(view, o); });
   }
 

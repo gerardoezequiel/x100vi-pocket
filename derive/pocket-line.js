@@ -125,9 +125,9 @@
   function q(s) { return view.querySelector(s); }
   function hit(el, ev, fn) { if (!el) return; el.addEventListener(ev, fn); offs.push(function () { el.removeEventListener(ev, fn); }); }
   function clear() { offs.forEach(function (f) { f(); }); offs = []; turn++; }
-  function light() { // the hour here and now, for the empty page
-    var l = P.now(), p = l.pts[l.pts.length - 1]; if (!root.PocketNow) return 'day';
-    return p ? root.PocketNow.light(Date.now(), p[LAT], p[LON]) : root.PocketNow.light(Date.now(), null, null);
+  function light() { // the hour here and now, for the empty page: where you are, else the town chosen on Today
+    var l = P.now(), p = l.pts[l.pts.length - 1], t = opts.at; if (!root.PocketNow) return 'day';
+    return p ? root.PocketNow.light(Date.now(), p[LAT], p[LON]) : root.PocketNow.light(Date.now(), t ? t[0] : null, t ? t[1] : null);
   }
 
   function home() {
@@ -285,7 +285,7 @@
   function save(blob, name) { var u = URL.createObjectURL(blob), a = doc.createElement('a'); a.href = u; a.download = name; doc.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 60000); }
 
   function mount(el, o) {
-    view = el; opts = { back: o.back || '', base: o.base || '#/line' };
+    view = el; opts = { back: o.back || '', base: o.base || '#/line', at: o.at || null };
     var s = P.now(); if (o.path) one(o.path); else if (s.on) drawing(); else home();
     return { destroy: function () { clear(); view = el; } };
   }

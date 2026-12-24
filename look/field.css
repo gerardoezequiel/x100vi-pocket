@@ -95,6 +95,11 @@ html[data-look="v2"][data-theme="day"] main :is(.w-now, .w-walk)[data-light="nig
 /* ---- the full map: one band of paper across the top, tools and notes are paper with a ruled edge */
 html[data-look="v2"] .pm-top:not(#x) { right: 0; max-width: none; }
 html[data-look="v2"] .pm-near .pm-top:not(#x)::before { clip-path: inset(0 0 39px 0); }
+html[data-look="v2"] .pm-word:not(#x) { display: block; width: auto; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font: 475 17px/1.2 var(--f-eng); text-align: left; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html[data-look="v2"] .w-walk-map .pm-word:not(#x) { margin-left: var(--gut, 20px); } /* that map runs from edge to edge, the word keeps the margin of the page */
+html[data-look="v2"] .pj-pinrow > span:only-child:not(#x) { grid-column: 1 / -1; } /* written words have no picture beside them */
+html[data-look="v2"] .pm-word[hidden]:not(#x) { display: none; }
+.pj-th-map .pm-word { display: none !important; } /* Play has its own buttons */
 html[data-look="v2"] .pm-line { display: flex; align-items: center; gap: 20px; }
 html[data-look="v2"] .pm-line .pm-back { flex: 0 1 auto; min-width: 44px; } /* the search never gives way; the dots are only for the moment before the name is measured */
 html[data-look="v2"] .pm-back span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

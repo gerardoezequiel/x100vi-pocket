@@ -882,7 +882,7 @@
     var lead = byId(leadOf(pick(o.today))), n = o.today.length;
     var shot = lead ? '<a class="pj-photo pj-homeshot" href="' + href('e/' + lead.id) + '" aria-label="' + esc('Photo, ' + hm(lead.at)) + '"><canvas data-thumb="' + esc(lead.id) + '" data-which="main" data-cover></canvas></a>' : '';
     var line = n ? '<p class="pj-from pj-acts2"><a href="' + href('day/' + o.day) + '">' + (lead ? hm(lead.at) + ', ' : '') + counts(o.today) + '</a>' + (canMake(o.today) ? '<a href="#/make/' + o.day + '">Make</a>' : '') + '</p>' : '';
-    var early = !!(n && o.first && window.innerHeight < 620);
+    var early = !!(n && (o.first || multi(o.today)) && window.innerHeight < 700);
     return '<h1 class="pj-date"><span class="pj-sr">Journal, </span>' + esc(dayLong(o.day)) + '</h1><span class="pj-sr" id="pj-status"></span>' + o.rec + o.first + (early ? o.spark : '') + shot + line + whoChips(o.today) +
       (early ? '' : n ? o.spark : '<div class="pj-frame0">' + o.spark + '</div>' + captureBar(null).replace('pj-bar4', 'pj-bar4 pj-inplace')) +
       (n > 1 || n && !lead ? '<div class="pj-roll">' + sheet(pick(o.today), { nums: numbersOf(o.today), two: multi(o.today) }) + '</div>' : '') +
@@ -926,7 +926,18 @@
       daysHtml +
       restHtml + captureBar(null);
     paintAll(M.root); bindCapture(); bindFooter(); bindWho();
-    bindSpark(spark);
+    bindSpark(spark); if (v2()) clearHeading();
+  }
+  function clearHeading() {
+    var bar = q('.pj-bar4:not(.pj-inplace)'), shot = q('.pj-homeshot'), roll = q('.pj-roll'); if (!bar || !window.ResizeObserver) return;
+    var ro = new ResizeObserver(function () { requestAnimationFrame(fit); }), fit = function () {
+      if (!bar.isConnected) { ro.disconnect(); return; }
+      if (window.scrollY > 0) return;
+      var hs = qa('h2'); hs.forEach(function (h) { h.style.marginTop = ''; });
+      var top = bar.getBoundingClientRect().top, half = hs.filter(function (h) { var b = h.getBoundingClientRect(); return b.top < top && b.bottom > top; })[0];
+      if (half) half.style.marginTop = Math.ceil(parseFloat(getComputedStyle(half).marginTop) + top - half.getBoundingClientRect().top + 8) + 'px';
+    };
+    [shot, roll, q('.pj-spark')].filter(Boolean).forEach(function (x) { ro.observe(x); }); later(function () { ro.disconnect(); });
   }
   function stripOf(l) {
     var p = l.filter(function (e) { return e.kind === 'photo'; }); if (!p.length) return '';
@@ -1051,10 +1062,10 @@
     if (/^new\//.test(M.opts.path || '')) back = fromStop(e.project) || back; // still the opening that made it: go(..., true) does not mount again
     var media = mediaHtml(e);
     var looks = (S.looks || []);
-    var lookChips = '<div class="pj-chips" role="group" aria-label="Look">' + ['', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'].map(function (c) {
+    var lookChips = '<div class="pj-chips pj-looks8" role="group" aria-label="Look">' + ['', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'].map(function (c) {
       var l = looks.filter(function (x) { return x.slot === c; })[0];
       return '<button type="button" class="pj-chip" data-look="' + c + '" aria-pressed="' + ((e.look || '') === c) + '"' + (l ? ' title="' + esc(l.name) + '"' : '') + '>' + (c || 'None') + '</button>';
-    }).join('') + '</div><p class="pj-quiet pj-fine" id="pj-lookname">' + esc(lookName(e.look)) + '</p>';
+    }).join('') + '</div><p class="pj-quiet pj-fine" id="pj-lookname">' + esc(e.look || !v2() ? lookName(e.look) : '') + '</p>';
     var life = e.life || {};
     var plate = '<div class="pj-life">' + ['A', 'I', 'F', 'E'].map(function (k) {
       return '<label class="pj-lifecell"><span class="pj-badge pj-b-' + k + '">' + k + '</span><input class="pj-lifein" data-k="' + k + '" value="' + esc(life[k] || '') + '" placeholder="' + esc(LIFE_HINT[k]) + '" aria-label="' + LIFE_NAME[k] + '" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>';
@@ -1105,7 +1116,7 @@
         var c = b.getAttribute('data-look') || null;
         edit(function (x) { x.look = c; }, ['look']);
         qa('[data-look]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-        q('#pj-lookname').textContent = lookName(c); press(b);
+        q('#pj-lookname').textContent = c || !v2() ? lookName(c) : ''; press(b);
       });
     });
     qa('.pj-lifein').forEach(function (inp) {
@@ -1692,6 +1703,18 @@
     var name = (map.getStyle().layers || []).filter(function (l) { return l.type === 'symbol'; })[0];
     if (name) ['pj-walk-dots', 'pj-done-line'].forEach(function (id) { if (map.getLayer(id)) map.moveLayer(id, name.id); });
     located.forEach(function (e) { (by[spot(e)] = by[spot(e)] || []).push(e); });
+    // An empty picture under each stop, above the names: a name finds room beside the stops or is not written.
+    if (!map.getSource('pj-stops')) {
+      if (!map.hasImage('pj-stop')) map.addImage('pj-stop', { width: 20, height: 20, data: new Uint8ClampedArray(1600) });
+      map.addSource('pj-stops', { type: 'geojson', data: { type: 'FeatureCollection', features: Object.keys(by).map(function (k) { var p = by[k][0].place; return { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } }; }) } });
+      map.addLayer({ id: 'pj-stops', type: 'symbol', source: 'pj-stops', layout: { 'icon-image': 'pj-stop', 'icon-allow-overlap': true } });
+      // The mission pins hold room for themselves on the map: only while they are shown.
+      var mis = q('#pj-showmis'), hold = function () { if (map.getLayer('pm-pinbox')) map.setLayoutProperty('pm-pinbox', 'visibility', mis && mis.checked ? 'visible' : 'none'); };
+      hold(); if (mis) on(mis, 'change', hold);
+      // Where the stops leave no side free, a name may also stand off a corner of its mark. These come last, so a name that fits stays where it is.
+      var sides = map.getLayer('pm-spots-label') && map.getLayoutProperty('pm-spots-label', 'text-variable-anchor-offset');
+      if (sides) map.setLayoutProperty('pm-spots-label', 'text-variable-anchor-offset', sides.concat(['bottom-right', [0.5, -0.7], 'bottom-left', [-0.5, -0.7], 'top-right', [0.5, 0.7], 'top-left', [-0.5, 0.7]]));
+    }
     var choose = function (p) {
       var far = els.map(function (x) { var b = x.getBoundingClientRect(); return Math.pow(b.left + b.width / 2 - p.clientX, 2) + Math.pow(b.top + b.height / 2 - p.clientY, 2); });
       taps[far.indexOf(Math.min.apply(null, far))](false);
@@ -3161,10 +3184,10 @@
     var title = scopeTitle(scope);
     var shareFiles = !!(navigator.canShare && window.File);
     M.root.innerHTML = head('Export', esc(title) + (v2() && !list.length ? '' : dot() + counts(list)), [href(''), 'Journal']) +
-      (list.length ? '<section class="pj-plate"><p>Makes copies you keep outside the app: every photo (2,048 pixels) and sound, your words as notes, the walk as a GeoJSON line, and a journal file this app can restore from.' + insideOf(scope, list) + '</p>' +
-        '<ol class="pj-how"><li>Tap Prepare. Nothing leaves the phone yet.</li><li>Tap Share, then Save to Files (or AirDrop it to a laptop).</li><li>Do it each evening. The journal itself stays here as well.</li></ol></section>' +
-        origsRow() + '<p class="pj-quiet" id="pj-xstate">Not prepared yet.</p>' +
-        '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary" id="pj-prep">Prepare ' + plural(list.length, 'entry', 'entries') + '</button></div>' +
+      (list.length ? (v2() ? '<p class="pj-xwhat">Copies to keep outside the app: photos at 2,048 pixels, sounds, words and walks, in a file this app can restore from.' + insideOf(scope, list) + '</p>' : '<section class="pj-plate"><p>Makes copies you keep outside the app: every photo (2,048 pixels) and sound, your words as notes, the walk as a GeoJSON line, and a journal file this app can restore from.' + insideOf(scope, list) + '</p>' +
+        '<ol class="pj-how"><li>Tap Prepare. Nothing leaves the phone yet.</li><li>Tap Share, then Save to Files (or AirDrop it to a laptop).</li><li>Do it each evening. The journal itself stays here as well.</li></ol></section>') +
+        (v2() ? '' : origsRow()) + '<p class="pj-quiet" id="pj-xstate">' + (v2() ? 'Nothing leaves the phone until you share it.' : 'Not prepared yet.') + '</p>' +
+        '<div class="pj-bar pj-bar1"><button type="button" class="pj-btn pj-primary" id="pj-prep">Prepare ' + plural(list.length, 'entry', 'entries') + '</button></div>' + (v2() ? origsRow() : '') +
         '<div id="pj-xready" hidden><div class="pj-rows">' +
         '<button type="button" class="pj-rowlink" id="pj-zip"><span class="pj-rt">One ZIP file (best)</span><span class="pj-rs" id="pj-zipsize">Everything in one file for Files or a laptop</span></button>' +
         (shareFiles ? '<button type="button" class="pj-rowlink" id="pj-files"><span class="pj-rt">Photos, sounds and notes as separate files</span><span class="pj-rs">For Photos, Notes or AirDrop</span></button>' : '') +

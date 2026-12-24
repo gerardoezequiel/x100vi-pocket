@@ -795,6 +795,7 @@
       h('div', { class: 'pm-stage' }, stage), margin, this.fileInput
     ]);
     el.appendChild(this.root);
+    if (!this.full && !this.bare && one('day')) { this.saveBtn.className = 'pm-word'; el.appendChild(this.saveBtn); }
     if (this.full) document.documentElement.classList.add('pm-on');
     this.boundToast = this.toast.bind(this);
     ui.toast = this.boundToast;
@@ -1227,7 +1228,7 @@
       spots.forEach(function (s) { var d = map.project([s.lon, s.lat]); if (d.x > l - 9 && d.x < l + r.width + 9 && d.y > t - 9 && d.y < t + r.height + 9) under.push(s.id); });
       clear(i, r, mk.getLngLat());
     });
-    var tools = list.length && !this.full && this.root.querySelector('.pm-tools'), q = tools && tools.getBoundingClientRect();
+    var tools = (one('day') || list.length && !this.full) && this.root.querySelector('.pm-tools'), q = tools && tools.getBoundingClientRect();
     if (q && q.width) clear(99, q, map.unproject([q.left - o.left + q.width / 2, q.top - o.top + q.height / 2]));
     if (one('day')) [[0, 0, o.width, 0], [0, o.height, o.width, 0], [0, 0, 0, o.height], [o.width, 0, 0, o.height]].forEach(function (e, i) { // a small map cuts no name at its edge: a name finds room inside or is not written
       clear(90 + i, { left: o.left + e[0], top: o.top + e[1], width: e[2], height: e[3] }, map.unproject([e[0] + e[2] / 2, e[1] + e[3] / 2]));
