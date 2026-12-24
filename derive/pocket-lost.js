@@ -85,7 +85,7 @@
     var k = sky(), dark = k.light === 'night' || k.light === 'blue' || k.light === 'dawn' || (k.sun != null && k.sun > 0 && k.sun < 20);
     var no = high() || dark;
     var time = [20, 40, 60].filter(function (m) { return k.sun == null || k.sun <= 0 || m <= k.sun; });
-    var care = '<p class="tl-how">Public lanes only. Note where you start.</p><ul class="plain note">' + (o.safety || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    var care = '<p class="tl-how">Note where you start.</p><ul class="plain note">' + (o.safety || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     view.innerHTML = field(k.light, (o.back || '') + '<h1 class="tl-word"><span>' + (no ? 'Not now' : 'Get lost') + '</span></h1><p class="tl-line">' + (no ? 'Getting lost is for daylight, in a town.' : 'One card at a time. It decides the turns.') + '</p>' +
       (no ? '<div class="tl-act tl-lead"><a class="btn tl-go" href="#/today">Something for now</a><a class="btn" href="#/line">Draw the line</a></div>' : '<div class="tl-care">' + care + '</div><fieldset class="tl-mins"><legend class="tl-vh">How long, in minutes?</legend>' + time.map(function (m, i) { return '<label><input type="radio" name="mins" value="' + m + '"' + (i ? '' : ' checked') + '><span>' + m + '<small> min</small></span></label>'; }).join('') + '</fieldset><button type="button" class="tl-go">Go</button>'), no ? 'tl-live tl-lost' : 'tl-start tl-lost') +
       (no ? '' : '<ul class="links"><li><a href="#/line"><span>Or walk your own way, and draw the line</span></a></li></ul>');

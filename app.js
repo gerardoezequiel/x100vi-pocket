@@ -337,7 +337,7 @@
     if (p.light) html += q('move', 'How do people move?', MOVE);
     if (p.light && p.move) html += q('people', 'Who is in the photo?', PEOPLE);
     if (p.light && p.move && p.people) html += pickResult(p);
-    html += `<hr><h2>All nine starting points</h2>${startsTable()}<p class="note">${esc(D.starts.bw.split('. ')[0])}.</p>`;
+    html += '<ul class="links mt"><li><a href="#/pocket"><span>All nine starting points</span></a></li></ul>';
     view.innerHTML = html;
     $$('[data-k]').forEach((b) => b.addEventListener('click', () => {
       const n = Object.assign({}, p); n[b.dataset.k] = b.dataset.v;
@@ -1171,7 +1171,7 @@
   const fold = (name, inner) => `<details class="chap"><summary><span>${name}</span></summary>${inner}</details>`;
   function renderAbout() {
     const ph = Object.values(D.photos.photos).filter((p) => !p.sample);
-    view.innerHTML = `${back('#/more', 'Index')}<h1>Altair</h1>
+    view.innerHTML = `${back('#/more', 'Index')}<h1>About Altair</h1>
       <p class="lead">A field kit for reading a city. Learn to look, walk, make something from it.</p>
       <p>A star. Its name comes from the Arabic for "the flying eagle", and sailors find their way by it. In late December it stands in the west, half an hour after sunset.</p>
       <section class="card"><p class="key">The PDFs are the master.</p><p>If the app and the X100VI street manual differ, follow the PDF.</p></section>
@@ -1398,7 +1398,7 @@
     const out = [], W = window.PocketWidgets || {};
     const add = (kind, title, line, href, text, w) => out.push({ kind, title, line, href, w: w || 0, a: plainText(title), b: plainText(line), c: plainText(text) });
     D.fixes.rows.forEach((f, i) => add('Fix it', f.see, f.do, `#/fix/fix-${i}`, 'problem wrong', 5));
-    D.starts.rows.forEach((s, i) => add('Starting point', s.situation, LETTERS.map((L) => s[L]).join(', '), `#/pick/row-${i}`, 'settings', 4));
+    D.starts.rows.forEach((s, i) => add('Starting point', s.situation, LETTERS.map((L) => s[L]).join(', '), `#/pocket/row-${i}`, 'settings', 4));
     COURSE.order.forEach((l) => add('Lesson', l.title, lessonIdea(l), `#/lesson/${l.id}`, [l.chapterTitle, (l.raw.body || []).join(' '), l.raw.success, l.raw.mistake].join(' '), GET_READY.indexOf(l.id) >= 0 ? 4.5 : 3)); // the first-day lessons lead among equals
     D.looks.looks.forEach((l) => add('Look', `${l.slot} ${l.name}`, l.best_for, `#/looks/${l.slot.toLowerCase()}`, l.values.map((v) => v.join(' ')).join(' '), 3));
     D.missions.missions.forEach((m) => add('Mission', `${m.n} ${m.title}`, cap(m.goal), `#/trip/ch-${m.n}`, [m.city, m.place_name, m.rules].join(' '), 1));
@@ -1470,7 +1470,7 @@
   }
   function backTo(href, name) { // skips screens of the same kind: from the fifth lesson, back leads to the course
     const now = kindOf(location.hash), below = (k) => { const n = k.replace(/\/.*/, ''); return now === 'learn/all' && k !== 'learn' && (TAB_OF[n] || n) === 'learn'; }; // Look something up never leads back into what was opened from it
-    for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now && !below(kindOf(trail[i].hash))) return { href: trail[i].hash, name: trail[i].name || name, go: i - here };
+    for (let i = here - 1; i >= 0; i--) if (kindOf(trail[i].hash) !== now && !below(kindOf(trail[i].hash))) return { href: trail[i].hash, name: trail[i].name || SHORT[kindOf(trail[i].hash).replace(/\/.*/, '')] || (trail[i].hash === href ? name : 'Back'), go: i - here };
     return { href, name, go: 0 };
   }
   function back(href, name) { const b = backTo(href, name); return `<a class="back" href="${esc(b.href)}"${b.go ? ` data-go="${b.go}"` : ''}>${esc(b.name)}</a>`; }

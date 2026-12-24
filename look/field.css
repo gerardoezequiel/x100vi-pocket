@@ -2,6 +2,7 @@
 
 /* ---- Walk: the map edge to edge, then four rows on the paper of the hour */
 html[data-look="v2"] .w-walk-map.maphost:not(#x) { padding: 0; margin: 0 calc(var(--gut) * -1); border-radius: 0; }
+@media (max-height: 640px) { html[data-look="v2"] .w-walk-map .pm-root:not(#x) { height: clamp(212px, calc(100svh - 328px), 284px) !important; } } /* the room the four ways leave above the tab bar */
 html[data-look="v2"] .w-walk { grid-template-columns: 1fr; gap: 0; background: var(--f); padding: 0 var(--gut); }
 html[data-look="v2"] .w-walk-way { min-height: 76px; gap: 2px; padding: 12px 0; justify-content: center; background: none; }
 html[data-look="v2"] .w-walk-way + .w-walk-way { border-top: 1px solid color-mix(in srgb, var(--k) 28%, transparent); }

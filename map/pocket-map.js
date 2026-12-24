@@ -881,7 +881,7 @@
     this.inkOf = first;
     var map = this.map = new maplibregl.Map({
       container: this.mapEl,
-      style: buildStyle(),
+      style: once(buildStyle()),
       center: [-8.6, 31.35], zoom: 7,
       minZoom: 5.5, maxZoom: 18.5,
       maxBounds: [[-14.5, 27.5], [-3, 35.5]],
@@ -961,9 +961,9 @@
     var box = map.getContainer().getBoundingClientRect();
     if (box.height < 320) pad = one('day') && id === 'all' ? { top: 32, bottom: 32, left: 64, right: 128 } : 16; // the three names whole, clear of the buttons
     var turned = bearing == null ? map.getBearing() : bearing, moves = !instant && !still(), area = [[b[0], b[1]], [b[2], b[3]]];
-    if (one('day') && box.height < 320 && id !== 'all' && id !== 'toubkal') { // the lanes of a medina are drawn from zoom 13: a small map never opens below it
-      var cam = map.cameraForBounds(area, { padding: pad, bearing: turned });
-      if (cam && cam.zoom < LANES_FROM) { map.easeTo({ center: cam.center, zoom: LANES_FROM, bearing: turned, animate: moves, duration: 1400, essential: true }); return; }
+    if (one('day') && box.height < 320 && id !== 'all') { // the lanes of a medina are drawn from zoom 13, and the contours of Toubkal end east and west of the trail: a small map never opens below the one or wider than the other
+      var cam = map.cameraForBounds(area, { padding: pad, bearing: turned }), hill = id === 'toubkal', from = hill ? Math.log2(box.width * 360 / 512 / (RELIEF[2] - RELIEF[0])) + 0.02 : LANES_FROM;
+      if (cam && cam.zoom < from) { map.easeTo({ center: hill ? [(RELIEF[0] + RELIEF[2]) / 2, cam.center.lat] : cam.center, zoom: from, bearing: turned, animate: moves, duration: 1400, essential: true }); return; }
     }
     map.fitBounds(area, { padding: pad, bearing: turned, animate: moves, duration: 1400, essential: true });
   };
@@ -1110,21 +1110,27 @@
   MapView.prototype.clicked = function () { var self = this; this.spotClicked = true; setTimeout(function () { self.spotClicked = false; }, 0); };
 
   function atSpot(s) { return missions.filter(function (m) { return m.lat === s.lat && m.lon === s.lon; }); }
+  // Hide basemap labels that repeat a spot's or a town's name, so a place is not labelled twice. In the style from its first frame: a filter set later shows both names until the tiles are laid again.
+  function once(style) {
+    var hide = (data.hide_basemap_labels || []).concat(spots.map(function (s) { return s.name; }), places.map(function (p) { return p.name; }));
+    return Object.assign({}, style, { layers: style.layers.map(function (l) {
+      return ['poi-labels', 'place-labels', 'poi-dots'].indexOf(l.id) < 0 ? l : Object.assign({}, l, { filter: ['all', l.filter, ['!', ['in', NAME, ['literal', hide]]], ['!', ['in', ['coalesce', ['get', 'name'], ''], ['literal', hide]]]] }); // the local name too: OpenStreetMap has an "Imlil" that is "Imlil, Atlas Mountains" in English
+    }) });
+  }
+  function shortName(s) { // new look: the town is already written on the map, so "Essaouira port" is "Port" there; its sheet keeps the whole name
+    if (s.label != null) return s.label;
+    var n = one('day') ? s.name.replace(/^(Essaouira|Marrakesh) (?=.)/, '') : s.name;
+    return n.charAt(0).toUpperCase() + n.slice(1);
+  }
   MapView.prototype.spotData = function () {
     var on = this.layers.missions;
     return { type: 'FeatureCollection', features: spots.map(function (s) {
-      return { type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, name: s.label != null ? s.label : s.name, n: on ? Math.min(3, atSpot(s).length) : 0 } };
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, name: shortName(s), n: on ? Math.min(3, atSpot(s).length) : 0 } };
     }) };
   };
   MapView.prototype.addSpots = function () {
     var self = this, map = this.map;
     map.addSource('pm-spots', { type: 'geojson', data: this.spotData() });
-    // Hide basemap labels that repeat a spot's name, so a place is not labelled twice.
-    var hide = (data.hide_basemap_labels || []).concat(spots.map(function (s) { return s.name; }), places.map(function (p) { return p.name; }));
-    ['poi-labels', 'place-labels', 'poi-dots'].forEach(function (id) {
-      var f = map.getFilter(id);
-      if (f) map.setFilter(id, ['all', f, ['!', ['in', NAME, ['literal', hide]]], ['!', ['in', ['coalesce', ['get', 'name'], ''], ['literal', hide]]]]); // the local name too: OpenStreetMap has an "Imlil" that is "Imlil, Atlas Mountains" in English
-    });
     [1, 2, 3].forEach(function (n) { // clear boxes the size of the pins: labels keep out of them
       var w = 30 * n + 4, d = 34; if (!map.hasImage('pm-box-' + n)) map.addImage('pm-box-' + n, { width: w, height: d, data: new Uint8ClampedArray(w * d * 4) });
     });
@@ -1184,6 +1190,7 @@
     if (this.dead || !map || !map.getSource('pm-town')) return;
     var close = !this.full || !this.root.classList.contains('pm-far'), c = map.getCenter(), sig = close + '/' + map.getZoom().toFixed(1) + '/' + Math.round(map.getBearing()) + '/' + c.lng.toFixed(5) + '/' + c.lat.toFixed(5), top = this.full && this.root.querySelector('.pm-top'), T = top && top.getBoundingClientRect(), box = map.getContainer();
     if (T) sig += '/' + [T.width, T.height, box.clientWidth, box.clientHeight].map(Math.round).join('/') + this.root.classList.contains('pm-near');
+    if (!this.full) sig += '/' + box.clientWidth + 'x' + box.clientHeight;
     if (sig === this.townSig) return;
     this.townSig = sig;
     var o = map.getContainer().getBoundingClientRect();
@@ -1202,6 +1209,9 @@
     });
     var tools = list.length && !this.full && this.root.querySelector('.pm-tools'), q = tools && tools.getBoundingClientRect();
     if (q && q.width) clear(99, q, map.unproject([q.left - o.left + q.width / 2, q.top - o.top + q.height / 2]));
+    if (!this.full && one('day')) [[0, 0, o.width, 0], [0, o.height, o.width, 0], [0, 0, 0, o.height], [o.width, 0, 0, o.height]].forEach(function (e, i) { // a small map cuts no name at its edge: a name finds room inside or is not written
+      clear(90 + i, { left: o.left + e[0], top: o.top + e[1], width: e[2], height: e[3] }, map.unproject([e[0] + e[2] / 2, e[1] + e[3] / 2]));
+    });
     if (T && T.width) { // on the full map no name slides under the paper of the title; close in, that paper is only behind the way back (map.css)
       var near = this.root.classList.contains('pm-near'), tw = near && !one('day') ? T.width / 2 + 15 : T.width, th = near ? T.height - 39 : T.height;
       clear(98, { left: T.left, top: T.top, width: tw, height: th }, map.unproject([T.left - o.left + tw / 2, T.top - o.top + th / 2]));

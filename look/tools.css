@@ -210,3 +210,9 @@ html[data-look="v2"] .w-cameraScreen-pginfo:not(#x) { top: 60px; bottom: auto; c
 html[data-look="v2"] .w-recipes-dot:not(#x) { top: 6px; right: 1px; } /* beside the number, not on it, at 320 */
 html[data-look="v2"] .w-recipes .w-recipes-stepbtn:not(#x) { justify-content: flex-start; text-align: left; }
 html[data-look="v2"] .pf-near button:not(#x) { min-width: 44px; }
+
+/* ---- part 12: the drill's camera in view at 320, room for the five letters */
+html[data-look="v2"] .pc[data-mode="drill"] .pc-quiz:not(#x) { border: 0; padding: 0; }
+html[data-look="v2"] .pc[data-mode="drill"] .pc-q:not(#x) { font-size: 20px; line-height: 1.2; }
+html[data-look="v2"] #view:has(.pc[data-mode="drill"]) .seg:not(#x) { margin-bottom: 12px; }
+@media (max-width: 359px) { html[data-look="v2"] :is(.starts-abc, .strip:not(#x)):not(#y):not(#z) { grid-template-columns: 50fr 29fr 58fr 53fr 58fr; gap: 8px; } }
