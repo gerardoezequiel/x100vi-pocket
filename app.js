@@ -31,7 +31,7 @@
   const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
   const badge = (letter, sm) => `<span class="b ${esc(letter)}${sm ? ' sm' : ''}" aria-hidden="true">${esc(letter)}</span>`;
   function strip(life, label) {
-    const cells = LETTERS.map((L) => `<div>${badge(L)}<span class="v">${esc(life[L])}</span></div>`).join('');
+    const cells = LETTERS.map((L) => `<div>${badge(L)}<span class="v">${lookPref() === 'v2' ? esc(life[L]).replace(/(\d) m\b/g, '$1\u00a0m').replace(/ \((\d)\)$/, '<sup>$1</sup>') : esc(life[L])}</span></div>`).join('');
     const aria = LETTERS.map((L) => `${thing(L).thing} ${life[L]}`).join(', ');
     return `<div class="strip" role="img" aria-label="${esc((label ? label + ': ' : '') + aria)}">${cells}</div>`;
   }
@@ -567,11 +567,13 @@
         ? '<button type="button" class="again" id="c-again">Again</button><button type="button" class="know" id="c-know">Know it</button>'
         : '<button type="button" class="primary span2" id="c-show">Show answer</button>'}</div>`;
     }
-    learnShell('cards', `<div class="chips" role="group" aria-label="Deck">${DECKS.map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${k === deck}">${esc(l)}</button>`).join('')}</div>${card}
+    learnShell('cards', `${lookPref() === 'v2' ? `<label class="pickword"><span>${esc(isDue ? 'Due today' : (DECKS.find(([k]) => k === deck) || DECKS[0])[1])}</span><select id="c-deck" aria-label="Deck">${isDue ? '<option value="" selected>Due today</option>' : ''}${DECKS.map(([k, l]) => `<option value="${k}"${k === deck ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : `<div class="chips" role="group" aria-label="Deck">${DECKS.map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${k === deck}">${esc(l)}</button>`).join('')}</div>`}${card}
       ${deck === '2' ? `<p class="note">${esc(D.drills.code_legend)}</p>` : ''}
-      <p class="note">Know it moves a card up a box; Again sends it back to box 1, and it comes back soon. Low boxes come first.</p>
-      <p class="note">${esc(D.drills.plan)}</p>`);
-    $$('[data-deck]').forEach((b) => b.addEventListener('click', () => { store.set('deck', b.dataset.deck); newCardRound(b.dataset.deck); if (isDue) location.hash = '#/learn/cards'; else renderCards(); }));
+      ${lookPref() === 'v2' ? '<details class="qa"><summary>How it works</summary>' : ''}<p class="note">Know it moves a card up a box; Again sends it back to box 1, and it comes back soon. Low boxes come first.</p>
+      <p class="note">${esc(D.drills.plan)}</p>${lookPref() === 'v2' ? '</details>' : ''}`);
+    const toDeck = (d) => { store.set('deck', d); newCardRound(d); if (isDue) location.hash = '#/learn/cards'; else renderCards(); };
+    $$('[data-deck]').forEach((b) => b.addEventListener('click', () => toDeck(b.dataset.deck)));
+    const pick = document.getElementById('c-deck'); if (pick) pick.addEventListener('change', () => { toDeck(pick.value); const again = document.getElementById('c-deck'); if (again) again.focus({ preventScroll: true }); });
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.addEventListener('click', f); };
     on('c-show', () => { cardRound.shown = true; renderCards(); });
     on('c-know', () => { const id = cardRound.queue.shift(), b = Math.min(5, (store.get('boxes', {})[id] || 0) + 1); setBox(id, b, WAIT[b]); cardRound.knew++; cardRound.shown = false; if (!cardRound.queue.length) activity(); renderCards(); });

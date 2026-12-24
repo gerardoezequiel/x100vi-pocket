@@ -216,3 +216,30 @@ html[data-look="v2"] .pc[data-mode="drill"] .pc-quiz:not(#x) { border: 0; paddin
 html[data-look="v2"] .pc[data-mode="drill"] .pc-q:not(#x) { font-size: 20px; line-height: 1.2; }
 html[data-look="v2"] #view:has(.pc[data-mode="drill"]) .seg:not(#x) { margin-bottom: 12px; }
 @media (max-width: 359px) { html[data-look="v2"] :is(.starts-abc, .strip:not(#x)):not(#y):not(#z) { grid-template-columns: 50fr 29fr 58fr 53fr 58fr; gap: 8px; } }
+
+/* ---- part 13: a fold starts on the text's edge, every arrow ends on the line's end, answers read from the left */
+html[data-look="v2"] :is(details.chap, details.qa, details.rc):not(#x) { padding-left: 0; padding-right: 0; }
+html[data-look="v2"] :is(details.chap, details.qa, details.rc) > summary:not(#x)::after { margin-right: 2px; }
+html[data-look="v2"] details.lvls > summary:not(#x) { grid-template-columns: 1fr 13px; }
+html[data-look="v2"] details.qa[open]:not(#x) { padding-bottom: 20px; }
+html[data-look="v2"] details.qa > p:last-child:not(#x) { margin-bottom: 0; }
+html[data-look="v2"] .w-ms .w-ms-fold .w-ms-who:not(#x) { margin-bottom: 0; }
+html[data-look="v2"] .w-ms .w-ms-fold .w-ms-got:not(#x) { box-shadow: none; padding-bottom: 0; }
+html[data-look="v2"] .w-ms :is(.w-ms-opts, .w-ms-signs) button:not(#x) { justify-content: flex-start; text-align: left; padding-inline: 16px; }
+html[data-look="v2"] :is(button.full[data-tick="st"], #trip-reset):not(#x) { justify-content: flex-start; text-align: left; padding-inline: 0; background: none; }
+html[data-look="v2"] .w-ms-box:not(#x) { border-radius: 2px; }
+
+/* ---- part 14: note numbers stand on their value; a card's question starts at the top; on a low screen the lesson's bar ends the lesson */
+html[data-look="v2"] .strip sup:not(#x) { font: 475 17px/0 var(--f-eng); color: var(--mute); position: relative; top: -5px; vertical-align: baseline; margin-left: 2px; }
+@media (max-width: 359px) { html[data-look="v2"] :is(.starts-abc, .strip:not(#x)):not(#y):not(#z):not(#w) { grid-template-columns: 47fr 35fr 58fr 52fr 56fr; gap: 7px; } }
+html[data-look="v2"] .flash:not(#x) { justify-content: flex-start; min-height: 220px; }
+html[data-look="v2"] .flash .q:not(#x) { margin-top: 0; }
+html[data-look="v2"] .drillbar + details.qa, html[data-look="v2"] .drillbar ~ .note + details.qa { margin-top: 28px; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
+html[data-look="v2"] .drillbar :is(.again, .know):not(#x) { justify-content: flex-start; text-align: left; padding-inline: 16px; }
+html[data-look="v2"] .drillbar .again:not(#x) { background: var(--s2); color: var(--ink); }
+/* one arrow for every fold: down when shut, up when open */
+html[data-look="v2"] details.card > summary:not(#x) { list-style: none; justify-content: space-between; gap: 16px; padding-inline: 0; }
+html[data-look="v2"] details.card > summary:not(#x)::after { content: ""; flex: none; border: solid var(--mute); border-width: 0 2px 2px 0; }
+html[data-look="v2"] :is(details.card, details.more) > summary:not(#x)::after { width: 9px; height: 9px; margin-right: 2px; transform: rotate(45deg); }
+html[data-look="v2"] :is(details.card, details.more)[open] > summary:not(#x)::after { transform: rotate(-135deg); }
+@media (max-height: 600px) { html[data-look="v2"] .actionbar:has(#l-done):not(#x) { position: static; } }

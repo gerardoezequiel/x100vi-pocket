@@ -725,6 +725,8 @@
     box.removeAttribute('role'); box.removeAttribute('aria-label'); // the button inside says what it is
     return mk;
   }
+  // The new look on a short phone: a lower title, the tools in one row at the foot (look/field.css says the same height).
+  function short(view) { return view.full && !!one('day') && matchMedia('(max-height: 640px)').matches; }
   function pageGround() { return document.documentElement.getAttribute('data-theme') === 'day' ? 'day' : 'night'; }
 
   // opts.full: the whole screen above the tab bar (the app's own #map-host). opts.bare: a picture of the map, no controls.
@@ -765,8 +767,10 @@
       this.nameEl = h('span', { class: 'pm-name-t' });
       this.nameBtn = h('button', { type: 'button', class: 'pm-name', onclick: function () { self.openPlaces(); } }, [this.nameEl, icon('down')]);
       this.southBtn = h('button', { type: 'button', class: 'pm-south', hidden: true, onclick: function () { self.openSouth(); } }, ['South is up']);
+      var from = back && back.textContent.replace(/\s+/g, ' ').trim(), way = back ? h('button', { type: 'button', class: 'pm-back', onclick: function () { back.click(); } }, [icon('back'), one('day') ? this.wayEl = h('span', { text: from }) : from]) : null;
+      this.wayName = from;
       stage.push(h('div', { class: 'pm-top' }, [
-        back ? h('button', { type: 'button', class: 'pm-back', onclick: function () { back.click(); } }, [icon('back'), back.textContent.replace(/\s+/g, ' ').trim()]) : null,
+        one('day') ? h('div', { class: 'pm-line' }, [way, h('button', { type: 'button', class: 'pm-find', onclick: function () { self.openPlaces(); } }, [icon('find'), 'Find a place'])]) : way,
         this.nameBtn, this.southBtn
       ]));
     }
@@ -796,6 +800,7 @@
     ui.toast = this.boundToast;
     this.paintRoot();
     this.fit();
+    if (this.wayEl && document.fonts) document.fonts.ready.then(function () { self.fitWay(); });
     window.addEventListener('resize', this.onResize);
     if (window.ResizeObserver) { this.ro = new ResizeObserver(function () { if (self.map) self.map.resize(); }); this.ro.observe(this.mapEl); }
     this.keyHandler = function (e) { if (e.key === 'Escape') { if (self.placing) self.stopPlacing(); else self.closeSheet(); } };
@@ -809,8 +814,14 @@
   };
 
   // The whole screen down to the tab bar; inside another screen, the height that screen asks for.
+  MapView.prototype.fitWay = function () {
+    var w = this.wayEl; if (!w || this.dead) return;
+    w.textContent = this.wayName; w.parentNode.removeAttribute('aria-label');
+    if (w.scrollWidth > w.clientWidth) { w.textContent = 'Back'; w.parentNode.setAttribute('aria-label', 'Back to ' + this.wayName); }
+  };
   MapView.prototype.fit = function () {
     if (!this.root) return;
+    this.fitWay();
     if (this.full) {
       var tabs = document.querySelector('.tabs');
       this.root.style.bottom = (tabs ? Math.round(tabs.getBoundingClientRect().height) : 0) + 'px';
@@ -905,14 +916,17 @@
       self.addMissionPins();
       self.renderPhotos(true);
       self.applyLayers();
-      var at = self.full && /^#\/map\/at\/(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?/.exec(location.hash);
-      if (at && Math.abs(at[2]) <= 85 && Math.abs(at[1]) <= 180) self.mark([+at[1], +at[2]], Math.min(18, +at[3] || 16), '');
+      var at = self.full && /^#\/map\/at\/(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+))?(?:\/(.+))?/.exec(location.hash), spot = self.full && /^#\/map\/spot\/([\w-]+)/.exec(location.hash), said = '';
+      try { said = decodeURIComponent(at && at[4] || ''); } catch (e) { /* a broken address: the mark has no name */ }
+      if (at && Math.abs(at[2]) <= 85 && Math.abs(at[1]) <= 180) self.mark([+at[1], +at[2]], Math.min(18, +at[3] || 16), said);
+      else if (spot) self.goSpot(spot[1]);
       else if (self.opts.focus && self.opts.focus.mission != null) self.focusMission(self.opts.focus.mission);
       else if (self.full && /^#\/map\/light/.test(location.hash)) self.toggleLight();
       else if (self.full && /^#\/map\/sounds/.test(location.hash)) { /* opened when the sounds are read */ }
       else if (self.full && /^#\/map\/south/.test(location.hash)) self.turn(true);
       else if (self.full) self.hint();
       if (self.full) self.openKept();
+      self.fitWay();
       self.ready = true;
       if (self.opts.ready) self.opts.ready(map);
     });
@@ -944,14 +958,16 @@
     var map = this.map;
     if (!map) return;
     var top = this.full ? 190 : 40, // the title, and a pin above the topmost mark
-      right = this.bare ? 24 : 72, low = this.full ? 40 : 30, b, pad;
+      right = this.bare ? 24 : 72, low = this.full ? 40 : 30, b, pad, brief = short(this);
+    if (brief) { top = 158; right = 24; low = 72; }
+    if (this.full && one('day') && !lsGet(TURNED, 0) && !this.southUp) low = brief ? 130 : 92; // the question about north lies at the foot: no pin opens under it
     this.setPlace(id);
     this.closeSheet();
     if (id === 'all') {
       b = places.reduce(function (acc, p) {
         return [Math.min(acc[0], p.bounds[0]), Math.min(acc[1], p.bounds[1]), Math.max(acc[2], p.bounds[2]), Math.max(acc[3], p.bounds[3])];
       }, [180, 90, -180, -90]);
-      pad = { top: top + 30, bottom: 70, left: 70, right: map.getContainer().clientHeight < 640 ? 136 : 100 }; // on a short screen the names stand beside the tools, not over them
+      pad = { top: top + 30, bottom: 70, left: 70, right: brief ? 90 : map.getContainer().clientHeight < 640 ? 136 : 100 }; // on a short screen the names stand beside the tools, not over them
     } else {
       var p = places.filter(function (x) { return x.id === id; })[0];
       if (!p) { this.show('all', instant); return; }
@@ -1046,10 +1062,11 @@
       h('button', { type: 'button', class: 'pm-hint-x', onclick: function () { self.endHint(true); } }, ['Skip'])
     ]);
     this.foot.appendChild(this.hintEl);
+    this.layTown();
   };
   MapView.prototype.endHint = function (forGood) {
     if (forGood) lsSet(TURNED, 1);
-    if (this.hintEl) { this.hintEl.remove(); this.hintEl = null; }
+    if (this.hintEl) { this.hintEl.remove(); this.hintEl = null; this.layTown(); }
   };
   MapView.prototype.openSouth = function () {
     this.openSheet([
@@ -1152,6 +1169,8 @@
     this.markers.places.forEach(function (mk) { mk.remove(); });
     this.markers.places = places.map(function (p) { // Toubkal is close below Marrakesh: one name under its point, one above, the other way round with south up
       var btn = h('button', { type: 'button', class: 'pm-place', 'aria-label': p.name, onclick: function (e) { e.stopPropagation(); self.show(p.id); } }, [h('span', { text: p.name })]);
+      var top = !self.full && one('day') && p.id === 'toubkal' && spots.filter(function (x) { return x.id === 'toubkal-summit'; })[0]; // a small map: the name stands at the end of the trail it names, not across it
+      if (top) return held(self.map, btn, south ? 'top-right' : 'bottom-left', [top.lon, top.lat]).setOffset([south ? 20 : -20, 0]);
       return held(self.map, btn, p.id === 'toubkal' ? (south ? 'bottom' : 'top') : p.id === 'marrakesh' ? (south ? 'top' : 'bottom') : 'center', p.center);
     });
   };
@@ -1191,6 +1210,7 @@
     var close = !this.full || !this.root.classList.contains('pm-far'), c = map.getCenter(), sig = close + '/' + map.getZoom().toFixed(1) + '/' + Math.round(map.getBearing()) + '/' + c.lng.toFixed(5) + '/' + c.lat.toFixed(5), top = this.full && this.root.querySelector('.pm-top'), T = top && top.getBoundingClientRect(), box = map.getContainer();
     if (T) sig += '/' + [T.width, T.height, box.clientWidth, box.clientHeight].map(Math.round).join('/') + this.root.classList.contains('pm-near');
     if (!this.full) sig += '/' + box.clientWidth + 'x' + box.clientHeight;
+    var asked = this.full && one('day') && this.hintEl; if (asked) sig += '/asked';
     if (sig === this.townSig) return;
     this.townSig = sig;
     var o = map.getContainer().getBoundingClientRect();
@@ -1209,13 +1229,14 @@
     });
     var tools = list.length && !this.full && this.root.querySelector('.pm-tools'), q = tools && tools.getBoundingClientRect();
     if (q && q.width) clear(99, q, map.unproject([q.left - o.left + q.width / 2, q.top - o.top + q.height / 2]));
-    if (!this.full && one('day')) [[0, 0, o.width, 0], [0, o.height, o.width, 0], [0, 0, 0, o.height], [o.width, 0, 0, o.height]].forEach(function (e, i) { // a small map cuts no name at its edge: a name finds room inside or is not written
+    if (one('day')) [[0, 0, o.width, 0], [0, o.height, o.width, 0], [0, 0, 0, o.height], [o.width, 0, 0, o.height]].forEach(function (e, i) { // a small map cuts no name at its edge: a name finds room inside or is not written
       clear(90 + i, { left: o.left + e[0], top: o.top + e[1], width: e[2], height: e[3] }, map.unproject([e[0] + e[2] / 2, e[1] + e[3] / 2]));
     });
     if (T && T.width) { // on the full map no name slides under the paper of the title; close in, that paper is only behind the way back (map.css)
-      var near = this.root.classList.contains('pm-near'), tw = near && !one('day') ? T.width / 2 + 15 : T.width, th = near ? T.height - 39 : T.height;
+      var near = this.root.classList.contains('pm-near'), tw = near && !one('day') ? T.width / 2 + 15 : T.width, th = near && !short(this) ? T.height - 39 : T.height;
       clear(98, { left: T.left, top: T.top, width: tw, height: th }, map.unproject([T.left - o.left + tw / 2, T.top - o.top + th / 2]));
     }
+    if (asked) { var A = asked.getBoundingClientRect(); clear(97, A, map.unproject([A.left - o.left + A.width / 2, A.top - o.top + A.height / 2])); }
     (this.keptBoxes || []).forEach(function (b, i) { clear(200 + i, { left: o.left + b[0], top: o.top + b[1], width: b[2] - b[0], height: b[3] - b[1] }, map.unproject([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])); });
     if (list.length) { off.push(['literal', [0, 0]]); map.setLayoutProperty('pm-townbox', 'icon-offset', off); }
     ['pm-spots-dot', 'pm-spots-label'].forEach(function (id) { map.setFilter(id, under.length ? ['!', ['in', ['get', 'id'], ['literal', under]]] : null); });
@@ -1293,7 +1314,7 @@
   };
   // Keep the point the sheet talks about in sight; the map stays where it is if it already is.
   MapView.prototype.clear = function (at) {
-    var map = this.map, p = map.project(at), H = map.getContainer().clientHeight, top = H - this.sheet.offsetHeight, room = this.full ? 170 : 50;
+    var map = this.map, p = map.project(at), H = map.getContainer().clientHeight, top = H - this.sheet.offsetHeight, room = short(this) ? 138 : this.full ? 170 : 50;
     if (p.y > top - 40 || p.y < room || p.x < 20 || p.x > map.getContainer().clientWidth - 20) map.panBy([p.x < 20 || p.x > map.getContainer().clientWidth - 20 ? p.x - map.getContainer().clientWidth / 2 : 0, p.y - Math.max(room + 20, (room + top) / 2)], { duration: still() ? 0 : 360, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
   };
   MapView.prototype.closeSheet = function () {
@@ -1373,6 +1394,10 @@
     this.clear(this.spotAt);
   };
 
+  MapView.prototype.goSpot = function (id) {
+    var self = this; var p = spots.filter(function (x) { return x.id === id; })[0]; if (!p) return; self.unmark(); self.map.jumpTo({ center: [p.lon, p.lat], zoom: Math.max(self.map.getZoom(), p.place === 'toubkal' ? 13.5 : 16) }); self.openSpot(p);
+  };
+
   MapView.prototype.openPlaces = function () {
     var self = this;
     var find = h('div', { class: 'pf' }), names, tried = false, s = this.sheet, V = window.visualViewport;
@@ -1396,7 +1421,7 @@
         from: function () { var c = self.map.getCenter(); return self.fix ? { ll: self.fix.ll, me: true } : { ll: [c.lng, c.lat], me: false, wide: self.root.classList.contains('pm-far') }; },
         locate: function () { if (self.watchId == null && !tried) { tried = true; self.toggleLocate(); } },
         asking: function (on) { names.hidden = on; s.classList.toggle('pf-on', on); },
-        spot: function (id) { var p = spots.filter(function (x) { return x.id === id; })[0]; if (!p) return; self.unmark(); self.map.jumpTo({ center: [p.lon, p.lat], zoom: Math.max(self.map.getZoom(), p.place === 'toubkal' ? 13.5 : 16) }); self.openSpot(p); },
+        spot: function (id) { self.goSpot(id); },
         go: function (ll, zoom, name) { self.closeSheet(); self.mark(ll, zoom, name); } });
       self.moved = F.draw; // the list follows the first fix, and the loss of it
       F.nodes.forEach(function (n) { find.appendChild(n); }); find.appendChild(F.list);

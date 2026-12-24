@@ -19,6 +19,12 @@ html[data-look="v2"] .tl-line:not(#x) { font: 500 26px/1.18 var(--f-read); margi
 html[data-look="v2"] :is(.tl-dark b, .tl-field .tl-last):not(#x) { font-family: var(--f-read); font-weight: 500; }
 html[data-look="v2"] :is(.tl-field button, .tl-lost .btn, .tl-mins span) { border-radius: 2px; }
 html[data-look="v2"] .tl-go:not(#x) { font-size: 20px; font-weight: 550; }
+/* altair-40: the main button takes the room that is there and stays on one line */
+html[data-look="v2"] .tl-lost .tl-act:not(.tl-lead) > *, html[data-look="v2"] .tl-lost .tl-lead > .tl-go { white-space: nowrap; }
+html[data-look="v2"] .tl-lost .tl-act:not(.tl-kept, .tl-lead) { display: flex; }
+html[data-look="v2"] .tl-lost .tl-act:not(.tl-kept, .tl-lead) > * { flex: 0 0 auto; }
+html[data-look="v2"] .tl-lost .tl-act:not(.tl-kept, .tl-lead) > .tl-go { flex: 1 1 auto; }
+html[data-look="v2"] .tl-lost .tl-lead > .tl-go:not(:nth-last-child(4)) { grid-column: 1 / -1; } /* four ways stay two by two, above the tab bar */
 html[data-look="v2"] :is(.tl-stop, .tl-end, .tl-keep, .tl-lost .btn:not(.tl-go)):not(#x) { box-shadow: none; font-size: 17px; font-weight: 475; color: var(--k); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 /* the safety lines, above the time and Go */
 html[data-look="v2"] .tl-start:has(.tl-care) .tl-line:not(#x) { margin-bottom: 16px; }
@@ -85,6 +91,27 @@ html[data-look="v2"][data-theme="day"] main :is(.w-now, .w-walk)[data-light="nig
 /* ---- the full map: one band of paper across the top, tools and notes are paper with a ruled edge */
 html[data-look="v2"] .pm-top:not(#x) { right: 0; max-width: none; }
 html[data-look="v2"] .pm-near .pm-top:not(#x)::before { clip-path: inset(0 0 39px 0); }
+html[data-look="v2"] .pm-line { display: flex; align-items: center; gap: 20px; }
+html[data-look="v2"] .pm-line .pm-back { flex: 0 1 auto; min-width: 44px; } /* the search never gives way; the dots are only for the moment before the name is measured */
+html[data-look="v2"] .pm-back span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-look="v2"] .pm-print .pm-find:not(#x) { flex: 1 0 auto; justify-content: flex-start; min-height: 44px; padding-left: 0; gap: 8px; color: var(--pm-ink); font: 475 19px/1.2 var(--f-eng); white-space: nowrap; border-radius: 0; box-shadow: inset 0 -1.5px 0 var(--pm-ink); }
+html[data-look="v2"] .pm-find .pm-icon { width: 20px; height: 20px; }
+html[data-look="v2"] .pf-box .pm-icon { display: none; } /* the open search: the lens lay over its words; the line and the cursor say enough */
+html[data-look="v2"] .pm-full .maplibregl-canvas-container { isolation: isolate; } /* a pin or a kept photo never lies over a button, a card or a sheet */
+@media (max-height: 640px) { /* a short phone: the title on one low line, the tools in a row at the foot, the question on a strip above them */
+  html[data-look="v2"] .pm-full .pm-name:not(#x) { height: 48px; transform: none; }
+  html[data-look="v2"] .pm-full .pm-name-t:is(*, #x) { height: 48px; font-size: 28px; line-height: 48px; }
+  html[data-look="v2"] .pm-full .pm-name .pm-icon { width: 18px; height: 18px; }
+  html[data-look="v2"] .pm-full.pm-near .pm-top:not(#x)::before { clip-path: inset(0); }
+  html[data-look="v2"] .pm-full .pm-south:not(#x) { position: absolute; right: 14px; bottom: 10px; font-size: 19px; transform: none; }
+  html[data-look="v2"] .pm-full .pm-tools:not(#x) { flex-direction: row; bottom: 12px; }
+  html[data-look="v2"] .pm-full .pm-tool:not(#x) { width: 48px; height: 44px; min-height: 44px; }
+  html[data-look="v2"] .pm-full .pm-tool + .pm-tool { box-shadow: inset 1px 0 0 var(--pm-hair); }
+  html[data-look="v2"] .pm-full .pm-ring { width: 40px; height: 40px; }
+  html[data-look="v2"] .pm-full .pm-low { right: 12px; bottom: 66px; }
+  html[data-look="v2"] .pm-full .pm-hint { width: 100%; justify-content: space-between; }
+  html[data-look="v2"] .pm-full .pm-hint button:not(#x) { min-height: 48px; padding: 3px 12px; font-size: 17px; }
+}
 html[data-look="v2"] .pm-print :is(.pm-tools, .pm-hint):not(#x) { border-radius: 2px; background: var(--pm-paper); box-shadow: none; border: 1px solid var(--pm-ink); }
 html[data-look="v2"] .pm-print .pm-hint button:not(#x) { color: var(--pm-ink); }
 html[data-look="v2"] .pm-print :is(.pm-plate, .pm-toast, .pm-btn, .pm-close):not(#x) { border-radius: 2px; }

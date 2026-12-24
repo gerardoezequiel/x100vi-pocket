@@ -237,6 +237,7 @@
         if (c.listen) add(body, mk(H, 'h', 'Listen'), mk('p', 'para', c.listen));
         if (c.care) add(body, mk(H, 'h', 'Respect'), cite(mk('p', 'para', c.care), R.mark(c.care_src)));
         var nav = mk('ul', 'links');
+        if (!cul && c.spot !== false) add(nav, add(mk('li'), link('', 'On the map', '#/map/' + (c.lat ? 'at/' + c.lon + ',' + c.lat + ',16/' + encodeURIComponent(c.pin || c.title) : 'spot/' + c.id)))); // a card without its own point has the id of a spot in map/places.json; spot: false, the app has no point for it
         (c.missions || []).forEach(function (n) { add(nav, add(mk('li'), link('', 'Mission ' + n, '#/trip/ch-' + n))); });
         (c.lessons || []).forEach(function (id) { if (D.lesson_titles && D.lesson_titles[id]) add(nav, add(mk('li'), link('', 'Lesson: ' + D.lesson_titles[id], '#/lesson/' + id))); });
         if (nav.children.length) add(body, mk(H, 'h', 'Go further'), nav);

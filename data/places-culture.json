@@ -3094,6 +3094,7 @@
   },
   {
    "id": "toubkal-kasbah",
+   "spot": false,
    "kind": "place",
    "title": "The kasbah that played Tibet",
    "also": "Kasbah du Toubkal, above Imlil",
