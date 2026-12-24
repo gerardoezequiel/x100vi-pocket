@@ -266,3 +266,18 @@ html[data-look="v2"] .flipcards-card:not(#x) { justify-content: flex-start; }
 html[data-look="v2"] .flipcards-card ~ .flipcards-btns button.primary:not(#x) { background: var(--s2); color: var(--ink); }
 /* Done beside Next lesson: words left, 16 px inside */
 html[data-look="v2"] #l-done:not(#x) { justify-content: flex-start; text-align: left; padding-inline: 16px; }
+
+/* ---- part 17: the drill's answer has no frame, its button is the solid one */
+html[data-look="v2"] .pc .pc-fb:not(#x) { padding: 12px 0 0; border: 0; border-radius: 0; background: none; }
+html[data-look="v2"] .pc .pc-fb .pc-btn:not(#x) { background: var(--ink); color: var(--bg); border: 0; justify-content: flex-start; text-align: left; padding-inline: 16px; }
+html[data-look="v2"] .pc .pc-fb .pc-b:not(#x) { display: none; } /* the words name the control */
+/* the camera is black by Day and by Night, so both rings are light: whole for right, dashed for wrong; the marks above say it by shape too */
+html[data-look="v2"] body .pc-hls :is(.pc-ok, .pc-no):not(#x) { stroke: #DCE6FF; filter: drop-shadow(0 0 2px #0B2A8A); }
+html[data-look="v2"] body .pc-hls .pc-ok:not(#x) { stroke-width: 9; }
+html[data-look="v2"] .pc-dots i:not(#x) { box-sizing: border-box; height: 6px; border-radius: 0; }
+html[data-look="v2"] .pc-dots i.pc-ok:not(#x) { background: var(--ink); }
+html[data-look="v2"] .pc-dots i.pc-no:not(#x) { background: none; border: 1.5px solid var(--mute); }
+html[data-look="v2"] .pc-dots i.pc-now:not(#x):not(#y) { height: 2px; align-self: flex-end; } /* where you are: a thin line */
+
+/* ---- part 18: the three files of the RAW lesson at 320 */
+@media (max-width: 359px) { html[data-look="v2"] .w-set-raw .w-set-svg .w-set-t:not(#x) { font-size: 21px; } html[data-look="v2"] .w-set-raw .w-set-svg .w-set-t.s { display: none; } }

@@ -227,7 +227,7 @@
         var svg = sv('svg', { viewBox: '0 0 350 176', class: 'w-set-svg', role: 'img', 'aria-label': 'Three files side by side: the JPEG from the camera with the look baked in, the RAW with nothing baked in, and a new JPEG made later from the RAW.' });
         var t1 = thumb(0, 30), t2 = thumb(121, 30), t3 = thumb(242, 30);
         var g1 = sv('g'), g2 = sv('g'), g3 = sv('g');
-        [[g1, t1, 'JPEG', 'look baked in'], [g2, t2, 'RAW', 'untouched'], [g3, t3, 'New JPEG', 'made from RAW']].forEach(function (a) {
+        [[g1, t1, 'JPEG', 'look baked in'], [g2, t2, 'RAW', 'untouched'], [g3, t3, 'New JPEG', 'from RAW']].forEach(function (a) {
           a[0].appendChild(sv('rect', { class: 'w-set-card', x: a[1].svg.getAttribute('x') - 0, y: 24, width: 108, height: 84, rx: 6 }));
           a[0].appendChild(a[1].svg);
           a[0].appendChild(sv('text', { class: 'w-set-t', x: +a[1].svg.getAttribute('x') + 54, y: 130, 'text-anchor': 'middle', text: a[2] }));
@@ -244,7 +244,7 @@
         var rg = range(sh, { label: 'Push/pull (exposure of the copy)', min: -3, max: 3, step: 1, value: 0, onInput: function (v) { ev = v / 3; if (conv) draw(); } });
         var out = h('p', { class: 'w-set-out' }), note = h('p', { class: 'w-set-note' });
         function fmt(v) { var n = Math.round(v * 3); return n === 0 ? '0' : (n > 0 ? '+' : '-') + (Math.abs(n) % 3 === 0 ? String(Math.abs(n) / 3) : (Math.floor(Math.abs(n) / 3) ? Math.floor(Math.abs(n) / 3) + ' ' : '') + (Math.abs(n) % 3) + '/3'); }
-        function reveal(g, on) { g.style.opacity = on ? 1 : 0.18; motion(g, 'opacity 0.24s'); }
+        function reveal(g, on) { g.classList.toggle('w-set-todo', !on); motion(g.querySelector('.w-set-th'), 'opacity 0.24s'); } /* not made yet: an empty frame, the name stays readable */
         function draw() {
           sc.set(si); dc.set(di);
           rg.out.textContent = fmt(ev);
@@ -253,7 +253,7 @@
           var s = SIMS[si].g, gg = { head: DRS[di].h, ev: ev, mono: s.mono, satMul: s.satMul, tint: s.tint };
           t3.grade(gg);
           reveal(g1, shot); reveal(g2, shot); reveal(g3, conv);
-          arrow.style.opacity = conv ? 1 : 0.25; motion(arrow, 'opacity 0.24s');
+          arrow.style.opacity = 1;
           bt.textContent = shot ? 'Take another photo' : 'Take a photo (FINE+RAW)';
           cb.disabled = !shot;
           var msg = !shot ? 'Tap the button: FINE+RAW records two files for each shot.' : !conv ? 'Two files: a finished JPEG with the look baked in, and the RAW. The sky is blank in this JPEG (drawn at DR100).' : 'A third file: a new JPEG made from the RAW with ' + SIMS[si].l + ', ' + DRS[di].l + ' and exposure ' + fmt(ev) + '. The JPEG and the RAW are untouched.';

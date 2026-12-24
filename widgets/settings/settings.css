@@ -113,3 +113,6 @@
 .w-set-t.s { paint-order: stroke; stroke: var(--w-s1); stroke-width: 4px; stroke-linejoin: round; }
 .w-set-row { display: grid; grid-template-columns: 1fr 112px; gap: 10px; align-items: start; margin: 0 0 8px; }
 .w-set-row .w-set-svg, .w-set-row .w-set-scene { margin: 0; }
+/* a file that is not made yet */
+.w-set-todo .w-set-th { opacity: 0; }
+.w-set-todo .w-set-card { fill: none; stroke: var(--w-mute); stroke-width: 1.5; stroke-dasharray: 5 4; }

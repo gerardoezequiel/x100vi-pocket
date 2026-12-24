@@ -279,7 +279,7 @@
 .pc-dots i.pc-ok { background: #10B981; } .pc-dots i.pc-no { background: #F43F5E; } .pc-dots i.pc-now { background: #E5E7EB; }
 .pc-q { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .pc-q-sub { margin-top: 4px !important; color: var(--pc-mute); font-size: 16px; }
-.pc-fb { min-height: 56px; }
+.pc-fb { min-height: 56px; scroll-margin-bottom: calc(var(--tabh, 0px) + env(safe-area-inset-bottom, 0px) + 16px); }
 .pc-fb:not(:empty) { padding: 12px 14px; border-radius: 14px; background: var(--pc-s1); border: 1px solid var(--pc-line); animation: pc-rise .2s var(--pc-ease); }
 .pc-fb.pc-good { border-color: #10B981; }
 .pc-fb.pc-bad { border-color: #F43F5E; }

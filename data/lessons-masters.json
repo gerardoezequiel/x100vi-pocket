@@ -262,8 +262,8 @@
        }
       }
      },
-     "success": "The person glows, and the street around them falls away.",
-     "mistake": "Following the person with the camera. Point at the patch and stay there; let them come.",
+     "success": "Whoever walks into the patch glows, and the street around it falls away.",
+     "mistake": "Turning the camera to follow. Point at the patch and stay there; let the subject come.",
      "check": [
       {
        "q": "Which do you choose first, the person or the light?",

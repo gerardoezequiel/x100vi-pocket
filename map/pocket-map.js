@@ -975,10 +975,10 @@
       b = p.view || p.bounds;
       pad = { top: top, bottom: low, left: 20, right: right };
     }
-    var box = map.getContainer().getBoundingClientRect();
-    if (box.height < 320) pad = one('day') && id === 'all' ? { top: 32, bottom: 32, left: 64, right: 128 } : 16; // the three names whole, clear of the buttons
+    var box = map.getContainer().getBoundingClientRect(), small = box.height < 320 || !!this.opts.small; // Walk's map can be taller and is still the small one
+    if (small) pad = one('day') && id === 'all' ? { top: 32, bottom: 32, left: 64, right: 128 } : 16; // the three names whole, clear of the buttons
     var turned = bearing == null ? map.getBearing() : bearing, moves = !instant && !still(), area = [[b[0], b[1]], [b[2], b[3]]];
-    if (one('day') && box.height < 320 && id !== 'all') { // the lanes of a medina are drawn from zoom 13, and the contours of Toubkal end east and west of the trail: a small map never opens below the one or wider than the other
+    if (one('day') && small && id !== 'all') { // the lanes of a medina are drawn from zoom 13, and the contours of Toubkal end east and west of the trail: a small map never opens below the one or wider than the other
       var cam = map.cameraForBounds(area, { padding: pad, bearing: turned }), hill = id === 'toubkal', from = hill ? Math.log2(box.width * 360 / 512 / (RELIEF[2] - RELIEF[0])) + 0.02 : LANES_FROM;
       if (cam && cam.zoom < from) { map.easeTo({ center: hill ? [(RELIEF[0] + RELIEF[2]) / 2, cam.center.lat] : cam.center, zoom: from, bearing: turned, animate: moves, duration: 1400, essential: true }); return; }
     }

@@ -323,10 +323,16 @@
     function brolly(x, y, s, c, rod) { // it rests on its rim and its handle
       return at(v('g', null, [v('g', { transform: 'translate(0 -25) rotate(47)' }, [path('M0 -30 V33 Q0 38 -4.5 38 Q-8 37.6 -8 34', 'none', { stroke: rod, 'stroke-width': 2.6, 'stroke-linecap': 'round' }), path('M0 -37 V-32', 'none', { stroke: rod, 'stroke-width': 2.6 }), path('M-35 0 Q-31 -31 0 -33 Q31 -31 35 0 Q26 -6 17.5 0 Q9 -6 0 0 Q-9 -6 -17.5 0 Q-26 -6 -35 0 Z', c)])]), x, y, s);
     }
+    // The running dog of provoke: short neck, head in line with the back, ears laid back.
+    function runner(c) {
+      function leg(d) { return path(d, 'none', { stroke: c, 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); }
+      return v('g', null, [path('M-22 -21.5 Q-32 -20.6 -39 -22.4 Q-43 -23.4 -46 -22.4', 'none', { stroke: c, 'stroke-width': 2.4, 'stroke-linecap': 'round' })].concat(['M10 -16 L20 -13 L29 -7', 'M8 -15 L15 -9 L23 -3', 'M-19 -17 L-28 -11 L-37 -6', 'M-20 -18 L-32 -15 L-42 -12'].map(leg),
+        path('M-24 -23 Q-10 -24.6 3 -25.4 Q9 -26.4 13 -30 Q15 -35.4 20 -35 Q24 -34.4 25 -30.6 L29.8 -29.6 Q32 -28.8 31.3 -26 L26.6 -25.4 L28.8 -24.4 Q28.4 -21.6 25.4 -21.4 L21.6 -21 Q18 -19.8 15.6 -17 L13 -12 Q2 -12 -10 -16.4 L-17 -12 Q-27 -14 -26 -21 Z', c), path('M18.4 -34 Q12 -36.4 5.6 -32.6 Q9.4 -31.8 11.4 -29.8 Q14 -28 17 -29 Z', c)));
+    }
     var ALONE = {
       plain: function () { return corner(GREY).concat(table('#4A453D'), [brolly(168, 214, 1.05, '#5C564B', '#4A453D'), at(cat('#4A453D'), 29, 214, 0.42)]); },
       colour: function () { var c = { sky: '#E9E2D2', wall: '#2C6A9C', floor: '#C9BBA2', door: '#1B4468', win: '#1B4468', awn: '#E9E2D2', line: '#1B4468' }; return corner(c).concat(table('#1B4468'), [brolly(168, 214, 1.05, '#D8432F', '#1A2E40'), at(cat('#1B4468'), 29, 214, 0.42)]); },
-      provoke: function () { var c = { sky: '#fff', wall: '#D9D9D6', floor: '#000', door: '#000', win: '#000', awn: '#000', line: '#000' }, g = v('g', { transform: 'translate(180 120) rotate(-15) scale(1.9) translate(-170 -140)' }, corner(c).map(function (e, i) { if (i !== 4 && e.getAttribute('fill') === '#000') set(e, { stroke: '#000' }); return e; })); [0, 9, 19, 30].forEach(function (d, i) { g.appendChild(at(v('g', { opacity: [1, 0.5, 0.3, 0.15][i] }, [S.fanho.dog('#000', true)]), 156 - d, 194, 1.7)); }); return [g, grain(900, '#000', '#fff', 0.75)]; },
+      provoke: function () { var c = { sky: '#fff', wall: '#D9D9D6', floor: '#000', door: '#000', win: '#000', awn: '#000', line: '#000' }, g = v('g', { transform: 'translate(180 120) rotate(-15) scale(1.9) translate(-170 -140)' }, corner(c).map(function (e, i) { if (i !== 4 && e.getAttribute('fill') === '#000') set(e, { stroke: '#000' }); return e; })); [0, 9, 19, 30].forEach(function (d, i) { g.appendChild(at(v('g', { opacity: [1, 0.5, 0.3, 0.15][i] }, [runner('#000')]), 153 - d, 194, 1.7)); }); return [g, grain(900, '#000', '#fff', 0.75)]; },
       minimal: function () { return [rect(0, 0, 360, 240, '#DAD2C2'), path('M0 0 H360 V44 L0 150 Z', '#C2B8A4'), rect(0, 214, 360, 26, '#8F8674'), at(cat('#1E1B18'), 88, 217, 0.44)]; }
     };
     var STY = {

@@ -175,7 +175,7 @@
       return loadMap().then(() => {
         if (!host.isConnected) return;
         host.innerHTML = '';
-        window.PocketMap.mount(host, { missions: M, isDone: (m) => !!ticks().ch[m.n], onMission: (m) => { location.hash = '#/trip/ch-' + m.n; }, place: CITIES.includes(city) ? city.toLowerCase() : 'all', height: '284px' });
+        window.PocketMap.mount(host, { missions: M, isDone: (m) => !!ticks().ch[m.n], onMission: (m) => { location.hash = '#/trip/ch-' + m.n; }, place: CITIES.includes(city) ? city.toLowerCase() : 'all', height: '284px', small: true });
       }).catch(() => { if (host.isConnected) host.innerHTML = '<p>The map could not start. Everything else works without it.</p>'; });
     } });
   }

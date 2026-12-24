@@ -796,6 +796,7 @@
       fb.innerHTML = '<p>' + badge(c) + (ok ? '<b>Yes.</b> ' + esc(c.name) + ': ' + esc(c.where.charAt(0).toLowerCase() + c.where.slice(1))
         : '<b>Not quite.</b> That is the ' + esc(CTL[k].name) + '. The ' + esc(c.name) + ' is ' + esc(c.where.charAt(0).toLowerCase() + c.where.slice(1))) + '</p>' +
         (ok ? '' : '<button type="button" class="pc-btn pc-go pc-wide" data-act="next">Next</button>');
+      fb.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); // on a small phone it opens under the tab bar
       if (typeof opts.onAnswer === 'function') opts.onAnswer({ mode: 'drill', question: q.q, target: q.a, picked: k, correct: ok });
       if (ok) later(function () { drill.n++; showQ(); }, reduced() ? 1100 : 900);
     }
